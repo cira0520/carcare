@@ -27,35 +27,28 @@
       "ai": "Uz podršku AI"
     },
     "dash": {
-      "overview": "Pregled",
-      "timeline": "Hronologija",
-      "serviceHistory": "Servisna istorija",
-      "documents": "Dokumenta",
-      "ownership": "Vlasništvo",
-      "reports": "Izveštaji",
-      "aiInsights": "AI uvidi",
-      "marketValue": "Tržišna vrednost",
-      "settings": "Podešavanja",
-      "vehicle": "BMW 520d",
-      "vin": "VIN · WBA•••••••••",
-      "score": "Ocena vozila",
-      "scoreValue": "92",
-      "records": "Ukupno zapisa",
-      "recordsValue": "142",
+      "overview": "Dashboard",
+      "vehicles": "Vozila",
+      "expenses": "Troškovi",
+      "reminders": "Podsetnici",
+      "assistant": "Asistent",
+      "billing": "Naplata",
+      "profile": "Profil",
+      "greeting": "Dobrodošao, Nikola",
+      "subtitle": "Pregled garaže — prikaz pravog proizvoda",
+      "metricVehicles": "Vozila",
+      "metricKm": "Ukupno km",
+      "metricCosts": "Troškovi YTD",
+      "metricDue": "Uskoro",
+      "fleet": "Flota",
+      "carName": "BMW 520d",
+      "carMeta": "2019 · 124.500 km · Dizel",
+      "status": "U redu",
       "lastService": "Poslednji servis",
-      "lastServiceValue": "12.450 km",
-      "recent": "Nedavno",
-      "eventService": "Servis · Ulje + filteri",
-      "eventInspection": "Pregled · Prošao",
-      "eventRepair": "Popravka · Kočnice",
-      "aiTitle": "AI uvidi",
-      "aiStatus": "Nema kritičnih problema",
-      "maintenance": "Redovnost održavanja",
-      "wear": "Habajući delovi",
-      "nextService": "Procenjeni sledeći servis",
-      "marketTitle": "Tržišna vrednost",
-      "marketPrice": "€18.750",
-      "user": "Nikola C."
+      "lastServiceValue": "Ulje + filteri · 12. mar",
+      "aiTitle": "AI asistent",
+      "aiHint": "Sledeći servis za ~1.800 km — zakaži mali servis pre letnjih putovanja.",
+      "costsTrend": "Trend troškova"
     },
     "preview": {
       "eyebrow": "Garaža",
@@ -335,12 +328,12 @@
   "socialProof": {
     "eyebrow": "Poverenje",
     "title": "Za vozače i servise",
-    "subtitle": "Jasna istorija vlasništva koju možeš da podeliš — uz kontrolu privatnosti i aktivan portal za servise.",
-    "stats": [
-      { "value": "Digitalni pasoš", "label": "Istorija za prodaju i osiguranje" },
-      { "value": "QR spreman", "label": "Jedan link ili sken u servisu" },
-      { "value": "Portal za servise", "label": "B2B onboarding je aktivan" },
-      { "value": "Privatnost prvo", "label": "Ti biraš šta je javno, a šta privatno" }
+    "subtitle": "Stvarni kapacitet proizvoda danas — bez naduvanih metrika. Pošalji žive brojke kad budu spremne i stavićemo ih ovde.",
+    "metrics": [
+      { "value": 15, "suffix": "", "label": "Vozila na Pro planu" },
+      { "value": 1000, "suffix": "+", "label": "AI saveta / mesec na Pro" },
+      { "value": 20, "suffix": " GB", "label": "Prostora za dokumenta na Pro" },
+      { "value": 2, "suffix": "", "label": "Jezika uživo (EN + SR)" }
     ],
     "quotes": [
       {
@@ -354,7 +347,7 @@
         "role": "Nezavisni servis · Srbija"
       }
     ],
-    "honestyNote": "Ne objavljujemo naduvane brojeve korisnika. Citati su utisci iz rane pilot faze dok proizvod raste."
+    "honestyNote": "Brojači pokazuju kapacitet plana, ne izmišljen broj korisnika. Pošalji stvarne statistike (vozila, zapisi, zadovoljstvo) i stavićemo ih na početnu."
   },
   "legal": {
     "about": {

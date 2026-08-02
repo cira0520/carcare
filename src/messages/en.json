@@ -27,35 +27,28 @@
       "ai": "AI-powered"
     },
     "dash": {
-      "overview": "Overview",
-      "timeline": "Timeline",
-      "serviceHistory": "Service history",
-      "documents": "Documents",
-      "ownership": "Ownership",
-      "reports": "Reports",
-      "aiInsights": "AI insights",
-      "marketValue": "Market value",
-      "settings": "Settings",
-      "vehicle": "BMW 520d",
-      "vin": "VIN · WBA•••••••••",
-      "score": "Vehicle score",
-      "scoreValue": "92",
-      "records": "Total records",
-      "recordsValue": "142",
+      "overview": "Dashboard",
+      "vehicles": "Vehicles",
+      "expenses": "Expenses",
+      "reminders": "Reminders",
+      "assistant": "Assistant",
+      "billing": "Billing",
+      "profile": "Profile",
+      "greeting": "Welcome back, Nikola",
+      "subtitle": "Your garage overview — live product preview",
+      "metricVehicles": "Vehicles",
+      "metricKm": "Total km",
+      "metricCosts": "Costs YTD",
+      "metricDue": "Due soon",
+      "fleet": "Fleet",
+      "carName": "BMW 520d",
+      "carMeta": "2019 · 124,500 km · Diesel",
+      "status": "Good",
       "lastService": "Last service",
-      "lastServiceValue": "12,450 km",
-      "recent": "Recent",
-      "eventService": "Service · Oil + filters",
-      "eventInspection": "Inspection · Passed",
-      "eventRepair": "Repair · Brakes",
-      "aiTitle": "AI insights",
-      "aiStatus": "No critical issues detected",
-      "maintenance": "Maintenance regularity",
-      "wear": "Wear and tear",
-      "nextService": "Estimated next service",
-      "marketTitle": "Market value",
-      "marketPrice": "€18,750",
-      "user": "Nikola C."
+      "lastServiceValue": "Oil + filters · 12 Mar",
+      "aiTitle": "AI Assistant",
+      "aiHint": "Next service due in ~1,800 km — book a small service before summer trips.",
+      "costsTrend": "Cost trend"
     },
     "preview": {
       "eyebrow": "Garage",
@@ -335,12 +328,12 @@
   "socialProof": {
     "eyebrow": "Trust",
     "title": "Built for drivers and workshops",
-    "subtitle": "Clear ownership history you can share — with privacy controls and a live workshop portal.",
-    "stats": [
-      { "value": "Digital passport", "label": "Shareable vehicle history for sale & insurance" },
-      { "value": "QR ready", "label": "One link or scan at the workshop bay" },
-      { "value": "Workshop portal", "label": "B2B onboarding is live today" },
-      { "value": "Privacy first", "label": "You control what stays private vs shared" }
+    "subtitle": "Real product capacity today — not inflated vanity metrics. Share your live usage numbers anytime and we will feature them here.",
+    "metrics": [
+      { "value": 15, "suffix": "", "label": "Vehicles included on Pro" },
+      { "value": 1000, "suffix": "+", "label": "AI tips / month on Pro" },
+      { "value": 20, "suffix": " GB", "label": "Document storage on Pro" },
+      { "value": 2, "suffix": "", "label": "Languages live (EN + SR)" }
     ],
     "quotes": [
       {
@@ -354,7 +347,7 @@
         "role": "Independent garage · Serbia"
       }
     ],
-    "honestyNote": "We do not publish inflated user counts. Quotes reflect early pilot feedback while the product is actively growing."
+    "honestyNote": "Counters show plan capacity, not claimed users. Send real stats (vehicles tracked, records, satisfaction) and we will put those on the homepage."
   },
   "legal": {
     "about": {

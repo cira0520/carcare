@@ -57,7 +57,7 @@ export async function Pricing() {
                 key={key}
                 as="article"
                 delay={index * 80}
-                className={`relative flex flex-col rounded-2xl border p-6 md:p-7 ${
+                className={`hover-glow relative flex flex-col rounded-2xl border p-6 md:p-7 ${
                   featured
                     ? "border-accent bg-gradient-to-b from-accent/20 to-white/[0.03] shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)] lg:-translate-y-2"
                     : "border-white/10 bg-white/[0.03]"

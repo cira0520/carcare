@@ -10,15 +10,18 @@ export async function Hero() {
 
   return (
     <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#070a10] text-hero-ink">
-      <div className="absolute inset-0 -z-10" aria-hidden>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_40%,rgba(59,130,246,0.28),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_20%_80%,rgba(129,140,248,0.12),transparent_55%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#070a10_0%,#0b1220_50%,#070a10_100%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070c_0%,#0a1220_45%,#070a10_100%)]" />
+        <div className="absolute inset-0 landing-radial" />
+        <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-accent/25 blur-[100px]" />
+        <div className="absolute right-[-10%] top-[20%] h-[28rem] w-[28rem] rounded-full bg-blue-500/25 blur-[120px]" />
+        <div className="absolute bottom-[-10%] left-[30%] h-80 w-80 rounded-full bg-indigo-400/15 blur-[110px]" />
+        <div className="absolute inset-0 landing-noise opacity-[0.035]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-28 md:grid-cols-[1fr_1.1fr] md:items-center md:gap-8 md:px-8 md:pb-24 md:pt-32">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-6 lg:px-8 lg:pb-24 lg:pt-32">
         <div className="relative z-10 max-w-xl">
-          <div className="animate-rise mb-6">
+          <div className="animate-rise mb-5">
             <BrandLogo variant="hero" />
           </div>
 
@@ -27,7 +30,7 @@ export async function Hero() {
             {t("badge")}
           </p>
 
-          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-white sm:text-5xl md:text-[3.35rem]">
+          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-white sm:text-5xl md:text-[3.2rem]">
             {t("headlineBefore")}{" "}
             <span className="text-gradient">{t("headlineHighlight")}</span>
           </h1>
@@ -41,7 +44,7 @@ export async function Hero() {
               {t("primaryCta")}
             </Link>
             <a
-              href="#product-demo"
+              href="#pricing"
               className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
             >
               {t("secondaryCta")}
@@ -64,49 +67,43 @@ export async function Hero() {
           </ul>
         </div>
 
-        <div className="relative animate-rise-delay-2 min-h-[22rem] md:min-h-[28rem]">
-          <div className="pointer-events-none absolute -right-8 top-4 h-[85%] w-[95%] md:right-0">
+        <div className="relative animate-rise-delay-2 min-h-[26rem] lg:min-h-[32rem]">
+          <div className="pointer-events-none absolute inset-y-0 right-[-8%] w-[85%] opacity-70 sm:opacity-90">
             <Image
               src="/images/hero-car-navy.png"
               alt=""
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 560px"
-              className="object-contain object-right drop-shadow-[0_40px_80px_rgba(37,99,235,0.35)]"
+              sizes="(max-width: 1024px) 90vw, 640px"
+              className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.4)]"
             />
           </div>
-          <div className="relative z-10 mt-6 w-[92%] max-w-md scale-[0.92] sm:mt-10 sm:scale-100 md:absolute md:left-0 md:top-8 md:mt-0 md:w-[88%]">
+          <div className="relative z-10 mx-auto w-full max-w-xl lg:ml-0 lg:mr-auto lg:max-w-none lg:translate-y-2">
             <HeroDashboard
               labels={{
+                brand: t("brand"),
                 overview: t("dash.overview"),
-                timeline: t("dash.timeline"),
-                serviceHistory: t("dash.serviceHistory"),
-                documents: t("dash.documents"),
-                ownership: t("dash.ownership"),
-                reports: t("dash.reports"),
-                aiInsights: t("dash.aiInsights"),
-                marketValue: t("dash.marketValue"),
-                settings: t("dash.settings"),
-                vehicle: t("dash.vehicle"),
-                vin: t("dash.vin"),
-                score: t("dash.score"),
-                scoreValue: t("dash.scoreValue"),
-                records: t("dash.records"),
-                recordsValue: t("dash.recordsValue"),
+                vehicles: t("dash.vehicles"),
+                expenses: t("dash.expenses"),
+                reminders: t("dash.reminders"),
+                assistant: t("dash.assistant"),
+                billing: t("dash.billing"),
+                profile: t("dash.profile"),
+                greeting: t("dash.greeting"),
+                subtitle: t("dash.subtitle"),
+                metricVehicles: t("dash.metricVehicles"),
+                metricKm: t("dash.metricKm"),
+                metricCosts: t("dash.metricCosts"),
+                metricDue: t("dash.metricDue"),
+                fleet: t("dash.fleet"),
+                carName: t("dash.carName"),
+                carMeta: t("dash.carMeta"),
+                status: t("dash.status"),
                 lastService: t("dash.lastService"),
                 lastServiceValue: t("dash.lastServiceValue"),
-                recent: t("dash.recent"),
-                eventService: t("dash.eventService"),
-                eventInspection: t("dash.eventInspection"),
-                eventRepair: t("dash.eventRepair"),
                 aiTitle: t("dash.aiTitle"),
-                aiStatus: t("dash.aiStatus"),
-                maintenance: t("dash.maintenance"),
-                wear: t("dash.wear"),
-                nextService: t("dash.nextService"),
-                marketTitle: t("dash.marketTitle"),
-                marketPrice: t("dash.marketPrice"),
-                user: t("dash.user"),
+                aiHint: t("dash.aiHint"),
+                costsTrend: t("dash.costsTrend"),
               }}
             />
           </div>

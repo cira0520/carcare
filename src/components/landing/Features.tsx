@@ -48,7 +48,7 @@ export async function Features() {
               key={key}
               as="li"
               delay={index * 60}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-accent/35 hover:bg-white/[0.05]"
+              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5"
             >
               <span
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-black/20 ${tone}`}
