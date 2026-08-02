@@ -91,6 +91,11 @@ export async function SiteFooter() {
                 {t("terms")}
               </Link>
             </li>
+            <li>
+              <Link href="/refund" className="hover:text-white">
+                {t("refund")}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

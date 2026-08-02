@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 type Props = {
-  namespace: "about" | "contact" | "privacy" | "terms";
+  namespace: "about" | "contact" | "privacy" | "terms" | "refund";
 };
 
 export async function LegalContentPage({ namespace }: Props) {

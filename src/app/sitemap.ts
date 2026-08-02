@@ -3,7 +3,14 @@ import { routing } from "@/i18n/routing";
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
-const PATHS = ["", "/about", "/contact", "/privacy", "/terms"] as const;
+const PATHS = [
+  "",
+  "/about",
+  "/contact",
+  "/privacy",
+  "/terms",
+  "/refund",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];

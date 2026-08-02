@@ -162,6 +162,7 @@
     "contact": "Contact",
     "privacy": "Privacy",
     "terms": "Terms",
+    "refund": "Refund policy",
     "rights": "All rights reserved."
   },
   "download": {
@@ -304,7 +305,7 @@
         },
         {
           "title": "Subscriptions",
-          "body": "Paid plans are billed via Stripe according to the selected plan. Fees are generally non-refundable except where required by law. You can cancel renewal from billing settings; access continues until the end of the paid period."
+          "body": "Paid plans are billed via Stripe according to the selected plan. Fees are generally non-refundable except where required by law or as described in our Refund & Cancellation Policy (/refund). You can cancel renewal from billing settings; access continues until the end of the paid period."
         },
         {
           "title": "Acceptable use",
@@ -321,6 +322,54 @@
         {
           "title": "Contact",
           "body": "Questions about these Terms: hello@carcaredigital.com"
+        }
+      ]
+    },
+    "refund": {
+      "eyebrow": "Legal",
+      "title": "Refund & Cancellation Policy",
+      "metaDescription": "Refund and cancellation policy for CarCare Digital subscriptions.",
+      "updated": "Last updated: 2 August 2026",
+      "paragraphs": [
+        "This Refund & Cancellation Policy explains how cancellations and refunds work for CarCare Digital paid plans (driver and workshop subscriptions).",
+        "It applies together with our Terms of Service. Where consumer law in your country gives you stronger rights, those rights prevail."
+      ],
+      "sections": [
+        {
+          "title": "Free plan",
+          "body": "The Free plan has no subscription fee. There is nothing to refund for Free usage itself. Optional paid upgrades are covered below."
+        },
+        {
+          "title": "How billing works",
+          "body": "Paid plans are billed in advance for each billing period (typically monthly) through our payment processor (currently Stripe). Prices shown on the site are for the selected plan and period. Taxes may apply depending on your location and payment provider rules."
+        },
+        {
+          "title": "Cancellation",
+          "body": "You may cancel auto-renewal at any time from Billing / subscription settings in your account (or the Stripe customer portal when available).\n\nAfter you cancel renewal, you keep access to paid features until the end of the period you already paid for. Your plan then returns to Free (or the equivalent non-paid tier) unless you subscribe again.\n\nCanceling does not delete your account or vehicle data automatically."
+        },
+        {
+          "title": "Refunds — general rule",
+          "body": "Because CarCare Digital is a digital subscription service delivered immediately after purchase, fees are generally non-refundable once the paid period has started — except where required by law or as described below."
+        },
+        {
+          "title": "When we may refund",
+          "body": "We may issue a full or partial refund at our discretion, or when required by applicable law, for example:\n\n• Duplicate or accidental charges clearly caused by a billing error on our side.\n• You were charged after a confirmed cancellation of renewal that should have stopped the charge.\n• The service was unavailable for a prolonged period due to a platform outage under our control, and a goodwill credit/refund is appropriate.\n• Mandatory consumer cooling-off / withdrawal rights apply in your jurisdiction for distance contracts (see “EU / EEA consumers”)."
+        },
+        {
+          "title": "EU / EEA consumers",
+          "body": "If you are a consumer in the EU/EEA, you may have a 14-day right of withdrawal for distance contracts. For digital content/services supplied immediately with your express consent and acknowledgment that you lose the withdrawal right once performance begins, that right may not apply after access is provided.\n\nIf you believe you still have a statutory right to withdraw or refund, contact us promptly with your account email and invoice/receipt details. We will assess requests under applicable consumer law."
+        },
+        {
+          "title": "How to request a refund",
+          "body": "Email hello@carcaredigital.com with subject “Refund request” and include:\n\n• Account email\n• Approximate payment date and amount\n• Plan name (e.g. Premium, Pro, workshop plan)\n• Reason for the request\n\nWe aim to respond within 5 business days. Approved refunds are returned to the original payment method via the payment processor; bank timing can take several business days."
+        },
+        {
+          "title": "Chargebacks",
+          "body": "Please contact us before filing a chargeback — we can usually resolve billing issues faster. Unfounded chargebacks may lead to account suspension while we investigate."
+        },
+        {
+          "title": "Contact",
+          "body": "Billing and refunds: hello@carcaredigital.com"
         }
       ]
     }

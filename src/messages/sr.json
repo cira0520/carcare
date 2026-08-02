@@ -162,6 +162,7 @@
     "contact": "Kontakt",
     "privacy": "Privatnost",
     "terms": "Uslovi",
+    "refund": "Politika povraćaja",
     "rights": "Sva prava zadržana."
   },
   "download": {
@@ -304,7 +305,7 @@
         },
         {
           "title": "Pretplate",
-          "body": "Plaćeni planovi idu preko Stripe-a prema izabranom paketu. Naknade su generalno nepovratne osim gde zakon nalaže. Obnovu možete otkazati u billing podešavanjima; pristup traje do kraja plaćenog perioda."
+          "body": "Plaćeni planovi idu preko Stripe-a prema izabranom paketu. Naknade su generalno nepovratne osim gde zakon nalaže ili kako je opisano u Politici povraćaja i otkazivanja (/refund). Obnovu možete otkazati u billing podešavanjima; pristup traje do kraja plaćenog perioda."
         },
         {
           "title": "Prihvatljiva upotreba",
@@ -321,6 +322,54 @@
         {
           "title": "Kontakt",
           "body": "Pitanja o Uslovima: hello@carcaredigital.com"
+        }
+      ]
+    },
+    "refund": {
+      "eyebrow": "Pravno",
+      "title": "Politika povraćaja i otkazivanja",
+      "metaDescription": "Politika povraćaja novca i otkazivanja pretplata za CarCare Digital.",
+      "updated": "Poslednje ažuriranje: 2. avgust 2026.",
+      "paragraphs": [
+        "Ova Politika povraćaja i otkazivanja objašnjava kako funkcionišu otkazivanje i refundacije za plaćene planove CarCare Digital (vlasnici vozila i radionice).",
+        "Primenjuje se zajedno sa Uslovima korišćenja. Gde lokalni potrošački propisi daju jača prava, ta prava imaju prednost."
+      ],
+      "sections": [
+        {
+          "title": "Besplatni plan",
+          "body": "Free plan nema pretplatu. Za samo Free korišćenje nema šta da se refundira. Opcione plaćene nadogradnje su opisane ispod."
+        },
+        {
+          "title": "Kako ide naplata",
+          "body": "Plaćeni planovi se naplaćuju unapred za svaki period (obično mesečno) preko procesora plaćanja (trenutno Stripe). Cene na sajtu važe za izabrani plan i period. Porezi mogu zavisiti od lokacije i pravila provajdera."
+        },
+        {
+          "title": "Otkazivanje",
+          "body": "Automatsku obnovu možete otkazati u bilo kom trenutku u Billing / pretplati (ili Stripe customer portalu kada je dostupan).\n\nNakon otkazivanja obnove zadržavate pristup plaćenim funkcijama do kraja perioda koji ste već platili. Zatim se plan vraća na Free (ili odgovarajući neplaćeni nivo), osim ako se ponovo pretplatite.\n\nOtkazivanje automatski ne briše nalog ni podatke o vozilima."
+        },
+        {
+          "title": "Povraćaj — opšte pravilo",
+          "body": "Pošto je CarCare Digital digitalna pretplata koja se isporučuje odmah nakon kupovine, naknade su generalno nepovratne nakon početka plaćenog perioda — osim gde zakon nalaže ili kako je opisano ispod."
+        },
+        {
+          "title": "Kada možemo refundirati",
+          "body": "Možemo odobriti pun ili delimičan povraćaj po proceni ili kada to zahteva zakon, npr.:\n\n• Dupla ili greškom naplaćena sredstva jasno uzrokovana greškom na našoj strani.\n• Naplata nakon potvrđenog otkazivanja obnove koje je trebalo da zaustavi naplatu.\n• Duži prekid usluge zbog ispada platforme pod našom kontrolom, gde je goodwill kredit/refund opravdan.\n• Obavezna potrošačka prava (npr. odustanak) u vašoj jurisdikciji (vidi „EU / EEA potrošači“)."
+        },
+        {
+          "title": "EU / EEA potrošači",
+          "body": "Ako ste potrošač u EU/EEA, možete imati pravo odustanka od 14 dana za ugovore na daljinu. Za digitalni sadržaj/usluge isporučene odmah uz izričitu saglasnost i potvrdu da gubite pravo odustanka kada počne izvršenje, to pravo možda ne važi nakon što je pristup omogućen.\n\nAko smatrate da i dalje imate zakonsko pravo na odustanak ili povraćaj, kontaktirajte nas što pre sa email-om naloga i podacima o računu/potvrdi. Zahteve ćemo proceniti prema važećem potrošačkom pravu."
+        },
+        {
+          "title": "Kako zatražiti povraćaj",
+          "body": "Pošaljite email na hello@carcaredigital.com sa subject-om „Refund request“ i navedite:\n\n• Email naloga\n• Približan datum i iznos uplate\n• Naziv plana (npr. Premium, Pro, workshop plan)\n• Razlog zahteva\n\nCiljamo odgovor u roku od 5 radnih dana. Odobreni povraćaji idu na originalni način plaćanja preko procesora; bankovni rok može trajati više radnih dana."
+        },
+        {
+          "title": "Chargeback",
+          "body": "Molimo kontaktirajte nas pre chargeback-a — naplatne probleme obično rešavamo brže. Neosnovani chargeback-ovi mogu dovesti do privremene suspenzije naloga dok traje provera."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Naplata i povraćaji: hello@carcaredigital.com"
         }
       ]
     }
