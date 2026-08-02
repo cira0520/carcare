@@ -9,7 +9,7 @@ export async function Hero() {
   const t = await getTranslations("hero");
 
   return (
-    <section className="relative isolate min-h-[100svh] overflow-hidden bg-[#070a10] text-hero-ink">
+    <section className="relative isolate overflow-hidden bg-[#070a10] text-hero-ink">
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070c_0%,#0a1220_45%,#070a10_100%)]" />
         <div className="absolute inset-0 landing-radial" />
@@ -19,7 +19,7 @@ export async function Hero() {
         <div className="absolute inset-0 landing-noise opacity-[0.035]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-6 lg:px-8 lg:pb-24 lg:pt-32">
+      <div className="mx-auto grid min-h-[100svh] max-w-6xl content-center gap-10 px-5 pb-10 pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-6 lg:px-8 lg:pb-14 lg:pt-32">
         <div className="relative z-10 max-w-xl">
           <div className="animate-rise mb-5">
             <BrandLogo variant="hero" />
@@ -43,12 +43,12 @@ export async function Hero() {
             <Link href="/register" className="btn-primary px-6 py-3.5">
               {t("primaryCta")}
             </Link>
-            <a
-              href="#pricing"
+            <Link
+              href="/demo"
               className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
             >
               {t("secondaryCta")}
-            </a>
+            </Link>
           </div>
 
           <ul className="animate-rise-delay-3 mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/55">

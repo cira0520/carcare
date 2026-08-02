@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { LandingDeepDive } from "@/components/landing/LandingDeepDive";
 import { ProductDemo } from "@/components/landing/ProductDemo";
 import { SmartInsights } from "@/components/landing/SmartInsights";
 import { ForWorkshops } from "@/components/landing/ForWorkshops";
@@ -120,6 +121,7 @@ export default async function LandingPage({ params }: PageProps) {
       <SiteHeader />
       <main>
         <Hero />
+        <LandingDeepDive />
         <Features />
         <SmartInsights />
         <HowItWorks />

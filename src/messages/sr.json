@@ -11,7 +11,8 @@
     "getApp": "Aplikacija",
     "about": "O nama",
     "signIn": "Prijava",
-    "getStarted": "Započni"
+    "getStarted": "Započni",
+    "demo": "Demo"
   },
   "hero": {
     "brand": "CarCare Digital",
@@ -74,7 +75,12 @@
       "eyebrow": "Sken vozila",
       "title": "Provereni sistemi",
       "status": "Analiza završena",
-      "systems": ["Motor", "Menjač", "Kočnice", "Servisna istorija"]
+      "systems": [
+        "Motor",
+        "Menjač",
+        "Kočnice",
+        "Servisna istorija"
+      ]
     },
     "checks": {
       "accident": {
@@ -213,6 +219,46 @@
       }
     }
   },
+  "landingDeepDive": {
+    "eyebrow": "Unutar proizvoda",
+    "title": "Više od lepog dashboarda",
+    "subtitle": "Istorija servisa, troškovi vlasništva i pasoš za deljenje — isti plavi sistem se nastavlja ispod hero sekcije.",
+    "garage": {
+      "badge": "Aktivno vozilo",
+      "car": "BMW 520d",
+      "meta": "2019 · 124.500 km"
+    },
+    "timelineTitle": "Hronologija servisa",
+    "timeline": [
+      {
+        "date": "12. mar",
+        "work": "Ulje + filteri",
+        "shop": "Auto Servis Novi",
+        "km": "122.700 km"
+      },
+      {
+        "date": "02. nov",
+        "work": "Prednje pločice",
+        "shop": "Auto Servis Novi",
+        "km": "118.200 km"
+      },
+      {
+        "date": "18. jun",
+        "work": "Pregled + sijalice",
+        "shop": "City Garage",
+        "km": "112.450 km"
+      }
+    ],
+    "costsTitle": "Troškovi vlasništva",
+    "costsValue": "€2.140 YTD",
+    "costsHint": "Gorivo, servis i osiguranje u jednoj liniji trenda.",
+    "passportTitle": "QR pasoš vozila",
+    "passportBody": "Podelite proverenu istoriju sa kupcem ili servisom — bez prijave i privatnih fajlova.",
+    "passportShare": "Istorija jednim skeniranjem",
+    "passportSafe": "Vi kontrolišete šta je javno",
+    "ctaDemo": "Otvori interaktivni demo",
+    "ctaRegister": "Napravi besplatan nalog"
+  },
   "pricing": {
     "eyebrow": "Cene",
     "title": "Jednostavne cene. Maksimalna vrednost.",
@@ -223,7 +269,12 @@
     "trialNote": "Free uključuje 10 AI saveta svakog meseca — nema vremenskog trial-a koji se naglo gasi. Limiti se resetuju početkom kalendarskog meseca; nadogradnja je moguća u svakom trenutku.",
     "annualNote": "Godišnja naplata sa dva meseca gratis stiže uskoro. Mesečni planovi su dostupni odmah.",
     "paymentMethodsLabel": "Prihvaćeno na checkout-u",
-    "paymentMethods": ["Kartica", "Apple Pay", "Google Pay", "PayPal"],
+    "paymentMethods": [
+      "Kartica",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ],
     "paymentMethodsSoon": "Uskoro",
     "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Stripe Checkout-a stižu uskoro — trenutno nisu aktivni. Crypto plaćanje je dostupno kad su novčanici podešeni.",
     "perMonth": "/mesec",
@@ -330,10 +381,26 @@
     "title": "Za vozače i servise",
     "subtitle": "Stvarni kapacitet proizvoda danas — bez naduvanih metrika. Pošalji žive brojke kad budu spremne i stavićemo ih ovde.",
     "metrics": [
-      { "value": 15, "suffix": "", "label": "Vozila na Pro planu" },
-      { "value": 1000, "suffix": "+", "label": "AI saveta / mesec na Pro" },
-      { "value": 20, "suffix": " GB", "label": "Prostora za dokumenta na Pro" },
-      { "value": 2, "suffix": "", "label": "Jezika uživo (EN + SR)" }
+      {
+        "value": 15,
+        "suffix": "",
+        "label": "Vozila na Pro planu"
+      },
+      {
+        "value": 1000,
+        "suffix": "+",
+        "label": "AI saveta / mesec na Pro"
+      },
+      {
+        "value": 20,
+        "suffix": " GB",
+        "label": "Prostora za dokumenta na Pro"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "Jezika uživo (EN + SR)"
+      }
     ],
     "quotes": [
       {
@@ -496,6 +563,100 @@
       ]
     }
   },
+  "demo": {
+    "metaTitle": "Demo — CarCare Digital",
+    "metaDescription": "Isprobajte primer CarCare Digital garaže bez kreiranja naloga.",
+    "badge": "Interaktivni demo",
+    "loginTitle": "Demo prijava",
+    "loginSubtitle": "Istražite izgled aplikacije sa primerima vozila, troškova i podsetnika. Pravi nalog nije potreban.",
+    "email": "Email",
+    "password": "Lozinka",
+    "hint": "Demo podaci su već uneti. Pritisnite Uđi u demo da otvorite primer garaže.",
+    "enter": "Uđi u demo",
+    "entering": "Otvaranje dema…",
+    "wantReal": "Želite sopstvenu garažu?",
+    "createAccount": "Napravi besplatan nalog",
+    "backHome": "Nazad na početnu",
+    "bannerTitle": "Demo režim",
+    "bannerBody": "Samo primerni podaci — ništa se ne čuva.",
+    "exit": "Izađi iz dema",
+    "navLabel": "Demo navigacija",
+    "nav": {
+      "dashboard": "Dashboard",
+      "vehicles": "Vozila",
+      "expenses": "Troškovi",
+      "reminders": "Podsetnici",
+      "assistant": "Asistent",
+      "billing": "Naplata",
+      "profile": "Profil"
+    },
+    "dash": {
+      "eyebrow": "Garaža",
+      "greeting": "Dobrodošao, Nikola",
+      "subtitle": "Pregled primerne garaže — ovako izgleda prava aplikacija posle prijave.",
+      "metricVehicles": "Vozila",
+      "metricKm": "Ukupno km",
+      "metricCosts": "Troškovi YTD",
+      "metricDue": "Uskoro",
+      "fleet": "Vaša flota",
+      "lastService": "Poslednji servis"
+    },
+    "cars": {
+      "bmw": {
+        "name": "BMW 520d",
+        "meta": "2019 · 124.500 km · Dizel",
+        "status": "U redu",
+        "service": "Ulje + filteri · 12. mar"
+      },
+      "focus": {
+        "name": "Ford Focus",
+        "meta": "2016 · 61.700 km · Benzin",
+        "status": "Uskoro",
+        "service": "Provera kočnica · za 1.800 km"
+      }
+    },
+    "vehicles": {
+      "subtitle": "Demo vozila u primernoj garaži."
+    },
+    "expenses": {
+      "subtitle": "Gorivo, servis i troškovi vlasništva na jednom mestu.",
+      "trend": "Trend troškova (demo)",
+      "rows": {
+        "fuel": "Gorivo · OMV",
+        "service": "Mali servis",
+        "insurance": "Obnova osiguranja"
+      }
+    },
+    "reminders": {
+      "subtitle": "Budite ispred servisa i registracije.",
+      "dueSoon": "Uskoro",
+      "scheduled": "Zakazano",
+      "items": {
+        "oil": "Servis ulja — BMW 520d",
+        "oilWhen": "Za ~1.800 km",
+        "reg": "Registracija — Ford Focus",
+        "regWhen": "14. avg 2026"
+      }
+    },
+    "assistant": {
+      "subtitle": "Pitajte o održavanju na osnovu evidencije.",
+      "user": "Kada da zakažem sledeći servis za BMW?",
+      "reply": "Na osnovu poslednje zamene ulja na 122.700 km i trenutnih 124.500 km, planirajte mali servis u narednih 1.800 km — pre dužih letnjih putovanja.",
+      "placeholder": "Pitajte AI asistenta…",
+      "send": "Pošalji",
+      "locked": "Ćaskanje je ilustrativno u demu. Napravite nalog za pravi AI."
+    },
+    "billing": {
+      "subtitle": "Planovi su prikazani kao primer.",
+      "plan": "Trenutni plan",
+      "perMonth": "/mesec"
+    },
+    "profile": {
+      "subtitle": "Demo podaci profila.",
+      "name": "Ime",
+      "plan": "Plan"
+    }
+  },
   "auth": {
     "loginTitle": "Dobrodošli nazad",
     "loginSubtitle": "Prijavite se na CarCare Digital nalog.",
@@ -522,7 +683,9 @@
       "rate_limited": "Previše pokušaja. Sačekajte nekoliko minuta i pokušajte ponovo.",
       "server": "Došlo je do greške. Da li je baza pokrenuta?",
       "unauthorized": "Prijavite se ponovo."
-    }
+    },
+    "tryDemo": "Isprobaj interaktivni demo",
+    "or": "ili"
   },
   "app": {
     "dashboard": "Kontrolna tabla",
@@ -1082,7 +1245,12 @@
     "checkoutHint": "Plaćanje karticom (uključujući Apple Pay, Google Pay i PayPal) stiže uskoro.",
     "checkoutHintLive": "Upgrade otvara Stripe Checkout — plati karticom, Apple Pay, Google Pay ili PayPal.",
     "paymentMethodsLabel": "Načini plaćanja",
-    "paymentMethods": ["Kartica", "Apple Pay", "Google Pay", "PayPal"],
+    "paymentMethods": [
+      "Kartica",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ],
     "paymentMethodsSoon": "Uskoro",
     "paymentMethodsSoonHint": "Ovi Stripe načini još nisu aktivni. Koristi crypto ispod ako je uključen, ili ostani na Free dok kartice ne krenu.",
     "stripeReadyNotLive": "Stripe ključevi postoje, ali javni checkout je još isključen (uključi u Admin → Billing → Stripe).",

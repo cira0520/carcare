@@ -29,7 +29,7 @@ export async function Features() {
       id="features"
       className="relative scroll-mt-20 border-t border-white/8 bg-[#070a10] text-white"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
@@ -42,13 +42,15 @@ export async function Features() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {FEATURES.map(({ key, Icon, tone }, index) => (
             <Reveal
               key={key}
               as="li"
               delay={index * 60}
-              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+              className={`hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5 ${
+                index < 2 ? "lg:col-span-3" : "lg:col-span-2"
+              }`}
             >
               <span
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-black/20 ${tone}`}
