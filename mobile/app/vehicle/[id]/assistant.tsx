@@ -4,7 +4,6 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -17,11 +16,12 @@ import {
   type AdvisorPanel,
 } from "../../../src/api/vehicles";
 import { useAuth } from "../../../src/auth/AuthContext";
-import { colors, spacing } from "../../../src/theme";
+import { Button } from "../../../src/ui";
+import { colors, radii, spacing, typography } from "../../../src/theme";
 
 export default function VehicleAssistantScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { user } = useAuth();
+  const { user, isDemo } = useAuth();
   const [panel, setPanel] = useState<AdvisorPanel | null>(null);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(true);
@@ -82,6 +82,7 @@ export default function VehicleAssistantScreen() {
       {panel?.quota ? (
         <Text style={styles.quota}>
           AI: {panel.quota.used}/{panel.quota.limit} ({panel.quota.plan})
+          {isDemo ? " · demo" : ""}
         </Text>
       ) : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
@@ -116,13 +117,12 @@ export default function VehicleAssistantScreen() {
           placeholderTextColor={colors.muted}
           multiline
         />
-        <Pressable
-          style={[styles.btn, busy && { opacity: 0.6 }]}
+        <Button
+          label={busy ? "…" : "Ask"}
           onPress={onAsk}
           disabled={busy}
-        >
-          <Text style={styles.btnText}>{busy ? "…" : "Ask"}</Text>
-        </Pressable>
+          style={styles.askBtn}
+        />
       </View>
     </KeyboardAvoidingView>
   );
@@ -137,13 +137,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   quota: {
-    color: colors.muted,
+    ...typography.meta,
     fontSize: 12,
     paddingHorizontal: spacing.md,
     paddingTop: 8,
   },
   bubble: {
-    borderRadius: 12,
+    borderRadius: radii.md,
     padding: 12,
     marginBottom: 8,
     maxWidth: "90%",
@@ -156,29 +156,25 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: "rgba(255,255,255,0.1)",
   },
-  bubbleText: { color: colors.text },
+  bubbleText: { color: colors.text, lineHeight: 20 },
   empty: { color: colors.muted },
   composer: {
     flexDirection: "row",
     gap: 8,
     padding: spacing.md,
     borderTopWidth: 1,
-    borderTopColor: colors.border,
+    borderTopColor: "rgba(255,255,255,0.08)",
     backgroundColor: colors.surface,
+    alignItems: "flex-end",
   },
   input: {
     flex: 1,
     color: colors.text,
     maxHeight: 100,
+    paddingVertical: 10,
   },
-  btn: {
-    backgroundColor: colors.accent,
-    borderRadius: 8,
-    paddingHorizontal: 14,
-    justifyContent: "center",
-  },
-  btnText: { color: "#fff", fontWeight: "700" },
+  askBtn: { minWidth: 72 },
   error: { color: colors.danger, paddingHorizontal: spacing.md },
 });

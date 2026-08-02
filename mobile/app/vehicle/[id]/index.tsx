@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -14,7 +13,8 @@ import {
   type ServiceRecord,
   type Vehicle,
 } from "../../../src/api/vehicles";
-import { colors, spacing } from "../../../src/theme";
+import { Badge, Button, Card, Screen } from "../../../src/ui";
+import { colors, spacing, typography } from "../../../src/theme";
 
 export default function VehicleDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -47,63 +47,75 @@ export default function VehicleDetailScreen() {
 
   if (loading && !vehicle) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator color={colors.accent} />
-      </View>
+      <Screen>
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.accent} />
+        </View>
+      </Screen>
     );
   }
 
   if (!vehicle) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.error}>{error || "Not found"}</Text>
-      </View>
+      <Screen>
+        <View style={styles.center}>
+          <Text style={styles.error}>{error || "Not found"}</Text>
+        </View>
+      </Screen>
     );
   }
 
   return (
-    <View style={styles.root}>
-      <Text style={styles.title}>
-        {vehicle.make} {vehicle.model}
-      </Text>
-      <Text style={styles.meta}>
-        {vehicle.year} · {vehicle.currentKm.toLocaleString()} km
-        {vehicle.vin ? ` · ${vehicle.vin}` : ""}
-      </Text>
-
-      <View style={styles.actions}>
-        <Pressable
-          style={styles.btn}
-          onPress={() => router.push(`/vehicle/${id}/service-new`)}
-        >
-          <Text style={styles.btnText}>Add service</Text>
-        </Pressable>
-        <Pressable
-          style={styles.btnAlt}
-          onPress={() => router.push(`/vehicle/${id}/passport`)}
-        >
-          <Text style={styles.btnText}>QR passport</Text>
-        </Pressable>
-        <Pressable
-          style={styles.btnAlt}
-          onPress={() => router.push(`/vehicle/${id}/assistant`)}
-        >
-          <Text style={styles.btnText}>AI assistant</Text>
-        </Pressable>
-      </View>
-
-      <Text style={styles.section}>Service history</Text>
+    <Screen padded={false}>
       <FlatList
         data={services}
         keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Badge label="Vehicle passport ready" />
+            <Text style={styles.title}>
+              {vehicle.make} {vehicle.model}
+            </Text>
+            <Text style={styles.meta}>
+              {vehicle.year} · {vehicle.currentKm.toLocaleString()} km
+              {vehicle.vin ? ` · ${vehicle.vin}` : ""}
+            </Text>
+
+            <View style={styles.actions}>
+              <Button
+                label="Add service"
+                onPress={() => router.push(`/vehicle/${id}/service-new`)}
+                style={{ flexGrow: 1 }}
+              />
+              <Button
+                label="QR passport"
+                variant="ghost"
+                onPress={() => router.push(`/vehicle/${id}/passport`)}
+                style={{ flexGrow: 1 }}
+              />
+              <Button
+                label="AI assistant"
+                variant="ghost"
+                onPress={() => router.push(`/vehicle/${id}/assistant`)}
+                style={{ flexGrow: 1 }}
+              />
+            </View>
+
+            <Text style={styles.section}>Service history</Text>
+          </View>
+        }
         ListEmptyComponent={
-          <Text style={styles.empty}>No services logged yet.</Text>
+          <Card>
+            <Text style={styles.empty}>No services logged yet.</Text>
+          </Card>
         }
         renderItem={({ item }) => (
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>
-              {item.type} · {item.servedAt}
-            </Text>
+          <Card>
+            <View style={styles.cardTop}>
+              <Text style={styles.cardTitle}>{item.type}</Text>
+              <Badge label={item.servedAt} tone="muted" />
+            </View>
             <Text style={styles.meta}>
               {item.odometerKm != null
                 ? `${item.odometerKm.toLocaleString()} km`
@@ -116,55 +128,30 @@ export default function VehicleDetailScreen() {
                 {item.notes}
               </Text>
             ) : null}
-          </View>
+          </Card>
         )}
       />
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg, padding: spacing.md },
-  center: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.bg,
-  },
-  title: { color: colors.text, fontSize: 26, fontWeight: "700" },
+  list: { padding: spacing.md, paddingBottom: spacing.xl },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  header: { marginBottom: spacing.sm },
+  title: { ...typography.title, marginTop: 10 },
   meta: { color: colors.muted, marginTop: 4 },
-  actions: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginVertical: 16 },
-  btn: {
-    backgroundColor: colors.accent,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+  actions: { gap: 10, marginVertical: 16 },
+  section: { ...typography.section, marginBottom: 8, marginTop: 4 },
+  cardTop: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 8,
+    marginBottom: 6,
   },
-  btnAlt: {
-    backgroundColor: colors.surface,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  btnText: { color: colors.text, fontWeight: "600", fontSize: 13 },
-  section: {
-    color: colors.text,
-    fontWeight: "600",
-    marginBottom: 8,
-    fontSize: 16,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 12,
-    marginBottom: 8,
-  },
-  cardTitle: { color: colors.text, fontWeight: "600" },
-  notes: { color: colors.muted, marginTop: 4, fontSize: 13 },
+  cardTitle: { color: colors.text, fontWeight: "700", textTransform: "capitalize" },
+  notes: { color: colors.muted, marginTop: 6, fontSize: 13 },
   empty: { color: colors.muted },
   error: { color: colors.danger },
 });

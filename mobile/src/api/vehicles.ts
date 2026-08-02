@@ -1,4 +1,12 @@
-import { apiFetch } from "./client";
+import { apiFetch, getToken } from "./client";
+import {
+  DEMO_TOKEN,
+  demoVehicles,
+  getDemoAdvisor,
+  getDemoPassport,
+  getDemoServices,
+  getDemoVehicle,
+} from "../demo/data";
 
 export type Vehicle = {
   id: string;
@@ -46,15 +54,26 @@ export type AdvisorPanel = {
   };
 };
 
+async function isDemo() {
+  return (await getToken()) === DEMO_TOKEN;
+}
+
 export async function listVehicles() {
+  if (await isDemo()) return demoVehicles;
   return apiFetch<Vehicle[]>("/api/v1/vehicles");
 }
 
 export async function getVehicle(id: string) {
+  if (await isDemo()) {
+    const v = getDemoVehicle(id);
+    if (!v) throw new Error("Vehicle not found");
+    return v;
+  }
   return apiFetch<Vehicle>(`/api/v1/vehicles/${id}`);
 }
 
 export async function listServices(vehicleId: string) {
+  if (await isDemo()) return getDemoServices(vehicleId);
   return apiFetch<ServiceRecord[]>(
     `/api/v1/vehicles/${vehicleId}/services`,
   );
@@ -72,6 +91,17 @@ export async function createService(
     currency?: string;
   },
 ) {
+  if (await isDemo()) {
+    return {
+      id: `demo-new-${Date.now()}`,
+      ...body,
+      odometerKm: body.odometerKm,
+      workshop: body.workshop || null,
+      notes: body.notes || null,
+      costTotal: body.costTotal != null ? String(body.costTotal) : null,
+      currency: body.currency || "EUR",
+    } satisfies ServiceRecord;
+  }
   return apiFetch(`/api/v1/vehicles/${vehicleId}/services`, {
     method: "POST",
     body: JSON.stringify({
@@ -84,10 +114,12 @@ export async function createService(
 }
 
 export async function getPassport(vehicleId: string) {
+  if (await isDemo()) return getDemoPassport(vehicleId);
   return apiFetch<PassportState>(`/api/v1/vehicles/${vehicleId}/passport`);
 }
 
 export async function enablePassport(vehicleId: string) {
+  if (await isDemo()) return getDemoPassport(vehicleId);
   return apiFetch<PassportState>(`/api/v1/vehicles/${vehicleId}/passport`, {
     method: "POST",
     body: JSON.stringify({ action: "enable" }),
@@ -95,6 +127,7 @@ export async function enablePassport(vehicleId: string) {
 }
 
 export async function getAdvisor(vehicleId: string) {
+  if (await isDemo()) return getDemoAdvisor();
   return apiFetch<AdvisorPanel>(`/api/v1/vehicles/${vehicleId}/advisor`);
 }
 
@@ -103,6 +136,31 @@ export async function askAdvisor(
   question: string,
   locale = "en",
 ) {
+  if (await isDemo()) {
+    const panel = getDemoAdvisor();
+    return {
+      ok: true as const,
+      answer:
+        "Demo mode reply: create a free account to use live AI grounded in your real service history.",
+      messages: [
+        ...panel.messages,
+        {
+          id: `u-${Date.now()}`,
+          role: "user" as const,
+          content: question,
+          createdAt: new Date().toISOString(),
+        },
+        {
+          id: `a-${Date.now()}`,
+          role: "assistant" as const,
+          content:
+            "Demo mode reply: create a free account to use live AI grounded in your real service history.",
+          createdAt: new Date().toISOString(),
+        },
+      ],
+      quota: panel.quota,
+    };
+  }
   return apiFetch<{
     ok: true;
     answer: string;
@@ -115,6 +173,20 @@ export async function askAdvisor(
 }
 
 export async function scanReceipt(uri: string, filename = "receipt.jpg") {
+  if (await isDemo()) {
+    return {
+      draft: {
+        type: "oil",
+        servedAt: new Date().toISOString().slice(0, 10),
+        odometerKm: 124500,
+        workshop: "Demo Workshop",
+        costTotal: 120,
+        currency: "EUR",
+        notes: "Demo OCR draft — review before saving.",
+      },
+      ocr: { provider: "demo", confidence: 0.9 },
+    };
+  }
   const form = new FormData();
   form.append("image", {
     uri,

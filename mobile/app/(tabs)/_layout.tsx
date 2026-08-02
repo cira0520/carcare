@@ -1,35 +1,42 @@
 import { Tabs } from "expo-router";
-import { Text } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import { colors } from "../../src/theme";
-
-function TabLabel({ label, focused }: { label: string; focused: boolean }) {
-  return (
-    <Text style={{ color: focused ? colors.accent : colors.muted, fontSize: 11 }}>
-      {label}
-    </Text>
-  );
-}
 
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerStyle: { backgroundColor: colors.surface },
+        headerStyle: {
+          backgroundColor: colors.surface,
+        },
+        headerTitleStyle: {
+          fontWeight: "700",
+          letterSpacing: -0.2,
+        },
+        headerShadowVisible: false,
         headerTintColor: colors.text,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
+          backgroundColor: "rgba(14,20,32,0.96)",
+          borderTopColor: "rgba(255,255,255,0.08)",
+          height: 64,
+          paddingTop: 6,
+          paddingBottom: 8,
         },
         tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.muted,
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: "600",
+        },
       }}
     >
       <Tabs.Screen
         name="vehicles"
         options={{
-          title: "Vehicles",
-          tabBarLabel: ({ focused }) => (
-            <TabLabel label="Vehicles" focused={focused} />
+          title: "Garage",
+          tabBarLabel: "Garage",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="car-sport-outline" size={size} color={color} />
           ),
         }}
       />
@@ -37,8 +44,9 @@ export default function TabsLayout() {
         name="scan"
         options={{
           title: "Scan receipt",
-          tabBarLabel: ({ focused }) => (
-            <TabLabel label="Scan" focused={focused} />
+          tabBarLabel: "Scan",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="scan-outline" size={size} color={color} />
           ),
         }}
       />
@@ -46,8 +54,9 @@ export default function TabsLayout() {
         name="assistant"
         options={{
           title: "AI Assistant",
-          tabBarLabel: ({ focused }) => (
-            <TabLabel label="AI" focused={focused} />
+          tabBarLabel: "AI",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="sparkles-outline" size={size} color={color} />
           ),
         }}
       />
@@ -55,8 +64,9 @@ export default function TabsLayout() {
         name="profile"
         options={{
           title: "Profile",
-          tabBarLabel: ({ focused }) => (
-            <TabLabel label="Profile" focused={focused} />
+          tabBarLabel: "Profile",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="person-outline" size={size} color={color} />
           ),
         }}
       />

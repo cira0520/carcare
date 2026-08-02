@@ -9,15 +9,19 @@ import {
 } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
+import { Ionicons } from "@expo/vector-icons";
 import {
   listVehicles,
   scanReceipt,
   type Vehicle,
 } from "../../src/api/vehicles";
-import { colors, spacing } from "../../src/theme";
+import { useAuth } from "../../src/auth/AuthContext";
+import { Badge, Button, Card, Screen } from "../../src/ui";
+import { colors, radii, spacing, typography } from "../../src/theme";
 
 export default function ScanScreen() {
   const router = useRouter();
+  const { isDemo } = useAuth();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [vehicleId, setVehicleId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -41,6 +45,28 @@ export default function ScanScreen() {
       Alert.alert("Select a vehicle", "Add a vehicle first.");
       return;
     }
+
+    if (isDemo && !fromCamera) {
+      // Demo can skip picker and jump to draft
+      setBusy(true);
+      try {
+        const draft = await scanReceipt("demo://receipt");
+        router.push({
+          pathname: "/vehicle/[id]/service-new",
+          params: {
+            id: vehicleId,
+            type: draft.draft.type,
+            servedAt: draft.draft.servedAt,
+            notes: draft.draft.notes,
+            odometerKm: String(draft.draft.odometerKm || 0),
+          },
+        });
+      } finally {
+        setBusy(false);
+      }
+      return;
+    }
+
     const permission = fromCamera
       ? await ImagePicker.requestCameraPermissionsAsync()
       : await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -82,66 +108,83 @@ export default function ScanScreen() {
   }
 
   return (
-    <View style={styles.root}>
+    <Screen scroll>
+      <Text style={styles.label}>Receipts</Text>
       <Text style={styles.title}>Scan a receipt</Text>
       <Text style={styles.sub}>
-        Capture or pick a photo. OCR is stubbed for now — fields are prefilled
-        for review before saving a service.
+        Capture or pick a photo. Fields are prefilled for review before saving
+        a service.
       </Text>
 
-      <Text style={styles.label}>Vehicle</Text>
-      {vehicles.map((v) => (
-        <Pressable
-          key={v.id}
-          style={[styles.chip, vehicleId === v.id && styles.chipOn]}
-          onPress={() => setVehicleId(v.id)}
-        >
-          <Text style={styles.chipText}>
-            {v.make} {v.model}
-          </Text>
-        </Pressable>
-      ))}
+      {isDemo ? <Badge label="Demo OCR available" /> : null}
+
+      <Text style={[styles.section, { marginTop: spacing.lg }]}>Vehicle</Text>
+      {vehicles.map((v) => {
+        const on = vehicleId === v.id;
+        return (
+          <Pressable
+            key={v.id}
+            style={[styles.chip, on && styles.chipOn]}
+            onPress={() => setVehicleId(v.id)}
+          >
+            <Ionicons
+              name={on ? "checkmark-circle" : "ellipse-outline"}
+              size={18}
+              color={on ? colors.accent : colors.muted}
+            />
+            <Text style={styles.chipText}>
+              {v.make} {v.model}
+            </Text>
+          </Pressable>
+        );
+      })}
 
       {busy ? (
         <ActivityIndicator color={colors.accent} style={{ marginTop: 24 }} />
       ) : (
         <View style={styles.actions}>
-          <Pressable style={styles.btn} onPress={() => pickAndScan(true)}>
-            <Text style={styles.btnText}>Camera</Text>
-          </Pressable>
-          <Pressable
-            style={[styles.btn, styles.btnAlt]}
+          <Button label="Camera" onPress={() => pickAndScan(true)} />
+          <Button
+            label={isDemo ? "Use demo draft" : "Photo library"}
+            variant="ghost"
             onPress={() => pickAndScan(false)}
-          >
-            <Text style={styles.btnText}>Photo library</Text>
-          </Pressable>
+          />
         </View>
       )}
-    </View>
+
+      <Card style={{ marginTop: spacing.lg }}>
+        <Text style={styles.cardTitle}>Tip</Text>
+        <Text style={styles.meta}>
+          After OCR, you can edit type, mileage, workshop, and cost before the
+          entry lands in the digital service book.
+        </Text>
+      </Card>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg },
-  title: { color: colors.text, fontSize: 24, fontWeight: "700" },
-  sub: { color: colors.muted, marginTop: 8, marginBottom: spacing.lg },
-  label: { color: colors.muted, marginBottom: 8 },
+  label: { ...typography.label },
+  title: { ...typography.title, marginTop: 6 },
+  sub: { ...typography.meta, marginTop: 8, lineHeight: 20 },
+  section: { ...typography.section, marginBottom: 10 },
   chip: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
-  },
-  chipOn: { borderColor: colors.accent, backgroundColor: colors.surface },
-  chipText: { color: colors.text },
-  actions: { marginTop: spacing.lg, gap: 12 },
-  btn: {
-    backgroundColor: colors.accent,
-    borderRadius: 10,
+    borderRadius: radii.md,
     padding: 14,
-    alignItems: "center",
+    marginBottom: 8,
+    backgroundColor: colors.surface,
   },
-  btnAlt: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  btnText: { color: colors.text, fontWeight: "700" },
+  chipOn: {
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
+  },
+  chipText: { color: colors.text, fontWeight: "600" },
+  actions: { marginTop: spacing.lg, gap: 12 },
+  cardTitle: { ...typography.section, marginBottom: 6 },
+  meta: { ...typography.meta, lineHeight: 20 },
 });
