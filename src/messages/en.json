@@ -52,12 +52,63 @@
       }
     }
   },
+  "productDemo": {
+    "eyebrow": "See the product",
+    "title": "Dashboard and service book — as drivers use them",
+    "subtitle": "Lightweight product views (no heavy stock photos). Open a free account to try the real app.",
+    "dashboard": {
+      "caption": "Owner dashboard",
+      "window": "Dashboard",
+      "greeting": "Overview",
+      "fleet": "Your garage at a glance",
+      "metricVehicles": "Vehicles|2",
+      "metricCosts": "YTD costs|€1,240",
+      "metricDue": "Due soon|1",
+      "car": "Ford Focus",
+      "status": "Good"
+    },
+    "serviceBook": {
+      "caption": "Digital service book",
+      "window": "Service book",
+      "heading": "Service timeline",
+      "rows": [
+        {
+          "date": "12 Mar",
+          "work": "Oil + filters",
+          "shop": "Auto Servis Novi",
+          "km": "261,500 km"
+        },
+        {
+          "date": "02 Nov",
+          "work": "Brake pads front",
+          "shop": "Auto Servis Novi",
+          "km": "248,200 km"
+        },
+        {
+          "date": "18 Jun",
+          "work": "Timing belt kit",
+          "shop": "Partner garage",
+          "km": "230,010 km"
+        }
+      ]
+    }
+  },
   "forWorkshops": {
-    "eyebrow": "For workshops",
-    "title": "Grow return visits with a digital workshop desk",
-    "subtitle": "CRM, work orders, customer vehicles, and reminders — so regulars come back without you chasing them.",
+    "eyebrow": "For workshops · B2B",
+    "title": "A digital desk for your bay — not another paper folder",
+    "subtitle": "Work orders, customer vehicles, and reminders in one workshop portal. Give owners a clean digital trail after every visit.",
+    "b2bNote": "Built for independent garages and small chains. Onboarding is live — start free and invite your team.",
     "primaryCta": "Start workshop account",
-    "secondaryCta": "See owner pricing",
+    "secondaryCta": "Talk to us about B2B",
+    "desk": {
+      "window": "Workshop desk",
+      "today": "Today in the bay",
+      "order": "Open work order",
+      "customer": "Marko · Ford Focus",
+      "plate": "BG-123-AB",
+      "status": "In progress",
+      "next": "Up next · oil service · VW Golf"
+    },
     "points": {
       "crm": {
         "title": "Work orders & records",
@@ -212,24 +263,26 @@
   "socialProof": {
     "eyebrow": "Trust",
     "title": "Built for drivers and workshops",
-    "subtitle": "A clearer ownership story for every kilometer — from the first service to the next buyer.",
+    "subtitle": "Clear ownership history you can share — with privacy controls and a live workshop portal.",
     "stats": [
-      { "value": "Digital passport", "label": "Shareable vehicle history" },
-      { "value": "QR ready", "label": "For sale, insurance & shops" },
-      { "value": "B2B ready", "label": "Workshop onboarding live" }
+      { "value": "Digital passport", "label": "Shareable vehicle history for sale & insurance" },
+      { "value": "QR ready", "label": "One link or scan at the workshop bay" },
+      { "value": "Workshop portal", "label": "B2B onboarding is live today" },
+      { "value": "Privacy first", "label": "You control what stays private vs shared" }
     ],
     "quotes": [
       {
         "quote": "Having every service in one timeline makes selling the car far less stressful — buyers trust what they can verify.",
         "name": "Early driver",
-        "role": "Private owner"
+        "role": "Private owner · pilot feedback"
       },
       {
         "quote": "We want customers walking in with history already on their phone. CarCare is built for that handoff.",
         "name": "Pilot workshop",
-        "role": "Independent garage"
+        "role": "Independent garage · Serbia"
       }
-    ]
+    ],
+    "honestyNote": "We do not publish inflated user counts. Quotes reflect early pilot feedback while the product is actively growing."
   },
   "legal": {
     "about": {
