@@ -989,6 +989,25 @@
       "checkout_failed": "Checkout nije uspeo. Pokušajte ponovo.",
       "portal_failed": "Portal za naplatu nije dostupan.",
       "plan_limit_pdf": "PDF izveštaji zahtevaju Premium ili Pro."
+    },
+    "crypto": {
+      "eyebrow": "Alternativno plaćanje",
+      "title": "Plati kriptovalutom",
+      "subtitle": "Pošalji iznos plana u stablecoinu na naš novčanik, pa nam javi transakciju da aktiviramo plan.",
+      "notReady": "Crypto plaćanje je skoro spremno. Novčanik još nije povezan — proveri uskoro ili nam piši da dogovorimo uplatu.",
+      "selectPlan": "Plan",
+      "plans": {
+        "premium": "Premium — {price} {asset} / mesec",
+        "pro": "Pro — {price} {asset} / mesec"
+      },
+      "sendExact": "Pošalji tačno",
+      "network": "Mreža: {network}",
+      "addressLabel": "Adresa novčanika",
+      "copy": "Kopiraj",
+      "copied": "Kopirano",
+      "memo": "U memo/napomenu transfera (ako postoji) upiši email naloga: {email}",
+      "manualNote": "Aktivacija je za sada ručna (obično u roku od jednog radnog dana nakon potvrde tx).",
+      "notify": "Platio sam — pošalji potvrdu"
     }
   },
   "workshop": {

@@ -989,6 +989,25 @@
       "checkout_failed": "Could not start checkout. Try again.",
       "portal_failed": "Could not open the billing portal.",
       "plan_limit_pdf": "PDF reports require Premium or Pro."
+    },
+    "crypto": {
+      "eyebrow": "Alternative payment",
+      "title": "Pay with crypto",
+      "subtitle": "Send the plan amount in stablecoin to our wallet, then email us the transaction so we can activate your plan.",
+      "notReady": "Crypto checkout is almost ready. The receiving wallet is not connected yet — check back soon, or email us to arrange payment.",
+      "selectPlan": "Plan",
+      "plans": {
+        "premium": "Premium — {price} {asset} / month",
+        "pro": "Pro — {price} {asset} / month"
+      },
+      "sendExact": "Send exactly",
+      "network": "Network: {network}",
+      "addressLabel": "Wallet address",
+      "copy": "Copy",
+      "copied": "Copied",
+      "memo": "In the transfer memo/note (if available), include your account email: {email}",
+      "manualNote": "Activation is manual for now (usually within one business day after we confirm the tx).",
+      "notify": "I paid — email confirmation"
     }
   },
   "workshop": {

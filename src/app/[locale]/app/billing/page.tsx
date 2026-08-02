@@ -3,7 +3,12 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { getBillingSummary } from "@/features/billing/service";
 import { BillingPanel } from "@/features/billing/BillingPanel";
-import { isStripeConfigured } from "@/features/billing/plans";
+import { CryptoPayPanel } from "@/features/billing/CryptoPayPanel";
+import { getCryptoWalletConfig } from "@/features/billing/crypto-wallet";
+import {
+  isStripeConfigured,
+} from "@/features/billing/plans";
+import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import { DevPlanForm } from "@/features/billing/DevPlanForm";
 
 type PageProps = {
@@ -27,6 +32,7 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   const t = await getTranslations("billing");
   const summary = await getBillingSummary(user.id);
   const stripeConfigured = isStripeConfigured();
+  const cryptoConfig = getCryptoWalletConfig();
 
   let flash: string | null = null;
   if (sp.success === "1") flash = "success";
@@ -35,6 +41,15 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
 
   const showDevPlan =
     process.env.NODE_ENV === "development" && !stripeConfigured;
+
+  const [premiumEnt, proEnt] = await Promise.all([
+    resolveUserPlanEntitlements("premium"),
+    resolveUserPlanEntitlements("pro"),
+  ]);
+  const cryptoPrices = [
+    { plan: "premium" as const, priceEur: premiumEnt.priceEur ?? 6.99 },
+    { plan: "pro" as const, priceEur: proEnt.priceEur ?? 9.99 },
+  ];
 
   return (
     <div>
@@ -51,6 +66,17 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
           flash={flash}
         />
       </div>
+
+      {cryptoConfig.enabled ? (
+        <div className="mt-8 max-w-2xl">
+          <CryptoPayPanel
+            config={cryptoConfig}
+            userEmail={user.email}
+            prices={cryptoPrices}
+            currentPlan={summary.plan}
+          />
+        </div>
+      ) : null}
 
       {showDevPlan ? (
         <div className="mt-10 max-w-md">
