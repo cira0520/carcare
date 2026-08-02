@@ -73,7 +73,7 @@ const reminderLegacyColumns = {
   updatedAt: maintenanceReminders.updatedAt,
 } as const;
 
-function withChannelDefaults(row: {
+type ReminderLegacyRow = {
   id: string;
   vehicleId: string;
   type: string;
@@ -90,17 +90,15 @@ function withChannelDefaults(row: {
   note: string | null;
   createdAt: Date;
   updatedAt: Date;
-  notifyEmail?: boolean;
-  notifyWhatsapp?: boolean;
-  notifyViber?: boolean;
-  lastNotifiedAt?: Date | null;
-}): MaintenanceReminder {
+};
+
+function withChannelDefaults(row: ReminderLegacyRow): MaintenanceReminder {
   return {
     ...row,
-    notifyEmail: row.notifyEmail ?? row.emailEnabled,
-    notifyWhatsapp: row.notifyWhatsapp ?? false,
-    notifyViber: row.notifyViber ?? false,
-    lastNotifiedAt: row.lastNotifiedAt ?? null,
+    notifyEmail: row.emailEnabled,
+    notifyWhatsapp: false,
+    notifyViber: false,
+    lastNotifiedAt: null,
   };
 }
 
@@ -119,12 +117,12 @@ async function selectRemindersForVehicles(
       "reminders full select failed (missing channel columns?); using legacy columns",
       error,
     );
-    const legacy = await db
+    const legacy = (await db
       .select(reminderLegacyColumns)
       .from(maintenanceReminders)
       .where(inArray(maintenanceReminders.vehicleId, vehicleIds))
-      .orderBy(desc(maintenanceReminders.createdAt));
-    return legacy.map((row) => withChannelDefaults(row));
+      .orderBy(desc(maintenanceReminders.createdAt))) as ReminderLegacyRow[];
+    return legacy.map(withChannelDefaults);
   }
 }
 
@@ -194,7 +192,7 @@ export async function getReminderForUser(
       .from(maintenanceReminders)
       .where(eq(maintenanceReminders.id, reminderId))
       .limit(1);
-    row = rows[0] ? withChannelDefaults(rows[0]) : undefined;
+    row = rows[0] ? withChannelDefaults(rows[0] as ReminderLegacyRow) : undefined;
   }
   if (!row) return null;
 
