@@ -86,7 +86,7 @@ export function AdvisorChat({
   }
 
   return (
-    <div className="rounded-xl border border-border bg-surface">
+    <div className="dash-card rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <p className="text-sm text-muted">
           {t("quota", {
@@ -148,7 +148,7 @@ export function AdvisorChat({
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               href="/app/profile"
-              className="rounded bg-accent px-3 py-2 text-sm font-semibold text-white hover:bg-accent-strong"
+              className="btn-primary"
             >
               {t("upgradeCta")}
             </Link>
@@ -227,7 +227,7 @@ export function AdvisorChat({
               <button
                 type="submit"
                 disabled={pending || !question.trim()}
-                className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong disabled:opacity-60"
+                className="btn-primary"
               >
                 {pending ? t("sending") : t("send")}
               </button>

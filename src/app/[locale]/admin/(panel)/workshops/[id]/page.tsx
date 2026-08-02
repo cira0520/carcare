@@ -30,7 +30,7 @@ export default async function AdminWorkshopDetailPage({ params }: Props) {
       </div>
       <form
         action={adminUpdateWorkshopAction}
-        className="space-y-4 rounded-xl border border-border bg-surface p-5"
+        className="space-y-4 dash-card rounded-xl p-5"
       >
         <input type="hidden" name="workshopId" value={w.id} />
         <input type="hidden" name="locale" value={locale} />
@@ -66,7 +66,7 @@ export default async function AdminWorkshopDetailPage({ params }: Props) {
         </label>
         <button
           type="submit"
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white"
+          className="btn-primary"
         >
           {t("save")}
         </button>

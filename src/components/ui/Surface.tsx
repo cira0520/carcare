@@ -10,9 +10,9 @@ type SurfaceProps = {
 };
 
 const toneClass: Record<NonNullable<SurfaceProps["tone"]>, string> = {
-  solid: "border border-border/80 bg-surface shadow-[var(--shadow-soft)]",
+  solid: "dash-card",
   glass: "glass shadow-[var(--shadow-soft)]",
-  muted: "border border-border/60 bg-background/70",
+  muted: "border border-border/60 bg-background/70 backdrop-blur-sm",
 };
 
 const padClass: Record<NonNullable<SurfaceProps["padding"]>, string> = {

@@ -108,7 +108,7 @@ export default async function WorkshopBillingPage({
                   <input type="hidden" name="plan" value={plan} />
                   <button
                     type="submit"
-                    className="rounded bg-accent px-3 py-2 text-sm font-semibold text-white"
+                    className="btn-primary"
                   >
                     {t("billing.subscribe")}
                   </button>

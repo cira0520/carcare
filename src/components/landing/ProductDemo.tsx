@@ -33,7 +33,7 @@ function DashboardMock({
       <DemoChrome title={labels.title} />
       <div className="space-y-3 p-4">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#2dd4a8] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#60a5fa] uppercase">
             {labels.greeting}
           </p>
           <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-white">
@@ -59,7 +59,7 @@ function DashboardMock({
               <p className="text-sm font-medium text-white">{labels.car}</p>
               <p className="mt-0.5 text-xs text-white/45">2016 · 261,500 km</p>
             </div>
-            <span className="rounded-md bg-accent/20 px-2 py-1 text-[10px] font-semibold tracking-wide text-[#2dd4a8] uppercase">
+            <span className="rounded-md bg-accent/20 px-2 py-1 text-[10px] font-semibold tracking-wide text-[#60a5fa] uppercase">
               {labels.status}
             </span>
           </div>

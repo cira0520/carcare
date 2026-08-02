@@ -22,7 +22,7 @@ export function ProductPreview({
 }) {
   return (
     <div className="relative w-full max-w-lg select-none" aria-hidden>
-      <div className="absolute -inset-10 rounded-[2.75rem] bg-[radial-gradient(ellipse_at_center,rgba(15,122,98,0.4),transparent_68%)] blur-3xl" />
+      <div className="absolute -inset-10 rounded-[2.75rem] bg-[radial-gradient(ellipse_at_center,rgba(37,99,235,0.4),transparent_68%)] blur-3xl" />
       <div className="absolute -right-6 top-8 h-48 w-48 rounded-full bg-accent/30 blur-3xl" />
       <div className="absolute -left-8 bottom-6 h-36 w-36 rounded-full bg-white/5 blur-3xl" />
 
@@ -43,7 +43,7 @@ export function ProductPreview({
 
         {/* Decorative vehicle atmosphere strip (no stock photo dependency) */}
         <div className="relative h-28 overflow-hidden border-b border-white/8 sm:h-32">
-          <div className="absolute inset-0 bg-[linear-gradient(120deg,#121a24_0%,#1a2834_40%,#0f7a62_100%)] opacity-90" />
+          <div className="absolute inset-0 bg-[linear-gradient(120deg,#121a24_0%,#1a2834_40%,#2563eb_100%)] opacity-90" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(45,212,168,0.35),transparent_55%)]" />
           <div
             className="absolute inset-0 opacity-20"
@@ -56,8 +56,8 @@ export function ProductPreview({
           <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a1017] to-transparent" />
           <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
             <div>
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#2dd4a8] uppercase">
-                <span className="animate-status-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#2dd4a8]" />
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#60a5fa] uppercase">
+                <span className="animate-status-pulse inline-block h-1.5 w-1.5 rounded-full bg-[#60a5fa]" />
                 {labels.statusGood}
               </p>
               <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-white sm:text-xl">
@@ -86,8 +86,8 @@ export function ProductPreview({
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#2dd4a8]/30 bg-gradient-to-br from-[#0f7a62]/30 to-[#0f7a62]/08 p-3.5">
-            <p className="text-[11px] font-semibold tracking-wide text-[#2dd4a8] uppercase">
+          <div className="rounded-xl border border-[#60a5fa]/30 bg-gradient-to-br from-[#2563eb]/30 to-[#2563eb]/08 p-3.5">
+            <p className="text-[11px] font-semibold tracking-wide text-[#60a5fa] uppercase">
               {labels.ai}
             </p>
             <p className="mt-1.5 text-sm leading-snug text-white/82">

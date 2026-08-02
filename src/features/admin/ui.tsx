@@ -21,12 +21,11 @@ export function AdminStatCard({
     </>
   );
 
-  const className =
-    "block rounded-lg border border-border bg-surface p-3 transition-colors";
+  const className = "hover-glow dash-card block rounded-xl p-3";
 
   if (href) {
     return (
-      <Link href={href} className={`${className} hover:border-accent/40`}>
+      <Link href={href} className={className}>
         {inner}
       </Link>
     );
@@ -61,7 +60,7 @@ export function AdminPageHeader({
 
 export function AdminToolbar({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-5 rounded-xl border border-border bg-surface p-3">
+    <div className="mb-5 rounded-xl border border-border/80 bg-surface/80 p-3 shadow-[var(--shadow-soft)] backdrop-blur-md">
       <div className="flex flex-wrap items-center gap-2">{children}</div>
     </div>
   );
@@ -75,9 +74,9 @@ export function AdminTable({
   children: React.ReactNode;
 }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border">
+    <div className="overflow-x-auto dash-card rounded-xl">
       <table className="min-w-full text-left text-sm">
-        <thead className="border-b border-border bg-surface/80 text-xs text-muted">
+        <thead className="border-b border-border/80 bg-surface/60 text-xs text-muted">
           <tr>
             {headers.map((h, i) => (
               <th key={`${h}-${i}`} className="px-4 py-3 font-medium">
@@ -86,7 +85,7 @@ export function AdminTable({
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border bg-background [&_td]:px-4 [&_td]:py-3">
+        <tbody className="divide-y divide-border/70 bg-background/40 [&_td]:px-4 [&_td]:py-3">
           {children}
         </tbody>
       </table>
@@ -184,7 +183,7 @@ export function AdminPanel({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-border bg-surface p-5">
+    <div className="dash-card rounded-xl p-5">
       {title ? (
         <h3 className="mb-4 text-sm font-semibold text-foreground">{title}</h3>
       ) : null}
@@ -203,7 +202,7 @@ export function AdminQuickLink({
   return (
     <Link
       href={href}
-      className="rounded-xl border border-border bg-surface px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:text-accent"
+      className="hover-glow dash-card rounded-xl px-4 py-3 text-sm font-medium text-foreground hover:text-accent"
     >
       {label}
     </Link>

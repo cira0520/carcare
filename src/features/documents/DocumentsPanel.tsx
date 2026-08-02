@@ -51,7 +51,7 @@ export async function DocumentsPanel({
           <p className="mt-2 text-sm text-muted">{t("emptyHint")}</p>
         </div>
       ) : (
-        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+        <ul className="divide-y divide-border overflow-hidden dash-card rounded-xl">
           {documents.map((doc) => {
             const isImage = doc.mime.startsWith("image/");
             const created = new Intl.DateTimeFormat(

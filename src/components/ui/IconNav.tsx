@@ -64,7 +64,7 @@ export function IconNavLink({ href, label, Icon }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-muted transition-colors hover:text-foreground"
+      className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-muted transition-colors hover:text-accent"
     >
       <Icon className={iconProps.className} strokeWidth={iconProps.strokeWidth} aria-hidden />
       <span>{label}</span>
@@ -72,14 +72,4 @@ export function IconNavLink({ href, label, Icon }: NavLinkProps) {
   );
 }
 
-export function IconSidebarLink({ href, label, Icon }: NavLinkProps) {
-  return (
-    <Link
-      href={href}
-      className="inline-flex items-center gap-2.5 rounded px-3 py-2 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground"
-    >
-      <Icon className={iconProps.className} strokeWidth={iconProps.strokeWidth} aria-hidden />
-      <span>{label}</span>
-    </Link>
-  );
-}
+export { IconSidebarLink } from "./IconSidebarLink";

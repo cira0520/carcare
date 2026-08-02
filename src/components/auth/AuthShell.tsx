@@ -11,14 +11,13 @@ export async function AuthShell({ title, subtitle, children }: AuthShellProps) {
   const theme = await getTheme();
 
   return (
-    <div className="relative min-h-screen overflow-hidden text-foreground">
-      <div className="absolute inset-0 -z-10 mesh-bg" aria-hidden />
+    <div className="relative min-h-screen overflow-hidden app-shell-bg text-foreground">
       <div
-        className="absolute -right-20 top-10 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-[90px]"
+        className="absolute -right-20 top-10 -z-10 h-72 w-72 rounded-full bg-accent/20 blur-[90px]"
         aria-hidden
       />
       <div
-        className="absolute -left-16 bottom-0 -z-10 h-64 w-64 rounded-full bg-steel/10 blur-[80px]"
+        className="absolute -left-16 bottom-0 -z-10 h-64 w-64 rounded-full bg-indigo-500/10 blur-[80px]"
         aria-hidden
       />
 

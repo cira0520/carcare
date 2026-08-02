@@ -98,7 +98,7 @@ export async function PublicPassportView({
         </p>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr]">
-          <div className="overflow-hidden rounded-xl border border-border bg-surface">
+          <div className="overflow-hidden dash-card rounded-xl">
             {vehicle.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -117,7 +117,7 @@ export async function PublicPassportView({
             <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
               {t("sections.basics")}
             </h2>
-            <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
+            <dl className="mt-4 divide-y divide-border dash-card rounded-xl">
               {specs.map((row) => (
                 <div
                   key={row.label}
@@ -154,7 +154,7 @@ export async function PublicPassportView({
           {passport.mileageLog.length === 0 ? (
             <p className="mt-6 text-sm text-muted">{t("emptyMileage")}</p>
           ) : (
-            <ul className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+            <ul className="mt-6 divide-y divide-border overflow-hidden dash-card rounded-xl">
               {passport.mileageLog.map((entry, index) => (
                 <li
                   key={`${entry.date}-${entry.km}-${index}`}
@@ -202,7 +202,7 @@ export async function PublicPassportView({
                       className="absolute top-1.5 -left-[1.91rem] h-3.5 w-3.5 rounded-full border-2 border-accent bg-surface md:-left-[2.16rem]"
                       aria-hidden
                     />
-                    <div className="rounded-xl border border-border bg-surface p-5">
+                    <div className="dash-card rounded-xl p-5">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
@@ -278,7 +278,7 @@ export async function PublicPassportView({
           {passport.reminders.length === 0 ? (
             <p className="mt-6 text-sm text-muted">{t("emptyMaintenance")}</p>
           ) : (
-            <ul className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+            <ul className="mt-6 divide-y divide-border overflow-hidden dash-card rounded-xl">
               {passport.reminders.map((item) => {
                 const title =
                   item.title?.trim() ||

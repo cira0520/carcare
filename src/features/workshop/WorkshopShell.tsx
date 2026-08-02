@@ -55,8 +55,12 @@ export async function WorkshopShell({
   );
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border bg-surface">
+    <div className="relative min-h-screen app-shell-bg text-foreground">
+      <div
+        className="pointer-events-none absolute -left-20 top-20 h-64 w-64 rounded-full bg-accent/10 blur-[90px]"
+        aria-hidden
+      />
+      <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
           <div className="flex items-center gap-4">
             <BrandLogo
@@ -75,7 +79,7 @@ export async function WorkshopShell({
           <div className="flex items-center gap-2">
             <Link
               href="/app"
-              className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-sm text-muted hover:text-foreground"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-muted transition-colors hover:text-accent"
             >
               <LayoutDashboard className="h-4 w-4 opacity-80" strokeWidth={1.75} aria-hidden />
               {t("nav.consumerApp")}
@@ -84,7 +88,7 @@ export async function WorkshopShell({
             <form action={logoutAction}>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded px-2 py-1.5 text-sm font-medium text-foreground hover:text-accent"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-foreground hover:text-accent"
               >
                 <LogOut className="h-4 w-4 opacity-80" strokeWidth={1.75} aria-hidden />
                 {t("nav.logout")}
@@ -94,9 +98,9 @@ export async function WorkshopShell({
         </div>
       </header>
 
-      <div className="mx-auto flex max-w-7xl gap-8 px-5 py-8 md:px-8">
+      <div className="relative mx-auto flex max-w-7xl gap-8 px-5 py-8 md:px-8">
         <aside className="hidden w-56 shrink-0 md:block">
-          <nav className="flex flex-col gap-0.5">
+          <nav className="flex flex-col gap-0.5 rounded-2xl border border-border/70 bg-surface/70 p-2 backdrop-blur-md">
             {links.map((item) => {
               const Icon = WorkshopNavIcons[item.href] || LayoutDashboard;
               return (

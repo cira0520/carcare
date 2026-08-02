@@ -89,7 +89,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           </Link>
           <Link
             href="/register"
-            className="hidden rounded-xl bg-accent px-3.5 py-2 text-sm font-semibold text-white shadow-[0_12px_28px_-14px_rgba(37,99,235,0.9)] transition hover:bg-accent-strong sm:inline-flex"
+            className="btn-primary hidden !px-3.5 !py-2 sm:inline-flex"
           >
             {t("getStarted")}
           </Link>

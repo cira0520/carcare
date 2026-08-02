@@ -4,7 +4,7 @@ export const colors = {
   border: "#243044",
   text: "#F3F6FB",
   muted: "#9AA8BC",
-  accent: "#3D8BFF",
+  accent: "#3B82F6",
   danger: "#E85D5D",
   success: "#3DBE7A",
 };

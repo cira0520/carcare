@@ -35,7 +35,7 @@ export default async function AdminUserDetailPage({
         </p>
       ) : null}
 
-      <form action={adminUpdateUserAction} className="space-y-4 rounded-xl border border-border bg-surface p-5">
+      <form action={adminUpdateUserAction} className="space-y-4 dash-card rounded-xl p-5">
         <input type="hidden" name="userId" value={user.id} />
         <input type="hidden" name="locale" value={locale} />
         <label className="block text-sm">
@@ -82,7 +82,7 @@ export default async function AdminUserDetailPage({
         </label>
         <button
           type="submit"
-          className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white"
+          className="btn-primary"
         >
           {t("save")}
         </button>

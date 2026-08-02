@@ -184,7 +184,7 @@ export function CryptoPayPanel({
 
           <a
             href={mailto}
-            className="inline-flex rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
+            className="btn-primary"
           >
             {t("notify")}
           </a>

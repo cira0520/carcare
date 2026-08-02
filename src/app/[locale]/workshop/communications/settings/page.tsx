@@ -173,7 +173,7 @@ export default async function CommSettingsPage({ params }: PageProps) {
 
         <button
           type="submit"
-          className="mt-4 w-fit rounded bg-accent px-4 py-2 text-sm font-semibold text-white"
+          className="btn-primary mt-4 w-fit"
         >
           {t("settings.save")}
         </button>

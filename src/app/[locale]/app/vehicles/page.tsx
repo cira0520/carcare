@@ -48,7 +48,7 @@ export default async function VehiclesPage({ params }: PageProps) {
             <li key={vehicle.id}>
               <Link
                 href={`/app/vehicles/${vehicle.id}`}
-                className="block overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)] transition-all hover:border-accent/45 hover:shadow-[0_20px_40px_-28px_rgba(15,122,98,0.3)]"
+                className="hover-glow dash-card block overflow-hidden rounded-xl"
               >
                 <div className="aspect-[16/10] bg-background">
                   {vehicle.photoUrl ? (

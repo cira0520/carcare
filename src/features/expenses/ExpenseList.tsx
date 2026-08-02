@@ -35,7 +35,7 @@ export function ExpenseList({
   }
 
   return (
-    <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+    <ul className="divide-y divide-border overflow-hidden dash-card rounded-xl">
       {expenses.map((item) => {
         const currency = isCurrency(item.currency) ? item.currency : "EUR";
         const category = item.category as ExpenseCategory;

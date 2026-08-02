@@ -41,9 +41,12 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   ];
 
   return (
-    <div className="relative min-h-screen text-foreground">
-      <div className="pointer-events-none absolute inset-0 -z-10 mesh-bg opacity-80" aria-hidden />
-      <header className="sticky top-0 z-40 border-b border-border/70 glass">
+    <div className="relative min-h-screen app-shell-bg text-foreground">
+      <div
+        className="pointer-events-none absolute -right-16 top-0 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-[90px]"
+        aria-hidden
+      />
+      <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="flex items-center justify-between gap-4 py-3.5">
             <BrandLogo
@@ -55,7 +58,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border/80 bg-background/50 px-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border/80 bg-background/50 px-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:text-accent"
                 >
                   <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                   <span className="hidden sm:inline">{t("logout")}</span>
