@@ -1,5 +1,6 @@
 import type { WorkshopPlan } from "@/lib/db/schema/workshop";
 import { WORKSHOP_PLANS } from "@/lib/db/schema/workshop";
+import { resolveStripeConfig } from "@/features/billing/stripe-config";
 
 export { WORKSHOP_PLANS };
 
@@ -82,24 +83,22 @@ export function isB2bPaidPlan(value: unknown): value is B2bPaidPlan {
   );
 }
 
-export function getB2bStripePriceId(plan: B2bPaidPlan): string | null {
-  const map: Record<B2bPaidPlan, string> = {
-    starter: "STRIPE_PRICE_B2B_STARTER",
-    professional: "STRIPE_PRICE_B2B_PRO",
-    business: "STRIPE_PRICE_B2B_BUSINESS",
-  };
-  return process.env[map[plan]]?.trim() || null;
+export async function getB2bStripePriceId(
+  plan: B2bPaidPlan,
+): Promise<string | null> {
+  const c = await resolveStripeConfig();
+  if (plan === "starter") return c.priceB2bStarter;
+  if (plan === "professional") return c.priceB2bPro;
+  return c.priceB2bBusiness;
 }
 
-export function workshopPlanFromStripePriceId(
+export async function workshopPlanFromStripePriceId(
   priceId: string | null | undefined,
-): WorkshopPlan | null {
+): Promise<WorkshopPlan | null> {
   if (!priceId) return null;
-  const starter = process.env.STRIPE_PRICE_B2B_STARTER?.trim();
-  const pro = process.env.STRIPE_PRICE_B2B_PRO?.trim();
-  const business = process.env.STRIPE_PRICE_B2B_BUSINESS?.trim();
-  if (starter && priceId === starter) return "starter";
-  if (pro && priceId === pro) return "professional";
-  if (business && priceId === business) return "business";
+  const c = await resolveStripeConfig();
+  if (c.priceB2bStarter && priceId === c.priceB2bStarter) return "starter";
+  if (c.priceB2bPro && priceId === c.priceB2bPro) return "professional";
+  if (c.priceB2bBusiness && priceId === c.priceB2bBusiness) return "business";
   return null;
 }

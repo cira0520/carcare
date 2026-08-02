@@ -13,7 +13,7 @@ export async function createBillingPortalSession(input: {
     name: input.name,
   });
 
-  const stripe = getStripe();
+  const stripe = await getStripe();
   const base = getAppBaseUrl();
   const locale = input.locale || "en";
 

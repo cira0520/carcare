@@ -10,15 +10,17 @@ import {
   resolveCryptoWalletConfig,
   type CryptoWalletOptionId,
 } from "@/features/billing/crypto-wallet";
+import { resolveStripeConfig } from "@/features/billing/stripe-config";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { can } from "@/features/admin/rbac";
 import { AdminBillingCatalogForm } from "@/features/admin/AdminBillingCatalogForm";
 import { AdminCryptoWalletForm } from "@/features/admin/AdminCryptoWalletForm";
+import { AdminStripeConfigForm } from "@/features/admin/AdminStripeConfigForm";
 import { AdminPageHeader, AdminStatCard } from "@/features/admin/ui";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ saved?: string; crypto?: string }>;
+  searchParams: Promise<{ saved?: string; crypto?: string; stripe?: string }>;
 };
 
 export default async function AdminBillingPage({ params, searchParams }: Props) {
@@ -26,20 +28,21 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   const sp = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("admin");
-  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored] = await Promise.all([
-    getAdminDashboardMetrics(),
-    resolveAllUserPlans(),
-    resolveAllWorkshopPlans(),
-    getAdminSessionUser(),
-    resolveCryptoWalletConfig(),
-    getStoredCryptoConfig(),
-  ]);
+  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, stripe] =
+    await Promise.all([
+      getAdminDashboardMetrics(),
+      resolveAllUserPlans(),
+      resolveAllWorkshopPlans(),
+      getAdminSessionUser(),
+      resolveCryptoWalletConfig(),
+      getStoredCryptoConfig(),
+      resolveStripeConfig(),
+    ]);
   const canEdit = Boolean(admin && can(admin.role, "billing:write"));
 
   const walletDefaults: Partial<Record<CryptoWalletOptionId, string>> = {
     ...(cryptoStored.wallets ?? {}),
   };
-  // Show env-resolved addresses in empty DB fields so admin sees current live config
   for (const w of cryptoResolved.wallets) {
     if (!walletDefaults[w.id]) walletDefaults[w.id] = w.address;
   }
@@ -71,6 +74,48 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
         <AdminStatCard label="B2C" value={`€${m.finance.b2cMrr}`} />
         <AdminStatCard label="B2B" value={`€${m.finance.b2bMrr}`} />
       </div>
+
+      <AdminStripeConfigForm
+        locale={locale}
+        canEdit={canEdit}
+        saved={sp.stripe === "1"}
+        status={{
+          source: stripe.source,
+          secretKeyHint: stripe.secretKeyHint,
+          webhookSecretHint: stripe.webhookSecretHint,
+          checkoutEnabled: stripe.checkoutEnabled,
+          publishableKey: stripe.publishableKey ?? "",
+          pricePremium: stripe.pricePremium ?? "",
+          pricePro: stripe.pricePro ?? "",
+          priceB2bStarter: stripe.priceB2bStarter ?? "",
+          priceB2bPro: stripe.priceB2bPro ?? "",
+          priceB2bBusiness: stripe.priceB2bBusiness ?? "",
+        }}
+        labels={{
+          title: t("stripeConfig.title"),
+          hint: t("stripeConfig.hint"),
+          secretKey: t("stripeConfig.secretKey"),
+          secretKeyPlaceholder: t("stripeConfig.secretKeyPlaceholder"),
+          clearSecretKey: t("stripeConfig.clearSecretKey"),
+          publishableKey: t("stripeConfig.publishableKey"),
+          clearPublishableKey: t("stripeConfig.clearPublishableKey"),
+          webhookSecret: t("stripeConfig.webhookSecret"),
+          webhookSecretPlaceholder: t("stripeConfig.webhookSecretPlaceholder"),
+          clearWebhookSecret: t("stripeConfig.clearWebhookSecret"),
+          checkoutEnabled: t("stripeConfig.checkoutEnabled"),
+          pricePremium: t("stripeConfig.pricePremium"),
+          pricePro: t("stripeConfig.pricePro"),
+          priceB2bStarter: t("stripeConfig.priceB2bStarter"),
+          priceB2bPro: t("stripeConfig.priceB2bPro"),
+          priceB2bBusiness: t("stripeConfig.priceB2bBusiness"),
+          status: t("stripeConfig.status"),
+          sourceNone: t("stripeConfig.sourceNone"),
+          sourceEnv: t("stripeConfig.sourceEnv"),
+          sourceDb: t("stripeConfig.sourceDb"),
+          save: t("stripeConfig.save"),
+          saved: t("stripeConfig.saved"),
+        }}
+      />
 
       <AdminBillingCatalogForm
         locale={locale}

@@ -33,7 +33,7 @@ export default async function WorkshopBillingPage({
   const access = await resolveWorkshopContext(user.id, locale);
   const t = await getTranslations("workshop");
   const summary = await workshopBillingSummary(access.workshop);
-  const stripeConfigured = isStripeConfigured();
+  const stripeConfigured = await isStripeConfigured();
   const showDev =
     process.env.NODE_ENV === "development" && !stripeConfigured;
   const workshopPlans = await resolveAllWorkshopPlans();

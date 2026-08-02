@@ -35,7 +35,7 @@ export async function getOrCreateWorkshopStripeCustomer(input: {
   if (!workshop) throw new Error("WORKSHOP_NOT_FOUND");
   if (workshop.stripeCustomerId) return workshop.stripeCustomerId;
 
-  const stripe = getStripe();
+  const stripe = await getStripe();
   const customer = await stripe.customers.create({
     email: input.email,
     name: input.name,
@@ -62,7 +62,7 @@ export async function createWorkshopCheckoutSession(input: {
   userId: string;
 }): Promise<string> {
   if (!isB2bPaidPlan(input.plan)) throw new Error("INVALID_PLAN");
-  const priceId = getB2bStripePriceId(input.plan);
+  const priceId = await getB2bStripePriceId(input.plan);
   if (!priceId) throw new Error("STRIPE_PRICE_MISSING");
 
   const customerId = await getOrCreateWorkshopStripeCustomer({
@@ -71,7 +71,7 @@ export async function createWorkshopCheckoutSession(input: {
     name: input.name,
   });
 
-  const stripe = getStripe();
+  const stripe = await getStripe();
   const base = getAppBaseUrl();
   const locale = input.locale || "en";
 
@@ -116,7 +116,7 @@ export async function createWorkshopPortalSession(input: {
     email: input.email,
     name: input.name,
   });
-  const stripe = getStripe();
+  const stripe = await getStripe();
   const base = getAppBaseUrl();
   const locale = input.locale || "en";
   const session = await stripe.billingPortal.sessions.create({
@@ -165,7 +165,7 @@ export async function syncSubscriptionToWorkshop(input: {
 
   const priceId = priceIdFromSubscription(sub);
   let plan: WorkshopPlan =
-    workshopPlanFromStripePriceId(priceId) ?? "starter";
+    (await workshopPlanFromStripePriceId(priceId)) ?? "starter";
   if (sub.metadata?.plan && isB2bPaidPlan(sub.metadata.plan)) {
     plan = sub.metadata.plan;
   }

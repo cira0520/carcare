@@ -1,16 +1,19 @@
 import Stripe from "stripe";
+import { resolveStripeConfig } from "./stripe-config";
 
 let stripeClient: Stripe | null = null;
+let stripeKeyUsed: string | null = null;
 
-export function getStripe(): Stripe {
-  const key = process.env.STRIPE_SECRET_KEY?.trim();
-  if (!key) {
+export async function getStripe(): Promise<Stripe> {
+  const { secretKey } = await resolveStripeConfig();
+  if (!secretKey) {
     throw new Error("STRIPE_NOT_CONFIGURED");
   }
-  if (!stripeClient) {
-    stripeClient = new Stripe(key, {
+  if (!stripeClient || stripeKeyUsed !== secretKey) {
+    stripeClient = new Stripe(secretKey, {
       typescript: true,
     });
+    stripeKeyUsed = secretKey;
   }
   return stripeClient;
 }

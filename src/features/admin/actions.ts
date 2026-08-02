@@ -9,6 +9,7 @@ import {
   saveCryptoWalletConfig,
   type CryptoWalletOptionId,
 } from "@/features/billing/crypto-wallet";
+import { saveStripeConfig } from "@/features/billing/stripe-config";
 import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
 import { can } from "./rbac";
@@ -310,4 +311,56 @@ export async function adminUpdateCryptoWalletAction(formData: FormData) {
     ip: meta.ip,
   });
   redirect(`/${locale}/admin/billing?crypto=1`);
+}
+
+export async function adminUpdateStripeConfigAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "billing:write")) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+  const checkoutEnabled =
+    formData.get("checkoutEnabled") === "1" ||
+    formData.get("checkoutEnabled") === "on";
+
+  await saveStripeConfig({
+    adminId: admin.id,
+    secretKey: String(formData.get("secretKey") || ""),
+    clearSecretKey:
+      formData.get("clearSecretKey") === "1" ||
+      formData.get("clearSecretKey") === "on",
+    publishableKey: String(formData.get("publishableKey") || ""),
+    clearPublishableKey:
+      formData.get("clearPublishableKey") === "1" ||
+      formData.get("clearPublishableKey") === "on",
+    webhookSecret: String(formData.get("webhookSecret") || ""),
+    clearWebhookSecret:
+      formData.get("clearWebhookSecret") === "1" ||
+      formData.get("clearWebhookSecret") === "on",
+    pricePremium: String(formData.get("pricePremium") || "").trim() || null,
+    pricePro: String(formData.get("pricePro") || "").trim() || null,
+    priceB2bStarter:
+      String(formData.get("priceB2bStarter") || "").trim() || null,
+    priceB2bPro: String(formData.get("priceB2bPro") || "").trim() || null,
+    priceB2bBusiness:
+      String(formData.get("priceB2bBusiness") || "").trim() || null,
+    checkoutEnabled,
+  });
+
+  const meta = await requestMeta();
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "billing.stripe_update",
+    entityType: "platform_settings",
+    entityId: "billing.stripe",
+    meta: {
+      checkoutEnabled,
+      secretUpdated: Boolean(String(formData.get("secretKey") || "").trim()),
+      webhookUpdated: Boolean(
+        String(formData.get("webhookSecret") || "").trim(),
+      ),
+    },
+    ip: meta.ip,
+  });
+  redirect(`/${locale}/admin/billing?stripe=1`);
 }

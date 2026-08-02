@@ -30,7 +30,7 @@ export async function handleStripeWebhookEvent(
           : session.subscription?.id;
       if (!subscriptionId) break;
 
-      const stripe = getStripe();
+      const stripe = await getStripe();
       const subscription =
         await stripe.subscriptions.retrieve(subscriptionId);
       const customerId =

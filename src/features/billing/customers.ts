@@ -27,7 +27,7 @@ export async function getOrCreateStripeCustomer(input: {
     return user.stripeCustomerId;
   }
 
-  const stripe = getStripe();
+  const stripe = await getStripe();
   const customer = await stripe.customers.create({
     email: input.email || user.email,
     name: input.name ?? user.name ?? undefined,

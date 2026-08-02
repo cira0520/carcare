@@ -32,9 +32,11 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
 
   const t = await getTranslations("billing");
   const summary = await getBillingSummary(user.id);
-  const stripeConfigured = isStripeConfigured();
-  const stripeCheckoutLive = isStripeCheckoutLive();
-  const cryptoConfig = await resolveCryptoWalletConfig();
+  const [stripeConfigured, stripeCheckoutLive, cryptoConfig] = await Promise.all([
+    isStripeConfigured(),
+    isStripeCheckoutLive(),
+    resolveCryptoWalletConfig(),
+  ]);
 
   let flash: string | null = null;
   if (sp.success === "1") flash = "success";

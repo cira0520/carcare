@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
 import { getStripe } from "@/features/billing/stripe";
+import { resolveStripeConfig } from "@/features/billing/stripe-config";
 import { handleStripeWebhookEvent } from "@/features/billing/webhook";
 
 export const runtime = "nodejs";
 
 export async function POST(request: Request) {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+  const { webhookSecret: secret } = await resolveStripeConfig();
   if (!secret) {
     return NextResponse.json(
       { error: "Webhook not configured" },
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
   const rawBody = await request.text();
 
   try {
-    const stripe = getStripe();
+    const stripe = await getStripe();
     const event = stripe.webhooks.constructEvent(rawBody, signature, secret);
     await handleStripeWebhookEvent(event);
     return NextResponse.json({ received: true });

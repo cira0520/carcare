@@ -18,10 +18,10 @@ export async function createCheckoutAction(
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!isStripeCheckoutLive()) {
+  if (!(await isStripeCheckoutLive())) {
     redirect(
       `/${locale}/app/billing?error=${
-        isStripeConfigured() ? "coming_soon" : "not_configured"
+        (await isStripeConfigured()) ? "coming_soon" : "not_configured"
       }`,
     );
   }
@@ -63,7 +63,7 @@ export async function createPortalAction(formData: FormData): Promise<void> {
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!isStripeConfigured()) {
+  if (!(await isStripeConfigured())) {
     redirect(`/${locale}/app/billing?error=not_configured`);
   }
 

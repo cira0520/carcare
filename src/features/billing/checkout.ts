@@ -10,7 +10,7 @@ export async function createCheckoutSession(input: {
   plan: PaidPlan;
   locale: string;
 }): Promise<string> {
-  const priceId = getStripePriceId(input.plan);
+  const priceId = await getStripePriceId(input.plan);
   if (!priceId) {
     throw new Error("STRIPE_PRICE_MISSING");
   }
@@ -21,7 +21,7 @@ export async function createCheckoutSession(input: {
     name: input.name,
   });
 
-  const stripe = getStripe();
+  const stripe = await getStripe();
   const base = getAppBaseUrl();
   const locale = input.locale || "en";
 

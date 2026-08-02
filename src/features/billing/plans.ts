@@ -1,5 +1,11 @@
 import type { UserPlan } from "@/lib/db/schema/users";
 import { USER_PLANS } from "@/lib/db/schema/users";
+import { resolveStripeConfig } from "./stripe-config";
+
+export {
+  isStripeConfigured,
+  isStripeCheckoutLive,
+} from "./stripe-config";
 
 export function isUserPlan(value: unknown): value is UserPlan {
   return (
@@ -65,39 +71,20 @@ export function getPlanEntitlements(
   return PLAN_ENTITLEMENTS[normalizeUserPlan(plan)];
 }
 
-/** Stripe Price IDs from env (created in Dashboard as EUR monthly). */
-export function getStripePriceId(plan: PaidPlan): string | null {
-  const key =
-    plan === "premium" ? "STRIPE_PRICE_PREMIUM" : "STRIPE_PRICE_PRO";
-  const value = process.env[key]?.trim();
-  return value || null;
+/** Stripe Price IDs (Dashboard EUR monthly) — DB admin config overrides env. */
+export async function getStripePriceId(plan: PaidPlan): Promise<string | null> {
+  const c = await resolveStripeConfig();
+  return plan === "premium" ? c.pricePremium : c.pricePro;
 }
 
-export function planFromStripePriceId(
+export async function planFromStripePriceId(
   priceId: string | null | undefined,
-): UserPlan {
+): Promise<UserPlan> {
   if (!priceId) return "free";
-  const premium = process.env.STRIPE_PRICE_PREMIUM?.trim();
-  const pro = process.env.STRIPE_PRICE_PRO?.trim();
-  if (premium && priceId === premium) return "premium";
-  if (pro && priceId === pro) return "pro";
+  const c = await resolveStripeConfig();
+  if (c.pricePremium && priceId === c.pricePremium) return "premium";
+  if (c.pricePro && priceId === c.pricePro) return "pro";
   return "free";
-}
-
-export function isStripeConfigured(): boolean {
-  return Boolean(process.env.STRIPE_SECRET_KEY?.trim());
-}
-
-/**
- * Card / Apple Pay / Google Pay / PayPal checkout is only offered when
- * explicitly enabled (after Stripe account is ready for live charges).
- */
-export function isStripeCheckoutLive(): boolean {
-  if (!isStripeConfigured()) return false;
-  return (
-    (process.env.STRIPE_CHECKOUT_ENABLED ?? "false").trim().toLowerCase() ===
-    "true"
-  );
 }
 
 /** Active-like statuses that keep paid entitlements. */

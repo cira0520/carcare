@@ -34,7 +34,7 @@ export async function createWorkshopCheckoutAction(
   const plan = String(formData.get("plan") || "");
   await requireWorkshopPermission(user.id, workshopId, "billing.manage");
 
-  if (!isStripeConfigured()) {
+  if (!(await isStripeConfigured())) {
     redirect(`/${locale}/workshop/billing?error=not_configured`);
   }
   if (!isB2bPaidPlan(plan)) {
@@ -80,7 +80,7 @@ export async function createWorkshopPortalAction(
     "billing.manage",
   );
 
-  if (!isStripeConfigured()) {
+  if (!(await isStripeConfigured())) {
     redirect(`/${locale}/workshop/billing?error=not_configured`);
   }
 
@@ -104,7 +104,10 @@ export async function setWorkshopDevPlanAction(
   const user = await getSessionUser();
   const locale = String(formData.get("locale") || "en");
   if (!user) redirect(`/${locale}/login`);
-  if (process.env.NODE_ENV !== "development" || isStripeConfigured()) {
+  if (
+    process.env.NODE_ENV !== "development" ||
+    (await isStripeConfigured())
+  ) {
     redirect(`/${locale}/workshop/billing`);
   }
   const workshopId = String(formData.get("workshopId") || "");

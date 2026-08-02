@@ -13,7 +13,10 @@ export async function setDevPlanAction(formData: FormData): Promise<void> {
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (process.env.NODE_ENV !== "development" || isStripeConfigured()) {
+  if (
+    process.env.NODE_ENV !== "development" ||
+    (await isStripeConfigured())
+  ) {
     redirect(`/${locale}/app/billing`);
   }
 

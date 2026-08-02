@@ -2,7 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import type { CryptoWalletConfig } from "@/features/billing/crypto-wallet";
+import type {
+  CryptoWalletConfig,
+  CryptoWalletOptionId,
+} from "@/features/billing/crypto-wallet";
 import type { PaidPlan } from "@/features/billing/plans";
 
 type PlanPrice = { plan: PaidPlan; priceEur: number };
@@ -25,7 +28,9 @@ export function CryptoPayPanel({
   const [plan, setPlan] = useState<PaidPlan>(
     paidOptions[0]?.plan ?? prices[0]?.plan ?? "premium",
   );
-  const [walletId, setWalletId] = useState(config.wallets[0]?.id ?? "");
+  const [walletId, setWalletId] = useState<CryptoWalletOptionId | "">(
+    config.wallets[0]?.id ?? "",
+  );
   const [copied, setCopied] = useState(false);
 
   const selectedPlan = useMemo(
@@ -130,7 +135,9 @@ export function CryptoPayPanel({
                 id="crypto-asset"
                 className="mt-1 w-full rounded border border-border bg-background px-3 py-2 text-sm text-foreground"
                 value={selectedWallet.id}
-                onChange={(e) => setWalletId(e.target.value)}
+                onChange={(e) =>
+                  setWalletId(e.target.value as CryptoWalletOptionId)
+                }
               >
                 {config.wallets.map((w) => (
                   <option key={w.id} value={w.id}>

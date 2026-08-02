@@ -58,7 +58,7 @@ export async function syncSubscriptionToUser(input: {
   }
 
   const priceId = priceIdFromSubscription(sub);
-  let plan: UserPlan = planFromStripePriceId(priceId);
+  let plan: UserPlan = await planFromStripePriceId(priceId);
   if (plan === "free") plan = "premium";
 
   const customerId =
