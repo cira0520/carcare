@@ -54,6 +54,80 @@ function channelFlags(input: ReminderInput) {
   };
 }
 
+const reminderLegacyColumns = {
+  id: maintenanceReminders.id,
+  vehicleId: maintenanceReminders.vehicleId,
+  type: maintenanceReminders.type,
+  title: maintenanceReminders.title,
+  triggerMode: maintenanceReminders.triggerMode,
+  dueDate: maintenanceReminders.dueDate,
+  dueKm: maintenanceReminders.dueKm,
+  notifyDaysBefore: maintenanceReminders.notifyDaysBefore,
+  notifyKmBefore: maintenanceReminders.notifyKmBefore,
+  emailEnabled: maintenanceReminders.emailEnabled,
+  lastEmailSentAt: maintenanceReminders.lastEmailSentAt,
+  status: maintenanceReminders.status,
+  completedAt: maintenanceReminders.completedAt,
+  note: maintenanceReminders.note,
+  createdAt: maintenanceReminders.createdAt,
+  updatedAt: maintenanceReminders.updatedAt,
+} as const;
+
+function withChannelDefaults(row: {
+  id: string;
+  vehicleId: string;
+  type: string;
+  title: string | null;
+  triggerMode: string;
+  dueDate: string | null;
+  dueKm: number | null;
+  notifyDaysBefore: number;
+  notifyKmBefore: number;
+  emailEnabled: boolean;
+  lastEmailSentAt: Date | null;
+  status: string;
+  completedAt: Date | null;
+  note: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+  notifyEmail?: boolean;
+  notifyWhatsapp?: boolean;
+  notifyViber?: boolean;
+  lastNotifiedAt?: Date | null;
+}): MaintenanceReminder {
+  return {
+    ...row,
+    notifyEmail: row.notifyEmail ?? row.emailEnabled,
+    notifyWhatsapp: row.notifyWhatsapp ?? false,
+    notifyViber: row.notifyViber ?? false,
+    lastNotifiedAt: row.lastNotifiedAt ?? null,
+  };
+}
+
+async function selectRemindersForVehicles(
+  vehicleIds: string[],
+): Promise<MaintenanceReminder[]> {
+  const db = await getDb();
+  try {
+    return await db
+      .select()
+      .from(maintenanceReminders)
+      .where(inArray(maintenanceReminders.vehicleId, vehicleIds))
+      .orderBy(desc(maintenanceReminders.createdAt));
+  } catch (error) {
+    console.error(
+      "reminders full select failed (missing channel columns?); using legacy columns",
+      error,
+    );
+    const legacy = await db
+      .select(reminderLegacyColumns)
+      .from(maintenanceReminders)
+      .where(inArray(maintenanceReminders.vehicleId, vehicleIds))
+      .orderBy(desc(maintenanceReminders.createdAt));
+    return legacy.map((row) => withChannelDefaults(row));
+  }
+}
+
 export async function listRemindersForUser(
   userId: string,
   options?: { vehicleId?: string; includeCompleted?: boolean },
@@ -68,12 +142,7 @@ export async function listRemindersForUser(
     ids = [options.vehicleId];
   }
 
-  const db = await getDb();
-  const rows: MaintenanceReminder[] = await db
-    .select()
-    .from(maintenanceReminders)
-    .where(inArray(maintenanceReminders.vehicleId, ids))
-    .orderBy(desc(maintenanceReminders.createdAt));
+  const rows = await selectRemindersForVehicles(ids);
 
   return rows
     .filter((row) =>
@@ -107,12 +176,26 @@ export async function getReminderForUser(
   reminderId: string,
 ): Promise<MaintenanceReminder | null> {
   const db = await getDb();
-  const rows = await db
-    .select()
-    .from(maintenanceReminders)
-    .where(eq(maintenanceReminders.id, reminderId))
-    .limit(1);
-  const row = rows[0];
+  let row: MaintenanceReminder | undefined;
+  try {
+    const rows = await db
+      .select()
+      .from(maintenanceReminders)
+      .where(eq(maintenanceReminders.id, reminderId))
+      .limit(1);
+    row = rows[0];
+  } catch (error) {
+    console.error(
+      "reminder by id full select failed; using legacy columns",
+      error,
+    );
+    const rows = await db
+      .select(reminderLegacyColumns)
+      .from(maintenanceReminders)
+      .where(eq(maintenanceReminders.id, reminderId))
+      .limit(1);
+    row = rows[0] ? withChannelDefaults(rows[0]) : undefined;
+  }
   if (!row) return null;
 
   const vehicle = await getVehicleForUser(userId, row.vehicleId);

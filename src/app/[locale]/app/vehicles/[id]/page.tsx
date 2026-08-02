@@ -33,12 +33,26 @@ export default async function VehicleDetailPage({ params }: PageProps) {
   const vehicle = await getVehicleForUser(user.id, id);
   if (!vehicle) notFound();
 
-  const [services, documents, expenseRows, reminders] = await Promise.all([
+  const settled = await Promise.allSettled([
     listServicesForVehicle(user.id, id),
     listDocumentsForVehicle(user.id, id),
     listExpensesForVehicle(user.id, id),
     listRemindersForVehicle(user.id, id),
   ]);
+  const services =
+    settled[0].status === "fulfilled" ? settled[0].value : [];
+  const documents =
+    settled[1].status === "fulfilled" ? settled[1].value : [];
+  const expenseRows =
+    settled[2].status === "fulfilled" ? settled[2].value : [];
+  const reminders =
+    settled[3].status === "fulfilled" ? settled[3].value : [];
+  for (const result of settled) {
+    if (result.status === "rejected") {
+      console.error("vehicle detail panel failed", result.reason);
+    }
+  }
+
   const t = await getTranslations("vehicles");
   const ts = await getTranslations("services");
   const tx = await getTranslations("expenses");
@@ -55,6 +69,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     ]),
   ) as Record<VerificationStatus, string>;
 
+  function vehicleLabel(namespace: string, value: string | null | undefined) {
+    if (!value) return "—";
+    const key = `${namespace}.${value}`;
+    return t.has(key) ? t(key) : value;
+  }
+
   const rows: { label: string; value: string }[] = [
     { label: t("fields.make"), value: vehicle.make },
     { label: t("fields.model"), value: vehicle.model },
@@ -62,14 +82,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     { label: t("fields.engine"), value: vehicle.engine || "—" },
     {
       label: t("fields.bodyType"),
-      value: vehicle.bodyType
-        ? t(`bodyType.${vehicle.bodyType}`)
-        : "—",
+      value: vehicleLabel("bodyType", vehicle.bodyType),
     },
-    { label: t("fields.fuel"), value: t(`fuel.${vehicle.fuel}`) },
+    { label: t("fields.fuel"), value: vehicleLabel("fuel", vehicle.fuel) },
     {
       label: t("fields.transmission"),
-      value: t(`transmission.${vehicle.transmission}`),
+      value: vehicleLabel("transmission", vehicle.transmission),
     },
     {
       label: t("fields.powerHp"),

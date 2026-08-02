@@ -15,7 +15,13 @@ export async function AdvisorPanel({
   locale,
 }: AdvisorPanelProps) {
   const t = await getTranslations("advisor");
-  const data = await getAdvisorPanelData(userId, vehicleId);
+  let data: Awaited<ReturnType<typeof getAdvisorPanelData>> = null;
+  try {
+    data = await getAdvisorPanelData(userId, vehicleId);
+  } catch (error) {
+    console.error("advisor panel failed", error);
+    return null;
+  }
   if (!data) return null;
 
   return (

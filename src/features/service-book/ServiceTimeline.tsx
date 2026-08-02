@@ -69,7 +69,9 @@ export async function ServiceTimeline({
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-                          {t(`types.${service.type}`)}
+                          {t.has(`types.${service.type}`)
+                            ? t(`types.${service.type}`)
+                            : service.type}
                         </p>
                         <VerificationBadge
                           status={status}
@@ -77,7 +79,9 @@ export async function ServiceTimeline({
                         />
                       </div>
                       <h3 className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
-                        {t(`types.${service.type}`)}
+                        {t.has(`types.${service.type}`)
+                          ? t(`types.${service.type}`)
+                          : service.type}
                       </h3>
                       <p className="mt-1 text-sm text-muted">
                         {dateLabel}
