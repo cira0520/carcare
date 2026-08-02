@@ -3,7 +3,7 @@
 import {
   CRYPTO_WALLET_OPTIONS,
   type CryptoWalletOptionId,
-} from "@/features/billing/crypto-wallet";
+} from "@/features/billing/crypto-wallet-options";
 import { adminUpdateCryptoWalletAction } from "@/features/admin/actions";
 
 const fieldClass =

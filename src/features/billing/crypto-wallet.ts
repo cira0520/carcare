@@ -1,85 +1,26 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { platformSettings } from "@/lib/db/schema/admin";
+import {
+  CRYPTO_WALLET_OPTIONS,
+  type CryptoWalletConfig,
+  type CryptoWalletOption,
+  type CryptoWalletOptionId,
+} from "./crypto-wallet-options";
+
+export {
+  CRYPTO_WALLET_OPTIONS,
+  type CryptoWalletConfig,
+  type CryptoWalletOption,
+  type CryptoWalletOptionId,
+} from "./crypto-wallet-options";
 
 export const CRYPTO_CONFIG_KEY = "billing.crypto";
-
-/** Built-in receiving options admins can fill addresses for. */
-export const CRYPTO_WALLET_OPTIONS = [
-  {
-    id: "btc",
-    asset: "BTC",
-    network: "Bitcoin",
-    kind: "volatile" as const,
-    placeholder: "bc1… or 1… / 3…",
-  },
-  {
-    id: "eth",
-    asset: "ETH",
-    network: "Ethereum",
-    kind: "volatile" as const,
-    placeholder: "0x…",
-  },
-  {
-    id: "bnb",
-    asset: "BNB",
-    network: "BEP20",
-    kind: "volatile" as const,
-    placeholder: "0x…",
-  },
-  {
-    id: "usdt_trc20",
-    asset: "USDT",
-    network: "TRC20",
-    kind: "stable" as const,
-    placeholder: "T…",
-  },
-  {
-    id: "usdt_erc20",
-    asset: "USDT",
-    network: "ERC20",
-    kind: "stable" as const,
-    placeholder: "0x…",
-  },
-  {
-    id: "usdt_bep20",
-    asset: "USDT",
-    network: "BEP20",
-    kind: "stable" as const,
-    placeholder: "0x…",
-  },
-  {
-    id: "usdc_erc20",
-    asset: "USDC",
-    network: "ERC20",
-    kind: "stable" as const,
-    placeholder: "0x…",
-  },
-] as const;
-
-export type CryptoWalletOptionId = (typeof CRYPTO_WALLET_OPTIONS)[number]["id"];
 
 export type CryptoConfigStored = {
   enabled?: boolean;
   contactEmail?: string | null;
-  /** Map of option id → receiving address */
   wallets?: Partial<Record<CryptoWalletOptionId, string>>;
-};
-
-export type CryptoWalletOption = {
-  id: CryptoWalletOptionId;
-  asset: string;
-  network: string;
-  kind: "stable" | "volatile";
-  address: string;
-};
-
-export type CryptoWalletConfig = {
-  enabled: boolean;
-  ready: boolean;
-  contactEmail: string;
-  wallets: CryptoWalletOption[];
-  source: "database" | "env" | "none";
 };
 
 function defaultContactEmail(): string {
@@ -118,9 +59,7 @@ function walletsFromEnv(): CryptoWalletOption[] {
   const asset = (process.env.CRYPTO_ASSET?.trim() || "USDT").toUpperCase();
 
   const match = CRYPTO_WALLET_OPTIONS.find(
-    (o) =>
-      o.asset === asset &&
-      o.network.toUpperCase() === network,
+    (o) => o.asset === asset && o.network.toUpperCase() === network,
   );
   if (match) {
     return [
@@ -134,7 +73,6 @@ function walletsFromEnv(): CryptoWalletOption[] {
     ];
   }
 
-  // Legacy single-address env without matching catalog id
   return [
     {
       id: "usdt_trc20",
@@ -146,9 +84,7 @@ function walletsFromEnv(): CryptoWalletOption[] {
   ];
 }
 
-function walletsFromStored(
-  stored: CryptoConfigStored,
-): CryptoWalletOption[] {
+function walletsFromStored(stored: CryptoConfigStored): CryptoWalletOption[] {
   const map = stored.wallets ?? {};
   const out: CryptoWalletOption[] = [];
   for (const opt of CRYPTO_WALLET_OPTIONS) {
@@ -165,9 +101,6 @@ function walletsFromStored(
   return out;
 }
 
-/**
- * Resolve crypto payment config: admin DB overrides env fallback.
- */
 export async function resolveCryptoWalletConfig(): Promise<CryptoWalletConfig> {
   const stored = await getStoredCryptoConfig();
   const dbWallets = walletsFromStored(stored);

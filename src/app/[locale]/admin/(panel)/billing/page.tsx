@@ -6,9 +6,11 @@ import {
 } from "@/features/billing/plan-catalog";
 import {
   CRYPTO_WALLET_OPTIONS,
+  type CryptoWalletOptionId,
+} from "@/features/billing/crypto-wallet-options";
+import {
   getStoredCryptoConfig,
   resolveCryptoWalletConfig,
-  type CryptoWalletOptionId,
 } from "@/features/billing/crypto-wallet";
 import { resolveStripeConfig } from "@/features/billing/stripe-config";
 import { getAdminSessionUser } from "@/features/admin/auth/session";

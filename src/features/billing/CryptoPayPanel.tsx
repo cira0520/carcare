@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import type {
   CryptoWalletConfig,
   CryptoWalletOptionId,
-} from "@/features/billing/crypto-wallet";
+} from "@/features/billing/crypto-wallet-options";
 import type { PaidPlan } from "@/features/billing/plans";
 
 type PlanPrice = { plan: PaidPlan; priceEur: number };

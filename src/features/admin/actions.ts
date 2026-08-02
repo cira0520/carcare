@@ -6,9 +6,9 @@ import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
 import { saveAiConfig } from "@/features/advisor/ai-config";
 import {
   CRYPTO_WALLET_OPTIONS,
-  saveCryptoWalletConfig,
   type CryptoWalletOptionId,
-} from "@/features/billing/crypto-wallet";
+} from "@/features/billing/crypto-wallet-options";
+import { saveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
 import { saveStripeConfig } from "@/features/billing/stripe-config";
 import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
