@@ -8,6 +8,7 @@ import {
 import { sumExpensesByVehicle } from "@/features/expenses/service";
 import { convertAmount, isCurrency } from "@/features/expenses/currency";
 import type { CurrencyCode } from "@/lib/db/schema/expenses";
+import { toDisplayMediaUrl } from "@/lib/storage/s3";
 
 export type VehicleHealthStatus = "good" | "due_soon" | "overdue" | "unknown";
 
@@ -170,7 +171,7 @@ export async function getDashboardSummary(
       model: vehicle.model,
       year: vehicle.year,
       currentKm: vehicle.currentKm,
-      photoUrl: vehicle.photoUrl,
+      photoUrl: toDisplayMediaUrl(vehicle.photoUrl),
       lastService: last
         ? {
             title: last.title,

@@ -15,6 +15,7 @@ import {
 import { getVehicleForUser } from "@/features/vehicles/service";
 import { computeReminderUrgency, type ReminderUrgency } from "@/features/maintenance/status";
 import { computeHistoryTrust } from "@/features/service-book/verification";
+import { toDisplayMediaUrl } from "@/lib/storage/s3";
 import {
   createPassportToken,
   generatePassportQrDataUrl,
@@ -313,7 +314,7 @@ export async function getPublicPassport(
       powerHp: vehicle.powerHp,
       vinMasked: maskVin(vehicle.vin),
       currentKm: vehicle.currentKm,
-      photoUrl: vehicle.photoUrl,
+      photoUrl: toDisplayMediaUrl(vehicle.photoUrl),
     },
     services,
     mileageLog,

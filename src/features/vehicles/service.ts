@@ -1,6 +1,7 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { vehicles, type Vehicle } from "@/lib/db/schema";
+import { toDisplayMediaUrl } from "@/lib/storage/s3";
 import { deleteVehiclePhoto } from "./photo";
 import type { VehicleInput } from "./validators";
 import { assertCanCreateVehicle } from "@/features/billing/entitlements";
@@ -10,13 +11,21 @@ function normalizeOptional(value?: string | null) {
   return trimmed ? trimmed : null;
 }
 
+function withDisplayPhoto(vehicle: Vehicle): Vehicle {
+  return {
+    ...vehicle,
+    photoUrl: toDisplayMediaUrl(vehicle.photoUrl),
+  };
+}
+
 export async function listVehiclesForUser(userId: string): Promise<Vehicle[]> {
   const db = await getDb();
-  return db
+  const rows = await db
     .select()
     .from(vehicles)
     .where(and(eq(vehicles.userId, userId), isNull(vehicles.archivedAt)))
     .orderBy(desc(vehicles.createdAt));
+  return rows.map(withDisplayPhoto);
 }
 
 export async function getVehicleForUser(
@@ -35,7 +44,7 @@ export async function getVehicleForUser(
       ),
     )
     .limit(1);
-  return rows[0] ?? null;
+  return rows[0] ? withDisplayPhoto(rows[0]) : null;
 }
 
 export async function createVehicle(
@@ -66,7 +75,7 @@ export async function createVehicle(
 
   const vehicle = rows[0];
   if (!vehicle) throw new Error("CREATE_FAILED");
-  return vehicle;
+  return withDisplayPhoto(vehicle);
 }
 
 export async function updateVehicle(
@@ -105,7 +114,7 @@ export async function updateVehicle(
     .where(and(eq(vehicles.id, vehicleId), eq(vehicles.userId, userId)))
     .returning();
 
-  return rows[0] ?? null;
+  return rows[0] ? withDisplayPhoto(rows[0]) : null;
 }
 
 export async function deleteVehicle(
@@ -137,7 +146,7 @@ export function toVehicleDto(vehicle: Vehicle) {
     powerHp: vehicle.powerHp,
     vin: vehicle.vin,
     currentKm: vehicle.currentKm,
-    photoUrl: vehicle.photoUrl,
+    photoUrl: toDisplayMediaUrl(vehicle.photoUrl),
     createdAt: vehicle.createdAt.toISOString(),
     updatedAt: vehicle.updatedAt.toISOString(),
   };
