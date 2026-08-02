@@ -11,7 +11,8 @@
     "getApp": "Get the app",
     "about": "About",
     "signIn": "Log in",
-    "getStarted": "Get Started"
+    "getStarted": "Get Started",
+    "demo": "Demo"
   },
   "hero": {
     "brand": "CarCare Digital",
@@ -74,7 +75,12 @@
       "eyebrow": "Vehicle scan",
       "title": "Systems checked",
       "status": "Analysis complete",
-      "systems": ["Engine", "Transmission", "Brakes", "Service history"]
+      "systems": [
+        "Engine",
+        "Transmission",
+        "Brakes",
+        "Service history"
+      ]
     },
     "checks": {
       "accident": {
@@ -213,6 +219,46 @@
       }
     }
   },
+  "landingDeepDive": {
+    "eyebrow": "Inside the product",
+    "title": "More than a pretty dashboard",
+    "subtitle": "Service history, ownership costs, and a shareable passport — the same blue system continues below the hero.",
+    "garage": {
+      "badge": "Active vehicle",
+      "car": "BMW 520d",
+      "meta": "2019 · 124,500 km"
+    },
+    "timelineTitle": "Service timeline",
+    "timeline": [
+      {
+        "date": "12 Mar",
+        "work": "Oil + filters",
+        "shop": "Auto Servis Novi",
+        "km": "122,700 km"
+      },
+      {
+        "date": "02 Nov",
+        "work": "Brake pads front",
+        "shop": "Auto Servis Novi",
+        "km": "118,200 km"
+      },
+      {
+        "date": "18 Jun",
+        "work": "Inspection + bulbs",
+        "shop": "City Garage",
+        "km": "112,450 km"
+      }
+    ],
+    "costsTitle": "Ownership costs",
+    "costsValue": "€2,140 YTD",
+    "costsHint": "Fuel, service, and insurance in one trend line.",
+    "passportTitle": "QR vehicle passport",
+    "passportBody": "Share verified history with a buyer or workshop — without exposing your login or private files.",
+    "passportShare": "One-scan history",
+    "passportSafe": "You control what is public",
+    "ctaDemo": "Open interactive demo",
+    "ctaRegister": "Create free account"
+  },
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Simple pricing. Maximum value.",
@@ -223,7 +269,12 @@
     "trialNote": "Free includes 10 AI tips every month — no time-limited trial that suddenly cuts off. Limits reset each calendar month; upgrade anytime for higher AI quotas.",
     "annualNote": "Annual billing with two months free is coming soon. Monthly plans are available today.",
     "paymentMethodsLabel": "Accepted at checkout",
-    "paymentMethods": ["Card", "Apple Pay", "Google Pay", "PayPal"],
+    "paymentMethods": [
+      "Card",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ],
     "paymentMethodsSoon": "Coming soon",
     "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Stripe Checkout are coming soon — not active yet. Crypto payment is available when wallets are configured.",
     "perMonth": "/month",
@@ -330,10 +381,26 @@
     "title": "Built for drivers and workshops",
     "subtitle": "Real product capacity today — not inflated vanity metrics. Share your live usage numbers anytime and we will feature them here.",
     "metrics": [
-      { "value": 15, "suffix": "", "label": "Vehicles included on Pro" },
-      { "value": 1000, "suffix": "+", "label": "AI tips / month on Pro" },
-      { "value": 20, "suffix": " GB", "label": "Document storage on Pro" },
-      { "value": 2, "suffix": "", "label": "Languages live (EN + SR)" }
+      {
+        "value": 15,
+        "suffix": "",
+        "label": "Vehicles included on Pro"
+      },
+      {
+        "value": 1000,
+        "suffix": "+",
+        "label": "AI tips / month on Pro"
+      },
+      {
+        "value": 20,
+        "suffix": " GB",
+        "label": "Document storage on Pro"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "Languages live (EN + SR)"
+      }
     ],
     "quotes": [
       {
@@ -496,6 +563,100 @@
       ]
     }
   },
+  "demo": {
+    "metaTitle": "Demo — CarCare Digital",
+    "metaDescription": "Try a sample CarCare Digital garage without creating an account.",
+    "badge": "Interactive demo",
+    "loginTitle": "Demo sign in",
+    "loginSubtitle": "Explore the product UI with sample vehicles, costs, and reminders. No real account required.",
+    "email": "Email",
+    "password": "Password",
+    "hint": "Demo credentials are prefilled. Press Enter demo to open the sample garage.",
+    "enter": "Enter demo",
+    "entering": "Opening demo…",
+    "wantReal": "Ready for your own garage?",
+    "createAccount": "Create free account",
+    "backHome": "Back to home",
+    "bannerTitle": "Demo mode",
+    "bannerBody": "Sample data only — nothing is saved.",
+    "exit": "Exit demo",
+    "navLabel": "Demo navigation",
+    "nav": {
+      "dashboard": "Dashboard",
+      "vehicles": "Vehicles",
+      "expenses": "Expenses",
+      "reminders": "Reminders",
+      "assistant": "Assistant",
+      "billing": "Billing",
+      "profile": "Profile"
+    },
+    "dash": {
+      "eyebrow": "Garage",
+      "greeting": "Welcome back, Nikola",
+      "subtitle": "Sample garage overview — this is how the real app looks after login.",
+      "metricVehicles": "Vehicles",
+      "metricKm": "Total km",
+      "metricCosts": "Costs YTD",
+      "metricDue": "Due soon",
+      "fleet": "Your fleet",
+      "lastService": "Last service"
+    },
+    "cars": {
+      "bmw": {
+        "name": "BMW 520d",
+        "meta": "2019 · 124,500 km · Diesel",
+        "status": "Good",
+        "service": "Oil + filters · 12 Mar"
+      },
+      "focus": {
+        "name": "Ford Focus",
+        "meta": "2016 · 61,700 km · Petrol",
+        "status": "Due soon",
+        "service": "Brake check · due in 1,800 km"
+      }
+    },
+    "vehicles": {
+      "subtitle": "Demo vehicles in your sample garage."
+    },
+    "expenses": {
+      "subtitle": "Fuel, service, and ownership spend at a glance.",
+      "trend": "Cost trend (demo)",
+      "rows": {
+        "fuel": "Fuel · OMV",
+        "service": "Small service",
+        "insurance": "Insurance renewal"
+      }
+    },
+    "reminders": {
+      "subtitle": "Stay ahead of service and registration dates.",
+      "dueSoon": "Due soon",
+      "scheduled": "Scheduled",
+      "items": {
+        "oil": "Oil service — BMW 520d",
+        "oilWhen": "In ~1,800 km",
+        "reg": "Registration — Ford Focus",
+        "regWhen": "14 Aug 2026"
+      }
+    },
+    "assistant": {
+      "subtitle": "Ask about maintenance grounded in your records.",
+      "user": "When should I book the next service for the BMW?",
+      "reply": "Based on the last oil change at 122,700 km and your current 124,500 km, plan a small service within the next 1,800 km — before longer summer trips.",
+      "placeholder": "Ask the AI assistant…",
+      "send": "Send",
+      "locked": "Chat is illustrative in demo. Create an account to use live AI."
+    },
+    "billing": {
+      "subtitle": "Plans shown for illustration.",
+      "plan": "Current plan",
+      "perMonth": "/month"
+    },
+    "profile": {
+      "subtitle": "Demo profile details.",
+      "name": "Name",
+      "plan": "Plan"
+    }
+  },
   "auth": {
     "loginTitle": "Welcome back",
     "loginSubtitle": "Sign in to your CarCare Digital account.",
@@ -522,7 +683,9 @@
       "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
       "server": "Something went wrong. Is the database running?",
       "unauthorized": "Please sign in again."
-    }
+    },
+    "tryDemo": "Try interactive demo",
+    "or": "or"
   },
   "app": {
     "dashboard": "Dashboard",
@@ -1082,7 +1245,12 @@
     "checkoutHint": "Card checkout (including Apple Pay, Google Pay, and PayPal) is coming soon.",
     "checkoutHintLive": "Upgrade opens Stripe Checkout — pay with card, Apple Pay, Google Pay, or PayPal.",
     "paymentMethodsLabel": "Payment methods",
-    "paymentMethods": ["Card", "Apple Pay", "Google Pay", "PayPal"],
+    "paymentMethods": [
+      "Card",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ],
     "paymentMethodsSoon": "Coming soon",
     "paymentMethodsSoonHint": "These Stripe methods are not active yet. Use crypto below if enabled, or stay on Free until card payments go live.",
     "stripeReadyNotLive": "Stripe keys are present, but public checkout is still off (enable in Admin → Billing → Stripe).",

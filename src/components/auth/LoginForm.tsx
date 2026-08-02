@@ -70,6 +70,17 @@ export function LoginForm() {
           {t("registerLink")}
         </Link>
       </p>
+
+      <div className="relative py-1 text-center">
+        <span className="bg-transparent px-2 text-xs text-muted">{t("or")}</span>
+      </div>
+
+      <Link
+        href="/demo"
+        className="inline-flex items-center justify-center rounded-xl border border-accent/35 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:border-accent/55 hover:bg-accent/15"
+      >
+        {t("tryDemo")}
+      </Link>
     </form>
   );
 }
