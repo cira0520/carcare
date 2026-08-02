@@ -1,8 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { ExpenseAnalytics, ExpenseWithVehicle } from "./service";
-import type { CurrencyCode, ExpenseCategory } from "@/lib/db/schema/expenses";
-import { CURRENCIES } from "@/lib/db/schema/expenses";
+import type { CurrencyCode, ExpenseCategory } from "@/lib/db/constants/expenses";
+import { CURRENCIES } from "@/lib/db/constants/expenses";
 import { formatMoney } from "./currency";
 import { ExpenseCharts } from "./ExpenseCharts";
 import { ExpenseList } from "./ExpenseList";

@@ -59,7 +59,7 @@ export async function inviteMemberByEmail(
   }
 
   const userRows = await db
-    .select()
+    .select({ id: users.id, email: users.email })
     .from(users)
     .where(eq(users.email, email.trim().toLowerCase()))
     .limit(1);

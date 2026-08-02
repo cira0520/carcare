@@ -67,7 +67,24 @@ export async function listUsers(filters: UserListFilters = {}) {
 
 export async function getUserAdminDetail(userId: string) {
   const db = await getDb();
-  const rows = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  // Project columns only — avoid 0016 reminder prefs that may be missing on older DBs.
+  const rows = await db
+    .select({
+      id: users.id,
+      email: users.email,
+      name: users.name,
+      country: users.country,
+      plan: users.plan,
+      status: users.status,
+      locale: users.locale,
+      deletedAt: users.deletedAt,
+      createdAt: users.createdAt,
+      lastActiveAt: users.lastActiveAt,
+      stripeSubscriptionStatus: users.stripeSubscriptionStatus,
+    })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
   return rows[0] ?? null;
 }
 

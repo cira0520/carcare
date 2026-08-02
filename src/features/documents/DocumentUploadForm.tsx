@@ -2,13 +2,15 @@
 
 import { useActionState, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { DOCUMENT_TYPES } from "@/lib/db/schema/vehicle-documents";
+import {
+  DOCUMENT_TYPES,
+  type DocumentType,
+} from "@/lib/db/constants/documents";
 import {
   uploadDocumentAction,
   type DocumentActionState,
 } from "./actions";
 import { allowedMimesForType } from "./mime";
-import type { DocumentType } from "@/lib/db/schema/vehicle-documents";
 
 const initialState: DocumentActionState = { ok: false };
 

@@ -5,9 +5,9 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   REMINDER_TRIGGERS,
   REMINDER_TYPES,
-  type MaintenanceReminder,
   type ReminderTrigger,
-} from "@/lib/db/schema/maintenance-reminders";
+} from "@/lib/db/constants/reminders";
+import type { MaintenanceReminder } from "@/lib/db/schema/maintenance-reminders";
 import {
   createReminderAction,
   updateReminderAction,

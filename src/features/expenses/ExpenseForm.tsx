@@ -5,8 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import {
   CURRENCIES,
   EXPENSE_CATEGORIES,
-  type Expense,
-} from "@/lib/db/schema";
+} from "@/lib/db/constants/expenses";
+import type { Expense } from "@/lib/db/schema/expenses";
 import {
   createExpenseAction,
   updateExpenseAction,

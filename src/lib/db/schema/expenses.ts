@@ -11,19 +11,12 @@ import {
 } from "drizzle-orm/pg-core";
 import { vehicles } from "./vehicles";
 
-export const EXPENSE_CATEGORIES = [
-  "fuel",
-  "service",
-  "parts",
-  "registration",
-  "insurance",
-  "tires",
-] as const;
-
-export type ExpenseCategory = (typeof EXPENSE_CATEGORIES)[number];
-
-export const CURRENCIES = ["EUR", "USD", "RSD"] as const;
-export type CurrencyCode = (typeof CURRENCIES)[number];
+export {
+  CURRENCIES,
+  EXPENSE_CATEGORIES,
+  type CurrencyCode,
+  type ExpenseCategory,
+} from "@/lib/db/constants/expenses";
 
 export const expenses = pgTable(
   "expenses",

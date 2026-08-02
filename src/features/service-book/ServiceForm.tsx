@@ -7,7 +7,10 @@ import {
   updateServiceAction,
   type ServiceActionState,
 } from "./actions";
-import { SERVICE_TYPES, VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
+import {
+  SERVICE_TYPES,
+  VERIFICATION_STATUSES,
+} from "@/lib/db/constants/service-records";
 import type { ServiceWithDetails } from "./service";
 import { isVerificationStatus } from "./verification";
 

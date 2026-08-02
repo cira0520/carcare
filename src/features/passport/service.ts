@@ -6,7 +6,6 @@ import {
   serviceParts,
   serviceRecords,
   vehicles,
-  type MaintenanceReminder,
   type ServiceAttachment,
   type ServicePart,
   type ServiceRecord,
@@ -280,8 +279,18 @@ export async function getPublicPassport(
       })),
   ];
 
-  const reminderRows: MaintenanceReminder[] = await db
-    .select()
+  const reminderRows = await db
+    .select({
+      id: maintenanceReminders.id,
+      type: maintenanceReminders.type,
+      title: maintenanceReminders.title,
+      triggerMode: maintenanceReminders.triggerMode,
+      dueDate: maintenanceReminders.dueDate,
+      dueKm: maintenanceReminders.dueKm,
+      notifyDaysBefore: maintenanceReminders.notifyDaysBefore,
+      notifyKmBefore: maintenanceReminders.notifyKmBefore,
+      status: maintenanceReminders.status,
+    })
     .from(maintenanceReminders)
     .where(
       and(
@@ -291,15 +300,27 @@ export async function getPublicPassport(
     )
     .orderBy(asc(maintenanceReminders.dueDate));
 
-  const reminders: PublicReminderEntry[] = reminderRows.map((row) => ({
-    id: row.id,
-    type: row.type,
-    title: row.title,
-    triggerMode: row.triggerMode,
-    dueDate: row.dueDate,
-    dueKm: row.dueKm,
-    urgency: computeReminderUrgency(row, vehicle.currentKm),
-  }));
+  const reminders: PublicReminderEntry[] = reminderRows.map(
+    (row: {
+      id: string;
+      type: string;
+      title: string | null;
+      triggerMode: string;
+      dueDate: string | null;
+      dueKm: number | null;
+      notifyDaysBefore: number;
+      notifyKmBefore: number;
+      status: string;
+    }) => ({
+      id: row.id,
+      type: row.type,
+      title: row.title,
+      triggerMode: row.triggerMode,
+      dueDate: row.dueDate,
+      dueKm: row.dueKm,
+      urgency: computeReminderUrgency(row, vehicle.currentKm),
+    }),
+  );
 
   return {
     token,

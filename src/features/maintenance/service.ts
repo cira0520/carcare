@@ -469,33 +469,81 @@ export async function listDueNotifyCandidates(): Promise<
     preferredChannel: string;
   };
 
-  const rows: CandidateRow[] = await db
-    .select({
-      reminder: maintenanceReminders,
-      vehicleMake: vehicles.make,
-      vehicleModel: vehicles.model,
-      currentKm: vehicles.currentKm,
-      userEmail: users.email,
-      userPhone: users.phone,
-      userLocale: users.locale,
-      userName: users.name,
-      preferredChannel: users.preferredReminderChannel,
-    })
-    .from(maintenanceReminders)
-    .innerJoin(vehicles, eq(maintenanceReminders.vehicleId, vehicles.id))
-    .innerJoin(users, eq(vehicles.userId, users.id))
-    .where(
-      and(
-        eq(maintenanceReminders.status, "active"),
-        isNull(vehicles.archivedAt),
-        or(
-          eq(maintenanceReminders.notifyEmail, true),
-          eq(maintenanceReminders.emailEnabled, true),
-          eq(maintenanceReminders.notifyWhatsapp, true),
-          eq(maintenanceReminders.notifyViber, true),
+  let rows: CandidateRow[] = [];
+  try {
+    rows = await db
+      .select({
+        reminder: maintenanceReminders,
+        vehicleMake: vehicles.make,
+        vehicleModel: vehicles.model,
+        currentKm: vehicles.currentKm,
+        userEmail: users.email,
+        userPhone: users.phone,
+        userLocale: users.locale,
+        userName: users.name,
+        preferredChannel: users.preferredReminderChannel,
+      })
+      .from(maintenanceReminders)
+      .innerJoin(vehicles, eq(maintenanceReminders.vehicleId, vehicles.id))
+      .innerJoin(users, eq(vehicles.userId, users.id))
+      .where(
+        and(
+          eq(maintenanceReminders.status, "active"),
+          isNull(vehicles.archivedAt),
+          or(
+            eq(maintenanceReminders.notifyEmail, true),
+            eq(maintenanceReminders.emailEnabled, true),
+            eq(maintenanceReminders.notifyWhatsapp, true),
+            eq(maintenanceReminders.notifyViber, true),
+          ),
         ),
-      ),
+      );
+  } catch (error) {
+    console.error(
+      "notify candidates full query failed; using legacy email-only path",
+      error,
     );
+    const legacy = (await db
+      .select({
+        ...reminderLegacyColumns,
+        vehicleMake: vehicles.make,
+        vehicleModel: vehicles.model,
+        currentKm: vehicles.currentKm,
+        userEmail: users.email,
+        userLocale: users.locale,
+        userName: users.name,
+      })
+      .from(maintenanceReminders)
+      .innerJoin(vehicles, eq(maintenanceReminders.vehicleId, vehicles.id))
+      .innerJoin(users, eq(vehicles.userId, users.id))
+      .where(
+        and(
+          eq(maintenanceReminders.status, "active"),
+          isNull(vehicles.archivedAt),
+          eq(maintenanceReminders.emailEnabled, true),
+        ),
+      )) as Array<
+      ReminderLegacyRow & {
+        vehicleMake: string;
+        vehicleModel: string;
+        currentKm: number;
+        userEmail: string;
+        userLocale: string;
+        userName: string | null;
+      }
+    >;
+    rows = legacy.map((r) => ({
+      reminder: withChannelDefaults(r),
+      vehicleMake: r.vehicleMake,
+      vehicleModel: r.vehicleModel,
+      currentKm: r.currentKm,
+      userEmail: r.userEmail,
+      userPhone: null,
+      userLocale: r.userLocale,
+      userName: r.userName,
+      preferredChannel: "email",
+    }));
+  }
 
   return rows
     .filter((row) =>

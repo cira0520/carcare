@@ -220,7 +220,15 @@ export async function adminImpersonateAction(userId: string, locale: string) {
     redirect(`/${locale}/admin/login`);
   }
   const db = await getDb();
-  const rows = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  const rows = await db
+    .select({
+      id: users.id,
+      locale: users.locale,
+      deletedAt: users.deletedAt,
+    })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
   const user = rows[0];
   if (!user || user.deletedAt) {
     redirect(`/${locale}/admin/users`);

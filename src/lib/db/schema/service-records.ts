@@ -12,27 +12,12 @@ import {
 } from "drizzle-orm/pg-core";
 import { vehicles } from "./vehicles";
 
-export const SERVICE_TYPES = [
-  "small_service",
-  "major_service",
-  "oil",
-  "filters",
-  "brakes",
-  "tires",
-  "repairs",
-] as const;
-
-export type ServiceType = (typeof SERVICE_TYPES)[number];
-
-/** GREEN / BLUE / YELLOW / GRAY verification levels */
-export const VERIFICATION_STATUSES = [
-  "workshop_confirmed",
-  "receipt",
-  "owner",
-  "unverified",
-] as const;
-
-export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
+export {
+  SERVICE_TYPES,
+  VERIFICATION_STATUSES,
+  type ServiceType,
+  type VerificationStatus,
+} from "@/lib/db/constants/service-records";
 
 export const serviceRecords = pgTable(
   "service_records",

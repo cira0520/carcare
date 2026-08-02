@@ -10,15 +10,10 @@ import {
 } from "drizzle-orm/pg-core";
 import { vehicles } from "./vehicles";
 
-export const DOCUMENT_TYPES = [
-  "receipt_pdf",
-  "receipt_image",
-  "service_book",
-  "registration",
-  "technical_inspection",
-] as const;
-
-export type DocumentType = (typeof DOCUMENT_TYPES)[number];
+export {
+  DOCUMENT_TYPES,
+  type DocumentType,
+} from "@/lib/db/constants/documents";
 
 export const vehicleDocuments = pgTable(
   "vehicle_documents",
