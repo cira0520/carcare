@@ -2,6 +2,8 @@ import { eq } from "drizzle-orm";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { ProfileForm } from "@/components/auth/ProfileForm";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Surface } from "@/components/ui/Surface";
 import { getSessionUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { users } from "@/lib/db/schema";
@@ -70,11 +72,8 @@ export default async function ProfilePage({ params }: PageProps) {
 
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-        {t("title")}
-      </h1>
-      <p className="mt-2 text-muted">{t("subtitle")}</p>
-      <div className="mt-8">
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+      <Surface className="max-w-xl" tone="glass">
         <ProfileForm
           email={profile.email}
           name={profile.name}
@@ -99,7 +98,7 @@ export default async function ProfilePage({ params }: PageProps) {
             "notifyViber" in profile ? Boolean(profile.notifyViber) : false
           }
         />
-      </div>
+      </Surface>
     </div>
   );
 }

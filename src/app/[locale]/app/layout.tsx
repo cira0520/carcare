@@ -41,8 +41,9 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/90 backdrop-blur-md">
+    <div className="relative min-h-screen text-foreground">
+      <div className="pointer-events-none absolute inset-0 -z-10 mesh-bg opacity-80" aria-hidden />
+      <header className="sticky top-0 z-40 border-b border-border/70 glass">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="flex items-center justify-between gap-4 py-3.5">
             <BrandLogo
@@ -54,7 +55,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-background/60 px-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:text-accent"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border/80 bg-background/50 px-3 text-sm font-medium text-foreground transition-colors hover:border-accent/40 hover:text-accent"
                 >
                   <LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                   <span className="hidden sm:inline">{t("logout")}</span>
@@ -62,7 +63,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
               </form>
             </div>
           </div>
-          <div className="border-t border-border/60 py-2.5">
+          <div className="border-t border-border/50 py-2.5">
             <AppChromeNav items={links} />
           </div>
         </div>

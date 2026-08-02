@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges";
+import { Reveal } from "@/components/ui/Reveal";
 
 const PLAN_KEYS = ["free", "premium", "pro"] as const;
 
@@ -12,10 +13,10 @@ export async function Pricing() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 border-t border-border/70 bg-surface text-foreground"
+      className="section-band scroll-mt-20 border-t border-border/70 bg-surface text-foreground"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
@@ -31,10 +32,10 @@ export async function Pricing() {
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
             {t("annualNote")}
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {PLAN_KEYS.map((key) => {
+          {PLAN_KEYS.map((key, index) => {
             const featured = key === "premium";
             const features = t.raw(`plans.${key}.features`) as string[];
             const href =
@@ -47,20 +48,28 @@ export async function Pricing() {
                   : "/register";
 
             return (
-              <article
+              <Reveal
                 key={key}
-                className={`flex flex-col rounded-lg border p-6 md:p-7 ${
+                as="article"
+                delay={index * 80}
+                className={`relative flex flex-col rounded-xl border p-6 md:p-7 ${
                   featured
-                    ? "border-accent bg-steel text-hero-ink shadow-none"
-                    : "border-border bg-background text-foreground"
+                    ? "border-accent/70 bg-steel text-hero-ink shadow-[0_24px_60px_-30px_rgba(15,122,98,0.55)] lg:-translate-y-1"
+                    : "border-border/80 bg-background text-foreground shadow-[var(--shadow-soft)]"
                 }`}
               >
+                {featured ? (
+                  <div
+                    className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent"
+                    aria-hidden
+                  />
+                ) : null}
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
                     {t(`plans.${key}.name`)}
                   </h3>
                   {featured ? (
-                    <span className="text-[11px] font-semibold tracking-wide text-accent uppercase">
+                    <span className="rounded-md bg-accent/15 px-2 py-1 text-[11px] font-semibold tracking-wide text-accent uppercase">
                       {t("featured")}
                     </span>
                   ) : null}
@@ -105,10 +114,10 @@ export async function Pricing() {
 
                 <Link
                   href={href}
-                  className={`mt-10 inline-flex items-center justify-center rounded px-4 py-3 text-sm font-semibold transition-colors ${
+                  className={`mt-10 inline-flex items-center justify-center rounded-lg px-4 py-3 text-sm font-semibold transition-all ${
                     featured
-                      ? "bg-accent text-white hover:bg-accent-strong"
-                      : "bg-steel text-hero-ink hover:brightness-125"
+                      ? "btn-primary w-full"
+                      : "w-full bg-steel text-hero-ink hover:brightness-125"
                   }`}
                 >
                   {key === "free"
@@ -117,20 +126,22 @@ export async function Pricing() {
                       ? t("ctaManage")
                       : t("cta")}
                 </Link>
-              </article>
+              </Reveal>
             );
           })}
         </div>
 
-        <PaymentMethodsBadges
-          className="mt-12"
-          label={t("paymentMethodsLabel")}
-          methods={t.raw("paymentMethods") as string[]}
-          badge={t("paymentMethodsSoon")}
-        />
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-          {t("paymentMethodsHint")}
-        </p>
+        <Reveal delay={120}>
+          <PaymentMethodsBadges
+            className="mt-12"
+            label={t("paymentMethodsLabel")}
+            methods={t.raw("paymentMethods") as string[]}
+            badge={t("paymentMethodsSoon")}
+          />
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+            {t("paymentMethodsHint")}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

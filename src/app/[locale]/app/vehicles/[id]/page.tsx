@@ -19,6 +19,7 @@ import { ExpensesPanel } from "@/features/expenses/ExpensesPanel";
 import { AdvisorPanel } from "@/features/advisor/AdvisorPanel";
 import { listRemindersForVehicle } from "@/features/maintenance/service";
 import { RemindersPanel } from "@/features/maintenance/RemindersPanel";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 type PageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -104,72 +105,70 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     <div>
       <Link
         href="/app/vehicles"
-        className="text-sm font-medium text-muted hover:text-foreground"
+        className="text-sm font-medium text-muted transition-colors hover:text-foreground"
       >
         ← {t("back")}
       </Link>
 
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-            {vehicle.make} {vehicle.model}
-          </h1>
-          <p className="mt-2 text-muted">
-            {vehicle.year} · {vehicle.currentKm.toLocaleString(locale)} km
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href={`/app/vehicles/${vehicle.id}/services/new`}
-            className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
-          >
-            {ts("add")}
-          </Link>
-          <Link
-            href={`/app/vehicles/${vehicle.id}/expenses/new`}
-            className="rounded bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink hover:brightness-125"
-          >
-            {tx("add")}
-          </Link>
-          <Link
-            href={`/app/vehicles/${vehicle.id}/reminders/new`}
-            className="rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40"
-          >
-            {tr("add")}
-          </Link>
-          <Link
-            href={`/app/vehicles/${vehicle.id}/passport`}
-            className="rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40"
-          >
-            {tp("open")}
-          </Link>
-          <a
-            href={`/${locale}/app/vehicles/${vehicle.id}/report`}
-            className="rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40"
-          >
-            {t("pdfReport")}
-          </a>
-          <Link
-            href={`/app/vehicles/${vehicle.id}/edit`}
-            className="rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40"
-          >
-            {t("edit")}
-          </Link>
-          <form action={deleteVehicleAction}>
-            <input type="hidden" name="locale" value={locale} />
-            <input type="hidden" name="vehicleId" value={vehicle.id} />
-            <button
-              type="submit"
-              className="rounded border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100"
-            >
-              {t("delete")}
-            </button>
-          </form>
-        </div>
+      <div className="mt-4">
+        <PageHeader
+          title={`${vehicle.make} ${vehicle.model}`}
+          subtitle={`${vehicle.year} · ${vehicle.currentKm.toLocaleString(locale)} km`}
+          actions={
+            <>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/services/new`}
+                className="btn-primary !py-2.5"
+              >
+                {ts("add")}
+              </Link>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/expenses/new`}
+                className="rounded-lg bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink hover:brightness-125"
+              >
+                {tx("add")}
+              </Link>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/reminders/new`}
+                className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+              >
+                {tr("add")}
+              </Link>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/passport`}
+                className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+              >
+                {tp("open")}
+              </Link>
+              <a
+                href={`/${locale}/app/vehicles/${vehicle.id}/report`}
+                className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+              >
+                {t("pdfReport")}
+              </a>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/edit`}
+                className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+              >
+                {t("edit")}
+              </Link>
+              <form action={deleteVehicleAction}>
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="vehicleId" value={vehicle.id} />
+                <button
+                  type="submit"
+                  className="rounded-lg border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+                >
+                  {t("delete")}
+                </button>
+              </form>
+            </>
+          }
+        />
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-        <div className="overflow-hidden rounded-lg border border-border bg-surface">
+      <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+        <div className="overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)]">
           {vehicle.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -184,7 +183,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
           )}
         </div>
 
-        <dl className="divide-y divide-border rounded-lg border border-border bg-surface">
+        <dl className="divide-y divide-border/80 rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)]">
           {rows.map((row) => (
             <div
               key={row.label}

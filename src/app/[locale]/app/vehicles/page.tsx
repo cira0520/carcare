@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { listVehiclesForUser } from "@/features/vehicles/service";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Surface } from "@/components/ui/Surface";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -19,39 +21,34 @@ export default async function VehiclesPage({ params }: PageProps) {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-            {t("title")}
-          </h1>
-          <p className="mt-2 text-muted">{t("subtitle")}</p>
-        </div>
-        <Link
-          href="/app/vehicles/new"
-          className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
-        >
-          {t("add")}
-        </Link>
-      </div>
+      <PageHeader
+        title={t("title")}
+        subtitle={t("subtitle")}
+        actions={
+          <Link href="/app/vehicles/new" className="btn-primary">
+            {t("add")}
+          </Link>
+        }
+      />
 
       {vehicles.length === 0 ? (
-        <div className="mt-12 rounded-lg border border-dashed border-border bg-surface px-6 py-16 text-center">
+        <Surface tone="muted" className="border-dashed text-center" padding="lg">
           <p className="text-foreground">{t("emptyTitle")}</p>
           <p className="mt-2 text-sm text-muted">{t("emptyHint")}</p>
           <Link
             href="/app/vehicles/new"
-            className="mt-6 inline-flex rounded bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink hover:brightness-125"
+            className="mt-6 inline-flex rounded-lg bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink hover:brightness-125"
           >
             {t("addFirst")}
           </Link>
-        </div>
+        </Surface>
       ) : (
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {vehicles.map((vehicle) => (
             <li key={vehicle.id}>
               <Link
                 href={`/app/vehicles/${vehicle.id}`}
-                className="block overflow-hidden rounded-lg border border-border bg-surface transition-colors hover:border-accent/50"
+                className="block overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)] transition-all hover:border-accent/45 hover:shadow-[0_20px_40px_-28px_rgba(15,122,98,0.3)]"
               >
                 <div className="aspect-[16/10] bg-background">
                   {vehicle.photoUrl ? (
@@ -72,7 +69,8 @@ export default async function VehiclesPage({ params }: PageProps) {
                     {vehicle.make} {vehicle.model}
                   </p>
                   <p className="mt-1 text-sm text-muted">
-                    {vehicle.year} · {vehicle.currentKm.toLocaleString(locale)} km
+                    {vehicle.year} ·{" "}
+                    {vehicle.currentKm.toLocaleString(locale)} km
                   </p>
                 </div>
               </Link>

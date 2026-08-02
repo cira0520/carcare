@@ -11,6 +11,7 @@ import {
 } from "@/features/billing/plans";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import { DevPlanForm } from "@/features/billing/DevPlanForm";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -57,12 +58,9 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
 
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-        {t("title")}
-      </h1>
-      <p className="mt-2 text-muted">{t("subtitle")}</p>
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
-      <div className="mt-8">
+      <div>
         <BillingPanel
           locale={locale}
           summary={summary}

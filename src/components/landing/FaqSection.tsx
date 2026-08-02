@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Reveal } from "@/components/ui/Reveal";
 
 export async function FaqSection() {
   const t = await getTranslations("faq");
@@ -7,10 +8,10 @@ export async function FaqSection() {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 border-t border-border/70 bg-background text-foreground"
+      className="section-band scroll-mt-20 border-t border-border/70 bg-background text-foreground"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
@@ -20,14 +21,11 @@ export async function FaqSection() {
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
             {t("subtitle")}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-12 divide-y divide-border border-y border-border">
+        <Reveal delay={80} className="mt-12 divide-y divide-border/80 border-y border-border/80">
           {items.map((item) => (
-            <details
-              key={item.q}
-              className="group py-5 open:bg-transparent"
-            >
+            <details key={item.q} className="group py-5 open:bg-transparent">
               <summary className="cursor-pointer list-none font-medium text-foreground marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-start justify-between gap-4">
                   <span>{item.q}</span>
@@ -44,7 +42,7 @@ export async function FaqSection() {
               </p>
             </details>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

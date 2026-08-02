@@ -5,6 +5,8 @@ import type { ReminderType } from "@/lib/db/schema/maintenance-reminders";
 import type { ReminderUrgency } from "./status";
 import { ReminderList } from "./ReminderList";
 import { RunReminderEmailsButton } from "./RunReminderEmailsButton";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Surface } from "@/components/ui/Surface";
 
 type RemindersPageViewProps = {
   locale: string;
@@ -27,36 +29,32 @@ export async function RemindersPageView({
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-            {t("eyebrow")}
-          </p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-            {t("title")}
-          </h1>
-          <p className="mt-2 max-w-xl text-muted">{t("subtitle")}</p>
-        </div>
-        <Link
-          href={
-            selectedVehicleId
-              ? `/app/vehicles/${selectedVehicleId}/reminders/new`
-              : "/app/reminders/new"
-          }
-          className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
-        >
-          {t("add")}
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        subtitle={t("subtitle")}
+        actions={
+          <Link
+            href={
+              selectedVehicleId
+                ? `/app/vehicles/${selectedVehicleId}/reminders/new`
+                : "/app/reminders/new"
+            }
+            className="btn-primary"
+          >
+            {t("add")}
+          </Link>
+        }
+      />
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <div className="flex flex-wrap gap-2">
           <Link
             href="/app/reminders"
-            className={`rounded px-3 py-1.5 text-sm ${
+            className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
               !selectedVehicleId
                 ? "bg-steel text-hero-ink"
-                : "border border-border text-muted hover:text-foreground"
+                : "border border-border/80 text-muted hover:text-foreground"
             }`}
           >
             {t("allVehicles")}
@@ -65,10 +63,10 @@ export async function RemindersPageView({
             <Link
               key={v.id}
               href={`/app/reminders?vehicle=${v.id}`}
-              className={`rounded px-3 py-1.5 text-sm ${
+              className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
                 selectedVehicleId === v.id
                   ? "bg-steel text-hero-ink"
-                  : "border border-border text-muted hover:text-foreground"
+                  : "border border-border/80 text-muted hover:text-foreground"
               }`}
             >
               {v.make} {v.model}
@@ -86,17 +84,14 @@ export async function RemindersPageView({
           { label: t("metrics.dueSoon"), value: String(dueSoon) },
           { label: t("metrics.overdue"), value: String(overdue) },
         ].map((metric) => (
-          <div
-            key={metric.label}
-            className="rounded-xl border border-border bg-surface px-4 py-5"
-          >
+          <Surface key={metric.label} padding="sm" className="px-4 py-5">
             <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
               {metric.label}
             </p>
             <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tabular-nums text-foreground">
               {metric.value}
             </p>
-          </div>
+          </Surface>
         ))}
       </div>
 

@@ -57,7 +57,7 @@ export async function DashboardView({
 
   if (summary.vehicleCount === 0) {
     return (
-      <div className="panel-soft-diag overflow-hidden rounded-2xl border border-border bg-surface text-foreground">
+      <div className="panel-soft-diag overflow-hidden rounded-2xl border border-border/80 bg-surface text-foreground shadow-[var(--shadow-soft)]">
         <div className="grid gap-8 px-6 py-12 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-16">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
@@ -67,10 +67,7 @@ export async function DashboardView({
               {t("emptyTitle", { name: userName })}
             </h1>
             <p className="mt-4 max-w-md text-muted">{t("emptyHint")}</p>
-            <Link
-              href="/app/vehicles/new"
-              className="mt-8 inline-flex items-center gap-2 rounded bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
-            >
+            <Link href="/app/vehicles/new" className="btn-primary mt-8">
               {t("addVehicle")}
             </Link>
           </div>
@@ -89,9 +86,10 @@ export async function DashboardView({
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-steel text-hero-ink">
+      <section className="relative overflow-hidden rounded-2xl bg-steel text-hero-ink shadow-[var(--shadow-soft)]">
+        <div className="absolute inset-0 mesh-bg-dark opacity-90" aria-hidden />
         <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(15,122,98,0.28),transparent_55%)]"
+          className="absolute inset-0 grid-overlay opacity-[0.05]"
           aria-hidden
         />
         <div className="relative px-6 py-8 md:px-10 md:py-10">
@@ -105,10 +103,7 @@ export async function DashboardView({
               </h1>
               <p className="mt-2 max-w-lg text-hero-ink/70">{t("subtitle")}</p>
             </div>
-            <Link
-              href="/app/vehicles/new"
-              className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
-            >
+            <Link href="/app/vehicles/new" className="btn-primary">
               {t("addVehicle")}
             </Link>
           </div>
@@ -181,7 +176,7 @@ function Metric({
 }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-accent">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-accent">
         <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
       </span>
       <div>
@@ -209,7 +204,7 @@ async function VehicleDashRow({
     <li>
       <Link
         href={`/app/vehicles/${vehicle.id}`}
-        className="group grid overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-steel/40 lg:grid-cols-[11rem_1fr]"
+        className="group grid overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)] transition-all hover:border-accent/40 hover:shadow-[0_20px_40px_-28px_rgba(15,122,98,0.35)] lg:grid-cols-[11rem_1fr]"
       >
         <div className="aspect-[16/10] bg-background lg:aspect-auto lg:min-h-[9.5rem]">
           {vehicle.photoUrl ? (
