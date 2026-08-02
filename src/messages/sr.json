@@ -7,17 +7,56 @@
   "nav": {
     "features": "Funkcije",
     "pricing": "Cene",
-    "forWorkshops": "Za servise",
+    "forWorkshops": "Za biznis",
     "getApp": "Aplikacija",
+    "about": "O nama",
     "signIn": "Prijava",
     "getStarted": "Započni"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "headline": "Digitalni pasoš vašeg vozila.",
-    "subhead": "Pratite svaki servis, čuvajte račune, kontrolišite troškove i podignite vrednost auta pri prodaji.",
-    "primaryCta": "Besplatno kreni",
-    "secondaryCta": "Kako funkcioniše",
+    "badge": "AI uvidi za vozila su aktivni",
+    "headlineBefore": "Digitalni identitet",
+    "headlineHighlight": "svakog vozila",
+    "subhead": "Pratite servise, čuvajte račune, kontrolišite troškove i podignite vrednost auta uz pasoš koji možete da podelite.",
+    "primaryCta": "Započni",
+    "secondaryCta": "Pogledaj demo",
+    "trust": {
+      "passport": "Digitalni pasoš",
+      "records": "Hronologija servisa",
+      "ai": "Uz podršku AI"
+    },
+    "dash": {
+      "overview": "Pregled",
+      "timeline": "Hronologija",
+      "serviceHistory": "Servisna istorija",
+      "documents": "Dokumenta",
+      "ownership": "Vlasništvo",
+      "reports": "Izveštaji",
+      "aiInsights": "AI uvidi",
+      "marketValue": "Tržišna vrednost",
+      "settings": "Podešavanja",
+      "vehicle": "BMW 520d",
+      "vin": "VIN · WBA•••••••••",
+      "score": "Ocena vozila",
+      "scoreValue": "92",
+      "records": "Ukupno zapisa",
+      "recordsValue": "142",
+      "lastService": "Poslednji servis",
+      "lastServiceValue": "12.450 km",
+      "recent": "Nedavno",
+      "eventService": "Servis · Ulje + filteri",
+      "eventInspection": "Pregled · Prošao",
+      "eventRepair": "Popravka · Kočnice",
+      "aiTitle": "AI uvidi",
+      "aiStatus": "Nema kritičnih problema",
+      "maintenance": "Redovnost održavanja",
+      "wear": "Habajući delovi",
+      "nextService": "Procenjeni sledeći servis",
+      "marketTitle": "Tržišna vrednost",
+      "marketPrice": "€18.750",
+      "user": "Nikola C."
+    },
     "preview": {
       "eyebrow": "Garaža",
       "vehicle": "Ford Focus",
@@ -31,6 +70,36 @@
       "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis.",
       "passport": "QR pasoš",
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
+    }
+  },
+  "smartInsights": {
+    "eyebrow": "Pametni uvidi",
+    "title": "AI koji čita istoriju vozila",
+    "subtitle": "Od obrazaca održavanja do onoga što sledi — smernice zasnovane na zapisima koje već čuvaš.",
+    "cta": "Istraži funkcije",
+    "phone": {
+      "eyebrow": "Sken vozila",
+      "title": "Provereni sistemi",
+      "status": "Analiza završena",
+      "systems": ["Motor", "Menjač", "Kočnice", "Servisna istorija"]
+    },
+    "checks": {
+      "accident": {
+        "title": "Jasna istorija",
+        "description": "Beleške o šardama i popravkama ostaju na hronologiji koju kupac može da proveri."
+      },
+      "odometer": {
+        "title": "Trag kilometraže",
+        "description": "Servisni unosi drže kontekst kilometraže da priča ostane dosledna."
+      },
+      "theft": {
+        "title": "Zapisi o vlasništvu",
+        "description": "Dokumenta i napomene o vlasništvu idu uz pasoš — pod tvojom kontrolom."
+      },
+      "market": {
+        "title": "Spremnost za prodaju",
+        "description": "Čistija istorija pomaže u razgovoru o ceni kad prodaješ auto."
+      }
     }
   },
   "howItWorks": {
@@ -126,7 +195,7 @@
   },
   "features": {
     "eyebrow": "Platforma",
-    "title": "Sve što vaše vozilo treba na jednom mestu",
+    "title": "Sve o tvom vozilu. Na jednom mestu.",
     "subtitle": "Od radionice do sledećeg vlasnika — pouzdana hronologija brige o automobilu.",
     "items": {
       "serviceBook": {
@@ -153,10 +222,13 @@
   },
   "pricing": {
     "eyebrow": "Cene",
-    "title": "Planovi koji rastu sa vašom garažom",
+    "title": "Jednostavne cene. Maksimalna vrednost.",
     "subtitle": "Počnite besplatno. Nadogradite kada zatrebaju više AI, vozila ili deljiva istorija.",
+    "billingMonthly": "Mesečno",
+    "billingYearly": "Godišnje",
+    "saveBadge": "Uštedi 20%",
     "trialNote": "Free uključuje 10 AI saveta svakog meseca — nema vremenskog trial-a koji se naglo gasi. Limiti se resetuju početkom kalendarskog meseca; nadogradnja je moguća u svakom trenutku.",
-    "annualNote": "Godišnja naplata sa dva meseca gratis stiže uskoro. Mesečni planovi su dostupni odmah preko Stripe-a.",
+    "annualNote": "Godišnja naplata sa dva meseca gratis stiže uskoro. Mesečni planovi su dostupni odmah.",
     "paymentMethodsLabel": "Prihvaćeno na checkout-u",
     "paymentMethods": ["Kartica", "Apple Pay", "Google Pay", "PayPal"],
     "paymentMethodsSoon": "Uskoro",

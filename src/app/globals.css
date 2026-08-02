@@ -367,3 +367,58 @@ textarea::placeholder {
     transform: none;
   }
 }
+
+/* Marketing landing v2 — scoped blue automotive look (home page) */
+.landing-v2 {
+  --background: #070a10;
+  --foreground: #eef2f8;
+  --muted: #93a0b4;
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --surface: #0e1420;
+  --border: #243044;
+  --steel: #0b1018;
+  --hero-ink: #f4f7fc;
+  --panel-from: #121a28;
+  --panel-to: #070a10;
+  --ring: color-mix(in oklab, var(--accent) 55%, transparent);
+  --shadow-soft: 0 28px 70px -30px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.landing-v2 .text-gradient {
+  background: linear-gradient(90deg, #60a5fa 0%, #818cf8 55%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-v2 .btn-primary {
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #4f8cff 0%, #2563eb 100%);
+  box-shadow: 0 14px 34px -12px rgba(37, 99, 235, 0.85);
+}
+
+.landing-v2 .btn-primary:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #1d4ed8 100%);
+}
+
+.landing-v2 .glass-nav {
+  background: rgba(8, 12, 20, 0.55);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.landing-v2 .dash-card {
+  background: linear-gradient(
+    160deg,
+    rgba(22, 32, 48, 0.92) 0%,
+    rgba(12, 18, 28, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+}

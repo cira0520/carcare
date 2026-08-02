@@ -7,17 +7,56 @@
   "nav": {
     "features": "Features",
     "pricing": "Pricing",
-    "forWorkshops": "For workshops",
+    "forWorkshops": "For businesses",
     "getApp": "Get the app",
-    "signIn": "Sign in",
-    "getStarted": "Get started"
+    "about": "About",
+    "signIn": "Log in",
+    "getStarted": "Get Started"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "headline": "Your vehicle's digital passport.",
-    "subhead": "Track every service, store invoices, monitor costs, and increase your car's resale value.",
-    "primaryCta": "Start free",
-    "secondaryCta": "See how it works",
+    "badge": "AI vehicle insights are live",
+    "headlineBefore": "The digital identity of",
+    "headlineHighlight": "every vehicle",
+    "subhead": "Track every service, store invoices, monitor costs, and raise resale value with a shareable digital passport.",
+    "primaryCta": "Get Started",
+    "secondaryCta": "View demo",
+    "trust": {
+      "passport": "Digital passport",
+      "records": "Service timeline",
+      "ai": "AI-powered"
+    },
+    "dash": {
+      "overview": "Overview",
+      "timeline": "Timeline",
+      "serviceHistory": "Service history",
+      "documents": "Documents",
+      "ownership": "Ownership",
+      "reports": "Reports",
+      "aiInsights": "AI insights",
+      "marketValue": "Market value",
+      "settings": "Settings",
+      "vehicle": "BMW 520d",
+      "vin": "VIN · WBA•••••••••",
+      "score": "Vehicle score",
+      "scoreValue": "92",
+      "records": "Total records",
+      "recordsValue": "142",
+      "lastService": "Last service",
+      "lastServiceValue": "12,450 km",
+      "recent": "Recent",
+      "eventService": "Service · Oil + filters",
+      "eventInspection": "Inspection · Passed",
+      "eventRepair": "Repair · Brakes",
+      "aiTitle": "AI insights",
+      "aiStatus": "No critical issues detected",
+      "maintenance": "Maintenance regularity",
+      "wear": "Wear and tear",
+      "nextService": "Estimated next service",
+      "marketTitle": "Market value",
+      "marketPrice": "€18,750",
+      "user": "Nikola C."
+    },
     "preview": {
       "eyebrow": "Garage",
       "vehicle": "Ford Focus",
@@ -31,6 +70,36 @@
       "aiHint": "Next service due in ~1,800 km — book a small service.",
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
+    }
+  },
+  "smartInsights": {
+    "eyebrow": "Smart insights",
+    "title": "AI that reads your vehicle history",
+    "subtitle": "From maintenance patterns to what is due next — guidance grounded in the records you already keep.",
+    "cta": "Explore features",
+    "phone": {
+      "eyebrow": "Vehicle scan",
+      "title": "Systems checked",
+      "status": "Analysis complete",
+      "systems": ["Engine", "Transmission", "Brakes", "Service history"]
+    },
+    "checks": {
+      "accident": {
+        "title": "History clarity",
+        "description": "Keep accident and repair notes attached to the timeline buyers can verify."
+      },
+      "odometer": {
+        "title": "Mileage trail",
+        "description": "Service entries lock mileage context so the story stays consistent."
+      },
+      "theft": {
+        "title": "Ownership records",
+        "description": "Documents and ownership notes stay with the passport — under your control."
+      },
+      "market": {
+        "title": "Resale readiness",
+        "description": "A cleaner history helps pricing conversations when you sell."
+      }
     }
   },
   "howItWorks": {
@@ -126,7 +195,7 @@
   },
   "features": {
     "eyebrow": "Platform",
-    "title": "Everything your vehicle needs on record",
+    "title": "Everything about your vehicle. In one place.",
     "subtitle": "From the garage bay to the next owner — keep a trusted timeline of care.",
     "items": {
       "serviceBook": {
@@ -153,10 +222,13 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Plans that grow with your garage",
+    "title": "Simple pricing. Maximum value.",
     "subtitle": "Start free. Upgrade when you need more AI, vehicles, or shareable history.",
+    "billingMonthly": "Monthly",
+    "billingYearly": "Yearly",
+    "saveBadge": "Save 20%",
     "trialNote": "Free includes 10 AI tips every month — no time-limited trial that suddenly cuts off. Limits reset each calendar month; upgrade anytime for higher AI quotas.",
-    "annualNote": "Annual billing with two months free is coming soon. Monthly plans are available today via Stripe.",
+    "annualNote": "Annual billing with two months free is coming soon. Monthly plans are available today.",
     "paymentMethodsLabel": "Accepted at checkout",
     "paymentMethods": ["Card", "Apple Pay", "Google Pay", "PayPal"],
     "paymentMethodsSoon": "Coming soon",

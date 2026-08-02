@@ -12,12 +12,13 @@ import { Reveal } from "@/components/ui/Reveal";
 const FEATURES: {
   key: "serviceBook" | "passport" | "ai" | "costs" | "qr";
   Icon: LucideIcon;
+  tone: string;
 }[] = [
-  { key: "serviceBook", Icon: BookOpen },
-  { key: "passport", Icon: CarFront },
-  { key: "ai", Icon: Sparkles },
-  { key: "costs", Icon: Wallet },
-  { key: "qr", Icon: QrCode },
+  { key: "serviceBook", Icon: BookOpen, tone: "text-sky-400 border-sky-400/30" },
+  { key: "passport", Icon: CarFront, tone: "text-blue-400 border-blue-400/30" },
+  { key: "ai", Icon: Sparkles, tone: "text-indigo-300 border-indigo-300/30" },
+  { key: "costs", Icon: Wallet, tone: "text-cyan-300 border-cyan-300/30" },
+  { key: "qr", Icon: QrCode, tone: "text-violet-300 border-violet-300/30" },
 ];
 
 export async function Features() {
@@ -26,42 +27,40 @@ export async function Features() {
   return (
     <section
       id="features"
-      className="mesh-bg relative scroll-mt-20 border-t border-border/70 text-foreground"
+      className="relative scroll-mt-20 border-t border-white/8 bg-[#070a10] text-white"
     >
-      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-        <Reveal className="max-w-2xl">
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl leading-tight font-semibold tracking-tight text-foreground md:text-4xl">
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
         </Reveal>
 
-        <ul className="mt-14 divide-y divide-border/70 border-y border-border/70">
-          {FEATURES.map(({ key, Icon }, index) => (
-            <Reveal key={key} as="li" delay={index * 60}>
-              <div className="flex flex-col gap-4 py-8 sm:flex-row sm:items-start sm:gap-6 md:gap-8">
-                <div className="flex shrink-0 items-center gap-4 sm:w-40">
-                  <span className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-wider text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border/80 bg-surface text-accent shadow-[var(--shadow-soft)]">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                  </span>
-                </div>
-                <div className="min-w-0 flex-1 md:grid md:grid-cols-2 md:gap-8">
-                  <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-foreground md:text-2xl">
-                    {t(`items.${key}.title`)}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted md:mt-0">
-                    {t(`items.${key}.description`)}
-                  </p>
-                </div>
-              </div>
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map(({ key, Icon, tone }, index) => (
+            <Reveal
+              key={key}
+              as="li"
+              delay={index * 60}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-accent/35 hover:bg-white/[0.05]"
+            >
+              <span
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-black/20 ${tone}`}
+              >
+                <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+              </span>
+              <h3 className="mt-4 font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight">
+                {t(`items.${key}.title`)}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-white/55">
+                {t(`items.${key}.description`)}
+              </p>
             </Reveal>
           ))}
         </ul>

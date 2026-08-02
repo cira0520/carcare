@@ -20,7 +20,7 @@ export async function SocialProof() {
   }[];
 
   return (
-    <section className="section-band border-t border-border/70 bg-surface text-foreground">
+    <section className="section-band border-t border-white/8 bg-[#0b1018] text-foreground">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
