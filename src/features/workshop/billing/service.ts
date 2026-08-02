@@ -9,9 +9,9 @@ import {
   isB2bPaidPlan,
   type B2bPaidPlan,
   workshopPlanFromStripePriceId,
-  getWorkshopEntitlements,
   normalizeWorkshopPlan,
 } from "../plans";
+import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 
 function priceIdFromSubscription(sub: Stripe.Subscription): string | null {
   const item = sub.items?.data?.[0];
@@ -211,14 +211,14 @@ export async function setWorkshopPlanDev(
     .where(eq(workshops.id, workshopId));
 }
 
-export function workshopBillingSummary(workshop: {
+export async function workshopBillingSummary(workshop: {
   plan: string;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
   stripeSubscriptionStatus: string | null;
 }) {
   const plan = normalizeWorkshopPlan(workshop.plan);
-  const entitlements = getWorkshopEntitlements(plan);
+  const entitlements = await resolveWorkshopPlanEntitlements(plan);
   return {
     plan,
     entitlements,

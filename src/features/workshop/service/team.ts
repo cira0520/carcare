@@ -6,7 +6,7 @@ import {
   type WorkshopMember,
   type WorkshopRole,
 } from "@/lib/db/schema/workshop";
-import { getWorkshopEntitlements } from "../plans";
+import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 import { writeAudit } from "./workshops";
 import { workshops } from "@/lib/db/schema/workshop";
 
@@ -47,7 +47,9 @@ export async function inviteMemberByEmail(
     .from(workshops)
     .where(eq(workshops.id, workshopId))
     .limit(1);
-  const entitlements = getWorkshopEntitlements(planRows[0]?.plan);
+  const entitlements = await resolveWorkshopPlanEntitlements(
+    planRows[0]?.plan,
+  );
   const members = await listMembers(workshopId);
   if (
     entitlements.maxUsers != null &&

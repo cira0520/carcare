@@ -14,11 +14,8 @@ import {
   buildAdvisorContext,
   buildSystemPrompt,
 } from "./context";
-import {
-  currentYearMonth,
-  getPlanLimits,
-  normalizeUserPlan,
-} from "./limits";
+import { currentYearMonth, normalizeUserPlan } from "./limits";
+import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import {
   chatCompletion,
   OpenAiConfigError,
@@ -89,16 +86,16 @@ export async function getMonthlyUsage(
 
 export async function getAdvisorQuota(userId: string): Promise<AdvisorQuota> {
   const plan = await getUserPlan(userId);
-  const limits = getPlanLimits(plan);
+  const entitlements = await resolveUserPlanEntitlements(plan);
   const used = await getMonthlyUsage(userId);
-  const remaining = Math.max(0, limits.monthly - used);
+  const remaining = Math.max(0, entitlements.aiMonthly - used);
   return {
     plan,
     used,
-    limit: limits.monthly,
+    limit: entitlements.aiMonthly,
     remaining,
-    advanced: limits.advanced,
-    historyLimit: limits.history,
+    advanced: entitlements.aiAdvanced,
+    historyLimit: entitlements.aiHistory,
   };
 }
 
@@ -302,16 +299,16 @@ export async function askAdvisor(
       .where(eq(aiConversations.id, conversation.id));
 
     const used = await incrementUsage(userId);
-    const limits = getPlanLimits(quota.plan);
-    if (limits.history != null) {
-      await trimConversationHistory(conversation.id, limits.history);
+    const entitlements = await resolveUserPlanEntitlements(quota.plan);
+    if (entitlements.aiHistory != null) {
+      await trimConversationHistory(conversation.id, entitlements.aiHistory);
     }
 
     const messages = (await listMessages(conversation.id)).map(toView);
     const nextQuota: AdvisorQuota = {
       ...quota,
       used,
-      remaining: Math.max(0, limits.monthly - used),
+      remaining: Math.max(0, entitlements.aiMonthly - used),
     };
 
     return { ok: true, answer, messages, quota: nextQuota };

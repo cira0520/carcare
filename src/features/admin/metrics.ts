@@ -9,8 +9,7 @@ import {
   workshops,
   workshopWorkOrders,
 } from "@/lib/db/schema/workshop";
-import { PLAN_ENTITLEMENTS } from "@/features/billing/plans";
-import { WORKSHOP_ENTITLEMENTS } from "@/features/workshop/plans";
+import { resolveAllUserPlans, resolveAllWorkshopPlans } from "@/features/billing/plan-catalog";
 
 function startOfDay(d = new Date()) {
   const x = new Date(d);
@@ -124,9 +123,14 @@ export async function getAdminDashboardMetrics() {
     .from(workshopWorkOrders)
     .where(eq(workshopWorkOrders.status, "completed"));
 
+  const [b2cPlans, b2bPlans] = await Promise.all([
+    resolveAllUserPlans(),
+    resolveAllWorkshopPlans(),
+  ]);
+
   const mrr =
-    (userTotals?.premium ?? 0) * (PLAN_ENTITLEMENTS.premium.priceEur ?? 0) +
-    (userTotals?.pro ?? 0) * (PLAN_ENTITLEMENTS.pro.priceEur ?? 0);
+    (userTotals?.premium ?? 0) * (b2cPlans.premium.priceEur ?? 0) +
+    (userTotals?.pro ?? 0) * (b2cPlans.pro.priceEur ?? 0);
 
   const workshopPlanCounts = await db
     .select({
@@ -139,10 +143,7 @@ export async function getAdminDashboardMetrics() {
 
   let b2bMrr = 0;
   for (const row of workshopPlanCounts) {
-    const ent =
-      WORKSHOP_ENTITLEMENTS[
-        row.plan as keyof typeof WORKSHOP_ENTITLEMENTS
-      ];
+    const ent = b2bPlans[row.plan as keyof typeof b2bPlans];
     b2bMrr += (row.count ?? 0) * (ent?.priceEur ?? 0);
   }
 

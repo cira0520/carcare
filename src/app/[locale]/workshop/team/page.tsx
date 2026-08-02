@@ -7,7 +7,7 @@ import { WorkshopForm } from "@/features/workshop/WorkshopForm";
 import { inviteMemberAction } from "@/features/workshop/actions";
 import { roleHasPermission } from "@/features/workshop/rbac";
 import { WORKSHOP_ROLES } from "@/lib/db/schema/workshop";
-import { getWorkshopEntitlements } from "@/features/workshop/plans";
+import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -22,7 +22,9 @@ export default async function TeamPage({ params }: PageProps) {
   const t = await getTranslations("workshop");
   const members = await listMembers(access.workshop.id);
   const canWrite = roleHasPermission(access.role, "team.write");
-  const entitlements = getWorkshopEntitlements(access.workshop.plan);
+  const entitlements = await resolveWorkshopPlanEntitlements(
+    access.workshop.plan,
+  );
 
   return (
     <div>

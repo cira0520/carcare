@@ -11,7 +11,8 @@ import {
   OpenAiRequestError,
 } from "@/features/advisor/openai";
 import { buildSystemPrompt } from "@/features/advisor/context";
-import { getWorkshopEntitlements, normalizeWorkshopPlan } from "../plans";
+import { normalizeWorkshopPlan } from "../plans";
+import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 
 function currentYearMonth() {
   const d = new Date();
@@ -41,7 +42,7 @@ export async function getWorkshopAiQuota(
     .limit(1);
   const row = rows[0];
   const plan = normalizeWorkshopPlan(row?.plan);
-  const entitlements = getWorkshopEntitlements(plan);
+  const entitlements = await resolveWorkshopPlanEntitlements(plan);
   const month = currentYearMonth();
   const used =
     row?.aiUsedMonth === month ? Number(row.aiUsedCount ?? 0) : 0;

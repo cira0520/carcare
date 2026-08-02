@@ -62,6 +62,8 @@ const ROLE_PERMISSIONS: Record<AdminRole, AdminPermission[]> = {
     "workshops:write",
     "vehicles:read",
     "vehicles:write",
+    "billing:read",
+    "billing:write",
     "cms:read",
     "cms:write",
     "support:read",

@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db/client";
 import { vehicles } from "@/lib/db/schema/vehicles";
 import {
   AdminPageHeader,
+  AdminPanel,
   AdminStatCard,
   SimpleBars,
 } from "@/features/admin/ui";
@@ -52,32 +53,33 @@ export default async function AdminVehiclesPage({ params }: Props) {
         title={t("vehiclesTitle")}
         description={t("vehiclesSubtitle")}
       />
-      <div className="mb-6 grid gap-3 sm:grid-cols-2">
-        <AdminStatCard label={t("metric.vehiclesTotal")} value={totals?.total ?? 0} />
+      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+        <AdminStatCard
+          label={t("metric.vehiclesTotal")}
+          value={totals?.total ?? 0}
+        />
         <AdminStatCard
           label={t("metric.avgKm")}
           value={(totals?.avgKm ?? 0).toLocaleString()}
         />
       </div>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-border bg-surface p-4">
-          <h3 className="mb-3 text-sm font-semibold">{t("topMakes")}</h3>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <AdminPanel title={t("topMakes")}>
           <SimpleBars
             data={byMake.map((d: { make: string; count: number }) => ({
               label: d.make,
               value: d.count,
             }))}
           />
-        </div>
-        <div className="rounded-xl border border-border bg-surface p-4">
-          <h3 className="mb-3 text-sm font-semibold">Years</h3>
+        </AdminPanel>
+        <AdminPanel title="Years">
           <SimpleBars
             data={byYear.map((d: { year: number | null; count: number }) => ({
               label: String(d.year ?? "—"),
               value: d.count,
             }))}
           />
-        </div>
+        </AdminPanel>
       </div>
     </div>
   );

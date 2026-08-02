@@ -32,7 +32,7 @@ export default async function AdminAiPage({ params }: Props) {
   return (
     <div>
       <AdminPageHeader title={t("aiTitle")} description={t("aiSubtitle")} />
-      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <AdminStatCard label={t("metric.aiMonth")} value={m.ai.monthCalls} />
         <AdminStatCard label={t("metric.aiAvg")} value={m.ai.avgPerUser} />
         <AdminStatCard
@@ -42,10 +42,10 @@ export default async function AdminAiPage({ params }: Props) {
       </div>
       <AdminTable headers={["Email", "Month", "Calls"]}>
         {top.map((r: { email: string; used: number; month: string }, i: number) => (
-          <tr key={`${r.email}-${r.month}-${i}`}>
-            <td className="px-3 py-2">{r.email}</td>
-            <td className="px-3 py-2">{r.month}</td>
-            <td className="px-3 py-2">{r.used}</td>
+          <tr key={`${r.email}-${r.month}-${i}`} className="hover:bg-surface/60">
+            <td>{r.email}</td>
+            <td>{r.month}</td>
+            <td>{r.used}</td>
           </tr>
         ))}
       </AdminTable>

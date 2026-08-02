@@ -9,7 +9,7 @@ import {
   setWorkshopDevPlanAction,
 } from "@/features/workshop/billing/actions";
 import { isStripeConfigured } from "@/features/billing/plans";
-import { WORKSHOP_ENTITLEMENTS } from "@/features/workshop/plans";
+import { resolveAllWorkshopPlans } from "@/features/billing/plan-catalog";
 import { Link } from "@/i18n/navigation";
 
 type PageProps = {
@@ -32,10 +32,11 @@ export default async function WorkshopBillingPage({
   if (!user) redirect(`/${locale}/login`);
   const access = await resolveWorkshopContext(user.id, locale);
   const t = await getTranslations("workshop");
-  const summary = workshopBillingSummary(access.workshop);
+  const summary = await workshopBillingSummary(access.workshop);
   const stripeConfigured = isStripeConfigured();
   const showDev =
     process.env.NODE_ENV === "development" && !stripeConfigured;
+  const workshopPlans = await resolveAllWorkshopPlans();
 
   let flash: string | null = null;
   if (sp.success === "1") flash = t("billing.flash.success");
@@ -81,7 +82,7 @@ export default async function WorkshopBillingPage({
 
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {(["starter", "professional", "business"] as const).map((plan) => {
-          const e = WORKSHOP_ENTITLEMENTS[plan];
+          const e = workshopPlans[plan];
           return (
             <div key={plan} className="border-b border-border pb-4 md:border-0">
               <h2 className="text-lg font-semibold capitalize">{plan}</h2>

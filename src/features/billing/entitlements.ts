@@ -1,11 +1,8 @@
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { users, vehicles, vehicleDocuments } from "@/lib/db/schema";
-import {
-  getPlanEntitlements,
-  normalizeUserPlan,
-  type PlanEntitlements,
-} from "./plans";
+import { normalizeUserPlan, type PlanEntitlements } from "./plans";
+import { resolveUserPlanEntitlements } from "./plan-catalog";
 import type { UserPlan } from "@/lib/db/schema/users";
 
 export async function getUserPlanRow(userId: string): Promise<{
@@ -25,7 +22,7 @@ export async function getUserPlanRow(userId: string): Promise<{
   const plan = normalizeUserPlan(rows[0]?.plan);
   return {
     plan,
-    entitlements: getPlanEntitlements(plan),
+    entitlements: await resolveUserPlanEntitlements(plan),
     stripeSubscriptionStatus: rows[0]?.stripeSubscriptionStatus ?? null,
   };
 }

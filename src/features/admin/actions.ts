@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isUserPlan } from "@/features/billing/plans";
+import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
 import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
 import { can } from "./rbac";
@@ -90,4 +91,133 @@ export async function adminUpdateWorkshopAction(formData: FormData) {
     ip: meta.ip,
   });
   redirect(`/${locale}/admin/workshops/${id}`);
+}
+
+export async function adminUpdatePlanCatalogAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+
+  function readNum(name: string, fallback: number) {
+    const raw = String(formData.get(name) ?? "").trim();
+    if (raw === "") return fallback;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function readPrice(name: string): number | null {
+    const raw = String(formData.get(name) ?? "").trim();
+    if (raw === "") return null;
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function readIntOrNull(name: string): number | null {
+    const raw = String(formData.get(name) ?? "").trim();
+    if (raw === "" || raw === "∞" || raw.toLowerCase() === "null") return null;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.round(n) : null;
+  }
+
+  function readBool(name: string) {
+    return formData.get(name) === "on" || formData.get(name) === "1";
+  }
+
+  const gb = (n: number) => Math.round(n * 1024 * 1024 * 1024);
+
+  const b2c = {
+    free: {
+      priceEur: readPrice("b2c_free_priceEur") ?? 0,
+      maxVehicles: Math.max(0, Math.round(readNum("b2c_free_maxVehicles", 1))),
+      aiMonthly: Math.max(0, Math.round(readNum("b2c_free_aiMonthly", 10))),
+      aiHistory: readIntOrNull("b2c_free_aiHistory"),
+      aiAdvanced: readBool("b2c_free_aiAdvanced"),
+      storageBytes: gb(Math.max(0, readNum("b2c_free_storageGb", 0.5))),
+      pdfReports: readBool("b2c_free_pdfReports"),
+    },
+    premium: {
+      priceEur: readPrice("b2c_premium_priceEur"),
+      maxVehicles: Math.max(0, Math.round(readNum("b2c_premium_maxVehicles", 5))),
+      aiMonthly: Math.max(0, Math.round(readNum("b2c_premium_aiMonthly", 300))),
+      aiHistory: readIntOrNull("b2c_premium_aiHistory"),
+      aiAdvanced: readBool("b2c_premium_aiAdvanced"),
+      storageBytes: gb(Math.max(0, readNum("b2c_premium_storageGb", 5))),
+      pdfReports: readBool("b2c_premium_pdfReports"),
+    },
+    pro: {
+      priceEur: readPrice("b2c_pro_priceEur"),
+      maxVehicles: Math.max(0, Math.round(readNum("b2c_pro_maxVehicles", 15))),
+      aiMonthly: Math.max(0, Math.round(readNum("b2c_pro_aiMonthly", 1000))),
+      aiHistory: readIntOrNull("b2c_pro_aiHistory"),
+      aiAdvanced: readBool("b2c_pro_aiAdvanced"),
+      storageBytes: gb(Math.max(0, readNum("b2c_pro_storageGb", 20))),
+      pdfReports: readBool("b2c_pro_pdfReports"),
+    },
+  };
+
+  const b2b = {
+    starter: {
+      priceEur: readPrice("b2b_starter_priceEur"),
+      maxUsers: readIntOrNull("b2b_starter_maxUsers"),
+      aiMonthly: Math.max(0, Math.round(readNum("b2b_starter_aiMonthly", 100))),
+      aiAdvanced: readBool("b2b_starter_aiAdvanced"),
+      photos: readBool("b2b_starter_photos"),
+      advancedStats: readBool("b2b_starter_advancedStats"),
+      multiBranch: readBool("b2b_starter_multiBranch"),
+      apiAccess: readBool("b2b_starter_apiAccess"),
+    },
+    professional: {
+      priceEur: readPrice("b2b_professional_priceEur"),
+      maxUsers: readIntOrNull("b2b_professional_maxUsers"),
+      aiMonthly: Math.max(
+        0,
+        Math.round(readNum("b2b_professional_aiMonthly", 1000)),
+      ),
+      aiAdvanced: readBool("b2b_professional_aiAdvanced"),
+      photos: readBool("b2b_professional_photos"),
+      advancedStats: readBool("b2b_professional_advancedStats"),
+      multiBranch: readBool("b2b_professional_multiBranch"),
+      apiAccess: readBool("b2b_professional_apiAccess"),
+    },
+    business: {
+      priceEur: readPrice("b2b_business_priceEur"),
+      maxUsers: readIntOrNull("b2b_business_maxUsers"),
+      aiMonthly: Math.max(0, Math.round(readNum("b2b_business_aiMonthly", 5000))),
+      aiAdvanced: readBool("b2b_business_aiAdvanced"),
+      photos: readBool("b2b_business_photos"),
+      advancedStats: readBool("b2b_business_advancedStats"),
+      multiBranch: readBool("b2b_business_multiBranch"),
+      apiAccess: readBool("b2b_business_apiAccess"),
+    },
+    enterprise: {
+      priceEur: readPrice("b2b_enterprise_priceEur"),
+      maxUsers: readIntOrNull("b2b_enterprise_maxUsers"),
+      aiMonthly: Math.max(
+        0,
+        Math.round(readNum("b2b_enterprise_aiMonthly", 50000)),
+      ),
+      aiAdvanced: readBool("b2b_enterprise_aiAdvanced"),
+      photos: readBool("b2b_enterprise_photos"),
+      advancedStats: readBool("b2b_enterprise_advancedStats"),
+      multiBranch: readBool("b2b_enterprise_multiBranch"),
+      apiAccess: readBool("b2b_enterprise_apiAccess"),
+    },
+  };
+
+  await savePlanCatalogOverrides({
+    overrides: { b2c, b2b },
+    adminId: admin.id,
+  });
+  const meta = await requestMeta();
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "billing.catalog_update",
+    entityType: "platform_settings",
+    entityId: "billing.catalog",
+    meta: { b2c, b2b },
+    ip: meta.ip,
+  });
+  redirect(`/${locale}/admin/billing?saved=1`);
 }

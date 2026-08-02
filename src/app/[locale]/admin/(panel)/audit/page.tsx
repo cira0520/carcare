@@ -33,17 +33,17 @@ export default async function AdminAuditPage({ params }: Props) {
         headers={[t("col.when"), "Admin", t("col.action"), "Entity", "IP"]}
       >
         {rows.map((r: (typeof rows)[number]) => (
-          <tr key={r.id}>
-            <td className="px-3 py-2 text-xs text-muted">
+          <tr key={r.id} className="hover:bg-surface/60">
+            <td className="text-xs text-muted">
               {r.createdAt?.toISOString().replace("T", " ").slice(0, 19)}
             </td>
-            <td className="px-3 py-2 text-sm">{r.email || "—"}</td>
-            <td className="px-3 py-2 font-mono text-xs">{r.action}</td>
-            <td className="px-3 py-2 text-xs">
+            <td>{r.email || "—"}</td>
+            <td className="font-mono text-xs">{r.action}</td>
+            <td className="text-xs">
               {r.entityType}
               {r.entityId ? `:${r.entityId.slice(0, 8)}` : ""}
             </td>
-            <td className="px-3 py-2 text-xs text-muted">{r.ip || "—"}</td>
+            <td className="text-xs text-muted">{r.ip || "—"}</td>
           </tr>
         ))}
       </AdminTable>

@@ -1,7 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { listWorkshopsAdmin } from "@/features/admin/workshops";
-import { AdminPageHeader, AdminTable } from "@/features/admin/ui";
+import {
+  AdminPageHeader,
+  AdminStatusPill,
+  AdminTable,
+  AdminToolbar,
+} from "@/features/admin/ui";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -38,31 +43,33 @@ export default async function AdminWorkshopsPage({
           </form>
         }
       />
-      <form method="get" className="mb-4 flex flex-wrap gap-2">
-        <input
-          name="q"
-          defaultValue={sp.q}
-          placeholder={t("search")}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
-        />
-        <select
-          name="plan"
-          defaultValue={sp.plan || ""}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
-        >
-          <option value="">{t("allPlans")}</option>
-          <option value="starter">Starter</option>
-          <option value="professional">Professional</option>
-          <option value="business">Business</option>
-          <option value="enterprise">Enterprise</option>
-        </select>
-        <button
-          type="submit"
-          className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white"
-        >
-          {t("filter")}
-        </button>
-      </form>
+      <AdminToolbar>
+        <form method="get" className="flex flex-wrap items-center gap-2">
+          <input
+            name="q"
+            defaultValue={sp.q}
+            placeholder={t("search")}
+            className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
+          />
+          <select
+            name="plan"
+            defaultValue={sp.plan || ""}
+            className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
+          >
+            <option value="">{t("allPlans")}</option>
+            <option value="starter">Starter</option>
+            <option value="professional">Professional</option>
+            <option value="business">Business</option>
+            <option value="enterprise">Enterprise</option>
+          </select>
+          <button
+            type="submit"
+            className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white"
+          >
+            {t("filter")}
+          </button>
+        </form>
+      </AdminToolbar>
       <AdminTable
         headers={[
           t("col.name"),
@@ -76,20 +83,24 @@ export default async function AdminWorkshopsPage({
       >
         {data.rows.map((w: (typeof data.rows)[number]) => (
           <tr key={w.id} className="hover:bg-surface/60">
-            <td className="px-3 py-2">
+            <td>
               <div className="font-medium">{w.name}</div>
               <div className="text-xs text-muted">{w.slug}</div>
             </td>
-            <td className="px-3 py-2">{w.city || "—"}</td>
-            <td className="px-3 py-2">{w.country || "—"}</td>
-            <td className="px-3 py-2 capitalize">{w.plan}</td>
-            <td className="px-3 py-2">
-              {w.archivedAt ? "Archived" : "Active"}
+            <td>{w.city || "—"}</td>
+            <td>{w.country || "—"}</td>
+            <td>
+              <AdminStatusPill status={w.plan} />
             </td>
-            <td className="px-3 py-2 text-muted">
+            <td>
+              <AdminStatusPill
+                status={w.archivedAt ? "archived" : "active"}
+              />
+            </td>
+            <td className="text-muted">
               {w.createdAt?.toISOString().slice(0, 10)}
             </td>
-            <td className="px-3 py-2">
+            <td>
               <Link
                 href={`/admin/workshops/${w.id}`}
                 className="text-accent hover:underline"

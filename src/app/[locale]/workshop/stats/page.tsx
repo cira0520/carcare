@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { resolveWorkshopContext } from "@/features/workshop/resolve";
 import { getWorkshopStats } from "@/features/workshop/service/stats";
-import { getWorkshopEntitlements } from "@/features/workshop/plans";
+import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -17,7 +17,9 @@ export default async function StatsPage({ params }: PageProps) {
   const access = await resolveWorkshopContext(user.id, locale);
   const t = await getTranslations("workshop");
   const stats = await getWorkshopStats(access.workshop.id);
-  const entitlements = getWorkshopEntitlements(access.workshop.plan);
+  const entitlements = await resolveWorkshopPlanEntitlements(
+    access.workshop.plan,
+  );
   const maxStatus = Math.max(1, ...stats.byStatus.map((s) => s.count));
 
   return (

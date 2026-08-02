@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { users, type UserPlan } from "@/lib/db/schema";
 import { normalizeUserPlan } from "@/features/billing/plans";
-import { getPlanEntitlements } from "@/features/billing/plans";
+import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import {
   countActiveVehicles,
   sumDocumentBytesForUser,
@@ -37,7 +37,7 @@ export async function getBillingSummary(
     .limit(1);
 
   const plan = normalizeUserPlan(rows[0]?.plan);
-  const entitlements = getPlanEntitlements(plan);
+  const entitlements = await resolveUserPlanEntitlements(plan);
   const [vehicleCount, storageUsedBytes] = await Promise.all([
     countActiveVehicles(userId),
     sumDocumentBytesForUser(userId),
