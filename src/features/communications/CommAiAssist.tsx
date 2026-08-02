@@ -90,7 +90,7 @@ export function CommAiAssist({ workshopId, locale, onInsert }: Props) {
         <button
           type="submit"
           disabled={pending}
-          className="rounded bg-accent px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          className="btn-primary"
         >
           {pending ? t("working") : t("run")}
         </button>

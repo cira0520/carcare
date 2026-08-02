@@ -24,7 +24,7 @@ export function AdminSecuritySettings({
   );
 
   return (
-    <div className="rounded-xl border border-border bg-surface p-5">
+    <div className="dash-card rounded-xl p-5">
       <h2 className="text-sm font-semibold">Two-factor authentication</h2>
       <p className="mt-1 text-sm text-muted">
         Status:{" "}
@@ -65,7 +65,7 @@ export function AdminSecuritySettings({
             <button
               type="submit"
               disabled={confirming}
-              className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white"
+              className="btn-primary"
             >
               Confirm
             </button>

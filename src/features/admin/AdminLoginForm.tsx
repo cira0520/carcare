@@ -46,7 +46,7 @@ export function AdminLoginForm({ locale }: { locale: string }) {
         <button
           type="submit"
           disabled={twoFaPending}
-          className="w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="btn-primary w-full"
         >
           {twoFaPending ? "…" : "Verify"}
         </button>
@@ -83,7 +83,7 @@ export function AdminLoginForm({ locale }: { locale: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+        className="btn-primary w-full"
       >
         {pending ? "…" : "Sign in"}
       </button>

@@ -63,9 +63,9 @@ export function AdminNav({ groups }: Props) {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors ${
+            className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors ${
               active
-                ? "bg-background font-medium text-foreground"
+                ? "bg-accent/15 font-medium text-foreground"
                 : "text-muted hover:bg-background/70 hover:text-foreground"
             }`}
           >

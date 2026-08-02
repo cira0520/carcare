@@ -72,7 +72,7 @@ export default async function AdminUsersPage({ params, searchParams }: Props) {
           </select>
           <button
             type="submit"
-            className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white"
+            className="btn-primary"
           >
             {t("filter")}
           </button>

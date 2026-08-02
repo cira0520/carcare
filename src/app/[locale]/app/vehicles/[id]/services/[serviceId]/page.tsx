@@ -94,7 +94,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      <dl className="mt-8 divide-y divide-border rounded-xl border border-border bg-surface">
+      <dl className="mt-8 divide-y divide-border dash-card rounded-xl">
         {[
           {
             label: t("fields.verification"),
@@ -130,7 +130,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         ))}
       </dl>
 
-      <section className="mt-6 rounded-xl border border-border bg-surface p-4">
+      <section className="mt-6 dash-card rounded-xl p-4">
         <p className="text-sm font-medium text-foreground">
           {t("verificationActions")}
         </p>
@@ -159,7 +159,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
             {t("partsTitle")}
           </h2>
-          <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-surface">
+          <ul className="mt-3 divide-y divide-border dash-card rounded-xl">
             {service.parts.map((part) => (
               <li
                 key={part.id}

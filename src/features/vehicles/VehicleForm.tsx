@@ -279,7 +279,7 @@ export function VehicleForm({ mode, vehicle }: VehicleFormProps) {
       <button
         type="submit"
         disabled={pending || !make || !model || !engine}
-        className="mt-2 w-fit rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong disabled:opacity-60"
+        className="btn-primary mt-2 w-fit"
       >
         {pending
           ? t("saving")

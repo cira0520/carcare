@@ -134,7 +134,7 @@ export function BillingPanel({
                 <input type="hidden" name="plan" value="premium" />
                 <button
                   type="submit"
-                  className="w-full rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong sm:w-auto"
+                  className="btn-primary w-full sm:w-auto"
                 >
                   {t("subscribePremium")}
                 </button>

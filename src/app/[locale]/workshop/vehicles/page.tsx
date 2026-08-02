@@ -93,7 +93,7 @@ export default async function VehiclesPage({ params, searchParams }: PageProps) 
           />
           <button
             type="submit"
-            className="sm:col-span-3 w-fit rounded bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="btn-primary sm:col-span-3 w-fit"
           >
             {t("vehicles.add")}
           </button>

@@ -77,7 +77,7 @@ export default async function DocumentPreviewPage({ params }: PageProps) {
         </div>
       </div>
 
-      <div className="mt-8 overflow-hidden rounded-xl border border-border bg-surface">
+      <div className="mt-8 overflow-hidden dash-card rounded-xl">
         {isImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

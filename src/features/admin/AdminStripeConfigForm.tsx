@@ -279,7 +279,7 @@ export function AdminStripeConfigForm({
       {canEdit ? (
         <button
           type="submit"
-          className="mt-6 rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
+          className="btn-primary mt-6"
         >
           {labels.save}
         </button>

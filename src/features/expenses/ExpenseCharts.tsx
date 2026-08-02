@@ -14,7 +14,7 @@ type ExpenseChartsProps = {
 };
 
 const CATEGORY_COLORS: Record<ExpenseCategory, string> = {
-  fuel: "#0f7a62",
+  fuel: "#2563eb",
   service: "#2a3441",
   parts: "#3d7ea6",
   registration: "#b45309",
@@ -38,7 +38,7 @@ export function ExpenseCharts({
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <section className="rounded-xl border border-border bg-surface p-5">
+      <section className="dash-card rounded-xl p-5">
         <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
           {monthlyTitle}
         </h3>
@@ -73,7 +73,7 @@ export function ExpenseCharts({
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface p-5">
+      <section className="dash-card rounded-xl p-5">
         <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
           {categoryTitle}
         </h3>

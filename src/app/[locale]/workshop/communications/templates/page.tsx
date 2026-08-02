@@ -114,7 +114,7 @@ export default async function TemplatesPage({ params }: PageProps) {
           />
           <button
             type="submit"
-            className="w-fit rounded bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="btn-primary w-fit"
           >
             {t("templates.create")}
           </button>

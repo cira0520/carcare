@@ -1,36 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #e8ecf1;
-  --foreground: #0c1016;
-  --muted: #5b6572;
-  --accent: #0f7a62;
-  --accent-strong: #0a5c4a;
-  --surface: #f4f6f8;
-  --border: #c5ced8;
-  --steel: #24303c;
+  --background: #eef2f8;
+  --foreground: #0b1220;
+  --muted: #5b6b84;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --surface: #f7f9fc;
+  --border: #c9d4e5;
+  --steel: #1e293b;
   --hero-ink: #f4f6f8;
-  --panel-from: #f7f9fb;
-  --panel-to: #e4e9ef;
+  --panel-from: #f8fafc;
+  --panel-to: #e8eef8;
   --ring: color-mix(in oklab, var(--accent) 45%, transparent);
-  --shadow-soft: 0 18px 50px -28px rgba(12, 16, 22, 0.35);
+  --shadow-soft: 0 18px 50px -28px rgba(15, 23, 42, 0.28);
   color-scheme: light;
 }
 
 .dark {
-  --background: #0a0e14;
-  --foreground: #e8ecf1;
-  --muted: #8b95a3;
-  --accent: #1a9b7c;
-  --accent-strong: #14b890;
-  --surface: #121820;
-  --border: #2a3442;
-  --steel: #161d27;
-  --hero-ink: #eef1f4;
-  --panel-from: #151b23;
-  --panel-to: #0a0e14;
-  --ring: color-mix(in oklab, var(--accent) 50%, transparent);
-  --shadow-soft: 0 22px 60px -28px rgba(0, 0, 0, 0.65);
+  --background: #070a10;
+  --foreground: #eef2f8;
+  --muted: #93a0b4;
+  --accent: #3b82f6;
+  --accent-strong: #2563eb;
+  --surface: #0e1420;
+  --border: #243044;
+  --steel: #0b1018;
+  --hero-ink: #f4f7fc;
+  --panel-from: #121a28;
+  --panel-to: #070a10;
+  --ring: color-mix(in oklab, var(--accent) 55%, transparent);
+  --shadow-soft: 0 28px 70px -30px rgba(0, 0, 0, 0.75);
   color-scheme: dark;
 }
 
@@ -114,7 +114,7 @@ textarea::placeholder {
   background:
     radial-gradient(
       ellipse 75% 60% at 88% 8%,
-      rgba(15, 122, 98, 0.42),
+      rgba(59, 130, 246, 0.38),
       transparent 58%
     ),
     radial-gradient(
@@ -124,7 +124,7 @@ textarea::placeholder {
     ),
     radial-gradient(
       ellipse 40% 35% at 55% 45%,
-      rgba(15, 122, 98, 0.12),
+      rgba(99, 102, 241, 0.14),
       transparent 60%
     ),
     linear-gradient(155deg, #06090e 0%, #0d1620 45%, #081018 100%);
@@ -181,22 +181,52 @@ textarea::placeholder {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem;
-  background: var(--accent);
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 88%, white) 0%, var(--accent-strong) 100%);
   padding: 0.75rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
   color: #fff;
   transition:
-    background-color 160ms ease,
+    background 160ms ease,
     transform 160ms ease,
     box-shadow 160ms ease;
-  box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--accent) 80%, black);
+  box-shadow: 0 14px 34px -12px color-mix(in oklab, var(--accent) 75%, transparent);
 }
 
 .btn-primary:hover {
-  background: var(--accent-strong);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 95%, white) 0%, var(--accent-strong) 100%);
   transform: translateY(-1px);
+}
+
+.hover-glow {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.hover-glow:hover {
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent),
+    0 20px 50px -24px color-mix(in oklab, var(--accent) 45%, transparent);
+  transform: translateY(-2px);
+}
+
+.app-shell-bg {
+  background:
+    radial-gradient(
+      ellipse 60% 40% at 90% 0%,
+      color-mix(in oklab, var(--accent) 14%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 10% 100%,
+      color-mix(in oklab, var(--accent) 8%, transparent),
+      transparent 50%
+    ),
+    var(--background);
 }
 
 .btn-ghost {
@@ -368,7 +398,7 @@ textarea::placeholder {
   }
 }
 
-/* Marketing landing v2 — scoped blue automotive look (home page) */
+/* Home landing stays cinematic dark blue even if cookie theme is light */
 .landing-v2 {
   --background: #070a10;
   --foreground: #eef2f8;
@@ -388,31 +418,37 @@ textarea::placeholder {
   color: var(--foreground);
 }
 
-.landing-v2 .text-gradient {
+.text-gradient {
   background: linear-gradient(90deg, #60a5fa 0%, #818cf8 55%, #a78bfa 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.landing-v2 .btn-primary {
-  border-radius: 0.75rem;
-  background: linear-gradient(180deg, #4f8cff 0%, #2563eb 100%);
-  box-shadow: 0 14px 34px -12px rgba(37, 99, 235, 0.85);
-}
-
-.landing-v2 .btn-primary:hover {
-  background: linear-gradient(180deg, #60a5fa 0%, #1d4ed8 100%);
-}
-
-.landing-v2 .glass-nav {
-  background: rgba(8, 12, 20, 0.55);
+.glass-nav {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+}
+
+.dark .glass-nav {
+  background: rgba(8, 12, 20, 0.55);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.landing-v2 .dash-card {
+.dash-card {
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--surface) 92%, white) 0%,
+    var(--surface) 100%
+  );
+  border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+.dark .dash-card {
   background: linear-gradient(
     160deg,
     rgba(22, 32, 48, 0.92) 0%,
@@ -420,20 +456,19 @@ textarea::placeholder {
   );
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(16px);
 }
 
-.landing-v2 .landing-noise {
+.landing-noise {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   mix-blend-mode: overlay;
 }
 
-.landing-v2 .landing-radial {
+.landing-radial {
   background:
     radial-gradient(
       ellipse 70% 55% at 75% 30%,
-      rgba(59, 130, 246, 0.22),
+      color-mix(in oklab, var(--accent) 22%, transparent),
       transparent 60%
     ),
     radial-gradient(
@@ -443,24 +478,9 @@ textarea::placeholder {
     ),
     radial-gradient(
       ellipse 90% 70% at 50% 100%,
-      rgba(0, 0, 0, 0.55),
+      rgba(0, 0, 0, 0.45),
       transparent 60%
     );
-}
-
-.landing-v2 .hover-glow {
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease,
-    background-color 180ms ease;
-}
-
-.landing-v2 .hover-glow:hover {
-  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 25%, transparent),
-    0 20px 50px -24px rgba(37, 99, 235, 0.55);
-  transform: translateY(-2px);
 }
 
 @keyframes bar-fill {
@@ -472,24 +492,17 @@ textarea::placeholder {
   }
 }
 
-.landing-v2 .animate-bar-fill {
+.animate-bar-fill {
   transform-origin: left;
   animation: bar-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
 }
 
-.landing-v2 .reveal {
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s ease;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .landing-v2 .animate-bar-fill {
+  .animate-bar-fill {
     animation: none !important;
   }
 
-  .landing-v2 .hover-glow:hover {
+  .hover-glow:hover {
     transform: none;
   }
 }

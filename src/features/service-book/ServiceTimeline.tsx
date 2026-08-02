@@ -31,7 +31,7 @@ export async function ServiceTimeline({
         </div>
         <Link
           href={`/app/vehicles/${vehicleId}/services/new`}
-          className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
+          className="btn-primary"
         >
           {t("add")}
         </Link>
@@ -63,7 +63,7 @@ export async function ServiceTimeline({
                 />
                 <Link
                   href={`/app/vehicles/${vehicleId}/services/${service.id}`}
-                  className="block rounded-xl border border-border bg-surface p-5 transition-colors hover:border-steel/40"
+                  className="block dash-card rounded-xl p-5 transition-colors hover:border-steel/40"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>

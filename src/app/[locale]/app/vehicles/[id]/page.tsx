@@ -168,7 +168,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-        <div className="overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)]">
+        <div className="overflow-hidden dash-card rounded-xl">
           {vehicle.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -183,7 +183,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
           )}
         </div>
 
-        <dl className="divide-y divide-border/80 rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)]">
+        <dl className="divide-y divide-border/80 dash-card rounded-xl">
           {rows.map((row) => (
             <div
               key={row.label}

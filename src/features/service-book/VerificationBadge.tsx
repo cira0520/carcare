@@ -68,7 +68,7 @@ export function HistoryTrustMeter({
   legend,
 }: HistoryTrustMeterProps) {
   return (
-    <section className="rounded-xl border border-border bg-surface p-5">
+    <section className="dash-card rounded-xl p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">

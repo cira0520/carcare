@@ -48,7 +48,7 @@ function WorkshopDeskMock({
             <span className="rounded border border-white/15 bg-white/5 px-2 py-1 text-white/75">
               {labels.plate}
             </span>
-            <span className="rounded bg-[#2dd4a8]/15 px-2 py-1 font-semibold tracking-wide text-[#2dd4a8] uppercase">
+            <span className="rounded bg-[#60a5fa]/15 px-2 py-1 font-semibold tracking-wide text-[#60a5fa] uppercase">
               {labels.status}
             </span>
           </div>

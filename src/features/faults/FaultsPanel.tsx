@@ -31,7 +31,7 @@ export function FaultsPanel({ vehicleId, locale, faults }: FaultsPanelProps) {
   const active = faults.filter((f) => f.status === "active");
 
   return (
-    <section className="rounded-xl border border-border bg-surface">
+    <section className="dash-card rounded-xl">
       <div className="border-b border-border px-4 py-3">
         <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
           {t("title")}

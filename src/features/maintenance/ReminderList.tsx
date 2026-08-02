@@ -62,7 +62,7 @@ export function ReminderList({
   }
 
   return (
-    <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+    <ul className="divide-y divide-border overflow-hidden dash-card rounded-xl">
       {reminders.map((item) => {
         const title =
           item.title?.trim() || labels.type(item.type as ReminderType);

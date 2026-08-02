@@ -65,7 +65,7 @@ export default async function TeamPage({ params }: PageProps) {
           </select>
           <button
             type="submit"
-            className="rounded bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="btn-primary"
           >
             {t("team.invite")}
           </button>

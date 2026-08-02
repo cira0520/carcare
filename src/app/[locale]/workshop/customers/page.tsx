@@ -61,7 +61,7 @@ export default async function CustomersPage({ params }: PageProps) {
           />
           <button
             type="submit"
-            className="sm:col-span-2 w-fit rounded bg-accent px-4 py-2 text-sm font-semibold text-white"
+            className="btn-primary sm:col-span-2 w-fit"
           >
             {t("customers.add")}
           </button>

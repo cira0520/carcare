@@ -204,7 +204,7 @@ async function VehicleDashRow({
     <li>
       <Link
         href={`/app/vehicles/${vehicle.id}`}
-        className="group grid overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)] transition-all hover:border-accent/40 hover:shadow-[0_20px_40px_-28px_rgba(15,122,98,0.35)] lg:grid-cols-[11rem_1fr]"
+        className="hover-glow group grid overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)] lg:grid-cols-[11rem_1fr]"
       >
         <div className="aspect-[16/10] bg-background lg:aspect-auto lg:min-h-[9.5rem]">
           {vehicle.photoUrl ? (

@@ -40,7 +40,7 @@ export async function PassportManageView({
       </div>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <section className="rounded-xl border border-border bg-surface p-6">
+        <section className="dash-card rounded-xl p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-foreground">
@@ -67,7 +67,7 @@ export async function PassportManageView({
                 <input type="hidden" name="vehicleId" value={vehicle.id} />
                 <button
                   type="submit"
-                  className="rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
+                  className="btn-primary"
                 >
                   {t("enable")}
                 </button>
@@ -116,7 +116,7 @@ export async function PassportManageView({
           ) : null}
         </section>
 
-        <section className="rounded-xl border border-border bg-surface p-6 text-center">
+        <section className="dash-card rounded-xl p-6 text-center">
           <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
             {t("qrTitle")}
           </p>
