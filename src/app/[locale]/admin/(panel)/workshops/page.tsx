@@ -71,24 +71,16 @@ export default async function AdminWorkshopsPage({
         </form>
       </AdminToolbar>
       <AdminTable
-        headers={[
-          t("col.name"),
-          t("col.city"),
-          t("col.country"),
-          t("col.plan"),
-          t("col.status"),
-          t("col.created"),
-          "",
-        ]}
+        headers={[t("col.name"), t("col.plan"), t("col.status"), ""]}
       >
         {data.rows.map((w: (typeof data.rows)[number]) => (
           <tr key={w.id} className="hover:bg-surface/60">
             <td>
               <div className="font-medium">{w.name}</div>
-              <div className="text-xs text-muted">{w.slug}</div>
+              <div className="text-xs text-muted">
+                {[w.city, w.country].filter(Boolean).join(", ") || w.slug}
+              </div>
             </td>
-            <td>{w.city || "—"}</td>
-            <td>{w.country || "—"}</td>
             <td>
               <AdminStatusPill status={w.plan} />
             </td>
@@ -96,9 +88,6 @@ export default async function AdminWorkshopsPage({
               <AdminStatusPill
                 status={w.archivedAt ? "archived" : "active"}
               />
-            </td>
-            <td className="text-muted">
-              {w.createdAt?.toISOString().slice(0, 10)}
             </td>
             <td>
               <Link

@@ -47,49 +47,38 @@ export async function AdminPanelShell({
 
   return (
     <div className="min-h-screen bg-background text-foreground md:flex">
-      <aside className="border-b border-border bg-surface md:flex md:w-64 md:shrink-0 md:flex-col md:overflow-hidden md:border-r md:border-b-0">
-        <div className="px-4 py-5">
-          <BrandLogo variant="header" tone={logoTone} className="max-w-full" />
-          <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-muted uppercase">
+      <aside className="border-b border-border bg-surface md:flex md:w-48 md:shrink-0 md:flex-col md:overflow-hidden md:border-r md:border-b-0">
+        <div className="px-3 py-4">
+          <BrandLogo variant="header" tone={logoTone} className="max-w-full scale-90 origin-left" />
+          <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-muted uppercase">
             {t("badge")}
           </p>
         </div>
 
         <AdminNav groups={groups} />
 
-        <div className="mt-auto border-t border-border px-4 py-4">
-          <div className="mb-3 flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <p className="truncate text-sm text-foreground">{admin.email}</p>
-              <p className="mt-0.5 text-[11px] tracking-wide text-muted capitalize">
-                {admin.role.replaceAll("_", " ")}
-              </p>
-            </div>
+        <div className="mt-auto border-t border-border px-3 py-3">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <p className="min-w-0 truncate text-xs text-foreground">{admin.email}</p>
             <ThemeToggle theme={theme} compact />
           </div>
           <div className="flex flex-wrap gap-x-3 gap-y-1">
             <form action={adminLogoutFormAction}>
               <input type="hidden" name="locale" value={locale} />
-              <button
-                type="submit"
-                className="text-xs text-muted hover:text-foreground"
-              >
+              <button type="submit" className="text-xs text-muted hover:text-foreground">
                 {t("logout")}
               </button>
             </form>
             <form action={adminLogoutAllFormAction}>
               <input type="hidden" name="locale" value={locale} />
-              <button
-                type="submit"
-                className="text-xs text-muted hover:text-foreground"
-              >
+              <button type="submit" className="text-xs text-muted hover:text-foreground">
                 {t("logoutAll")}
               </button>
             </form>
           </div>
         </div>
       </aside>
-      <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-10">{children}</main>
+      <main className="min-w-0 flex-1 px-4 py-5 md:px-6 md:py-6">{children}</main>
     </div>
   );
 }

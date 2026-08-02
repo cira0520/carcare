@@ -27,7 +27,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   const canEdit = Boolean(admin);
 
   return (
-    <div>
+    <div className="max-w-3xl">
       <AdminPageHeader
         title={t("billingTitle")}
         description={t("billingSubtitle")}
@@ -35,18 +35,18 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
 
       {sp.saved === "1" ? (
         <p
-          className="mb-6 rounded-lg border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-foreground"
+          className="mb-5 rounded-lg border border-accent/30 bg-accent/10 px-3 py-2 text-sm"
           role="status"
         >
           {t("billingSaved")}
         </p>
       ) : null}
 
-      <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <AdminStatCard label="MRR" value={`€${m.finance.mrr}`} />
         <AdminStatCard label="ARR" value={`€${m.finance.arr}`} />
-        <AdminStatCard label="B2C MRR" value={`€${m.finance.b2cMrr}`} />
-        <AdminStatCard label="B2B MRR" value={`€${m.finance.b2bMrr}`} />
+        <AdminStatCard label="B2C" value={`€${m.finance.b2cMrr}`} />
+        <AdminStatCard label="B2B" value={`€${m.finance.b2bMrr}`} />
       </div>
 
       <AdminBillingCatalogForm
@@ -62,24 +62,10 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
           maxVehicles: t("billingField.maxVehicles"),
           maxUsers: t("billingField.maxUsers"),
           aiMonthly: t("billingField.aiMonthly"),
-          aiHistory: t("billingField.aiHistory"),
-          storageGb: t("billingField.storageGb"),
-          aiAdvanced: t("billingField.aiAdvanced"),
-          pdfReports: t("billingField.pdfReports"),
-          photos: t("billingField.photos"),
-          advancedStats: t("billingField.advancedStats"),
-          multiBranch: t("billingField.multiBranch"),
-          apiAccess: t("billingField.apiAccess"),
-          unlimitedHint: t("billingField.unlimited"),
         }}
       />
 
-      <p className="mt-6 text-xs leading-relaxed text-muted">
-        {t("billingNote")}
-      </p>
-      {!canEdit ? (
-        <p className="mt-2 text-xs text-muted">{t("billingReadOnly")}</p>
-      ) : null}
+      <p className="mt-5 text-xs text-muted">{t("billingNote")}</p>
     </div>
   );
 }

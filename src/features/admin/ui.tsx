@@ -13,16 +13,16 @@ export function AdminStatCard({
 }) {
   const inner = (
     <>
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground">
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-foreground">
         {value}
       </p>
-      {hint ? <p className="mt-1.5 text-xs text-muted">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
     </>
   );
 
   const className =
-    "block rounded-xl border border-border bg-surface p-5 transition-colors";
+    "block rounded-lg border border-border bg-surface p-3 transition-colors";
 
   if (href) {
     return (
@@ -45,15 +45,13 @@ export function AdminPageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-      <div className="max-w-2xl">
-        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground md:text-[1.75rem]">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="max-w-xl">
+        <h1 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-foreground">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            {description}
-          </p>
+          <p className="mt-1 text-sm text-muted">{description}</p>
         ) : null}
       </div>
       {actions}

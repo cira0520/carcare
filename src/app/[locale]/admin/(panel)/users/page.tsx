@@ -80,33 +80,17 @@ export default async function AdminUsersPage({ params, searchParams }: Props) {
       </AdminToolbar>
 
       <AdminTable
-        headers={[
-          "ID",
-          t("col.name"),
-          "Email",
-          t("col.country"),
-          t("col.plan"),
-          t("col.status"),
-          t("col.created"),
-          "",
-        ]}
+        headers={[t("col.name"), "Email", t("col.plan"), t("col.status"), ""]}
       >
         {data.rows.map((u: (typeof data.rows)[number]) => (
           <tr key={u.id} className="hover:bg-surface/60">
-            <td className="font-mono text-xs text-muted">
-              {u.id.slice(0, 8)}
-            </td>
             <td>{u.name || "—"}</td>
-            <td>{u.email}</td>
-            <td>{u.country || "—"}</td>
+            <td className="max-w-[14rem] truncate">{u.email}</td>
             <td>
               <AdminStatusPill status={u.plan} />
             </td>
             <td>
               <AdminStatusPill status={u.status} />
-            </td>
-            <td className="text-muted">
-              {u.createdAt?.toISOString().slice(0, 10)}
             </td>
             <td>
               <Link
