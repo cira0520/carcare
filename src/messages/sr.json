@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CarCare Digital — Digitalni pasoš vašeg vozila",
-    "description": "Pratite svaki servis, čuvajte račune, kontrolišite troškove i podignite vrednost auta. Digitalni pasoš vozila sa AI asistentom.",
+    "title": "CarCare Digital — Kompletna digitalna istorija auta",
+    "description": "Čuvajte servise, popravke, kilometražu i vlasništvo na jednom bezbednom mestu. Podignite cenu pri prodaji uz deljivi digitalni pasoš.",
     "ogImageAlt": "CarCare Digital — digitalni pasoš vozila"
   },
   "nav": {
@@ -12,20 +12,21 @@
     "about": "O nama",
     "signIn": "Prijava",
     "getStarted": "Započni",
-    "demo": "Demo"
+    "demo": "Demo",
+    "sample": "Primer izveštaja"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "AI uvidi za vozila su aktivni",
-    "headlineBefore": "Digitalni identitet",
-    "headlineHighlight": "svakog vozila",
-    "subhead": "Pratite servise, čuvajte račune, kontrolišite troškove i podignite vrednost auta uz pasoš koji možete da podelite.",
-    "primaryCta": "Započni",
-    "secondaryCta": "Pogledaj demo",
+    "badge": "Kao zdravstveni karton — za auto",
+    "headlineBefore": "Kompletna digitalna istorija auta.",
+    "headlineHighlight": "Zauvek.",
+    "subhead": "Čuvajte servise, popravke, kilometražu i podatke o vlasništvu na jednom bezbednom mestu.",
+    "primaryCta": "Počni besplatno",
+    "secondaryCta": "Pogledaj primer izveštaja",
     "trust": {
-      "passport": "Digitalni pasoš",
-      "records": "Hronologija servisa",
-      "ai": "Uz podršku AI"
+      "passport": "Dokaz održavanja",
+      "records": "Istorija za kupca",
+      "ai": "AI na Premium"
     },
     "dash": {
       "overview": "Dashboard",
@@ -64,13 +65,14 @@
       "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis.",
       "passport": "QR pasoš",
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
-    }
+    },
+    "analogy": "Zamislite zdravstveni karton za vozilo — jasna istorija kad servisirate, osiguravate ili prodajete."
   },
   "smartInsights": {
-    "eyebrow": "Pametni uvidi",
-    "title": "AI koji čita istoriju vozila",
-    "subtitle": "Od obrazaca održavanja do onoga što sledi — smernice zasnovane na zapisima koje već čuvaš.",
-    "cta": "Istraži funkcije",
+    "eyebrow": "AI asistent za vozilo",
+    "title": "Premium saveti iz prave istorije",
+    "subtitle": "Na osnovu kilometraže i servisa — šta sledi, bez generičkih saveta sa interneta.",
+    "cta": "Otključaj sa Premium",
     "phone": {
       "eyebrow": "Sken vozila",
       "title": "Provereni sistemi",
@@ -99,7 +101,8 @@
         "title": "Spremnost za prodaju",
         "description": "Čistija istorija pomaže u razgovoru o ceni kad prodaješ auto."
       }
-    }
+    },
+    "premiumBadge": "Premium funkcija"
   },
   "howItWorks": {
     "eyebrow": "Kako funkcioniše",
@@ -195,7 +198,7 @@
   "features": {
     "eyebrow": "Platforma",
     "title": "Sve o tvom vozilu. Na jednom mestu.",
-    "subtitle": "Od radionice do sledećeg vlasnika — pouzdana hronologija brige o automobilu.",
+    "subtitle": "Ne samo skladište — poverljiva hronologija koja pomaže da prodate skuplje i ne zaboravite servis.",
     "items": {
       "serviceBook": {
         "title": "Digitalna servisna knjižica",
@@ -206,8 +209,8 @@
         "description": "Živi profil automobila — specifikacije, dokumenti i istorija vlasništva na jednom mestu."
       },
       "ai": {
-        "title": "AI asistent za auto",
-        "description": "Pitajte šta sledi. Dobijte savete za održavanje zasnovane na vašim stvarnim podacima."
+        "title": "AI asistent za vozilo",
+        "description": "Premium: „Na osnovu kilometraže i servisa, Focusu treba pažnja na ovim stavkama…“ — na osnovu vaših podataka."
       },
       "costs": {
         "title": "Praćenje troškova",
@@ -222,7 +225,7 @@
   "landingDeepDive": {
     "eyebrow": "Unutar proizvoda",
     "title": "Više od lepog dashboarda",
-    "subtitle": "Istorija servisa, troškovi vlasništva i pasoš za deljenje — isti plavi sistem se nastavlja ispod hero sekcije.",
+    "subtitle": "Pogledajte proizvod pre registracije — hronologija servisa, troškovi i pasoš za deljenje.",
     "garage": {
       "badge": "Aktivno vozilo",
       "car": "BMW 520d",
@@ -257,17 +260,18 @@
     "passportShare": "Istorija jednim skeniranjem",
     "passportSafe": "Vi kontrolišete šta je javno",
     "ctaDemo": "Otvori interaktivni demo",
-    "ctaRegister": "Napravi besplatan nalog"
+    "ctaRegister": "Napravi besplatan nalog",
+    "ctaSample": "Pogledaj primer izveštaja"
   },
   "pricing": {
     "eyebrow": "Cene",
-    "title": "Jednostavne cene. Maksimalna vrednost.",
-    "subtitle": "Počnite besplatno. Nadogradite kada zatrebaju više AI, vozila ili deljiva istorija.",
+    "title": "Jednostavne cene",
+    "subtitle": "Počnite besplatno sa jednim autóm. Premium donosi neograničena vozila, PDF, podsetnike i AI.",
     "billingMonthly": "Mesečno",
     "billingYearly": "Godišnje",
     "saveBadge": "Uštedi 20%",
     "trialNote": "Free uključuje 10 AI saveta svakog meseca — nema vremenskog trial-a koji se naglo gasi. Limiti se resetuju početkom kalendarskog meseca; nadogradnja je moguća u svakom trenutku.",
-    "annualNote": "Godišnja naplata sa dva meseca gratis stiže uskoro. Mesečni planovi su dostupni odmah.",
+    "annualNote": "Premium je €2.99/mesec ili €24.99/godišnje. Godišnja naplata stiže uz Stripe Checkout.",
     "paymentMethodsLabel": "Prihvaćeno na checkout-u",
     "paymentMethods": [
       "Kartica",
@@ -278,42 +282,45 @@
     "paymentMethodsSoon": "Uskoro",
     "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Stripe Checkout-a stižu uskoro — trenutno nisu aktivni. Crypto plaćanje je dostupno kad su novčanici podešeni.",
     "perMonth": "/mesec",
-    "cta": "Izaberi plan",
+    "cta": "Uzmi Premium",
     "ctaFree": "Započni",
     "ctaManage": "Upravljaj pretplatom",
-    "featured": "Najpopularniji",
+    "featured": "Najbolja vrednost",
     "plans": {
       "free": {
         "name": "Free",
         "price": "0",
-        "description": "Za jedan automobil i osnovnu evidenciju.",
+        "description": "Jedno vozilo. Osnovna istorija.",
         "features": [
           "1 vozilo",
-          "Digitalna servisna knjižica",
-          "10 AI saveta / mesec (reset svakog meseca)",
-          "Dokumenti (500 MB)"
+          "Osnovna istorija servisa",
+          "Digitalni profil vozila",
+          "10 AI saveta / mesec"
         ]
       },
       "premium": {
         "name": "Premium",
-        "price": "6.99",
-        "description": "Više vozila, puni AI, dokumenti i PDF izveštaji.",
+        "price": "2.99",
+        "yearly": "ili €24.99/godišnje",
+        "description": "Komplet alat za ozbiljne vlasnike.",
         "features": [
-          "5 vozila",
-          "300 AI saveta / mesec + napredna analiza",
-          "Dokumenti (5 GB)",
-          "PDF izveštaji vozila"
+          "Neograničeno vozila",
+          "Puna hronologija servisa",
+          "PDF izvoz",
+          "Podsetnici za održavanje",
+          "Alati za prenos vlasništva",
+          "AI asistent za vozilo"
         ]
       },
       "pro": {
         "name": "Pro",
         "price": "9.99",
-        "description": "Napredni paket za zahtevne korisnike.",
+        "description": "Stari plan za postojeće pretplatnike.",
         "features": [
           "15 vozila",
-          "1000 AI saveta / mesec + napredna analiza",
-          "Dokumenti (20 GB)",
-          "PDF izveštaji i napredne funkcije"
+          "1000 AI saveta / mesec",
+          "Dokumenta (20 GB)",
+          "PDF izveštaji"
         ]
       }
     }
@@ -378,23 +385,23 @@
   },
   "socialProof": {
     "eyebrow": "Poverenje",
-    "title": "Za vozače i servise",
-    "subtitle": "Stvarni kapacitet proizvoda danas — bez naduvanih metrika. Pošalji žive brojke kad budu spremne i stavićemo ih ovde.",
+    "title": "Napravljeno za poverenje pri prodaji",
+    "subtitle": "Kapacitet koji dobijate danas — Free za početak, Premium za pun paket. Bez izmišljenih brojeva korisnika.",
     "metrics": [
       {
-        "value": 15,
+        "value": 1,
         "suffix": "",
-        "label": "Vozila na Pro planu"
+        "label": "Vozilo na Free"
       },
       {
-        "value": 1000,
+        "value": 999,
+        "suffix": "",
+        "label": "Slotova za vozila na Premium"
+      },
+      {
+        "value": 300,
         "suffix": "+",
-        "label": "AI saveta / mesec na Pro"
-      },
-      {
-        "value": 20,
-        "suffix": " GB",
-        "label": "Prostora za dokumenta na Pro"
+        "label": "AI saveta / mesec na Premium"
       },
       {
         "value": 2,
@@ -1238,7 +1245,7 @@
     "currentPlan": "Trenutni plan",
     "priceLine": "€{price} / mesec",
     "status": "Status pretplate: {status}",
-    "subscribePremium": "Pređi na Premium — €6.99/mes",
+    "subscribePremium": "Premium pretplata — €2.99/mesec",
     "subscribePro": "Pređi na Pro — €9.99/mes",
     "manage": "Otvori Stripe portal",
     "stripeNotConfigured": "Stripe nije konfigurisan. Dodajte STRIPE_SECRET_KEY i price ID-jeve.",
@@ -1845,5 +1852,84 @@
       "aiAvg": "Prosek / korisnik",
       "aiCost": "Proc. AI trošak"
     }
+  },
+  "whyItMatters": {
+    "eyebrow": "Zašto je važno",
+    "title": "Ne kupujete skladište. Kupujete poverenje.",
+    "subtitle": "CarCare Digital pomaže da prodate skuplje, dokažete održavanje i ne zaboravite sledeći servis.",
+    "items": {
+      "resale": {
+        "title": "Veća cena pri prodaji",
+        "description": "Čista, deljiva istorija daje kupcu sigurnost — a to se vidi u ponudi."
+      },
+      "proof": {
+        "title": "Dokaz održavanja",
+        "description": "Servisi, kilometraža i računi ostaju uz auto — bez lova na papire."
+      },
+      "trust": {
+        "title": "Poverenje kupca za sekunde",
+        "description": "Podelite link ili QR. Sledeći vlasnik vidi hronologiju, ne i vašu prijavu."
+      },
+      "reminders": {
+        "title": "Zaštita od zaboravljenih servisa",
+        "description": "Podsetnici drže ulje, kaiševe, registraciju i preglede na vreme — pre nego što postanu skupi."
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Primer izveštaja — Ford Focus 2016",
+    "metaDescription": "Pogledajte primer CarCare Digital izveštaja sa hronologijom i AI predlozima.",
+    "badge": "Primer izveštaja",
+    "eyebrow": "Pregled proizvoda",
+    "title": "Primer izveštaja vozila",
+    "subtitle": "Ovo kupac ili servis razume za par sekundi — jasna digitalna istorija jednog auta.",
+    "vehicle": {
+      "name": "Ford Focus 2016",
+      "meta": "Benzin · Manuelni · 61.700 km",
+      "vin": "VIN: ****1234",
+      "status": "Istorija spremna"
+    },
+    "timelineTitle": "Hronologija vlasništva i servisa",
+    "timeline": [
+      {
+        "year": "2016",
+        "event": "Kupljeno",
+        "detail": "Kreiran zapis prvog vlasnika"
+      },
+      {
+        "year": "2019",
+        "event": "Servis kočnica",
+        "detail": "Prednje pločice + diskovi · City Garage"
+      },
+      {
+        "year": "2021",
+        "event": "Zamenjen zupčasti kaiš",
+        "detail": "Kaiš + pumpa · Partner garage"
+      },
+      {
+        "year": "2023",
+        "event": "Nove gume",
+        "detail": "Celogodišnje · 48.200 km"
+      },
+      {
+        "year": "2026",
+        "event": "Trenutna kilometraža",
+        "detail": "61.700 km · sledeći servis za ~1.800 km"
+      }
+    ],
+    "ai": {
+      "badge": "AI asistent · Premium",
+      "title": "Šta bi AI istakao",
+      "intro": "Na osnovu kilometraže i istorije servisa, vašem Ford Focusu može trebati pažnja na ovim stavkama…",
+      "items": [
+        "Prozor za servis ulja (~1.800 km)",
+        "Provera kočione tečnosti na 2 godine",
+        "Sačuvajte dokaz o kaišu za razgovor o prodaji"
+      ],
+      "premiumNote": "Pun AI asistent je na Premium planu — na osnovu podataka koje vi čuvate."
+    },
+    "ctaRegister": "Pokreni besplatnu istoriju",
+    "ctaDemo": "Otvori interaktivni demo",
+    "backHome": "Nazad na početnu"
   }
 }

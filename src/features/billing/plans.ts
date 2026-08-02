@@ -39,14 +39,16 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     priceEur: 0,
   },
   premium: {
-    maxVehicles: 5,
+    // Marketing: unlimited — practical ceiling for abuse protection
+    maxVehicles: 999,
     aiMonthly: 300,
     aiHistory: null,
     aiAdvanced: true,
     storageBytes: 5 * 1024 * 1024 * 1024,
     pdfReports: true,
-    priceEur: 6.99,
+    priceEur: 2.99,
   },
+  // Legacy plan kept for existing subscribers; hidden from landing.
   pro: {
     maxVehicles: 15,
     aiMonthly: 1000,

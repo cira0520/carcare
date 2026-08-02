@@ -52,7 +52,7 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
     resolveUserPlanEntitlements("pro"),
   ]);
   const cryptoPrices = [
-    { plan: "premium" as const, priceEur: premiumEnt.priceEur ?? 6.99 },
+    { plan: "premium" as const, priceEur: premiumEnt.priceEur ?? 2.99 },
     { plan: "pro" as const, priceEur: proEnt.priceEur ?? 9.99 },
   ];
 

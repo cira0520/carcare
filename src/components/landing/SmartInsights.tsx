@@ -41,7 +41,10 @@ export async function SmartInsights() {
           <p className="mt-4 max-w-md text-base leading-relaxed text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
-          <Link href="/register" className="btn-primary mt-8">
+          <p className="mt-5 inline-flex rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-sky-200 uppercase">
+            {t("premiumBadge")}
+          </p>
+          <Link href="/register" className="btn-primary mt-6">
             {t("cta")}
           </Link>
         </Reveal>

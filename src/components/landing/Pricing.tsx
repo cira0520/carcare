@@ -5,7 +5,7 @@ import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges"
 import { Reveal } from "@/components/ui/Reveal";
 import { Check } from "lucide-react";
 
-const PLAN_KEYS = ["free", "premium", "pro"] as const;
+const PLAN_KEYS = ["free", "premium"] as const;
 
 export async function Pricing() {
   const t = await getTranslations("pricing");
@@ -27,19 +27,10 @@ export async function Pricing() {
           <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1 text-xs text-white/60">
-            <span className="rounded-full bg-accent px-3 py-1 font-semibold text-white">
-              {t("billingMonthly")}
-            </span>
-            <span className="px-2">{t("billingYearly")}</span>
-            <span className="rounded-full bg-accent/15 px-2 py-0.5 text-accent">
-              {t("saveBadge")}
-            </span>
-          </div>
-          <p className="mt-3 text-sm text-white/45">{t("annualNote")}</p>
+          <p className="mt-5 text-sm text-white/50">{t("annualNote")}</p>
         </Reveal>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
           {PLAN_KEYS.map((key, index) => {
             const featured = key === "premium";
             const features = t.raw(`plans.${key}.features`) as string[];
@@ -59,7 +50,7 @@ export async function Pricing() {
                 delay={index * 80}
                 className={`hover-glow relative flex flex-col rounded-2xl border p-6 md:p-7 ${
                   featured
-                    ? "border-accent bg-gradient-to-b from-accent/20 to-white/[0.03] shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)] lg:-translate-y-2"
+                    ? "border-accent bg-gradient-to-b from-accent/20 to-white/[0.03] shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)]"
                     : "border-white/10 bg-white/[0.03]"
                 }`}
               >
@@ -76,12 +67,17 @@ export async function Pricing() {
                   {t(`plans.${key}.description`)}
                 </p>
 
-                <p className="mt-8 flex items-baseline gap-1">
+                <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
                     €{t(`plans.${key}.price`)}
                   </span>
                   <span className="text-sm text-white/45">{t("perMonth")}</span>
                 </p>
+                {featured ? (
+                  <p className="mt-2 text-sm font-medium text-sky-200/90">
+                    {t("plans.premium.yearly")}
+                  </p>
+                ) : null}
 
                 <ul className="mt-8 flex flex-1 flex-col gap-3 text-sm text-white/70">
                   {features.map((feature) => (
