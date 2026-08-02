@@ -35,6 +35,11 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "8mb",
+    },
+  },
   eslint: {
     // Production image builds should not fail on lint noise; CI can still run lint.
     ignoreDuringBuilds: true,

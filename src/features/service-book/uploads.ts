@@ -1,8 +1,9 @@
-import { mkdir, unlink, writeFile } from "fs/promises";
-import path from "path";
 import { randomUUID } from "crypto";
+import {
+  deletePublicObject,
+  uploadPublicObject,
+} from "@/lib/storage/s3";
 
-const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "services");
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const PDF_TYPE = "application/pdf";
 const MAX_IMAGE = 5 * 1024 * 1024;
@@ -12,13 +13,15 @@ async function saveFile(
   file: File,
   ext: string,
 ): Promise<{ url: string; fileName: string; mime: string; sizeBytes: number }> {
-  await mkdir(UPLOAD_DIR, { recursive: true });
   const filename = `${randomUUID()}.${ext}`;
-  const fullPath = path.join(UPLOAD_DIR, filename);
-  const buffer = Buffer.from(await file.arrayBuffer());
-  await writeFile(fullPath, buffer);
+  const key = `services/${filename}`;
+  const url = await uploadPublicObject({
+    key,
+    body: Buffer.from(await file.arrayBuffer()),
+    contentType: file.type,
+  });
   return {
-    url: `/uploads/services/${filename}`,
+    url,
     fileName: file.name || filename,
     mime: file.type,
     sizeBytes: file.size,
@@ -40,11 +43,5 @@ export async function saveServicePdf(file: File) {
 }
 
 export async function deleteServiceUpload(url: string | null | undefined) {
-  if (!url?.startsWith("/uploads/services/")) return;
-  const fullPath = path.join(UPLOAD_DIR, path.basename(url));
-  try {
-    await unlink(fullPath);
-  } catch {
-    // ignore
-  }
+  await deletePublicObject(url);
 }

@@ -45,7 +45,10 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
 COPY --from=builder --chown=nextjs:nodejs /app/docker/web/entrypoint.sh ./entrypoint.sh
 
-RUN chmod +x ./entrypoint.sh \
+# Local-disk upload fallback (dev / when MinIO is unavailable)
+RUN mkdir -p ./public/uploads/vehicles ./public/uploads/documents ./public/uploads/services \
+  && chown -R nextjs:nodejs ./public \
+  && chmod +x ./entrypoint.sh \
   && mkdir -p ./scripts \
   && chown -R nextjs:nodejs ./drizzle ./scripts ./entrypoint.sh
 
