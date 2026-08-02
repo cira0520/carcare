@@ -25,10 +25,10 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
       className={
         solid
           ? "sticky top-0 z-30 border-b border-border/70 glass"
-          : "absolute inset-x-0 top-0 z-30"
+          : "absolute inset-x-0 top-0 z-30 border-b border-white/8 glass-dark"
       }
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8 md:py-4">
         <BrandLogo
           variant="header"
           tone={solid ? (theme === "dark" ? "onDark" : "onLight") : "onDark"}
@@ -36,7 +36,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
 
         <nav
           className={`hidden items-center gap-7 text-sm font-medium md:flex ${
-            solid ? "text-muted" : "text-hero-ink/85"
+            solid ? "text-muted" : "text-hero-ink/80"
           }`}
           aria-label="Primary"
         >
@@ -54,7 +54,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
               className={`relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full ${
                 solid
                   ? "hover:text-foreground"
-                  : "hover:text-white hover:after:bg-accent"
+                  : "hover:text-white"
               }`}
             >
               {t(key)}
@@ -82,7 +82,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
             className={`hidden rounded-lg px-3.5 py-2 text-sm font-semibold transition-all sm:inline-flex ${
               solid
                 ? "bg-accent text-white shadow-[0_10px_24px_-14px_color-mix(in_oklab,var(--accent)_80%,black)] hover:bg-accent-strong"
-                : "bg-hero-ink text-steel hover:bg-white"
+                : "bg-accent text-white shadow-[0_12px_28px_-14px_rgba(15,122,98,0.9)] hover:bg-accent-strong"
             }`}
           >
             {t("getStarted")}
