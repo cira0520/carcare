@@ -43,6 +43,9 @@ export async function createCheckoutSession(input: {
     success_url: `${base}/${locale}/app/billing?success=1&plan=${input.plan}`,
     cancel_url: `${base}/${locale}/app/billing?canceled=1`,
     allow_promotion_codes: true,
+    // Do not set payment_method_types — Stripe Dynamic Payment Methods
+    // shows Card, Apple Pay, Google Pay, PayPal, etc. based on Dashboard settings.
+    billing_address_collection: "auto",
   });
 
   if (!session.url) throw new Error("CHECKOUT_URL_MISSING");

@@ -25,19 +25,25 @@ export function CryptoPayPanel({
   const [plan, setPlan] = useState<PaidPlan>(
     paidOptions[0]?.plan ?? prices[0]?.plan ?? "premium",
   );
+  const [walletId, setWalletId] = useState(config.wallets[0]?.id ?? "");
   const [copied, setCopied] = useState(false);
 
-  const selected = useMemo(
+  const selectedPlan = useMemo(
     () => prices.find((p) => p.plan === plan) ?? prices[0],
     [plan, prices],
+  );
+  const selectedWallet = useMemo(
+    () =>
+      config.wallets.find((w) => w.id === walletId) ?? config.wallets[0] ?? null,
+    [config.wallets, walletId],
   );
 
   if (!config.enabled) return null;
 
   async function copyAddress() {
-    if (!config.address) return;
+    if (!selectedWallet?.address) return;
     try {
-      await navigator.clipboard.writeText(config.address);
+      await navigator.clipboard.writeText(selectedWallet.address);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -45,7 +51,15 @@ export function CryptoPayPanel({
     }
   }
 
-  const amount = selected?.priceEur?.toFixed(2) ?? "—";
+  const amountEur = selectedPlan?.priceEur?.toFixed(2) ?? "—";
+  const amountLabel =
+    selectedWallet?.kind === "stable"
+      ? `${amountEur} ${selectedWallet.asset}`
+      : t("amountFiat", {
+          price: amountEur,
+          asset: selectedWallet?.asset ?? "",
+        });
+
   const mailto = (() => {
     const subject = encodeURIComponent(
       `Crypto payment — ${plan} — ${userEmail}`,
@@ -54,8 +68,10 @@ export function CryptoPayPanel({
       [
         `Account: ${userEmail}`,
         `Plan: ${plan}`,
-        `Amount: ${amount} ${config.asset}`,
-        `Network: ${config.network}`,
+        `Amount: ${amountLabel}`,
+        `Asset: ${selectedWallet?.asset ?? ""}`,
+        `Network: ${selectedWallet?.network ?? ""}`,
+        `Address: ${selectedWallet?.address ?? ""}`,
         `Tx hash / screenshot: `,
       ].join("\n"),
     );
@@ -72,7 +88,7 @@ export function CryptoPayPanel({
       </h2>
       <p className="mt-2 text-sm text-muted">{t("subtitle")}</p>
 
-      {!config.ready || !config.address ? (
+      {!config.ready || !selectedWallet ? (
         <p className="mt-4 text-sm text-muted">{t("notReady")}</p>
       ) : (
         <div className="mt-4 space-y-4">
@@ -94,8 +110,31 @@ export function CryptoPayPanel({
                   <option key={p.plan} value={p.plan}>
                     {t(`plans.${p.plan}`, {
                       price: p.priceEur.toFixed(2),
-                      asset: config.asset,
+                      asset: "€",
                     })}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : null}
+
+          {config.wallets.length > 1 ? (
+            <div>
+              <label
+                htmlFor="crypto-asset"
+                className="text-xs font-medium text-muted"
+              >
+                {t("selectAsset")}
+              </label>
+              <select
+                id="crypto-asset"
+                className="mt-1 w-full rounded border border-border bg-background px-3 py-2 text-sm text-foreground"
+                value={selectedWallet.id}
+                onChange={(e) => setWalletId(e.target.value)}
+              >
+                {config.wallets.map((w) => (
+                  <option key={w.id} value={w.id}>
+                    {w.asset} · {w.network}
                   </option>
                 ))}
               </select>
@@ -105,18 +144,21 @@ export function CryptoPayPanel({
           <div className="rounded-lg border border-border bg-background px-3 py-3">
             <p className="text-xs text-muted">{t("sendExact")}</p>
             <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
-              {amount} {config.asset}
+              {amountLabel}
             </p>
             <p className="mt-1 text-xs text-muted">
-              {t("network", { network: config.network })}
+              {t("network", { network: selectedWallet.network })}
             </p>
+            {selectedWallet.kind === "volatile" ? (
+              <p className="mt-2 text-xs text-muted">{t("volatileNote")}</p>
+            ) : null}
           </div>
 
           <div>
             <p className="text-xs font-medium text-muted">{t("addressLabel")}</p>
             <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
               <code className="block flex-1 break-all rounded border border-border bg-background px-3 py-2 text-xs text-foreground">
-                {config.address}
+                {selectedWallet.address}
               </code>
               <button
                 type="button"

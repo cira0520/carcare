@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
+import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges";
 
 const PLAN_KEYS = ["free", "premium", "pro"] as const;
 
@@ -120,6 +121,16 @@ export async function Pricing() {
             );
           })}
         </div>
+
+        <PaymentMethodsBadges
+          className="mt-12"
+          label={t("paymentMethodsLabel")}
+          methods={t.raw("paymentMethods") as string[]}
+          badge={t("paymentMethodsSoon")}
+        />
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+          {t("paymentMethodsHint")}
+        </p>
       </div>
     </section>
   );

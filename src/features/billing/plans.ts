@@ -88,6 +88,18 @@ export function isStripeConfigured(): boolean {
   return Boolean(process.env.STRIPE_SECRET_KEY?.trim());
 }
 
+/**
+ * Card / Apple Pay / Google Pay / PayPal checkout is only offered when
+ * explicitly enabled (after Stripe account is ready for live charges).
+ */
+export function isStripeCheckoutLive(): boolean {
+  if (!isStripeConfigured()) return false;
+  return (
+    (process.env.STRIPE_CHECKOUT_ENABLED ?? "false").trim().toLowerCase() ===
+    "true"
+  );
+}
+
 /** Active-like statuses that keep paid entitlements. */
 export function isActiveSubscriptionStatus(
   status: string | null | undefined,

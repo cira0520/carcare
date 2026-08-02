@@ -9,6 +9,7 @@ export {
   getPlanEntitlements,
   PLAN_ENTITLEMENTS,
   isStripeConfigured,
+  isStripeCheckoutLive,
   isPaidPlan,
 } from "./plans";
 export {

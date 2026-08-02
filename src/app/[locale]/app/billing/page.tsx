@@ -4,8 +4,9 @@ import { getSessionUser } from "@/lib/auth/session";
 import { getBillingSummary } from "@/features/billing/service";
 import { BillingPanel } from "@/features/billing/BillingPanel";
 import { CryptoPayPanel } from "@/features/billing/CryptoPayPanel";
-import { getCryptoWalletConfig } from "@/features/billing/crypto-wallet";
+import { resolveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
 import {
+  isStripeCheckoutLive,
   isStripeConfigured,
 } from "@/features/billing/plans";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
@@ -32,7 +33,8 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   const t = await getTranslations("billing");
   const summary = await getBillingSummary(user.id);
   const stripeConfigured = isStripeConfigured();
-  const cryptoConfig = getCryptoWalletConfig();
+  const stripeCheckoutLive = isStripeCheckoutLive();
+  const cryptoConfig = await resolveCryptoWalletConfig();
 
   let flash: string | null = null;
   if (sp.success === "1") flash = "success";
@@ -40,7 +42,7 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   else if (sp.error) flash = `error:${sp.error}`;
 
   const showDevPlan =
-    process.env.NODE_ENV === "development" && !stripeConfigured;
+    process.env.NODE_ENV === "development" && !stripeCheckoutLive;
 
   const [premiumEnt, proEnt] = await Promise.all([
     resolveUserPlanEntitlements("premium"),
@@ -63,6 +65,7 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
           locale={locale}
           summary={summary}
           stripeConfigured={stripeConfigured}
+          stripeCheckoutLive={stripeCheckoutLive}
           flash={flash}
         />
       </div>

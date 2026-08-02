@@ -97,6 +97,8 @@ export async function createWorkshopCheckoutSession(input: {
     success_url: `${base}/${locale}/workshop/billing?success=1&plan=${input.plan}`,
     cancel_url: `${base}/${locale}/workshop/billing?canceled=1`,
     allow_promotion_codes: true,
+    // Dynamic payment methods (Card / Apple Pay / Google Pay / PayPal) from Dashboard.
+    billing_address_collection: "auto",
   });
 
   if (!session.url) throw new Error("CHECKOUT_URL_MISSING");

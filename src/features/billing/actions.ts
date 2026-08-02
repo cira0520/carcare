@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { createCheckoutSession } from "./checkout";
 import { createBillingPortalSession } from "./portal";
-import { isPaidPlan, isStripeConfigured } from "./plans";
+import { isPaidPlan, isStripeCheckoutLive, isStripeConfigured } from "./plans";
 
 export type BillingActionState = {
   ok: boolean;
@@ -18,8 +18,12 @@ export async function createCheckoutAction(
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!isStripeConfigured()) {
-    redirect(`/${locale}/app/billing?error=not_configured`);
+  if (!isStripeCheckoutLive()) {
+    redirect(
+      `/${locale}/app/billing?error=${
+        isStripeConfigured() ? "coming_soon" : "not_configured"
+      }`,
+    );
   }
 
   const plan = String(formData.get("plan") || "");

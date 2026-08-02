@@ -4,6 +4,11 @@ import { redirect } from "next/navigation";
 import { isUserPlan } from "@/features/billing/plans";
 import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
 import { saveAiConfig } from "@/features/advisor/ai-config";
+import {
+  CRYPTO_WALLET_OPTIONS,
+  saveCryptoWalletConfig,
+  type CryptoWalletOptionId,
+} from "@/features/billing/crypto-wallet";
 import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
 import { can } from "./rbac";
@@ -263,4 +268,46 @@ export async function adminUpdateAiConfigAction(formData: FormData) {
     ip: meta.ip,
   });
   redirect(`/${locale}/admin/ai?saved=1`);
+}
+
+export async function adminUpdateCryptoWalletAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "billing:write")) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+  const enabled =
+    formData.get("enabled") === "1" || formData.get("enabled") === "on";
+  const contactEmail = String(formData.get("contactEmail") || "").trim();
+
+  const wallets: Partial<Record<CryptoWalletOptionId, string>> = {};
+  for (const opt of CRYPTO_WALLET_OPTIONS) {
+    wallets[opt.id] = String(formData.get(`wallet_${opt.id}`) || "");
+  }
+
+  await saveCryptoWalletConfig({
+    adminId: admin.id,
+    enabled,
+    contactEmail: contactEmail || null,
+    wallets,
+  });
+
+  const meta = await requestMeta();
+  const configured = CRYPTO_WALLET_OPTIONS.filter(
+    (o) => Boolean(wallets[o.id]?.trim()),
+  ).map((o) => o.id);
+
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "billing.crypto_update",
+    entityType: "platform_settings",
+    entityId: "billing.crypto",
+    meta: {
+      enabled,
+      contactEmail: contactEmail || null,
+      wallets: configured,
+    },
+    ip: meta.ip,
+  });
+  redirect(`/${locale}/admin/billing?crypto=1`);
 }

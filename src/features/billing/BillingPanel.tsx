@@ -10,7 +10,10 @@ import type { BillingSummary } from "@/features/billing/service";
 type BillingPanelProps = {
   locale: string;
   summary: BillingSummary;
+  /** Stripe keys present (may still be coming-soon). */
   stripeConfigured: boolean;
+  /** Card / Apple Pay / Google Pay / PayPal checkout is live. */
+  stripeCheckoutLive: boolean;
   flash?: string | null;
 };
 
@@ -26,6 +29,7 @@ export function BillingPanel({
   locale,
   summary,
   stripeConfigured,
+  stripeCheckoutLive,
   flash,
 }: BillingPanelProps) {
   const t = useTranslations("billing");
@@ -91,47 +95,79 @@ export function BillingPanel({
         </ul>
       </div>
 
-      {!stripeConfigured ? (
-        <p className="text-sm text-muted">{t("stripeNotConfigured")}</p>
-      ) : (
-        <div className="flex flex-col gap-3">
-          {summary.plan !== "premium" ? (
-            <form action={createCheckoutAction}>
-              <input type="hidden" name="locale" value={locale} />
-              <input type="hidden" name="plan" value="premium" />
-              <button
-                type="submit"
-                className="w-full rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong sm:w-auto"
-              >
-                {t("subscribePremium")}
-              </button>
-            </form>
-          ) : null}
-          {summary.plan !== "pro" ? (
-            <form action={createCheckoutAction}>
-              <input type="hidden" name="locale" value={locale} />
-              <input type="hidden" name="plan" value="pro" />
-              <button
-                type="submit"
-                className="w-full rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40 sm:w-auto"
-              >
-                {t("subscribePro")}
-              </button>
-            </form>
-          ) : null}
-          {summary.stripeCustomerId ? (
-            <form action={createPortalAction}>
-              <input type="hidden" name="locale" value={locale} />
-              <button
-                type="submit"
-                className="text-sm font-medium text-accent hover:underline"
-              >
-                {t("manage")}
-              </button>
-            </form>
-          ) : null}
-        </div>
-      )}
+      <div className="flex flex-col gap-3">
+        <p className="text-sm text-muted">
+          {stripeCheckoutLive ? t("checkoutHintLive") : t("checkoutHint")}
+        </p>
+        <ul
+          className="flex flex-wrap gap-2"
+          aria-label={t("paymentMethodsLabel")}
+        >
+          {(t.raw("paymentMethods") as string[]).map((name) => (
+            <li
+              key={name}
+              className={
+                stripeCheckoutLive
+                  ? "rounded border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground"
+                  : "rounded border border-dashed border-border bg-background/60 px-2.5 py-1 text-xs font-medium text-muted"
+              }
+            >
+              {name}
+              {!stripeCheckoutLive ? (
+                <span className="ml-1.5 text-[10px] uppercase opacity-80">
+                  · {t("paymentMethodsSoon")}
+                </span>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+
+        {!stripeCheckoutLive ? (
+          <p className="text-xs text-muted">{t("paymentMethodsSoonHint")}</p>
+        ) : null}
+
+        {stripeCheckoutLive ? (
+          <>
+            {summary.plan !== "premium" ? (
+              <form action={createCheckoutAction}>
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="plan" value="premium" />
+                <button
+                  type="submit"
+                  className="w-full rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong sm:w-auto"
+                >
+                  {t("subscribePremium")}
+                </button>
+              </form>
+            ) : null}
+            {summary.plan !== "pro" ? (
+              <form action={createCheckoutAction}>
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="plan" value="pro" />
+                <button
+                  type="submit"
+                  className="w-full rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40 sm:w-auto"
+                >
+                  {t("subscribePro")}
+                </button>
+              </form>
+            ) : null}
+            {summary.stripeCustomerId ? (
+              <form action={createPortalAction}>
+                <input type="hidden" name="locale" value={locale} />
+                <button
+                  type="submit"
+                  className="text-sm font-medium text-accent hover:underline"
+                >
+                  {t("manage")}
+                </button>
+              </form>
+            ) : null}
+          </>
+        ) : stripeConfigured ? (
+          <p className="text-xs text-muted">{t("stripeReadyNotLive")}</p>
+        ) : null}
+      </div>
     </div>
   );
 }

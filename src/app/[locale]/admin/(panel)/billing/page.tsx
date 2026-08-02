@@ -4,13 +4,21 @@ import {
   resolveAllUserPlans,
   resolveAllWorkshopPlans,
 } from "@/features/billing/plan-catalog";
+import {
+  CRYPTO_WALLET_OPTIONS,
+  getStoredCryptoConfig,
+  resolveCryptoWalletConfig,
+  type CryptoWalletOptionId,
+} from "@/features/billing/crypto-wallet";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
+import { can } from "@/features/admin/rbac";
 import { AdminBillingCatalogForm } from "@/features/admin/AdminBillingCatalogForm";
+import { AdminCryptoWalletForm } from "@/features/admin/AdminCryptoWalletForm";
 import { AdminPageHeader, AdminStatCard } from "@/features/admin/ui";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; crypto?: string }>;
 };
 
 export default async function AdminBillingPage({ params, searchParams }: Props) {
@@ -18,13 +26,28 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   const sp = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("admin");
-  const [m, b2c, b2b, admin] = await Promise.all([
+  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored] = await Promise.all([
     getAdminDashboardMetrics(),
     resolveAllUserPlans(),
     resolveAllWorkshopPlans(),
     getAdminSessionUser(),
+    resolveCryptoWalletConfig(),
+    getStoredCryptoConfig(),
   ]);
-  const canEdit = Boolean(admin);
+  const canEdit = Boolean(admin && can(admin.role, "billing:write"));
+
+  const walletDefaults: Partial<Record<CryptoWalletOptionId, string>> = {
+    ...(cryptoStored.wallets ?? {}),
+  };
+  // Show env-resolved addresses in empty DB fields so admin sees current live config
+  for (const w of cryptoResolved.wallets) {
+    if (!walletDefaults[w.id]) walletDefaults[w.id] = w.address;
+  }
+
+  const optionLabels: Record<string, string> = {};
+  for (const opt of CRYPTO_WALLET_OPTIONS) {
+    optionLabels[opt.id] = t(`cryptoConfig.options.${opt.id}`);
+  }
 
   return (
     <div className="max-w-3xl">
@@ -66,6 +89,30 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
       />
 
       <p className="mt-5 text-xs text-muted">{t("billingNote")}</p>
+
+      <AdminCryptoWalletForm
+        locale={locale}
+        canEdit={canEdit}
+        enabled={cryptoResolved.enabled}
+        contactEmail={cryptoResolved.contactEmail}
+        source={cryptoResolved.source}
+        wallets={walletDefaults}
+        saved={sp.crypto === "1"}
+        labels={{
+          title: t("cryptoConfig.title"),
+          hint: t("cryptoConfig.hint"),
+          enabled: t("cryptoConfig.enabled"),
+          contactEmail: t("cryptoConfig.contactEmail"),
+          address: t("cryptoConfig.address"),
+          save: t("cryptoConfig.save"),
+          saved: t("cryptoConfig.saved"),
+          status: t("cryptoConfig.status"),
+          sourceNone: t("cryptoConfig.sourceNone"),
+          sourceEnv: t("cryptoConfig.sourceEnv"),
+          sourceDb: t("cryptoConfig.sourceDb"),
+          optionLabels,
+        }}
+      />
     </div>
   );
 }
