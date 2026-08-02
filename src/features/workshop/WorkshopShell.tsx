@@ -59,7 +59,10 @@ export async function WorkshopShell({
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
           <div className="flex items-center gap-4">
-            <BrandLogo variant="header" tone="onLight" />
+            <BrandLogo
+              variant="header"
+              tone={theme === "dark" ? "onDark" : "onLight"}
+            />
             <div className="hidden sm:block">
               <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
                 {t("badge")}
@@ -77,7 +80,7 @@ export async function WorkshopShell({
               <LayoutDashboard className="h-4 w-4 opacity-80" strokeWidth={1.75} aria-hidden />
               {t("nav.consumerApp")}
             </Link>
-            <ThemeToggle theme={theme} />
+            <ThemeToggle theme={theme} compact />
             <form action={logoutAction}>
               <button
                 type="submit"

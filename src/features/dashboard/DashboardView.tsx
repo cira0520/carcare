@@ -180,14 +180,18 @@ function Metric({
   Icon: LucideIcon;
 }) {
   return (
-    <div>
-      <p className="inline-flex items-center gap-1.5 text-xs tracking-[0.14em] text-hero-ink/55 uppercase">
-        <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
-        {label}
-      </p>
-      <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight md:text-3xl">
-        {value}
-      </p>
+    <div className="flex items-start gap-3">
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-accent">
+        <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+      </span>
+      <div>
+        <p className="text-xs tracking-[0.14em] text-hero-ink/55 uppercase">
+          {label}
+        </p>
+        <p className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight md:text-3xl">
+          {value}
+        </p>
+      </div>
     </div>
   );
 }

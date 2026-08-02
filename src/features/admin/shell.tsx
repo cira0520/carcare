@@ -43,27 +43,29 @@ export async function AdminPanelShell({
       })),
   })).filter((g) => g.items.length > 0);
 
+  const logoTone = theme === "dark" ? "onDark" : "onLight";
+
   return (
     <div className="min-h-screen bg-background text-foreground md:flex">
-      <aside className="border-b border-border bg-surface md:flex md:w-64 md:shrink-0 md:flex-col md:border-r md:border-b-0">
-        <div className="flex items-center justify-between gap-2 px-4 py-5">
-          <div>
-            <BrandLogo variant="header" tone="onLight" />
-            <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-muted uppercase">
-              {t("badge")}
-            </p>
-          </div>
-          <ThemeToggle theme={theme} />
+      <aside className="border-b border-border bg-surface md:flex md:w-64 md:shrink-0 md:flex-col md:overflow-hidden md:border-r md:border-b-0">
+        <div className="px-4 py-5">
+          <BrandLogo variant="header" tone={logoTone} className="max-w-full" />
+          <p className="mt-1 text-[10px] font-semibold tracking-[0.16em] text-muted uppercase">
+            {t("badge")}
+          </p>
         </div>
 
         <AdminNav groups={groups} />
 
         <div className="mt-auto border-t border-border px-4 py-4">
-          <div className="mb-3">
-            <p className="truncate text-sm text-foreground">{admin.email}</p>
-            <p className="mt-0.5 text-[11px] tracking-wide text-muted capitalize">
-              {admin.role.replaceAll("_", " ")}
-            </p>
+          <div className="mb-3 flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="truncate text-sm text-foreground">{admin.email}</p>
+              <p className="mt-0.5 text-[11px] tracking-wide text-muted capitalize">
+                {admin.role.replaceAll("_", " ")}
+              </p>
+            </div>
+            <ThemeToggle theme={theme} compact />
           </div>
           <div className="flex flex-wrap gap-x-3 gap-y-1">
             <form action={adminLogoutFormAction}>
