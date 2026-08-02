@@ -1,18 +1,18 @@
 import { getTranslations } from "next-intl/server";
-import {
-  ShieldCheck,
-  QrCode,
-  Wrench,
-  Lock,
-  type LucideIcon,
-} from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { CountUp } from "@/components/ui/CountUp";
+import { DrawChart } from "@/components/ui/DrawChart";
 
-const STAT_ICONS: LucideIcon[] = [ShieldCheck, QrCode, Wrench, Lock];
+type Metric = {
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  label: string;
+};
 
 export async function SocialProof() {
   const t = await getTranslations("socialProof");
-  const stats = t.raw("stats") as { value: string; label: string }[];
+  const metrics = t.raw("metrics") as Metric[];
   const quotes = t.raw("quotes") as {
     quote: string;
     name: string;
@@ -20,8 +20,11 @@ export async function SocialProof() {
   }[];
 
   return (
-    <section className="section-band border-t border-white/8 bg-[#0b1018] text-foreground">
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+    <section className="relative scroll-mt-20 overflow-hidden border-t border-white/8 bg-[#0b1018] text-foreground">
+      <div className="pointer-events-none absolute inset-0 landing-radial opacity-70" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 landing-noise opacity-[0.03]" aria-hidden />
+
+      <div className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
@@ -35,22 +38,25 @@ export async function SocialProof() {
         </Reveal>
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {stats.map((s, i) => {
-            const Icon = STAT_ICONS[i] ?? ShieldCheck;
-            return (
-              <Reveal
-                key={s.label}
-                delay={i * 60}
-                className="rounded-xl border border-border/80 bg-background/80 p-5 shadow-[var(--shadow-soft)]"
-              >
-                <Icon className="h-5 w-5 text-accent" strokeWidth={1.75} />
-                <p className="mt-4 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight">
-                  {s.value}
-                </p>
-                <p className="mt-1 text-sm text-muted">{s.label}</p>
-              </Reveal>
-            );
-          })}
+          {metrics.map((m, i) => (
+            <Reveal
+              key={m.label}
+              delay={i * 70}
+              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+            >
+              <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-white">
+                <CountUp
+                  value={m.value}
+                  prefix={m.prefix ?? ""}
+                  suffix={m.suffix ?? ""}
+                />
+              </p>
+              <p className="mt-2 text-sm text-white/55">{m.label}</p>
+              {i === 0 ? (
+                <DrawChart className="mt-3 h-7 w-full text-accent" />
+              ) : null}
+            </Reveal>
+          ))}
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -59,7 +65,7 @@ export async function SocialProof() {
               key={q.name}
               as="article"
               delay={i * 80}
-              className="rounded-xl border border-border/80 bg-background/80 p-6 shadow-[var(--shadow-soft)]"
+              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6"
             >
               <blockquote>
                 <p className="text-base leading-relaxed text-foreground">
