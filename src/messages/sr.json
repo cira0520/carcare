@@ -52,12 +52,63 @@
       }
     }
   },
+  "productDemo": {
+    "eyebrow": "Pogledaj proizvod",
+    "title": "Dashboard i servisna knjižica — kako ih vozači koriste",
+    "subtitle": "Lagani prikazi proizvoda (bez teških stock fotografija). Otvori besplatan nalog i isprobaj pravu aplikaciju.",
+    "dashboard": {
+      "caption": "Dashboard vlasnika",
+      "window": "Dashboard",
+      "greeting": "Pregled",
+      "fleet": "Tvoja garaža na prvi pogled",
+      "metricVehicles": "Vozila|2",
+      "metricCosts": "Troškovi YTD|€1,240",
+      "metricDue": "Uskoro|1",
+      "car": "Ford Focus",
+      "status": "U redu"
+    },
+    "serviceBook": {
+      "caption": "Digitalna servisna knjižica",
+      "window": "Servisna knjižica",
+      "heading": "Hronologija servisa",
+      "rows": [
+        {
+          "date": "12. mar",
+          "work": "Ulje + filteri",
+          "shop": "Auto Servis Novi",
+          "km": "261.500 km"
+        },
+        {
+          "date": "02. nov",
+          "work": "Pločice napred",
+          "shop": "Auto Servis Novi",
+          "km": "248.200 km"
+        },
+        {
+          "date": "18. jun",
+          "work": "Kit zupčastog kaiša",
+          "shop": "Partnerski servis",
+          "km": "230.010 km"
+        }
+      ]
+    }
+  },
   "forWorkshops": {
-    "eyebrow": "Za servise",
-    "title": "Više povratnih klijenata uz digitalni pult",
-    "subtitle": "CRM, radni nalozi, vozila klijenata i podsetnici — da se redovni klijenti vrate bez jurnjave.",
+    "eyebrow": "Za servise · B2B",
+    "title": "Digitalni pult za boks — ne još jedna fascikla papira",
+    "subtitle": "Radni nalozi, vozila klijenata i podsetnici u jednom portal-u. Vlasniku ostavi čistu digitalnu istoriju posle svake posete.",
+    "b2bNote": "Za nezavisne servise i manje lance. Onboarding je aktivan — kreni besplatno i pozovi tim.",
     "primaryCta": "Otvori nalog za servis",
-    "secondaryCta": "Cene za vlasnike",
+    "secondaryCta": "Pričajmo o B2B saradnji",
+    "desk": {
+      "window": "Pult servisa",
+      "today": "Danas u boksu",
+      "order": "Otvoren radni nalog",
+      "customer": "Marko · Ford Focus",
+      "plate": "BG-123-AB",
+      "status": "U radu",
+      "next": "Sledeće · mali servis · VW Golf"
+    },
     "points": {
       "crm": {
         "title": "Radni nalozi i evidencija",
@@ -212,24 +263,26 @@
   "socialProof": {
     "eyebrow": "Poverenje",
     "title": "Za vozače i servise",
-    "subtitle": "Jasnija priča o vlasništvu za svaki kilometar — od prvog servisa do sledećeg kupca.",
+    "subtitle": "Jasna istorija vlasništva koju možeš da podeliš — uz kontrolu privatnosti i aktivan portal za servise.",
     "stats": [
-      { "value": "Digitalni pasoš", "label": "Istorija koju možete podeliti" },
-      { "value": "QR spreman", "label": "Za prodaju, osiguranje i servis" },
-      { "value": "B2B spreman", "label": "Onboarding za radionice aktivan" }
+      { "value": "Digitalni pasoš", "label": "Istorija za prodaju i osiguranje" },
+      { "value": "QR spreman", "label": "Jedan link ili sken u servisu" },
+      { "value": "Portal za servise", "label": "B2B onboarding je aktivan" },
+      { "value": "Privatnost prvo", "label": "Ti biraš šta je javno, a šta privatno" }
     ],
     "quotes": [
       {
         "quote": "Kad je svaki servis na jednoj traci, prodaja auta je manje stresna — kupac veruje onome što može da proveri.",
         "name": "Rani korisnik",
-        "role": "Privatni vlasnik"
+        "role": "Privatni vlasnik · pilot utisci"
       },
       {
-        "quote": "Želimo da kupci uđu sa istorijom već na telefonu. CarCare je napravljen za taj predaja.",
+        "quote": "Želimo da klijenti uđu sa istorijom već na telefonu. CarCare je napravljen za taj predaja.",
         "name": "Pilot radionica",
-        "role": "Nezavisni servis"
+        "role": "Nezavisni servis · Srbija"
       }
-    ]
+    ],
+    "honestyNote": "Ne objavljujemo naduvane brojeve korisnika. Citati su utisci iz rane pilot faze dok proizvod raste."
   },
   "legal": {
     "about": {
