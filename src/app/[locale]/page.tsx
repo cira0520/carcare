@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { LandingDeepDive } from "@/components/landing/LandingDeepDive";
 import { ProductDemo } from "@/components/landing/ProductDemo";
 import { SmartInsights } from "@/components/landing/SmartInsights";
+import { WhyItMatters } from "@/components/landing/WhyItMatters";
 import { ForWorkshops } from "@/components/landing/ForWorkshops";
 import { Pricing } from "@/components/landing/Pricing";
 import { FaqSection } from "@/components/landing/FaqSection";
@@ -91,13 +92,7 @@ function JsonLd({ locale }: { locale: AppLocale }) {
       {
         "@type": "Offer",
         name: "Premium",
-        price: "6.99",
-        priceCurrency: "EUR",
-      },
-      {
-        "@type": "Offer",
-        name: "Pro",
-        price: "9.99",
+        price: "2.99",
         priceCurrency: "EUR",
       },
     ],
@@ -122,6 +117,7 @@ export default async function LandingPage({ params }: PageProps) {
       <main>
         <Hero />
         <LandingDeepDive />
+        <WhyItMatters />
         <Features />
         <SmartInsights />
         <HowItWorks />

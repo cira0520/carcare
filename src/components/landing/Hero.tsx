@@ -38,13 +38,16 @@ export async function Hero() {
           <p className="animate-rise-delay-2 mt-5 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
             {t("subhead")}
           </p>
+          <p className="animate-rise-delay-2 mt-3 max-w-md text-sm font-medium text-sky-200/90">
+            {t("analogy")}
+          </p>
 
           <div className="animate-rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
             <Link href="/register" className="btn-primary px-6 py-3.5">
               {t("primaryCta")}
             </Link>
             <Link
-              href="/demo"
+              href="/sample"
               className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
             >
               {t("secondaryCta")}

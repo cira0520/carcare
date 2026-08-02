@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CarCare Digital — Your vehicle's digital passport",
-    "description": "Track every service, store invoices, monitor costs, and increase your car's resale value. Digital vehicle passport with AI assistant.",
+    "title": "CarCare Digital — Your car's complete digital history",
+    "description": "Store maintenance, repairs, mileage and ownership records in one secure place. Raise resale value with a shareable digital passport.",
     "ogImageAlt": "CarCare Digital — digital vehicle passport"
   },
   "nav": {
@@ -12,20 +12,21 @@
     "about": "About",
     "signIn": "Log in",
     "getStarted": "Get Started",
-    "demo": "Demo"
+    "demo": "Demo",
+    "sample": "Sample report"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "AI vehicle insights are live",
-    "headlineBefore": "The digital identity of",
-    "headlineHighlight": "every vehicle",
-    "subhead": "Track every service, store invoices, monitor costs, and raise resale value with a shareable digital passport.",
-    "primaryCta": "Get Started",
-    "secondaryCta": "View demo",
+    "badge": "Like a health record — for your car",
+    "headlineBefore": "Your car's complete digital history.",
+    "headlineHighlight": "Forever.",
+    "subhead": "Store maintenance, repairs, mileage and ownership records in one secure place.",
+    "primaryCta": "Start free",
+    "secondaryCta": "View sample vehicle report",
     "trust": {
-      "passport": "Digital passport",
-      "records": "Service timeline",
-      "ai": "AI-powered"
+      "passport": "Proof of care",
+      "records": "Buyer-ready history",
+      "ai": "AI tips on Premium"
     },
     "dash": {
       "overview": "Dashboard",
@@ -64,13 +65,14 @@
       "aiHint": "Next service due in ~1,800 km — book a small service.",
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
-    }
+    },
+    "analogy": "Think of it as a medical chart for your vehicle — clear history when you service, insure, or sell."
   },
   "smartInsights": {
-    "eyebrow": "Smart insights",
-    "title": "AI that reads your vehicle history",
-    "subtitle": "From maintenance patterns to what is due next — guidance grounded in the records you already keep.",
-    "cta": "Explore features",
+    "eyebrow": "AI Vehicle Assistant",
+    "title": "Premium guidance from your real history",
+    "subtitle": "Based on mileage and service records, see what may need attention next — not generic internet advice.",
+    "cta": "Unlock with Premium",
     "phone": {
       "eyebrow": "Vehicle scan",
       "title": "Systems checked",
@@ -99,7 +101,8 @@
         "title": "Resale readiness",
         "description": "A cleaner history helps pricing conversations when you sell."
       }
-    }
+    },
+    "premiumBadge": "Premium feature"
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -195,7 +198,7 @@
   "features": {
     "eyebrow": "Platform",
     "title": "Everything about your vehicle. In one place.",
-    "subtitle": "From the garage bay to the next owner — keep a trusted timeline of care.",
+    "subtitle": "Not just storage — a trusted timeline that helps you sell for more and never miss a service.",
     "items": {
       "serviceBook": {
         "title": "Digital Service Book",
@@ -206,8 +209,8 @@
         "description": "A living profile of your car — specs, documents, and ownership history in one view."
       },
       "ai": {
-        "title": "AI Car Assistant",
-        "description": "Ask what is due next. Get maintenance guidance grounded in your actual records."
+        "title": "AI Vehicle Assistant",
+        "description": "Premium: “Based on your mileage and service history, your car may need attention on these items…” — grounded in your records."
       },
       "costs": {
         "title": "Cost Tracking",
@@ -222,7 +225,7 @@
   "landingDeepDive": {
     "eyebrow": "Inside the product",
     "title": "More than a pretty dashboard",
-    "subtitle": "Service history, ownership costs, and a shareable passport — the same blue system continues below the hero.",
+    "subtitle": "See the product before you sign up — service timeline, ownership costs, and a shareable passport.",
     "garage": {
       "badge": "Active vehicle",
       "car": "BMW 520d",
@@ -257,17 +260,18 @@
     "passportShare": "One-scan history",
     "passportSafe": "You control what is public",
     "ctaDemo": "Open interactive demo",
-    "ctaRegister": "Create free account"
+    "ctaRegister": "Create free account",
+    "ctaSample": "View sample vehicle report"
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Simple pricing. Maximum value.",
-    "subtitle": "Start free. Upgrade when you need more AI, vehicles, or shareable history.",
+    "title": "Simple pricing",
+    "subtitle": "Start free with one car. Upgrade to Premium when you want unlimited vehicles, PDF export, reminders, and AI.",
     "billingMonthly": "Monthly",
     "billingYearly": "Yearly",
     "saveBadge": "Save 20%",
     "trialNote": "Free includes 10 AI tips every month — no time-limited trial that suddenly cuts off. Limits reset each calendar month; upgrade anytime for higher AI quotas.",
-    "annualNote": "Annual billing with two months free is coming soon. Monthly plans are available today.",
+    "annualNote": "Premium is €2.99/month or €24.99/year. Annual billing rolls out with Stripe Checkout.",
     "paymentMethodsLabel": "Accepted at checkout",
     "paymentMethods": [
       "Card",
@@ -278,42 +282,45 @@
     "paymentMethodsSoon": "Coming soon",
     "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Stripe Checkout are coming soon — not active yet. Crypto payment is available when wallets are configured.",
     "perMonth": "/month",
-    "cta": "Choose plan",
+    "cta": "Go Premium",
     "ctaFree": "Get started",
     "ctaManage": "Manage billing",
-    "featured": "Most popular",
+    "featured": "Best value",
     "plans": {
       "free": {
         "name": "Free",
         "price": "0",
-        "description": "For a single car and essential records.",
+        "description": "One car. Essential history.",
         "features": [
           "1 vehicle",
-          "Digital service book",
-          "10 AI tips / month (resets monthly)",
-          "Documents (500 MB)"
+          "Basic service history",
+          "Digital vehicle profile",
+          "10 AI tips / month"
         ]
       },
       "premium": {
         "name": "Premium",
-        "price": "6.99",
-        "description": "More cars, full AI, documents, and PDF reports.",
+        "price": "2.99",
+        "yearly": "or €24.99/year",
+        "description": "Full history toolkit for serious owners.",
         "features": [
-          "5 vehicles",
-          "300 AI tips / month + advanced analysis",
-          "Documents (5 GB)",
-          "PDF vehicle reports"
+          "Unlimited vehicles",
+          "Full service timeline",
+          "PDF export",
+          "Maintenance reminders",
+          "Ownership transfer tools",
+          "AI Vehicle Assistant"
         ]
       },
       "pro": {
         "name": "Pro",
         "price": "9.99",
-        "description": "Advanced toolkit for power users.",
+        "description": "Legacy plan for existing subscribers.",
         "features": [
           "15 vehicles",
-          "1000 AI tips / month + advanced analysis",
+          "1000 AI tips / month",
           "Documents (20 GB)",
-          "PDF reports & priority features"
+          "PDF reports"
         ]
       }
     }
@@ -378,23 +385,23 @@
   },
   "socialProof": {
     "eyebrow": "Trust",
-    "title": "Built for drivers and workshops",
-    "subtitle": "Real product capacity today — not inflated vanity metrics. Share your live usage numbers anytime and we will feature them here.",
+    "title": "Built for trust at sale time",
+    "subtitle": "Capacity you get today — Free to start, Premium when you need the full toolkit. No invented user counts.",
     "metrics": [
       {
-        "value": 15,
+        "value": 1,
         "suffix": "",
-        "label": "Vehicles included on Pro"
+        "label": "Vehicle on Free"
       },
       {
-        "value": 1000,
+        "value": 999,
+        "suffix": "",
+        "label": "Vehicle slots on Premium"
+      },
+      {
+        "value": 300,
         "suffix": "+",
-        "label": "AI tips / month on Pro"
-      },
-      {
-        "value": 20,
-        "suffix": " GB",
-        "label": "Document storage on Pro"
+        "label": "AI tips / month on Premium"
       },
       {
         "value": 2,
@@ -1238,7 +1245,7 @@
     "currentPlan": "Current plan",
     "priceLine": "€{price} / month",
     "status": "Subscription status: {status}",
-    "subscribePremium": "Upgrade to Premium — €6.99/mo",
+    "subscribePremium": "Subscribe Premium — €2.99/month",
     "subscribePro": "Upgrade to Pro — €9.99/mo",
     "manage": "Open Stripe customer portal",
     "stripeNotConfigured": "Stripe is not configured. Add STRIPE_SECRET_KEY and price IDs to enable checkout.",
@@ -1845,5 +1852,84 @@
       "aiAvg": "Avg / user",
       "aiCost": "Est. AI cost"
     }
+  },
+  "whyItMatters": {
+    "eyebrow": "Why it matters",
+    "title": "You are not buying storage. You are buying trust.",
+    "subtitle": "CarCare Digital helps you sell for more, prove maintenance, and stop forgetting the next service.",
+    "items": {
+      "resale": {
+        "title": "Higher price when you sell",
+        "description": "A clean, shareable history makes buyers more confident — and that confidence shows up in the offer."
+      },
+      "proof": {
+        "title": "Proof of maintenance",
+        "description": "Services, mileage, and invoices stay attached to the car so you are never hunting paper folders."
+      },
+      "trust": {
+        "title": "Buyer trust in seconds",
+        "description": "Share a passport link or QR. The next owner sees the timeline without seeing your private login."
+      },
+      "reminders": {
+        "title": "Protection from forgotten services",
+        "description": "Reminders keep oil, belts, registration, and inspections on schedule before they become expensive."
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Sample vehicle report — Ford Focus 2016",
+    "metaDescription": "See a sample CarCare Digital vehicle report with ownership timeline and AI suggestions.",
+    "badge": "Sample report",
+    "eyebrow": "Product preview",
+    "title": "Sample vehicle report",
+    "subtitle": "This is what a buyer or workshop can understand in seconds — a clear digital history for one car.",
+    "vehicle": {
+      "name": "Ford Focus 2016",
+      "meta": "Petrol · Manual · 61,700 km",
+      "vin": "VIN: ****1234",
+      "status": "History ready"
+    },
+    "timelineTitle": "Ownership & service timeline",
+    "timeline": [
+      {
+        "year": "2016",
+        "event": "Purchased",
+        "detail": "First owner record created"
+      },
+      {
+        "year": "2019",
+        "event": "Brake service",
+        "detail": "Front pads + discs · City Garage"
+      },
+      {
+        "year": "2021",
+        "event": "Timing belt replaced",
+        "detail": "Belt kit + water pump · Partner garage"
+      },
+      {
+        "year": "2023",
+        "event": "New tires",
+        "detail": "All-season set · 48,200 km"
+      },
+      {
+        "year": "2026",
+        "event": "Current mileage",
+        "detail": "61,700 km · next service suggested in ~1,800 km"
+      }
+    ],
+    "ai": {
+      "badge": "AI Vehicle Assistant · Premium",
+      "title": "What the AI would highlight",
+      "intro": "Based on your mileage and service history, your Ford Focus may need attention on these items…",
+      "items": [
+        "Oil service window approaching (~1,800 km)",
+        "Brake fluid due for a 2-year refresh check",
+        "Keep timing-belt proof attached for resale conversations"
+      ],
+      "premiumNote": "Full AI assistant unlocks on Premium — grounded in the records you keep."
+    },
+    "ctaRegister": "Start your free history",
+    "ctaDemo": "Open interactive demo",
+    "backHome": "Back to home"
   }
 }

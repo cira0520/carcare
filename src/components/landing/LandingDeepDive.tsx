@@ -144,7 +144,13 @@ export async function LandingDeepDive() {
         </div>
 
         <Reveal delay={120} className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/demo" className="btn-primary px-6 py-3.5">
+          <Link href="/sample" className="btn-primary px-6 py-3.5">
+            {t("ctaSample")}
+          </Link>
+          <Link
+            href="/demo"
+            className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
+          >
             {t("ctaDemo")}
           </Link>
           <Link

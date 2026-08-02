@@ -478,7 +478,7 @@ function DemoBilling({ t }: { t: DemoT }) {
         <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold">
           Premium
         </p>
-        <p className="mt-1 text-sm text-muted">€6.99{t("billing.perMonth")}</p>
+        <p className="mt-1 text-sm text-muted">€2.99{t("billing.perMonth")}</p>
         <Link href="/register" className="btn-primary mt-6 inline-flex">
           {t("createAccount")}
         </Link>
