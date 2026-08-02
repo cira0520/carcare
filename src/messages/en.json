@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CarCare Digital — Your car's complete digital history",
-    "description": "Digital vehicle passport with service history, cost tracking, QR-shareable records, and an AI car assistant. Built for drivers worldwide.",
+    "title": "CarCare Digital — Your vehicle's digital passport",
+    "description": "Track every service, store invoices, monitor costs, and increase your car's resale value. Digital vehicle passport with AI assistant.",
     "ogImageAlt": "CarCare Digital — digital vehicle passport"
   },
   "nav": {
@@ -14,10 +14,64 @@
   },
   "hero": {
     "brand": "CarCare Digital",
-    "headline": "Your car's complete digital history",
-    "subhead": "One place for service records, receipts, mileage, and maintenance — ready when you need it.",
+    "headline": "Your vehicle's digital passport.",
+    "subhead": "Track every service, store invoices, monitor costs, and increase your car's resale value.",
     "primaryCta": "Start free",
-    "secondaryCta": "See how it works"
+    "secondaryCta": "See how it works",
+    "preview": {
+      "eyebrow": "Garage",
+      "vehicle": "Ford Focus",
+      "meta": "2016 · 261,500 km",
+      "statusGood": "Good",
+      "lastService": "Last service",
+      "lastServiceValue": "Oil + filters · 12 Mar",
+      "costs": "Total costs",
+      "costsValue": "€1,240",
+      "ai": "AI Assistant",
+      "aiHint": "Next service due in ~1,800 km — book a small service.",
+      "passport": "QR Passport",
+      "passportHint": "Share verified history with one scan"
+    }
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "From garage to buyer — in three steps",
+    "subtitle": "No paperwork chaos. Build a trusted record your next workshop or buyer can trust.",
+    "steps": {
+      "add": {
+        "title": "Add your vehicle",
+        "description": "Enter make, model, mileage, and a photo. Your digital garage starts in under a minute."
+      },
+      "record": {
+        "title": "Record maintenance",
+        "description": "Log services, upload invoices, and track costs. Reminders keep the next visit on time."
+      },
+      "share": {
+        "title": "Share your digital passport",
+        "description": "Generate a QR code or link so a workshop or buyer sees the full history instantly."
+      }
+    }
+  },
+  "forWorkshops": {
+    "eyebrow": "For workshops",
+    "title": "Grow return visits with a digital workshop desk",
+    "subtitle": "CRM, work orders, customer vehicles, and reminders — so regulars come back without you chasing them.",
+    "primaryCta": "Start workshop account",
+    "secondaryCta": "See owner pricing",
+    "points": {
+      "crm": {
+        "title": "Work orders & records",
+        "description": "Schedule bay work and leave a clean digital service trail for every car."
+      },
+      "customers": {
+        "title": "Customers in one place",
+        "description": "Plates, VIN, history, and contact — searchable when the phone rings."
+      },
+      "growth": {
+        "title": "Reminders that bring revenue",
+        "description": "Automated follow-ups turn one-off visits into repeat service income."
+      }
+    }
   },
   "features": {
     "eyebrow": "Platform",
@@ -94,11 +148,13 @@
     }
   },
   "footer": {
-    "tagline": "Digital vehicle passport for modern drivers.",
+    "tagline": "Your vehicle's digital passport.",
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
+    "howItWorks": "How it works",
     "features": "Features",
+    "forWorkshops": "For workshops",
     "pricing": "Pricing",
     "getApp": "Get the app",
     "faq": "FAQ",

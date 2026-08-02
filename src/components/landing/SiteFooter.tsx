@@ -26,8 +26,18 @@ export async function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
             <li>
+              <a href={home("#how-it-works")} className="hover:text-white">
+                {t("howItWorks")}
+              </a>
+            </li>
+            <li>
               <a href={home("#features")} className="hover:text-white">
                 {t("features")}
+              </a>
+            </li>
+            <li>
+              <a href={home("#for-workshops")} className="hover:text-white">
+                {t("forWorkshops")}
               </a>
             </li>
             <li>

@@ -47,6 +47,12 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
             {t("features")}
           </a>
           <a
+            href={solid ? home("#for-workshops") : "#for-workshops"}
+            className="transition-colors hover:text-foreground"
+          >
+            {t("forWorkshops")}
+          </a>
+          <a
             href={solid ? home("#pricing") : "#pricing"}
             className="transition-colors hover:text-foreground"
           >
@@ -58,12 +64,6 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           >
             {t("getApp")}
           </a>
-          <Link
-            href="/workshop/onboarding"
-            className="transition-colors hover:text-foreground"
-          >
-            {t("forWorkshops")}
-          </Link>
         </nav>
 
         <div className="flex items-center gap-3">

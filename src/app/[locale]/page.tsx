@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { ForWorkshops } from "@/components/landing/ForWorkshops";
 import { Pricing } from "@/components/landing/Pricing";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { SocialProof } from "@/components/landing/SocialProof";
@@ -74,8 +76,8 @@ function JsonLd({ locale }: { locale: AppLocale }) {
     inLanguage: locale === "sr" ? "sr" : "en",
     description:
       locale === "sr"
-        ? "Digitalni pasoš vozila sa servisnom istorijom, troškovima i AI asistentom."
-        : "Digital vehicle passport with service history, cost tracking, and AI assistance.",
+        ? "Digitalni pasoš vozila — pratite servise, račune i troškove, i povećajte vrednost auta pri prodaji."
+        : "Your vehicle's digital passport — track services, store invoices, monitor costs, and raise resale value.",
     offers: [
       {
         "@type": "Offer",
@@ -86,13 +88,13 @@ function JsonLd({ locale }: { locale: AppLocale }) {
       {
         "@type": "Offer",
         name: "Premium",
-        price: "9",
+        price: "6.99",
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
         name: "Pro",
-        price: "19",
+        price: "9.99",
         priceCurrency: "EUR",
       },
     ],
@@ -116,7 +118,9 @@ export default async function LandingPage({ params }: PageProps) {
       <SiteHeader />
       <main>
         <Hero />
+        <HowItWorks />
         <Features />
+        <ForWorkshops />
         <SocialProof />
         <Pricing />
         <FaqSection />
