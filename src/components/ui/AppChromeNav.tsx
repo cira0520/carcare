@@ -63,22 +63,28 @@ export function AppChromeNav({ items }: { items: Item[] }) {
           <Link
             key={item.href}
             href={item.href}
-            className={`group inline-flex shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-all ${
+            className={`group relative inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
               active
-                ? "bg-foreground text-background shadow-sm"
-                : "text-muted hover:bg-background hover:text-foreground"
+                ? "bg-accent/12 text-foreground"
+                : "text-muted hover:bg-background/80 hover:text-foreground"
             }`}
           >
             <span
-              className={`inline-flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+              className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
                 active
-                  ? "bg-accent text-white"
+                  ? "bg-accent text-white shadow-[0_8px_18px_-10px_color-mix(in_oklab,var(--accent)_90%,black)]"
                   : "bg-background text-muted group-hover:text-accent"
               }`}
             >
               <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
             </span>
             <span>{item.label}</span>
+            {active ? (
+              <span
+                className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent"
+                aria-hidden
+              />
+            ) : null}
           </Link>
         );
       })}

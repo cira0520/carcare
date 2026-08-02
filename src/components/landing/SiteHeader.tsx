@@ -24,7 +24,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
     <header
       className={
         solid
-          ? "sticky top-0 z-30 border-b border-border/80 bg-surface/95 backdrop-blur-md"
+          ? "sticky top-0 z-30 border-b border-border/70 glass"
           : "absolute inset-x-0 top-0 z-30"
       }
     >
@@ -35,38 +35,34 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
         />
 
         <nav
-          className={`hidden items-center gap-8 text-sm font-medium md:flex ${
+          className={`hidden items-center gap-7 text-sm font-medium md:flex ${
             solid ? "text-muted" : "text-hero-ink/85"
           }`}
           aria-label="Primary"
         >
-          <a
-            href={solid ? home("#features") : "#features"}
-            className="transition-colors hover:text-foreground"
-          >
-            {t("features")}
-          </a>
-          <a
-            href={solid ? home("#for-workshops") : "#for-workshops"}
-            className="transition-colors hover:text-foreground"
-          >
-            {t("forWorkshops")}
-          </a>
-          <a
-            href={solid ? home("#pricing") : "#pricing"}
-            className="transition-colors hover:text-foreground"
-          >
-            {t("pricing")}
-          </a>
-          <a
-            href={solid ? home("#get-app") : "#get-app"}
-            className="transition-colors hover:text-foreground"
-          >
-            {t("getApp")}
-          </a>
+          {(
+            [
+              ["#features", "features"],
+              ["#for-workshops", "forWorkshops"],
+              ["#pricing", "pricing"],
+              ["#get-app", "getApp"],
+            ] as const
+          ).map(([hash, key]) => (
+            <a
+              key={hash}
+              href={solid ? home(hash) : hash}
+              className={`relative transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all hover:after:w-full ${
+                solid
+                  ? "hover:text-foreground"
+                  : "hover:text-white hover:after:bg-accent"
+              }`}
+            >
+              {t(key)}
+            </a>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <ThemeToggle
             theme={theme}
             tone={solid ? "default" : "onDark"}
@@ -83,9 +79,9 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           </Link>
           <Link
             href="/register"
-            className={`hidden rounded px-3.5 py-2 text-sm font-semibold transition-colors sm:inline-flex ${
+            className={`hidden rounded-lg px-3.5 py-2 text-sm font-semibold transition-all sm:inline-flex ${
               solid
-                ? "bg-accent text-white hover:bg-accent-strong"
+                ? "bg-accent text-white shadow-[0_10px_24px_-14px_color-mix(in_oklab,var(--accent)_80%,black)] hover:bg-accent-strong"
                 : "bg-hero-ink text-steel hover:bg-white"
             }`}
           >

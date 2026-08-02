@@ -8,6 +8,8 @@ import { AdvisorChat } from "@/features/advisor/AdvisorChat";
 import { VehiclePicker } from "@/features/advisor/VehiclePicker";
 import { listFaultsForVehicle } from "@/features/faults/service";
 import { FaultsPanel } from "@/features/faults/FaultsPanel";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Surface } from "@/components/ui/Surface";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -28,19 +30,13 @@ export default async function AssistantPage({ params, searchParams }: PageProps)
   if (vehicles.length === 0) {
     return (
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-          {t("pageTitle")}
-        </h1>
-        <p className="mt-2 text-muted">{t("pageSubtitle")}</p>
-        <div className="mt-8 rounded-xl border border-dashed border-border px-6 py-10 text-center">
+        <PageHeader title={t("pageTitle")} subtitle={t("pageSubtitle")} />
+        <Surface tone="muted" className="border-dashed px-6 py-10 text-center">
           <p className="text-sm text-muted">{t("noVehicles")}</p>
-          <Link
-            href="/app/vehicles/new"
-            className="mt-4 inline-block rounded bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong"
-          >
+          <Link href="/app/vehicles/new" className="btn-primary mt-4">
             {t("addVehicle")}
           </Link>
-        </div>
+        </Surface>
       </div>
     );
   }
@@ -57,12 +53,9 @@ export default async function AssistantPage({ params, searchParams }: PageProps)
 
   return (
     <div>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground">
-        {t("pageTitle")}
-      </h1>
-      <p className="mt-2 text-muted">{t("pageSubtitle")}</p>
+      <PageHeader title={t("pageTitle")} subtitle={t("pageSubtitle")} />
 
-      <div className="mt-6">
+      <div>
         <VehiclePicker
           vehicles={vehicles}
           selectedId={selected.id}

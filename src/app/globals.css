@@ -1,32 +1,36 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eceff3;
+  --background: #e8ecf1;
   --foreground: #0c1016;
   --muted: #5b6572;
   --accent: #0f7a62;
   --accent-strong: #0a5c4a;
-  --surface: #f7f8fa;
-  --border: #c9d1db;
-  --steel: #2a3441;
+  --surface: #f4f6f8;
+  --border: #c5ced8;
+  --steel: #24303c;
   --hero-ink: #f4f6f8;
-  --panel-from: #f7f8fa;
-  --panel-to: #e8ecf1;
+  --panel-from: #f7f9fb;
+  --panel-to: #e4e9ef;
+  --ring: color-mix(in oklab, var(--accent) 45%, transparent);
+  --shadow-soft: 0 18px 50px -28px rgba(12, 16, 22, 0.35);
   color-scheme: light;
 }
 
 .dark {
-  --background: #0c1016;
+  --background: #0a0e14;
   --foreground: #e8ecf1;
   --muted: #8b95a3;
   --accent: #1a9b7c;
   --accent-strong: #14b890;
-  --surface: #151b23;
-  --border: #2c3644;
-  --steel: #1e2834;
+  --surface: #121820;
+  --border: #2a3442;
+  --steel: #161d27;
   --hero-ink: #eef1f4;
   --panel-from: #151b23;
-  --panel-to: #0c1016;
+  --panel-to: #0a0e14;
+  --ring: color-mix(in oklab, var(--accent) 50%, transparent);
+  --shadow-soft: 0 22px 60px -28px rgba(0, 0, 0, 0.65);
   color-scheme: dark;
 }
 
@@ -52,17 +56,27 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: 1.015rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 input,
 textarea,
-select {
+select,
+button {
   color: var(--foreground);
 }
 
 input::placeholder,
 textarea::placeholder {
   color: color-mix(in oklab, var(--muted) 85%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
 
 .panel-soft {
@@ -79,6 +93,119 @@ textarea::placeholder {
     var(--panel-from) 0%,
     var(--panel-to) 100%
   );
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 100% 0%,
+      color-mix(in oklab, var(--accent) 18%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 0% 100%,
+      color-mix(in oklab, var(--steel) 12%, transparent),
+      transparent 50%
+    ),
+    linear-gradient(180deg, var(--panel-from), var(--panel-to));
+}
+
+.mesh-bg-dark {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 85% 10%,
+      rgba(15, 122, 98, 0.32),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 10% 90%,
+      rgba(255, 255, 255, 0.05),
+      transparent 50%
+    ),
+    linear-gradient(145deg, #080c12 0%, #0f1a24 48%, #0a1218 100%);
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass {
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+}
+
+.glass-dark {
+  background: rgba(12, 16, 22, 0.55);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.section-band {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-band::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 60% 40% at 50% 0%,
+    color-mix(in oklab, var(--accent) 7%, transparent),
+    transparent 70%
+  );
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+  box-shadow: 0 10px 24px -14px color-mix(in oklab, var(--accent) 80%, black);
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  background: transparent;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn-ghost:hover {
+  border-color: currentColor;
+  background: color-mix(in oklab, currentColor 10%, transparent);
+  transform: translateY(-1px);
 }
 
 ::selection {
@@ -120,6 +247,39 @@ textarea::placeholder {
   }
 }
 
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-rise {
   animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -137,12 +297,32 @@ textarea::placeholder {
 }
 
 .animate-hero-media {
-  animation: hero-zoom 8s ease-out both;
+  animation:
+    hero-zoom 8s ease-out both,
+    soft-float 7s ease-in-out 1s infinite;
 }
 
 .animate-rule {
   transform-origin: left;
   animation: fade-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -155,9 +335,22 @@ textarea::placeholder {
   .animate-rise-delay-2,
   .animate-rise-delay-3,
   .animate-hero-media,
-  .animate-rule {
+  .animate-rule,
+  .animate-status-pulse {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-primary:hover,
+  .btn-ghost:hover {
+    transform: none;
   }
 }

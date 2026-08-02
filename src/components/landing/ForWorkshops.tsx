@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ClipboardList, Users, TrendingUp } from "lucide-react";
+import { Reveal } from "@/components/ui/Reveal";
 
 const POINTS = [
   { key: "crm", Icon: ClipboardList },
@@ -14,10 +15,13 @@ export async function ForWorkshops() {
   return (
     <section
       id="for-workshops"
-      className="scroll-mt-20 border-t border-border/70 bg-steel text-hero-ink"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border/70 bg-steel text-hero-ink"
     >
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.1fr_1fr] md:px-8 md:py-28 md:gap-16">
-        <div>
+      <div className="pointer-events-none absolute inset-0 mesh-bg-dark opacity-90" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 grid-overlay opacity-[0.04]" aria-hidden />
+
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.1fr_1fr] md:gap-16 md:px-8 md:py-28">
+        <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
@@ -28,25 +32,19 @@ export async function ForWorkshops() {
             {t("subtitle")}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              href="/workshop/onboarding"
-              className="inline-flex items-center justify-center rounded bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
-            >
+            <Link href="/workshop/onboarding" className="btn-primary">
               {t("primaryCta")}
             </Link>
-            <a
-              href="#pricing"
-              className="inline-flex items-center justify-center rounded border border-hero-ink/35 px-5 py-3 text-sm font-semibold text-hero-ink transition-colors hover:border-hero-ink hover:bg-hero-ink/10"
-            >
+            <a href="#pricing" className="btn-ghost text-hero-ink">
               {t("secondaryCta")}
             </a>
           </div>
-        </div>
+        </Reveal>
 
         <ul className="flex flex-col justify-center gap-6 border-t border-hero-ink/15 pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-12">
-          {POINTS.map(({ key, Icon }) => (
-            <li key={key} className="flex gap-4">
-              <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hero-ink/20 bg-hero-ink/5 text-accent">
+          {POINTS.map(({ key, Icon }, index) => (
+            <Reveal key={key} as="li" delay={index * 80} className="flex gap-4">
+              <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-hero-ink/20 bg-hero-ink/5 text-accent">
                 <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </span>
               <div>
@@ -57,7 +55,7 @@ export async function ForWorkshops() {
                   {t(`points.${key}.description`)}
                 </p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

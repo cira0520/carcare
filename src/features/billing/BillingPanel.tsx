@@ -58,7 +58,7 @@ export function BillingPanel({
         </p>
       ) : null}
 
-      <div className="rounded-xl border border-border bg-surface p-5">
+      <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-[var(--shadow-soft)]">
         <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
           {t("currentPlan")}
         </p>

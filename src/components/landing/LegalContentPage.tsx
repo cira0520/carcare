@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { Surface } from "@/components/ui/Surface";
 
 type Props = {
   namespace: "about" | "contact" | "privacy" | "terms" | "refund";
@@ -7,7 +8,8 @@ type Props = {
 export async function LegalContentPage({ namespace }: Props) {
   const t = await getTranslations(`legal.${namespace}`);
   const paragraphs = t.raw("paragraphs") as string[];
-  const sections = (t.raw("sections") as { title: string; body: string }[]) || [];
+  const sections =
+    (t.raw("sections") as { title: string; body: string }[]) || [];
 
   return (
     <article className="mx-auto max-w-3xl px-5 py-16 md:px-8 md:py-24">
@@ -32,7 +34,7 @@ export async function LegalContentPage({ namespace }: Props) {
               <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
                 {s.title}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted whitespace-pre-line">
+              <p className="mt-3 whitespace-pre-line text-base leading-relaxed text-muted">
                 {s.body}
               </p>
             </section>
@@ -40,8 +42,10 @@ export async function LegalContentPage({ namespace }: Props) {
         </div>
       ) : null}
       {namespace === "contact" ? (
-        <div className="mt-10 rounded-xl border border-border bg-surface p-6">
-          <p className="text-sm font-semibold text-foreground">{t("emailLabel")}</p>
+        <Surface className="mt-10" tone="glass">
+          <p className="text-sm font-semibold text-foreground">
+            {t("emailLabel")}
+          </p>
           <a
             href={`mailto:${t("email")}`}
             className="mt-1 inline-block text-accent hover:underline"
@@ -51,7 +55,7 @@ export async function LegalContentPage({ namespace }: Props) {
           {t.has("note") ? (
             <p className="mt-4 text-sm text-muted">{t("note")}</p>
           ) : null}
-        </div>
+        </Surface>
       ) : null}
     </article>
   );

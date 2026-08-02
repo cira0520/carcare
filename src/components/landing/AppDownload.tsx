@@ -169,7 +169,7 @@ export async function AppDownloadSection() {
   return (
     <section
       id="get-app"
-      className="scroll-mt-20 border-t border-border/70 bg-background text-foreground"
+      className="mesh-bg scroll-mt-20 border-t border-border/70 text-foreground"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-8 md:py-20">
         <div className="max-w-xl">

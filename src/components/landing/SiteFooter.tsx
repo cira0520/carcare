@@ -11,8 +11,9 @@ export async function SiteFooter() {
   const home = (hash: string) => `/${locale}${hash}`;
 
   return (
-    <footer className="border-t border-border/80 bg-steel text-hero-ink">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
+    <footer className="relative overflow-hidden border-t border-border/80 bg-steel text-hero-ink">
+      <div className="pointer-events-none absolute inset-0 mesh-bg-dark opacity-80" aria-hidden />
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
         <div>
           <BrandLogo variant="footer" />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-hero-ink/70">
@@ -100,7 +101,7 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-hero-ink/55 md:px-8">
           © {year} CarCare Digital. {t("rights")}
         </p>
