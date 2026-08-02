@@ -1,8 +1,37 @@
 "use client";
 
-import type { ComponentType } from "react";
+import {
+  LayoutDashboard,
+  Users,
+  Wrench,
+  Car,
+  CreditCard,
+  Bot,
+  MessageSquare,
+  FileText,
+  LifeBuoy,
+  ScrollText,
+  Activity,
+  Settings,
+  type LucideIcon,
+} from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
-import type { AdminNavGroup } from "@/features/admin/nav";
+import type { AdminNavGroup, AdminNavItem } from "@/features/admin/nav";
+
+const ICONS: Record<AdminNavItem["iconKey"], LucideIcon> = {
+  dashboard: LayoutDashboard,
+  users: Users,
+  workshops: Wrench,
+  vehicles: Car,
+  billing: CreditCard,
+  ai: Bot,
+  communications: MessageSquare,
+  cms: FileText,
+  support: LifeBuoy,
+  audit: ScrollText,
+  system: Activity,
+  settings: Settings,
+};
 
 type Props = {
   groups: {
@@ -11,7 +40,7 @@ type Props = {
     items: {
       href: string;
       label: string;
-      icon: ComponentType<{ className?: string }>;
+      iconKey: AdminNavItem["iconKey"];
     }[];
   }[];
 };
@@ -33,6 +62,7 @@ export function AdminNav({ groups }: Props) {
           </p>
           {group.items.map((item) => {
             const active = isActive(pathname, item.href);
+            const Icon = ICONS[item.iconKey];
             return (
               <Link
                 key={item.href}
@@ -43,7 +73,7 @@ export function AdminNav({ groups }: Props) {
                     : "text-muted hover:bg-background/70 hover:text-foreground"
                 }`}
               >
-                <item.icon
+                <Icon
                   className={`h-4 w-4 shrink-0 ${active ? "text-accent" : ""}`}
                 />
                 {item.label}

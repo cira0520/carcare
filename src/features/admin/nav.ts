@@ -1,23 +1,19 @@
-import {
-  LayoutDashboard,
-  Users,
-  Wrench,
-  Car,
-  CreditCard,
-  Bot,
-  MessageSquare,
-  FileText,
-  LifeBuoy,
-  ScrollText,
-  Activity,
-  Settings,
-  type LucideIcon,
-} from "lucide-react";
-
 export type AdminNavItem = {
   href: string;
   labelKey: string;
-  icon: LucideIcon;
+  iconKey:
+    | "dashboard"
+    | "users"
+    | "workshops"
+    | "vehicles"
+    | "billing"
+    | "ai"
+    | "communications"
+    | "cms"
+    | "support"
+    | "audit"
+    | "system"
+    | "settings";
   permission?: string;
 };
 
@@ -33,7 +29,7 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       {
         href: "/admin",
         labelKey: "dashboard",
-        icon: LayoutDashboard,
+        iconKey: "dashboard",
         permission: "dashboard:read",
       },
     ],
@@ -44,49 +40,49 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       {
         href: "/admin/users",
         labelKey: "users",
-        icon: Users,
+        iconKey: "users",
         permission: "users:read",
       },
       {
         href: "/admin/workshops",
         labelKey: "workshops",
-        icon: Wrench,
+        iconKey: "workshops",
         permission: "workshops:read",
       },
       {
         href: "/admin/vehicles",
         labelKey: "vehicles",
-        icon: Car,
+        iconKey: "vehicles",
         permission: "vehicles:read",
       },
       {
         href: "/admin/billing",
         labelKey: "billing",
-        icon: CreditCard,
+        iconKey: "billing",
         permission: "billing:read",
       },
       {
         href: "/admin/ai",
         labelKey: "ai",
-        icon: Bot,
+        iconKey: "ai",
         permission: "ai:read",
       },
       {
         href: "/admin/communications",
         labelKey: "communications",
-        icon: MessageSquare,
+        iconKey: "communications",
         permission: "comms:read",
       },
       {
         href: "/admin/cms",
         labelKey: "cms",
-        icon: FileText,
+        iconKey: "cms",
         permission: "cms:read",
       },
       {
         href: "/admin/support",
         labelKey: "support",
-        icon: LifeBuoy,
+        iconKey: "support",
         permission: "support:read",
       },
     ],
@@ -97,19 +93,19 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
       {
         href: "/admin/audit",
         labelKey: "audit",
-        icon: ScrollText,
+        iconKey: "audit",
         permission: "audit:read",
       },
       {
         href: "/admin/system",
         labelKey: "system",
-        icon: Activity,
+        iconKey: "system",
         permission: "system:read",
       },
       {
         href: "/admin/settings",
         labelKey: "settings",
-        icon: Settings,
+        iconKey: "settings",
         permission: "system:write",
       },
     ],

@@ -39,7 +39,7 @@ export async function AdminPanelShell({
       .map((item) => ({
         href: item.href,
         label: t(`nav.${item.labelKey}`),
-        icon: item.icon,
+        iconKey: item.iconKey,
       })),
   })).filter((g) => g.items.length > 0);
 
