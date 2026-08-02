@@ -3,19 +3,30 @@ import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { aiUsageMonths } from "@/lib/db/schema/ai-advisor";
 import { users } from "@/lib/db/schema/users";
+import { resolveAiConfig } from "@/features/advisor/ai-config";
+import { AdminAiConfigForm } from "@/features/admin/AdminAiConfigForm";
+import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { getAdminDashboardMetrics } from "@/features/admin/metrics";
+import { can } from "@/features/admin/rbac";
 import {
   AdminPageHeader,
   AdminStatCard,
   AdminTable,
 } from "@/features/admin/ui";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ saved?: string }>;
+};
 
-export default async function AdminAiPage({ params }: Props) {
+export default async function AdminAiPage({ params, searchParams }: Props) {
   const { locale } = await params;
+  const { saved } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("admin");
+  const admin = await getAdminSessionUser();
+  const canEdit = Boolean(admin && can(admin.role, "ai:write"));
+  const aiConfig = await resolveAiConfig();
   const m = await getAdminDashboardMetrics();
   const db = await getDb();
   const top = await db
@@ -32,6 +43,41 @@ export default async function AdminAiPage({ params }: Props) {
   return (
     <div>
       <AdminPageHeader title={t("aiTitle")} description={t("aiSubtitle")} />
+
+      <div className="mb-8">
+        <AdminAiConfigForm
+          locale={locale}
+          canEdit={canEdit}
+          saved={saved === "1"}
+          status={{
+            source: aiConfig.source,
+            apiKeyHint: aiConfig.apiKeyHint,
+            envConfigured: aiConfig.envConfigured,
+            dbConfigured: aiConfig.dbConfigured,
+            baseUrl: aiConfig.baseUrl,
+            model: aiConfig.model,
+            temperature: aiConfig.temperature,
+          }}
+          labels={{
+            title: t("aiConfig.title"),
+            hint: t("aiConfig.hint"),
+            apiKey: t("aiConfig.apiKey"),
+            apiKeyPlaceholder: t("aiConfig.apiKeyPlaceholder"),
+            clearKey: t("aiConfig.clearKey"),
+            baseUrl: t("aiConfig.baseUrl"),
+            model: t("aiConfig.model"),
+            temperature: t("aiConfig.temperature"),
+            presets: t("aiConfig.presets"),
+            status: t("aiConfig.status"),
+            sourceNone: t("aiConfig.sourceNone"),
+            sourceEnv: t("aiConfig.sourceEnv"),
+            sourceDb: t("aiConfig.sourceDb"),
+            save: t("aiConfig.save"),
+            saved: t("aiConfig.saved"),
+          }}
+        />
+      </div>
+
       <div className="mb-6 grid gap-4 sm:grid-cols-3">
         <AdminStatCard label={t("metric.aiMonth")} value={m.ai.monthCalls} />
         <AdminStatCard label={t("metric.aiAvg")} value={m.ai.avgPerUser} />

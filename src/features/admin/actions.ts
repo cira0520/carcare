@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { isUserPlan } from "@/features/billing/plans";
 import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
+import { saveAiConfig } from "@/features/advisor/ai-config";
 import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
 import { can } from "./rbac";
@@ -220,4 +221,46 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
     ip: meta.ip,
   });
   redirect(`/${locale}/admin/billing?saved=1`);
+}
+
+export async function adminUpdateAiConfigAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "ai:write")) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+  const apiKeyRaw = String(formData.get("apiKey") || "");
+  const clearApiKey =
+    formData.get("clearApiKey") === "1" || formData.get("clearApiKey") === "on";
+  const baseUrl = String(formData.get("baseUrl") || "").trim();
+  const model = String(formData.get("model") || "").trim();
+  const tempRaw = String(formData.get("temperature") || "").trim();
+  const temperature =
+    tempRaw === "" ? null : Number.isFinite(Number(tempRaw)) ? Number(tempRaw) : null;
+
+  await saveAiConfig({
+    adminId: admin.id,
+    apiKey: apiKeyRaw,
+    clearApiKey,
+    baseUrl: baseUrl || null,
+    model: model || null,
+    temperature,
+  });
+
+  const meta = await requestMeta();
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "ai.config_update",
+    entityType: "platform_settings",
+    entityId: "ai.config",
+    meta: {
+      clearedKey: clearApiKey,
+      keyUpdated: Boolean(apiKeyRaw.trim()) && !clearApiKey,
+      baseUrl: baseUrl || null,
+      model: model || null,
+      temperature,
+    },
+    ip: meta.ip,
+  });
+  redirect(`/${locale}/admin/ai?saved=1`);
 }

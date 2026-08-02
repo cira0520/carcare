@@ -1,0 +1,148 @@
+import { eq } from "drizzle-orm";
+import { getDb } from "@/lib/db/client";
+import { platformSettings } from "@/lib/db/schema/admin";
+
+export { AI_PROVIDER_PRESETS } from "./ai-presets";
+
+export const AI_CONFIG_KEY = "ai.config";
+
+export type AiConfigStored = {
+  /** When set, overrides OPENAI_API_KEY env */
+  apiKey?: string | null;
+  /** OpenAI-compatible base URL, e.g. https://api.groq.com/openai/v1 */
+  baseUrl?: string | null;
+  model?: string | null;
+  temperature?: number | null;
+};
+
+export type ResolvedAiConfig = {
+  apiKey: string | null;
+  baseUrl: string;
+  model: string;
+  temperature: number;
+  source: "database" | "env" | "none";
+  /** Masked hint for UI — never the full secret */
+  apiKeyHint: string | null;
+  envConfigured: boolean;
+  dbConfigured: boolean;
+};
+
+function maskKey(key: string | null | undefined): string | null {
+  const t = key?.trim();
+  if (!t) return null;
+  if (t.length <= 8) return "••••";
+  return `${t.slice(0, 3)}…${t.slice(-4)}`;
+}
+
+function normalizeBaseUrl(url: string | null | undefined): string {
+  const fallback = "https://api.openai.com/v1";
+  const raw = url?.trim() || fallback;
+  return raw.replace(/\/+$/, "");
+}
+
+export async function getStoredAiConfig(): Promise<AiConfigStored> {
+  try {
+    const db = await getDb();
+    const rows = await db
+      .select()
+      .from(platformSettings)
+      .where(eq(platformSettings.key, AI_CONFIG_KEY))
+      .limit(1);
+    const raw = rows[0]?.valueJson;
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as AiConfigStored;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export async function resolveAiConfig(): Promise<ResolvedAiConfig> {
+  const stored = await getStoredAiConfig();
+  const envKey = process.env.OPENAI_API_KEY?.trim() || null;
+  const dbKey = stored.apiKey?.trim() || null;
+  const apiKey = dbKey || envKey;
+  const source: ResolvedAiConfig["source"] = dbKey
+    ? "database"
+    : envKey
+      ? "env"
+      : "none";
+
+  const temperature =
+    typeof stored.temperature === "number" && Number.isFinite(stored.temperature)
+      ? stored.temperature
+      : 0.4;
+
+  return {
+    apiKey,
+    baseUrl: normalizeBaseUrl(
+      stored.baseUrl || process.env.OPENAI_BASE_URL || undefined,
+    ),
+    model:
+      stored.model?.trim() ||
+      process.env.OPENAI_MODEL?.trim() ||
+      "gpt-4o-mini",
+    temperature,
+    source,
+    apiKeyHint: maskKey(apiKey),
+    envConfigured: Boolean(envKey),
+    dbConfigured: Boolean(dbKey),
+  };
+}
+
+export async function saveAiConfig(input: {
+  adminId: string;
+  /** New key; empty string means keep existing */
+  apiKey?: string | null;
+  clearApiKey?: boolean;
+  baseUrl?: string | null;
+  model?: string | null;
+  temperature?: number | null;
+}): Promise<void> {
+  const existing = await getStoredAiConfig();
+  let nextKey = existing.apiKey ?? null;
+  if (input.clearApiKey) {
+    nextKey = null;
+  } else if (input.apiKey != null && String(input.apiKey).trim() !== "") {
+    nextKey = String(input.apiKey).trim();
+  }
+
+  const next: AiConfigStored = {
+    apiKey: nextKey,
+    baseUrl: input.baseUrl?.trim()
+      ? normalizeBaseUrl(input.baseUrl)
+      : existing.baseUrl ?? null,
+    model: input.model?.trim()
+      ? input.model.trim()
+      : existing.model ?? null,
+    temperature:
+      typeof input.temperature === "number" && Number.isFinite(input.temperature)
+        ? input.temperature
+        : existing.temperature ?? null,
+  };
+
+  const db = await getDb();
+  const valueJson = JSON.stringify(next);
+  const rows = await db
+    .select({ key: platformSettings.key })
+    .from(platformSettings)
+    .where(eq(platformSettings.key, AI_CONFIG_KEY))
+    .limit(1);
+
+  if (rows[0]) {
+    await db
+      .update(platformSettings)
+      .set({
+        valueJson,
+        updatedAt: new Date(),
+        updatedByAdminId: input.adminId,
+      })
+      .where(eq(platformSettings.key, AI_CONFIG_KEY));
+  } else {
+    await db.insert(platformSettings).values({
+      key: AI_CONFIG_KEY,
+      valueJson,
+      updatedByAdminId: input.adminId,
+    });
+  }
+}
