@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  REMINDER_NOTIFY_CHANNELS,
   REMINDER_TRIGGERS,
   REMINDER_TYPES,
 } from "@/lib/db/schema/maintenance-reminders";
@@ -14,7 +15,9 @@ export const reminderInputSchema = z
     dueKm: z.coerce.number().int().min(0).max(10_000_000).optional().nullable(),
     notifyDaysBefore: z.coerce.number().int().min(0).max(365).default(14),
     notifyKmBefore: z.coerce.number().int().min(0).max(50_000).default(500),
-    emailEnabled: z.boolean().default(true),
+    notifyEmail: z.boolean().default(true),
+    notifyWhatsapp: z.boolean().default(false),
+    notifyViber: z.boolean().default(false),
     note: z.string().trim().max(2000).optional().or(z.literal("")),
   })
   .superRefine((data, ctx) => {
@@ -36,6 +39,15 @@ export const reminderInputSchema = z
         });
       }
     }
+    if (!data.notifyEmail && !data.notifyWhatsapp && !data.notifyViber) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["notifyEmail"],
+        message: "channel_required",
+      });
+    }
   });
 
 export type ReminderInput = z.infer<typeof reminderInputSchema>;
+
+export { REMINDER_NOTIFY_CHANNELS };

@@ -1,5 +1,6 @@
 import type {
   MaintenanceReminder,
+  ReminderNotifyChannel,
   ReminderTrigger,
 } from "@/lib/db/schema/maintenance-reminders";
 
@@ -19,6 +20,33 @@ function daysUntil(dueDate: string) {
   const due = parseDateOnly(dueDate);
   const today = todayDateOnly();
   return Math.round((due.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+export function reminderHasAnyChannel(
+  reminder: Pick<
+    MaintenanceReminder,
+    "emailEnabled" | "notifyEmail" | "notifyWhatsapp" | "notifyViber"
+  >,
+): boolean {
+  return (
+    reminder.notifyEmail ||
+    reminder.emailEnabled ||
+    reminder.notifyWhatsapp ||
+    reminder.notifyViber
+  );
+}
+
+export function enabledReminderChannels(
+  reminder: Pick<
+    MaintenanceReminder,
+    "emailEnabled" | "notifyEmail" | "notifyWhatsapp" | "notifyViber"
+  >,
+): ReminderNotifyChannel[] {
+  const channels: ReminderNotifyChannel[] = [];
+  if (reminder.notifyEmail || reminder.emailEnabled) channels.push("email");
+  if (reminder.notifyWhatsapp) channels.push("whatsapp");
+  if (reminder.notifyViber) channels.push("viber");
+  return channels;
 }
 
 export function computeReminderUrgency(
@@ -58,27 +86,69 @@ export function computeReminderUrgency(
   return "upcoming";
 }
 
-/** True when email should fire (due soon or overdue), with cooldown. */
-export function shouldSendReminderEmail(
+function lastNotifyTime(reminder: MaintenanceReminder): Date | null {
+  const a = reminder.lastNotifiedAt
+    ? new Date(reminder.lastNotifiedAt).getTime()
+    : 0;
+  const b = reminder.lastEmailSentAt
+    ? new Date(reminder.lastEmailSentAt).getTime()
+    : 0;
+  const max = Math.max(a, b);
+  return max > 0 ? new Date(max) : null;
+}
+
+/** True when a notification should fire (due soon or overdue), with cooldown. */
+export function shouldSendReminderNotification(
   reminder: MaintenanceReminder,
   currentKm: number,
   cooldownHours = 72,
 ): boolean {
-  if (!reminder.emailEnabled || reminder.status !== "active") return false;
+  if (reminder.status !== "active") return false;
+  if (!reminderHasAnyChannel(reminder)) return false;
 
   const urgency = computeReminderUrgency(reminder, currentKm);
   if (urgency !== "due_soon" && urgency !== "overdue") return false;
 
-  if (reminder.lastEmailSentAt) {
-    const elapsed =
-      Date.now() - new Date(reminder.lastEmailSentAt).getTime();
+  const last = lastNotifyTime(reminder);
+  if (last) {
+    const elapsed = Date.now() - last.getTime();
     if (elapsed < cooldownHours * 60 * 60 * 1000) return false;
   }
 
   return true;
 }
 
+/** @deprecated use shouldSendReminderNotification */
+export function shouldSendReminderEmail(
+  reminder: MaintenanceReminder,
+  currentKm: number,
+  cooldownHours = 72,
+): boolean {
+  return shouldSendReminderNotification(reminder, currentKm, cooldownHours);
+}
+
 export function daysUntilDue(dueDate: string | null): number | null {
   if (!dueDate) return null;
   return daysUntil(dueDate);
+}
+
+/** Prefer user's preferred channel, then regional order: Viber → WhatsApp → email. */
+export function orderNotifyChannels(
+  enabled: ReminderNotifyChannel[],
+  preferred?: string | null,
+): ReminderNotifyChannel[] {
+  const priority: ReminderNotifyChannel[] = ["viber", "whatsapp", "email"];
+  const set = new Set(enabled);
+  const ordered: ReminderNotifyChannel[] = [];
+  if (
+    preferred === "email" ||
+    preferred === "whatsapp" ||
+    preferred === "viber"
+  ) {
+    if (set.has(preferred)) ordered.push(preferred);
+  }
+  for (const ch of priority) {
+    if (set.has(ch) && !ordered.includes(ch)) ordered.push(ch);
+  }
+  return ordered;
 }

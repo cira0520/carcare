@@ -29,7 +29,11 @@ function rethrowRedirect(error: unknown) {
 }
 
 function parseReminderForm(formData: FormData) {
-  const emailRaw = formData.get("emailEnabled");
+  const flag = (name: string) => {
+    const raw = formData.get(name);
+    return raw === "on" || raw === "true" || raw === "1";
+  };
+
   return reminderInputSchema.safeParse({
     vehicleId: formData.get("vehicleId"),
     type: formData.get("type"),
@@ -42,7 +46,9 @@ function parseReminderForm(formData: FormData) {
         : formData.get("dueKm"),
     notifyDaysBefore: formData.get("notifyDaysBefore") || 14,
     notifyKmBefore: formData.get("notifyKmBefore") || 500,
-    emailEnabled: emailRaw === "on" || emailRaw === "true" || emailRaw === "1",
+    notifyEmail: flag("notifyEmail"),
+    notifyWhatsapp: flag("notifyWhatsapp"),
+    notifyViber: flag("notifyViber"),
     note: formData.get("note") || "",
   });
 }
@@ -56,7 +62,15 @@ export async function createReminderAction(
 
   const locale = String(formData.get("locale") || user.locale || "en");
   const parsed = parseReminderForm(formData);
-  if (!parsed.success) return { ok: false, error: "validation" };
+  if (!parsed.success) {
+    const channelIssue = parsed.error.issues.some(
+      (i) => i.message === "channel_required",
+    );
+    return {
+      ok: false,
+      error: channelIssue ? "channel_required" : "validation",
+    };
+  }
 
   try {
     await createReminder(user.id, parsed.data);
@@ -86,7 +100,15 @@ export async function updateReminderAction(
   if (!reminderId) return { ok: false, error: "validation" };
 
   const parsed = parseReminderForm(formData);
-  if (!parsed.success) return { ok: false, error: "validation" };
+  if (!parsed.success) {
+    const channelIssue = parsed.error.issues.some(
+      (i) => i.message === "channel_required",
+    );
+    return {
+      ok: false,
+      error: channelIssue ? "channel_required" : "validation",
+    };
+  }
 
   try {
     const updated = await updateReminder(user.id, reminderId, parsed.data);

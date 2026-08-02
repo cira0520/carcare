@@ -6,6 +6,7 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  boolean,
 } from "drizzle-orm/pg-core";
 
 export const USER_PLANS = ["free", "premium", "pro"] as const;
@@ -25,6 +26,15 @@ export const users = pgTable(
     plan: varchar("plan", { length: 20 }).notNull().default("free"),
     status: varchar("status", { length: 20 }).notNull().default("active"),
     country: varchar("country", { length: 2 }),
+    phone: varchar("phone", { length: 40 }),
+    preferredReminderChannel: varchar("preferred_reminder_channel", {
+      length: 20,
+    })
+      .notNull()
+      .default("email"),
+    notifyEmail: boolean("notify_email").notNull().default(true),
+    notifyWhatsapp: boolean("notify_whatsapp").notNull().default(false),
+    notifyViber: boolean("notify_viber").notNull().default(false),
     lastActiveAt: timestamp("last_active_at", { withTimezone: true }),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     stripeCustomerId: varchar("stripe_customer_id", { length: 255 }),

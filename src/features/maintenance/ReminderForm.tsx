@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   REMINDER_TRIGGERS,
@@ -22,11 +22,18 @@ type VehicleOption = {
   model: string;
 };
 
+export type ReminderChannelDefaults = {
+  notifyEmail: boolean;
+  notifyWhatsapp: boolean;
+  notifyViber: boolean;
+};
+
 type ReminderFormProps = {
   mode: "create" | "edit";
   vehicles: VehicleOption[];
   defaultVehicleId?: string;
   reminder?: MaintenanceReminder;
+  channelDefaults?: ReminderChannelDefaults;
   returnTo?: "reminders" | "vehicle";
 };
 
@@ -35,6 +42,7 @@ export function ReminderForm({
   vehicles,
   defaultVehicleId,
   reminder,
+  channelDefaults,
   returnTo = "reminders",
 }: ReminderFormProps) {
   const t = useTranslations("reminders");
@@ -52,10 +60,15 @@ export function ReminderForm({
   const showDate = triggerMode === "date" || triggerMode === "both";
   const showKm = triggerMode === "mileage" || triggerMode === "both";
 
-  const emailDefault = useMemo(
-    () => reminder?.emailEnabled !== false,
-    [reminder?.emailEnabled],
-  );
+  const emailDefault =
+    reminder?.notifyEmail ??
+    reminder?.emailEnabled ??
+    channelDefaults?.notifyEmail ??
+    true;
+  const whatsappDefault =
+    reminder?.notifyWhatsapp ?? channelDefaults?.notifyWhatsapp ?? false;
+  const viberDefault =
+    reminder?.notifyViber ?? channelDefaults?.notifyViber ?? false;
 
   return (
     <form action={formAction} className="flex max-w-xl flex-col gap-4">
@@ -230,16 +243,44 @@ export function ReminderForm({
         )}
       </div>
 
-      <label className="flex items-center gap-2 text-sm text-foreground">
-        <input
-          type="checkbox"
-          name="emailEnabled"
-          value="true"
-          defaultChecked={emailDefault}
-          className="size-4 rounded border-border"
-        />
-        {t("fields.emailEnabled")}
-      </label>
+      <fieldset className="rounded-lg border border-border bg-surface px-3 py-3">
+        <legend className="px-1 text-sm font-medium text-foreground">
+          {t("fields.channels")}
+        </legend>
+        <p className="mb-3 text-xs text-muted">{t("channelsHint")}</p>
+        <div className="flex flex-col gap-2">
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              name="notifyEmail"
+              value="true"
+              defaultChecked={emailDefault}
+              className="size-4 rounded border-border"
+            />
+            {t("channels.email")}
+          </label>
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              name="notifyWhatsapp"
+              value="true"
+              defaultChecked={whatsappDefault}
+              className="size-4 rounded border-border"
+            />
+            {t("channels.whatsapp")}
+          </label>
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              name="notifyViber"
+              value="true"
+              defaultChecked={viberDefault}
+              className="size-4 rounded border-border"
+            />
+            {t("channels.viber")}
+          </label>
+        </div>
+      </fieldset>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="note" className="text-sm font-medium text-foreground">

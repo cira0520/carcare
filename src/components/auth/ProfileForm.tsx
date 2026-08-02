@@ -17,6 +17,11 @@ type ProfileFormProps = {
   locale: string;
   theme: string;
   plan: string;
+  phone: string | null;
+  preferredReminderChannel: string;
+  notifyEmail: boolean;
+  notifyWhatsapp: boolean;
+  notifyViber: boolean;
 };
 
 export function ProfileForm({
@@ -25,6 +30,11 @@ export function ProfileForm({
   locale,
   theme,
   plan,
+  phone,
+  preferredReminderChannel,
+  notifyEmail,
+  notifyWhatsapp,
+  notifyViber,
 }: ProfileFormProps) {
   const t = useTranslations("profile");
   const ta = useTranslations("auth");
@@ -74,6 +84,22 @@ export function ProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
+        <label htmlFor="phone" className="text-sm font-medium text-foreground">
+          {t("phone")}
+        </label>
+        <input
+          id="phone"
+          name="phone"
+          type="tel"
+          defaultValue={phone ?? ""}
+          placeholder={t("phonePlaceholder")}
+          autoComplete="tel"
+          className="rounded border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-accent"
+        />
+        <p className="text-xs text-muted">{t("phoneHint")}</p>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
         <label htmlFor="locale" className="text-sm font-medium text-foreground">
           {ta("language")}
         </label>
@@ -102,6 +128,70 @@ export function ProfileForm({
           <option value="dark">{tt("dark")}</option>
         </select>
       </div>
+
+      <fieldset className="rounded-lg border border-border bg-surface px-3 py-3">
+        <legend className="px-1 text-sm font-medium text-foreground">
+          {t("notifications")}
+        </legend>
+        <p className="mb-3 text-xs text-muted">{t("notificationsHint")}</p>
+
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor="preferredReminderChannel"
+            className="text-sm font-medium text-foreground"
+          >
+            {t("preferredChannel")}
+          </label>
+          <select
+            id="preferredReminderChannel"
+            name="preferredReminderChannel"
+            defaultValue={
+              preferredReminderChannel === "whatsapp" ||
+              preferredReminderChannel === "viber"
+                ? preferredReminderChannel
+                : "email"
+            }
+            className="rounded border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
+          >
+            <option value="email">{t("channels.email")}</option>
+            <option value="whatsapp">{t("channels.whatsapp")}</option>
+            <option value="viber">{t("channels.viber")}</option>
+          </select>
+        </div>
+
+        <div className="mt-3 flex flex-col gap-2">
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              name="notifyEmail"
+              value="true"
+              defaultChecked={notifyEmail}
+              className="size-4 rounded border-border"
+            />
+            {t("channels.email")}
+          </label>
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              name="notifyWhatsapp"
+              value="true"
+              defaultChecked={notifyWhatsapp}
+              className="size-4 rounded border-border"
+            />
+            {t("channels.whatsapp")}
+          </label>
+          <label className="flex items-center gap-2 text-sm text-foreground">
+            <input
+              type="checkbox"
+              name="notifyViber"
+              value="true"
+              defaultChecked={notifyViber}
+              className="size-4 rounded border-border"
+            />
+            {t("channels.viber")}
+          </label>
+        </div>
+      </fieldset>
 
       <div className="rounded-lg border border-border bg-surface px-3 py-3">
         <p className="text-sm font-medium text-foreground">{t("plan")}</p>

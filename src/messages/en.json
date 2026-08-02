@@ -408,12 +408,23 @@
   },
   "profile": {
     "title": "Your profile",
-    "subtitle": "Manage your name, language, and theme.",
+    "subtitle": "Manage your name, language, theme, and reminder channels.",
     "save": "Save changes",
     "saving": "Saving…",
     "saved": "Profile updated.",
     "plan": "Current plan",
-    "manageBilling": "Manage subscription"
+    "manageBilling": "Manage subscription",
+    "phone": "Phone (WhatsApp / Viber)",
+    "phonePlaceholder": "+381…",
+    "phoneHint": "Required for WhatsApp and Viber reminders. Use international format.",
+    "notifications": "Reminder notifications",
+    "notificationsHint": "Defaults for new reminders. You can still change channels per reminder.",
+    "preferredChannel": "Preferred channel",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber"
+    }
   },
   "vehicles": {
     "title": "My vehicles",
@@ -680,7 +691,7 @@
   "reminders": {
     "eyebrow": "Maintenance",
     "title": "Reminders",
-    "subtitle": "Oil, registration, tires, and service — by date or mileage, with email alerts.",
+    "subtitle": "Oil, registration, tires, and service — by date or mileage, with email, WhatsApp, or Viber alerts.",
     "panelTitle": "Maintenance reminders",
     "panelSubtitle": "Upcoming care for this vehicle.",
     "add": "Add reminder",
@@ -705,7 +716,14 @@
     "titlePlaceholder": "Optional custom title",
     "emailOn": "Email on",
     "emailOff": "Email off",
-    "emailRun": "Send due emails now",
+    "channelsOff": "No channels",
+    "channelsHint": "Pick at least one. WhatsApp/Viber need a phone number in your profile. Providers go live when API keys are configured.",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber"
+    },
+    "emailRun": "Send due reminders now",
     "emailRunning": "Sending…",
     "emailRunResult": "Sent {sent}, logged locally {skipped}, failed {failed}",
     "metrics": {
@@ -720,8 +738,9 @@
       "trigger": "Remind by",
       "dueDate": "Due date",
       "dueKm": "Due mileage (km)",
-      "notifyDaysBefore": "Email days before",
-      "notifyKmBefore": "Email km before",
+      "notifyDaysBefore": "Notify days before",
+      "notifyKmBefore": "Notify km before",
+      "channels": "Notification channels",
       "emailEnabled": "Send email notifications",
       "note": "Note"
     },
@@ -747,7 +766,8 @@
       "unauthorized": "Please sign in again.",
       "not_found": "Reminder not found.",
       "server": "Something went wrong. Try again.",
-      "vehicle_not_found": "Vehicle not found."
+      "vehicle_not_found": "Vehicle not found.",
+      "channel_required": "Select at least one notification channel."
     }
   },
   "passport": {

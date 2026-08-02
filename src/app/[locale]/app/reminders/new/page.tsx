@@ -4,6 +4,7 @@ import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { listVehiclesForUser } from "@/features/vehicles/service";
 import { ReminderForm } from "@/features/maintenance/ReminderForm";
+import { getUserReminderChannelDefaults } from "@/features/maintenance/prefs";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -15,7 +16,10 @@ export default async function NewReminderPage({ params }: PageProps) {
   const user = await getSessionUser();
   if (!user) redirect(`/${locale}/login`);
 
-  const vehicles = await listVehiclesForUser(user.id);
+  const [vehicles, channelDefaults] = await Promise.all([
+    listVehiclesForUser(user.id),
+    getUserReminderChannelDefaults(user.id),
+  ]);
   const t = await getTranslations("reminders");
 
   return (
@@ -44,6 +48,7 @@ export default async function NewReminderPage({ params }: PageProps) {
         ) : (
           <ReminderForm
             mode="create"
+            channelDefaults={channelDefaults}
             vehicles={vehicles.map((v) => ({
               id: v.id,
               make: v.make,

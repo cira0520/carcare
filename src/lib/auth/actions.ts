@@ -188,10 +188,21 @@ export async function updateProfileAction(
     return { ok: false, error: "unauthorized" };
   }
 
+  const flag = (name: string) => {
+    const raw = formData.get(name);
+    return raw === "on" || raw === "true" || raw === "1";
+  };
+
   const parsed = profileSchema.safeParse({
     name: formData.get("name"),
     locale: formData.get("locale"),
     theme: formData.get("theme"),
+    phone: formData.get("phone") || "",
+    preferredReminderChannel:
+      formData.get("preferredReminderChannel") || "email",
+    notifyEmail: flag("notifyEmail"),
+    notifyWhatsapp: flag("notifyWhatsapp"),
+    notifyViber: flag("notifyViber"),
   });
 
   if (!parsed.success) {
@@ -201,6 +212,7 @@ export async function updateProfileAction(
   const name = parsed.data.name?.trim() ? parsed.data.name.trim() : null;
   const locale = parsed.data.locale;
   const theme = parsed.data.theme;
+  const phone = parsed.data.phone?.trim() ? parsed.data.phone.trim() : null;
 
   try {
     const db = await getDb();
@@ -210,6 +222,11 @@ export async function updateProfileAction(
         name,
         locale,
         theme,
+        phone,
+        preferredReminderChannel: parsed.data.preferredReminderChannel,
+        notifyEmail: parsed.data.notifyEmail,
+        notifyWhatsapp: parsed.data.notifyWhatsapp,
+        notifyViber: parsed.data.notifyViber,
         updatedAt: new Date(),
       })
       .where(eq(users.id, sessionUser.id));

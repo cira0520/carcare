@@ -1,23 +1,25 @@
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import {
   maintenanceReminders,
   users,
   vehicles,
   type MaintenanceReminder,
+  type ReminderNotifyChannel,
 } from "@/lib/db/schema";
 import {
   getVehicleForUser,
   listVehiclesForUser,
 } from "@/features/vehicles/service";
+import { getChannelProvider } from "@/features/communications/channels/registry";
 import type { ReminderInput } from "./validators";
 import {
   computeReminderUrgency,
-  shouldSendReminderEmail,
+  enabledReminderChannels,
+  orderNotifyChannels,
+  shouldSendReminderNotification,
   type ReminderUrgency,
 } from "./status";
-import { sendEmail } from "@/lib/email/send";
-import { isNull } from "drizzle-orm";
 
 export type ReminderWithVehicle = MaintenanceReminder & {
   vehicleMake: string;
@@ -26,19 +28,30 @@ export type ReminderWithVehicle = MaintenanceReminder & {
   urgency: ReminderUrgency;
 };
 
-export type ReminderEmailCandidate = {
+export type ReminderNotifyCandidate = {
   reminder: MaintenanceReminder;
   vehicleMake: string;
   vehicleModel: string;
   currentKm: number;
   userEmail: string;
+  userPhone: string | null;
   userLocale: string;
   userName: string | null;
+  preferredChannel: string;
 };
 
 function normalizeOptional(value?: string | null) {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
+}
+
+function channelFlags(input: ReminderInput) {
+  return {
+    notifyEmail: input.notifyEmail,
+    notifyWhatsapp: input.notifyWhatsapp,
+    notifyViber: input.notifyViber,
+    emailEnabled: input.notifyEmail,
+  };
 }
 
 export async function listRemindersForUser(
@@ -115,6 +128,7 @@ export async function createReminder(
   if (!vehicle) throw new Error("VEHICLE_NOT_FOUND");
 
   const db = await getDb();
+  const flags = channelFlags(input);
   const inserted = await db
     .insert(maintenanceReminders)
     .values({
@@ -134,7 +148,7 @@ export async function createReminder(
             : null,
       notifyDaysBefore: input.notifyDaysBefore,
       notifyKmBefore: input.notifyKmBefore,
-      emailEnabled: input.emailEnabled,
+      ...flags,
       note: normalizeOptional(input.note),
       status: "active",
     })
@@ -157,6 +171,7 @@ export async function updateReminder(
   if (!vehicle) throw new Error("VEHICLE_NOT_FOUND");
 
   const db = await getDb();
+  const flags = channelFlags(input);
   const updated = await db
     .update(maintenanceReminders)
     .set({
@@ -176,7 +191,7 @@ export async function updateReminder(
             : null,
       notifyDaysBefore: input.notifyDaysBefore,
       notifyKmBefore: input.notifyKmBefore,
-      emailEnabled: input.emailEnabled,
+      ...flags,
       note: normalizeOptional(input.note),
       updatedAt: new Date(),
     })
@@ -242,10 +257,7 @@ export async function deleteReminder(
   return { vehicleId: existing.vehicleId };
 }
 
-function reminderLabel(
-  reminder: MaintenanceReminder,
-  locale: string,
-): string {
+function reminderLabel(reminder: MaintenanceReminder, locale: string): string {
   if (reminder.title?.trim()) return reminder.title.trim();
   const sr: Record<string, string> = {
     oil_change: "Zamena ulja",
@@ -263,7 +275,7 @@ function reminderLabel(
   return map[reminder.type] ?? reminder.type;
 }
 
-function buildReminderEmail(candidate: ReminderEmailCandidate) {
+function buildReminderMessage(candidate: ReminderNotifyCandidate) {
   const locale = candidate.userLocale || "en";
   const label = reminderLabel(candidate.reminder, locale);
   const vehicle = `${candidate.vehicleMake} ${candidate.vehicleModel}`;
@@ -350,7 +362,19 @@ function buildReminderEmail(candidate: ReminderEmailCandidate) {
   return { subject, text, html };
 }
 
-export async function listDueEmailCandidates(): Promise<ReminderEmailCandidate[]> {
+function resolveAddress(
+  channel: ReminderNotifyChannel,
+  candidate: ReminderNotifyCandidate,
+): string | null {
+  if (channel === "email") return candidate.userEmail || null;
+  const phone = candidate.userPhone?.trim();
+  if (!phone) return null;
+  return phone;
+}
+
+export async function listDueNotifyCandidates(): Promise<
+  ReminderNotifyCandidate[]
+> {
   const db = await getDb();
   type CandidateRow = {
     reminder: MaintenanceReminder;
@@ -358,9 +382,10 @@ export async function listDueEmailCandidates(): Promise<ReminderEmailCandidate[]
     vehicleModel: string;
     currentKm: number;
     userEmail: string;
+    userPhone: string | null;
     userLocale: string;
     userName: string | null;
-    archivedAt: Date | null;
+    preferredChannel: string;
   };
 
   const rows: CandidateRow[] = await db
@@ -370,9 +395,10 @@ export async function listDueEmailCandidates(): Promise<ReminderEmailCandidate[]
       vehicleModel: vehicles.model,
       currentKm: vehicles.currentKm,
       userEmail: users.email,
+      userPhone: users.phone,
       userLocale: users.locale,
       userName: users.name,
-      archivedAt: vehicles.archivedAt,
+      preferredChannel: users.preferredReminderChannel,
     })
     .from(maintenanceReminders)
     .innerJoin(vehicles, eq(maintenanceReminders.vehicleId, vehicles.id))
@@ -380,14 +406,19 @@ export async function listDueEmailCandidates(): Promise<ReminderEmailCandidate[]
     .where(
       and(
         eq(maintenanceReminders.status, "active"),
-        eq(maintenanceReminders.emailEnabled, true),
         isNull(vehicles.archivedAt),
+        or(
+          eq(maintenanceReminders.notifyEmail, true),
+          eq(maintenanceReminders.emailEnabled, true),
+          eq(maintenanceReminders.notifyWhatsapp, true),
+          eq(maintenanceReminders.notifyViber, true),
+        ),
       ),
     );
 
   return rows
     .filter((row) =>
-      shouldSendReminderEmail(row.reminder, row.currentKm),
+      shouldSendReminderNotification(row.reminder, row.currentKm),
     )
     .map((row) => ({
       reminder: row.reminder,
@@ -395,12 +426,14 @@ export async function listDueEmailCandidates(): Promise<ReminderEmailCandidate[]
       vehicleModel: row.vehicleModel,
       currentKm: row.currentKm,
       userEmail: row.userEmail,
+      userPhone: row.userPhone,
       userLocale: row.userLocale,
       userName: row.userName,
+      preferredChannel: row.preferredChannel,
     }));
 }
 
-export async function processReminderEmails(options?: {
+export async function processReminderNotifications(options?: {
   userId?: string;
 }): Promise<{
   checked: number;
@@ -408,7 +441,7 @@ export async function processReminderEmails(options?: {
   failed: number;
   skipped: number;
 }> {
-  let candidates = await listDueEmailCandidates();
+  let candidates = await listDueNotifyCandidates();
   if (options?.userId) {
     const db = await getDb();
     const owned = await db
@@ -418,35 +451,67 @@ export async function processReminderEmails(options?: {
     const ownedIds = new Set(owned.map((v: { id: string }) => v.id));
     candidates = candidates.filter((c) => ownedIds.has(c.reminder.vehicleId));
   }
+
   let sent = 0;
   let failed = 0;
   let skipped = 0;
   const db = await getDb();
 
   for (const candidate of candidates) {
-    const content = buildReminderEmail(candidate);
-    const result = await sendEmail({
-      to: candidate.userEmail,
-      subject: content.subject,
-      html: content.html,
-      text: content.text,
-    });
+    const content = buildReminderMessage(candidate);
+    const channels = orderNotifyChannels(
+      enabledReminderChannels(candidate.reminder),
+      candidate.preferredChannel,
+    );
 
-    if (!result.ok) {
-      failed += 1;
-      continue;
+    let delivered = false;
+    let anySkipped = false;
+    let allFailed = true;
+
+    for (const channel of channels) {
+      const to = resolveAddress(channel, candidate);
+      if (!to) continue;
+
+      const provider = getChannelProvider(channel);
+      if (!provider) continue;
+
+      const result = await provider.send({
+        to,
+        subject: content.subject,
+        body: content.text,
+        html: content.html,
+        meta: { reminderId: candidate.reminder.id, channel },
+      });
+
+      if (!result.ok) {
+        continue;
+      }
+
+      allFailed = false;
+      if (result.skipped) {
+        anySkipped = true;
+        continue;
+      }
+
+      delivered = true;
+      sent += 1;
+      break;
     }
 
-    if (result.skipped) skipped += 1;
-    else sent += 1;
+    if (!delivered && anySkipped) skipped += 1;
+    if (!delivered && allFailed && channels.length > 0) failed += 1;
 
-    await db
-      .update(maintenanceReminders)
-      .set({
-        lastEmailSentAt: new Date(),
-        updatedAt: new Date(),
-      })
-      .where(eq(maintenanceReminders.id, candidate.reminder.id));
+    if (delivered || anySkipped) {
+      const now = new Date();
+      await db
+        .update(maintenanceReminders)
+        .set({
+          lastNotifiedAt: now,
+          lastEmailSentAt: now,
+          updatedAt: now,
+        })
+        .where(eq(maintenanceReminders.id, candidate.reminder.id));
+    }
   }
 
   return {
@@ -455,4 +520,14 @@ export async function processReminderEmails(options?: {
     failed,
     skipped,
   };
+}
+
+/** @deprecated alias — cron + UI still call this name */
+export async function processReminderEmails(options?: { userId?: string }) {
+  return processReminderNotifications(options);
+}
+
+/** @deprecated */
+export async function listDueEmailCandidates() {
+  return listDueNotifyCandidates();
 }

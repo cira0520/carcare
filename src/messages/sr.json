@@ -408,12 +408,23 @@
   },
   "profile": {
     "title": "Vaš profil",
-    "subtitle": "Upravljajte imenom, jezikom i temom.",
+    "subtitle": "Upravljajte imenom, jezikom, temom i kanalima za podsetnike.",
     "save": "Sačuvaj izmene",
     "saving": "Čuvanje…",
     "saved": "Profil je ažuriran.",
     "plan": "Trenutni plan",
-    "manageBilling": "Upravljaj pretplatom"
+    "manageBilling": "Upravljaj pretplatom",
+    "phone": "Telefon (WhatsApp / Viber)",
+    "phonePlaceholder": "+381…",
+    "phoneHint": "Potreban za WhatsApp i Viber podsetnike. Koristite međunarodni format.",
+    "notifications": "Obaveštenja o podsetnicima",
+    "notificationsHint": "Podrazumevano za nove podsetnike. Po podsetniku i dalje možete menjati kanale.",
+    "preferredChannel": "Preferirani kanal",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber"
+    }
   },
   "vehicles": {
     "title": "Moja vozila",
@@ -680,7 +691,7 @@
   "reminders": {
     "eyebrow": "Održavanje",
     "title": "Podsetnici",
-    "subtitle": "Ulje, registracija, gume i servis — po datumu ili kilometraži, sa email obaveštenjima.",
+    "subtitle": "Ulje, registracija, gume i servis — po datumu ili kilometraži, sa email, WhatsApp ili Viber obaveštenjima.",
     "panelTitle": "Podsetnici za održavanje",
     "panelSubtitle": "Predstojeće održavanje za ovo vozilo.",
     "add": "Dodaj podsetnik",
@@ -705,7 +716,14 @@
     "titlePlaceholder": "Opcioni naziv",
     "emailOn": "Email uključen",
     "emailOff": "Email isključen",
-    "emailRun": "Pošalji dospjele emailove sada",
+    "channelsOff": "Bez kanala",
+    "channelsHint": "Izaberite bar jedan. WhatsApp/Viber traže telefon u profilu. Provajderi se aktiviraju kad se podese API ključevi.",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber"
+    },
+    "emailRun": "Pošalji dospjele podsetnike sada",
     "emailRunning": "Slanje…",
     "emailRunResult": "Poslato {sent}, lokalno zabeleženo {skipped}, neuspelo {failed}",
     "metrics": {
@@ -720,8 +738,9 @@
       "trigger": "Podseti po",
       "dueDate": "Datum roka",
       "dueKm": "Kilometraža (km)",
-      "notifyDaysBefore": "Email dana unapred",
-      "notifyKmBefore": "Email km unapred",
+      "notifyDaysBefore": "Obavesti dana unapred",
+      "notifyKmBefore": "Obavesti km unapred",
+      "channels": "Kanali obaveštenja",
       "emailEnabled": "Šalji email obaveštenja",
       "note": "Napomena"
     },
@@ -747,7 +766,8 @@
       "unauthorized": "Prijavite se ponovo.",
       "not_found": "Podsetnik nije pronađen.",
       "server": "Došlo je do greške. Pokušajte ponovo.",
-      "vehicle_not_found": "Vozilo nije pronađeno."
+      "vehicle_not_found": "Vozilo nije pronađeno.",
+      "channel_required": "Izaberite bar jedan kanal obaveštenja."
     }
   },
   "passport": {

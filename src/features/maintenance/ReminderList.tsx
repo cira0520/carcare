@@ -22,6 +22,10 @@ type ReminderListProps = {
     reopen: string;
     emailOn: string;
     emailOff: string;
+    channelEmail: string;
+    channelWhatsapp: string;
+    channelViber: string;
+    channelsOff: string;
     type: (t: ReminderType) => string;
     urgency: (u: ReminderUrgency) => string;
     trigger: (mode: string) => string;
@@ -68,7 +72,15 @@ export function ReminderList({
           meta.push(`${item.dueKm.toLocaleString(locale)} km`);
         }
         meta.push(
-          item.emailEnabled ? labels.emailOn : labels.emailOff,
+          item.notifyEmail || item.emailEnabled || item.notifyWhatsapp || item.notifyViber
+            ? [
+                item.notifyEmail || item.emailEnabled ? labels.channelEmail : null,
+                item.notifyWhatsapp ? labels.channelWhatsapp : null,
+                item.notifyViber ? labels.channelViber : null,
+              ]
+                .filter(Boolean)
+                .join(", ") || labels.channelsOff
+            : labels.channelsOff,
         );
 
         return (
