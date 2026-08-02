@@ -6,15 +6,16 @@ import {
   Pressable,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { useAuth } from "../src/auth/AuthContext";
-import { colors, spacing } from "../src/theme";
+import { Button, Field } from "../src/ui";
+import { colors, radii, shadows, spacing, typography } from "../src/theme";
 import { getApiBaseUrl } from "../src/api/client";
 
 export default function LoginScreen() {
-  const { signIn, signUp } = useAuth();
+  const { signIn, signUp, enterDemo } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -36,103 +37,150 @@ export default function LoginScreen() {
     }
   }
 
+  async function onDemo() {
+    setBusy(true);
+    try {
+      await enterDemo();
+    } catch (e) {
+      Alert.alert("Error", e instanceof Error ? e.message : "Demo failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <KeyboardAvoidingView
-      style={styles.root}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-    >
-      <Text style={styles.brand}>CarCare Digital</Text>
-      <Text style={styles.sub}>Your car’s digital history — mobile</Text>
-
-      {mode === "register" ? (
-        <TextInput
-          style={styles.input}
-          placeholder="Name"
-          placeholderTextColor={colors.muted}
-          value={name}
-          onChangeText={setName}
-        />
-      ) : null}
-      <TextInput
-        style={styles.input}
-        placeholder="Email"
-        placeholderTextColor={colors.muted}
-        autoCapitalize="none"
-        keyboardType="email-address"
-        value={email}
-        onChangeText={setEmail}
+    <View style={styles.root}>
+      <LinearGradient
+        colors={["#0a1220", "#070a10", "#0b1020"]}
+        style={StyleSheet.absoluteFill}
       />
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        placeholderTextColor={colors.muted}
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
+      <LinearGradient
+        colors={["rgba(37,99,235,0.35)", "transparent", "rgba(99,102,241,0.18)"]}
+        locations={[0, 0.5, 1]}
+        start={{ x: 1, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
       />
 
-      <Pressable
-        style={[styles.btn, busy && { opacity: 0.6 }]}
-        onPress={onSubmit}
-        disabled={busy}
+      <KeyboardAvoidingView
+        style={styles.inner}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        <Text style={styles.btnText}>
-          {busy ? "…" : mode === "login" ? "Sign in" : "Create account"}
+        <Text style={styles.badge}>CarCare Digital</Text>
+        <Text style={styles.brand}>
+          {mode === "login" ? "Welcome back" : "Create account"}
         </Text>
-      </Pressable>
-
-      <Pressable
-        onPress={() => setMode(mode === "login" ? "register" : "login")}
-      >
-        <Text style={styles.switch}>
-          {mode === "login"
-            ? "Need an account? Register"
-            : "Have an account? Sign in"}
+        <Text style={styles.sub}>
+          Your vehicle’s digital passport — track services, costs, and AI tips.
         </Text>
-      </Pressable>
 
-      <Text style={styles.api}>API: {getApiBaseUrl()}</Text>
-    </KeyboardAvoidingView>
+        <View style={[styles.card, shadows.soft]}>
+          {mode === "register" ? (
+            <Field
+              label="Name"
+              placeholder="Name"
+              value={name}
+              onChangeText={setName}
+            />
+          ) : null}
+          <Field
+            label="Email"
+            placeholder="Email"
+            autoCapitalize="none"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+          />
+          <Field
+            label="Password"
+            placeholder="Password"
+            secureTextEntry
+            value={password}
+            onChangeText={setPassword}
+          />
+
+          <Button
+            label={
+              busy ? "…" : mode === "login" ? "Sign in" : "Create account"
+            }
+            onPress={onSubmit}
+            disabled={busy}
+          />
+
+          <Pressable
+            onPress={() => setMode(mode === "login" ? "register" : "login")}
+            style={styles.switchWrap}
+          >
+            <Text style={styles.switch}>
+              {mode === "login"
+                ? "Need an account? Register"
+                : "Have an account? Sign in"}
+            </Text>
+          </Pressable>
+
+          <View style={styles.orRow}>
+            <View style={styles.orLine} />
+            <Text style={styles.orText}>or</Text>
+            <View style={styles.orLine} />
+          </View>
+
+          <Button
+            label={busy ? "…" : "Try interactive demo"}
+            variant="ghost"
+            onPress={onDemo}
+            disabled={busy}
+          />
+        </View>
+
+        <Text style={styles.api}>API: {getApiBaseUrl()}</Text>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: {
+  root: { flex: 1, backgroundColor: colors.bg },
+  inner: {
     flex: 1,
-    backgroundColor: colors.bg,
     justifyContent: "center",
     padding: spacing.lg,
   },
+  badge: {
+    ...typography.label,
+    marginBottom: spacing.sm,
+  },
   brand: {
-    color: colors.text,
-    fontSize: 32,
-    fontWeight: "700",
+    ...typography.brand,
     marginBottom: 8,
   },
-  sub: { color: colors.muted, marginBottom: spacing.lg },
-  input: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
+  sub: {
+    ...typography.meta,
+    fontSize: 15,
+    lineHeight: 22,
+    marginBottom: spacing.lg,
+  },
+  card: {
+    backgroundColor: "rgba(14,20,32,0.88)",
+    borderRadius: radii.xl,
     borderWidth: 1,
-    borderRadius: 10,
-    color: colors.text,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom: 12,
+    borderColor: "rgba(255,255,255,0.1)",
+    padding: spacing.lg,
   },
-  btn: {
-    backgroundColor: colors.accent,
-    borderRadius: 10,
-    paddingVertical: 14,
-    alignItems: "center",
-    marginTop: 8,
-  },
-  btnText: { color: "#fff", fontWeight: "700" },
+  switchWrap: { marginTop: spacing.md },
   switch: {
     color: colors.accent,
     textAlign: "center",
-    marginTop: spacing.md,
+    fontWeight: "600",
   },
+  orRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginVertical: spacing.md,
+  },
+  orLine: { flex: 1, height: 1, backgroundColor: colors.border },
+  orText: { color: colors.muted, fontSize: 12 },
   api: {
     color: colors.muted,
     fontSize: 11,

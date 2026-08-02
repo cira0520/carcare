@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   Image,
-  Pressable,
   Share,
   StyleSheet,
   Text,
@@ -14,7 +13,8 @@ import {
   getPassport,
   type PassportState,
 } from "../../../src/api/vehicles";
-import { colors, spacing } from "../../../src/theme";
+import { Button, Card, Screen } from "../../../src/ui";
+import { colors, radii, spacing, typography } from "../../../src/theme";
 
 export default function PassportScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -50,91 +50,71 @@ export default function PassportScreen() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator color={colors.accent} />
-      </View>
+      <Screen>
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.accent} />
+        </View>
+      </Screen>
     );
   }
 
   return (
-    <View style={styles.root}>
+    <Screen scroll>
+      <Text style={styles.label}>Share</Text>
       <Text style={styles.title}>QR vehicle passport</Text>
       <Text style={styles.sub}>
         Share a verified history link or QR when selling, insuring, or visiting
-        a shop.
+        a shop — without exposing your login.
       </Text>
 
-      {!state?.enabled || !state.qrDataUrl ? (
-        <Pressable
-          style={[styles.btn, busy && { opacity: 0.6 }]}
-          onPress={onEnable}
-          disabled={busy}
-        >
-          <Text style={styles.btnText}>
-            {busy ? "Enabling…" : "Enable passport"}
-          </Text>
-        </Pressable>
-      ) : (
-        <>
-          <Image
-            source={{ uri: state.qrDataUrl }}
-            style={styles.qr}
-            resizeMode="contain"
+      <Card>
+        {!state?.enabled || !state.qrDataUrl ? (
+          <Button
+            label={busy ? "Enabling…" : "Enable passport"}
+            onPress={onEnable}
+            disabled={busy}
           />
-          {state.publicUrl ? (
-            <Pressable
-              style={styles.btnAlt}
-              onPress={() =>
-                void Share.share({
-                  message: state.publicUrl || "",
-                  url: state.publicUrl || undefined,
-                })
-              }
-            >
-              <Text style={styles.btnText}>Share link</Text>
-            </Pressable>
-          ) : null}
-          <Text style={styles.url} selectable>
-            {state.publicUrl}
-          </Text>
-        </>
-      )}
-    </View>
+        ) : (
+          <>
+            <Image
+              source={{ uri: state.qrDataUrl }}
+              style={styles.qr}
+              resizeMode="contain"
+            />
+            {state.publicUrl ? (
+              <Button
+                label="Share link"
+                variant="ghost"
+                style={{ marginTop: spacing.md }}
+                onPress={() =>
+                  void Share.share({
+                    message: state.publicUrl || "",
+                    url: state.publicUrl || undefined,
+                  })
+                }
+              />
+            ) : null}
+            <Text style={styles.url} selectable>
+              {state.publicUrl}
+            </Text>
+          </>
+        )}
+      </Card>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg },
-  center: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.bg,
-  },
-  title: { color: colors.text, fontSize: 22, fontWeight: "700" },
-  sub: { color: colors.muted, marginTop: 8, marginBottom: spacing.lg },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  label: { ...typography.label },
+  title: { ...typography.title, marginTop: 6 },
+  sub: { ...typography.meta, marginTop: 8, marginBottom: spacing.lg, lineHeight: 20 },
   qr: {
-    width: 240,
-    height: 240,
+    width: 220,
+    height: 220,
     alignSelf: "center",
-    backgroundColor: "#fff",
-    borderRadius: 12,
+    backgroundColor: colors.white,
+    borderRadius: radii.md,
   },
-  btn: {
-    backgroundColor: colors.accent,
-    borderRadius: 10,
-    padding: 14,
-    alignItems: "center",
-  },
-  btnAlt: {
-    marginTop: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: 14,
-    alignItems: "center",
-  },
-  btnText: { color: colors.text, fontWeight: "700" },
   url: { color: colors.muted, marginTop: 12, fontSize: 12 },
 });

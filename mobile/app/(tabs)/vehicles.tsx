@@ -2,18 +2,21 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { listVehicles, type Vehicle } from "../../src/api/vehicles";
-import { colors, spacing } from "../../src/theme";
+import { useAuth } from "../../src/auth/AuthContext";
+import { Badge, Card, Screen } from "../../src/ui";
+import { colors, spacing, typography } from "../../src/theme";
 
 export default function VehiclesScreen() {
   const router = useRouter();
+  const { user, isDemo } = useAuth();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -39,60 +42,97 @@ export default function VehiclesScreen() {
 
   if (loading && vehicles.length === 0) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator color={colors.accent} />
-      </View>
+      <Screen>
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.accent} />
+        </View>
+      </Screen>
     );
   }
 
   return (
-    <View style={styles.root}>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+    <Screen padded={false}>
       <FlatList
         data={vehicles}
         keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.list}
         refreshControl={
-          <RefreshControl refreshing={loading} onRefresh={load} tintColor={colors.accent} />
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={load}
+            tintColor={colors.accent}
+          />
+        }
+        ListHeaderComponent={
+          <View style={styles.header}>
+            {isDemo ? <Badge label="Demo mode" tone="accent" /> : null}
+            <Text style={styles.greeting}>
+              {user?.name ? `Hello, ${user.name}` : "Your garage"}
+            </Text>
+            <Text style={styles.sub}>
+              Digital service book, costs, and passport — same blue system as
+              the web app.
+            </Text>
+            {error ? <Text style={styles.error}>{error}</Text> : null}
+          </View>
         }
         ListEmptyComponent={
-          <Text style={styles.empty}>No vehicles yet. Add one on the web app, then pull to refresh.</Text>
+          <Card>
+            <Text style={styles.emptyTitle}>No vehicles yet</Text>
+            <Text style={styles.empty}>
+              Add one on the web app, then pull to refresh — or try the demo
+              garage from login.
+            </Text>
+          </Card>
         }
         renderItem={({ item }) => (
-          <Pressable
-            style={styles.card}
-            onPress={() => router.push(`/vehicle/${item.id}`)}
-          >
+          <Card onPress={() => router.push(`/vehicle/${item.id}`)}>
+            <View style={styles.cardTop}>
+              <View style={styles.iconWrap}>
+                <Ionicons
+                  name="car-sport"
+                  size={20}
+                  color={colors.accent}
+                />
+              </View>
+              <Badge label="Active" tone="success" />
+            </View>
             <Text style={styles.title}>
               {item.make} {item.model}
             </Text>
             <Text style={styles.meta}>
               {item.year} · {item.currentKm.toLocaleString()} km · {item.fuel}
             </Text>
-          </Pressable>
+          </Card>
         )}
       />
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg, padding: spacing.md },
-  center: {
-    flex: 1,
+  list: { padding: spacing.md, paddingBottom: spacing.xl },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  header: { marginBottom: spacing.md, gap: 8 },
+  greeting: { ...typography.title, marginTop: 4 },
+  sub: { ...typography.meta, lineHeight: 20 },
+  cardTop: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: colors.bg,
-  },
-  card: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 12,
-    padding: spacing.md,
     marginBottom: 12,
   },
-  title: { color: colors.text, fontSize: 18, fontWeight: "600" },
+  iconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: colors.accentSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  title: { color: colors.text, fontSize: 18, fontWeight: "700" },
   meta: { color: colors.muted, marginTop: 4 },
-  empty: { color: colors.muted, textAlign: "center", marginTop: 40 },
-  error: { color: colors.danger, marginBottom: 8 },
+  emptyTitle: { ...typography.section, marginBottom: 6 },
+  empty: { ...typography.meta, lineHeight: 20 },
+  error: { color: colors.danger, marginTop: 4 },
 });

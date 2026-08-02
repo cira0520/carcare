@@ -1,47 +1,79 @@
-import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
+import { Alert, StyleSheet, Text, View } from "react-native";
 import { useAuth } from "../../src/auth/AuthContext";
 import { getApiBaseUrl } from "../../src/api/client";
-import { colors, spacing } from "../../src/theme";
+import { Badge, Button, Card, Screen } from "../../src/ui";
+import { colors, spacing, typography } from "../../src/theme";
 
 export default function ProfileScreen() {
-  const { user, signOut } = useAuth();
+  const { user, isDemo, signOut } = useAuth();
 
   return (
-    <View style={styles.root}>
+    <Screen scroll>
+      <Text style={styles.label}>Account</Text>
       <Text style={styles.title}>{user?.name || "Driver"}</Text>
       <Text style={styles.meta}>{user?.email}</Text>
-      <Text style={styles.meta}>Plan: {user?.plan}</Text>
-      <Text style={styles.meta}>API: {getApiBaseUrl()}</Text>
 
-      <Pressable
-        style={styles.btn}
+      <Card>
+        <View style={styles.row}>
+          <Text style={styles.rowLabel}>Plan</Text>
+          <Badge
+            label={user?.plan || "free"}
+            tone={user?.plan === "free" ? "muted" : "accent"}
+          />
+        </View>
+        <View style={styles.row}>
+          <Text style={styles.rowLabel}>Mode</Text>
+          <Text style={styles.rowValue}>{isDemo ? "Demo" : "Live"}</Text>
+        </View>
+        <View style={[styles.row, { marginBottom: 0 }]}>
+          <Text style={styles.rowLabel}>API</Text>
+          <Text style={[styles.rowValue, { flex: 1, textAlign: "right" }]} numberOfLines={1}>
+            {isDemo ? "local demo data" : getApiBaseUrl()}
+          </Text>
+        </View>
+      </Card>
+
+      {isDemo ? (
+        <Text style={styles.hint}>
+          Demo data is not saved. Create a free account on the web or register
+          here for your real garage.
+        </Text>
+      ) : null}
+
+      <Button
+        label={isDemo ? "Exit demo" : "Sign out"}
+        variant="danger"
         onPress={() => {
-          Alert.alert("Sign out?", undefined, [
+          Alert.alert(isDemo ? "Exit demo?" : "Sign out?", undefined, [
             { text: "Cancel", style: "cancel" },
             {
-              text: "Sign out",
+              text: isDemo ? "Exit" : "Sign out",
               style: "destructive",
               onPress: () => void signOut(),
             },
           ]);
         }}
-      >
-        <Text style={styles.btnText}>Sign out</Text>
-      </Pressable>
-    </View>
+      />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg },
-  title: { color: colors.text, fontSize: 24, fontWeight: "700" },
-  meta: { color: colors.muted, marginTop: 6 },
-  btn: {
-    marginTop: spacing.lg,
-    backgroundColor: colors.danger,
-    borderRadius: 10,
-    padding: 14,
+  label: { ...typography.label, marginBottom: spacing.sm },
+  title: { ...typography.title },
+  meta: { ...typography.meta, marginTop: 6, marginBottom: spacing.lg },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
     alignItems: "center",
+    marginBottom: 14,
+    gap: 12,
   },
-  btnText: { color: "#fff", fontWeight: "700" },
+  rowLabel: { color: colors.muted, fontSize: 14 },
+  rowValue: { color: colors.text, fontWeight: "600", fontSize: 14 },
+  hint: {
+    ...typography.meta,
+    lineHeight: 20,
+    marginBottom: spacing.lg,
+  },
 });

@@ -2,15 +2,14 @@ import { useState } from "react";
 import {
   Alert,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { createService } from "../../../src/api/vehicles";
-import { colors, spacing } from "../../../src/theme";
+import { Button, Field, Screen } from "../../../src/ui";
+import { colors, radii, spacing, typography } from "../../../src/theme";
 
 const TYPES = [
   "oil",
@@ -65,98 +64,73 @@ export default function NewServiceScreen() {
   }
 
   return (
-    <ScrollView style={styles.root} contentContainerStyle={{ padding: spacing.md }}>
+    <Screen scroll>
       <Text style={styles.label}>Type</Text>
       <View style={styles.row}>
-        {TYPES.map((t) => (
-          <Pressable
-            key={t}
-            style={[styles.chip, type === t && styles.chipOn]}
-            onPress={() => setType(t)}
-          >
-            <Text style={styles.chipText}>{t}</Text>
-          </Pressable>
-        ))}
+        {TYPES.map((t) => {
+          const on = type === t;
+          return (
+            <Pressable
+              key={t}
+              style={[styles.chip, on && styles.chipOn]}
+              onPress={() => setType(t)}
+            >
+              <Text style={[styles.chipText, on && styles.chipTextOn]}>{t}</Text>
+            </Pressable>
+          );
+        })}
       </View>
 
-      <Text style={styles.label}>Date (YYYY-MM-DD)</Text>
-      <TextInput
-        style={styles.input}
+      <Field
+        label="Date (YYYY-MM-DD)"
         value={servedAt}
         onChangeText={setServedAt}
-        placeholderTextColor={colors.muted}
       />
-      <Text style={styles.label}>Odometer (km)</Text>
-      <TextInput
-        style={styles.input}
+      <Field
+        label="Odometer (km)"
         value={odometerKm}
         onChangeText={setOdometerKm}
         keyboardType="numeric"
-        placeholderTextColor={colors.muted}
       />
-      <Text style={styles.label}>Workshop</Text>
-      <TextInput
-        style={styles.input}
-        value={workshop}
-        onChangeText={setWorkshop}
-        placeholderTextColor={colors.muted}
-      />
-      <Text style={styles.label}>Cost</Text>
-      <TextInput
-        style={styles.input}
+      <Field label="Workshop" value={workshop} onChangeText={setWorkshop} />
+      <Field
+        label="Cost"
         value={costTotal}
         onChangeText={setCostTotal}
         keyboardType="decimal-pad"
-        placeholderTextColor={colors.muted}
       />
-      <Text style={styles.label}>Notes</Text>
-      <TextInput
-        style={[styles.input, { minHeight: 90, textAlignVertical: "top" }]}
+      <Field
+        label="Notes"
         value={notes}
         onChangeText={setNotes}
         multiline
-        placeholderTextColor={colors.muted}
+        style={{ minHeight: 90, textAlignVertical: "top" }}
       />
 
-      <Pressable
-        style={[styles.btn, busy && { opacity: 0.6 }]}
+      <Button
+        label={busy ? "Saving…" : "Save service"}
         onPress={onSave}
         disabled={busy}
-      >
-        <Text style={styles.btnText}>{busy ? "Saving…" : "Save service"}</Text>
-      </Pressable>
-    </ScrollView>
+      />
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg },
-  label: { color: colors.muted, marginBottom: 6, marginTop: 10 },
-  input: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-    borderWidth: 1,
-    borderRadius: 10,
-    color: colors.text,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  row: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  label: { ...typography.meta, marginBottom: 8 },
+  row: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: spacing.md },
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 8,
+    borderRadius: radii.sm,
     paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingVertical: 7,
+    backgroundColor: colors.surface,
   },
-  chipOn: { borderColor: colors.accent, backgroundColor: colors.surface },
-  chipText: { color: colors.text, fontSize: 12 },
-  btn: {
-    marginTop: 20,
-    backgroundColor: colors.accent,
-    borderRadius: 10,
-    padding: 14,
-    alignItems: "center",
+  chipOn: {
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
   },
-  btnText: { color: "#fff", fontWeight: "700" },
+  chipText: { color: colors.muted, fontSize: 12, fontWeight: "600" },
+  chipTextOn: { color: colors.accent },
 });

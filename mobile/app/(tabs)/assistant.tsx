@@ -1,14 +1,10 @@
 import { useCallback, useState } from "react";
-import {
-  FlatList,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
+import { Ionicons } from "@expo/vector-icons";
 import { listVehicles, type Vehicle } from "../../src/api/vehicles";
-import { colors, spacing } from "../../src/theme";
+import { Card, Screen } from "../../src/ui";
+import { colors, spacing, typography } from "../../src/theme";
 
 export default function AssistantPickerScreen() {
   const router = useRouter();
@@ -21,42 +17,64 @@ export default function AssistantPickerScreen() {
   );
 
   return (
-    <View style={styles.root}>
-      <Text style={styles.title}>AI Car Assistant</Text>
-      <Text style={styles.sub}>Choose a vehicle to ask about.</Text>
+    <Screen padded={false}>
       <FlatList
         data={vehicles}
         keyExtractor={(v) => v.id}
+        contentContainerStyle={styles.list}
+        ListHeaderComponent={
+          <View style={styles.header}>
+            <Text style={styles.label}>AI</Text>
+            <Text style={styles.title}>Car Assistant</Text>
+            <Text style={styles.sub}>
+              Choose a vehicle for maintenance guidance grounded in its records.
+            </Text>
+          </View>
+        }
         ListEmptyComponent={
-          <Text style={styles.empty}>No vehicles available.</Text>
+          <Card>
+            <Text style={styles.empty}>No vehicles available.</Text>
+          </Card>
         }
         renderItem={({ item }) => (
-          <Pressable
-            style={styles.card}
-            onPress={() => router.push(`/vehicle/${item.id}/assistant`)}
-          >
-            <Text style={styles.cardTitle}>
-              {item.make} {item.model} ({item.year})
-            </Text>
-          </Pressable>
+          <Card onPress={() => router.push(`/vehicle/${item.id}/assistant`)}>
+            <View style={styles.row}>
+              <View style={styles.iconWrap}>
+                <Ionicons name="sparkles" size={18} color={colors.accent} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.cardTitle}>
+                  {item.make} {item.model}
+                </Text>
+                <Text style={styles.meta}>
+                  {item.year} · {item.currentKm.toLocaleString()} km
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+            </View>
+          </Card>
         )}
       />
-    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.bg, padding: spacing.md },
-  title: { color: colors.text, fontSize: 22, fontWeight: "700" },
-  sub: { color: colors.muted, marginBottom: spacing.md },
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    marginBottom: 10,
+  list: { padding: spacing.md, paddingBottom: spacing.xl },
+  header: { marginBottom: spacing.md },
+  label: { ...typography.label },
+  title: { ...typography.title, marginTop: 6 },
+  sub: { ...typography.meta, marginTop: 8, lineHeight: 20 },
+  row: { flexDirection: "row", alignItems: "center", gap: 12 },
+  iconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: colors.accentSoft,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  cardTitle: { color: colors.text, fontWeight: "600" },
-  empty: { color: colors.muted, marginTop: 24 },
+  cardTitle: { color: colors.text, fontWeight: "700", fontSize: 16 },
+  meta: { color: colors.muted, marginTop: 2 },
+  empty: { ...typography.meta },
 });
