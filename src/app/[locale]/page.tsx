@@ -4,6 +4,7 @@ import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { ProductDemo } from "@/components/landing/ProductDemo";
+import { SmartInsights } from "@/components/landing/SmartInsights";
 import { ForWorkshops } from "@/components/landing/ForWorkshops";
 import { Pricing } from "@/components/landing/Pricing";
 import { FaqSection } from "@/components/landing/FaqSection";
@@ -114,14 +115,15 @@ export default async function LandingPage({ params }: PageProps) {
   setRequestLocale(locale);
 
   return (
-    <>
+    <div className="landing-v2">
       <JsonLd locale={locale as AppLocale} />
       <SiteHeader />
       <main>
         <Hero />
+        <Features />
+        <SmartInsights />
         <HowItWorks />
         <ProductDemo />
-        <Features />
         <ForWorkshops />
         <SocialProof />
         <Pricing />
@@ -129,6 +131,6 @@ export default async function LandingPage({ params }: PageProps) {
         <AppDownloadSection />
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }
