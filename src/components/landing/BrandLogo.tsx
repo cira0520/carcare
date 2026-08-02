@@ -51,35 +51,6 @@ function LogoMark({ className = "" }: { className?: string }) {
   );
 }
 
-function Wordmark({
-  size,
-  tone,
-}: {
-  size: "sm" | "lg";
-  tone: "onDark" | "onLight";
-}) {
-  const ink = tone === "onDark" ? "text-hero-ink" : "text-foreground";
-  const title =
-    size === "lg"
-      ? "text-3xl sm:text-4xl md:text-5xl"
-      : "text-lg md:text-xl";
-  const sub =
-    size === "lg"
-      ? "text-base sm:text-lg md:text-xl font-medium tracking-[0.08em]"
-      : "text-[11px] md:text-xs font-medium tracking-[0.14em]";
-
-  return (
-    <span className="flex flex-col leading-none">
-      <span
-        className={`font-[family-name:var(--font-display)] font-semibold tracking-tight ${ink} ${title}`}
-      >
-        CarCare
-      </span>
-      <span className={`mt-1 text-accent uppercase ${sub}`}>Digital</span>
-    </span>
-  );
-}
-
 export function BrandLogo({
   variant = "header",
   tone = "onDark",
@@ -91,9 +62,18 @@ export function BrandLogo({
     return (
       <div className={`inline-flex items-center gap-4 sm:gap-5 ${className}`}>
         <LogoMark
-          className={`h-14 w-14 sm:h-16 sm:w-16 md:h-[4.5rem] md:w-[4.5rem] ${ink}`}
+          className={`h-14 w-14 sm:h-[4.25rem] sm:w-[4.25rem] md:h-[4.75rem] md:w-[4.75rem] ${ink}`}
         />
-        <Wordmark size="lg" tone={tone} />
+        <span className="flex flex-col leading-none">
+          <span
+            className={`font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.03em] sm:text-5xl md:text-[3.35rem] ${ink}`}
+          >
+            CarCare
+          </span>
+          <span className="mt-1.5 text-base font-semibold tracking-[0.18em] text-accent uppercase sm:text-lg md:text-xl">
+            Digital
+          </span>
+        </span>
       </div>
     );
   }

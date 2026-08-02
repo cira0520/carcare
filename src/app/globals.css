@@ -113,23 +113,36 @@ textarea::placeholder {
 .mesh-bg-dark {
   background:
     radial-gradient(
-      ellipse 70% 55% at 85% 10%,
-      rgba(15, 122, 98, 0.32),
-      transparent 55%
+      ellipse 75% 60% at 88% 8%,
+      rgba(15, 122, 98, 0.42),
+      transparent 58%
     ),
     radial-gradient(
-      ellipse 55% 45% at 10% 90%,
-      rgba(255, 255, 255, 0.05),
-      transparent 50%
+      ellipse 50% 40% at 12% 88%,
+      rgba(255, 255, 255, 0.06),
+      transparent 52%
     ),
-    linear-gradient(145deg, #080c12 0%, #0f1a24 48%, #0a1218 100%);
+    radial-gradient(
+      ellipse 40% 35% at 55% 45%,
+      rgba(15, 122, 98, 0.12),
+      transparent 60%
+    ),
+    linear-gradient(155deg, #06090e 0%, #0d1620 45%, #081018 100%);
 }
 
 .grid-overlay {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-vignette {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 40%,
+    transparent 35%,
+    rgba(4, 8, 12, 0.55) 100%
+  );
 }
 
 .glass {
