@@ -1,0 +1,58 @@
+{
+  "name": "carcare-digital",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CarCare Digital — digital vehicle passport SaaS",
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "catalog:fetch": "node scripts/fetch-mobile-de-catalog.mjs && node scripts/merge-legacy-engines.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:setup": "drizzle-kit push",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.4",
+    "@sentry/nextjs": "^9.47.1",
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.8",
+    "@swc/helpers": "^0.5.23",
+    "bcryptjs": "^3.0.3",
+    "drizzle-orm": "^0.43.1",
+    "lucide-react": "^1.28.0",
+    "next": "^15.3.3",
+    "next-intl": "^4.13.4",
+    "pdf-lib": "^1.17.1",
+    "postgres": "^3.4.7",
+    "qrcode": "^1.5.4",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "stripe": "^22.4.0",
+    "zod": "^3.25.42"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.15.29",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "drizzle-kit": "^0.31.1",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.3.3",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

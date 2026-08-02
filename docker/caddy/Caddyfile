@@ -1,0 +1,37 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN:localhost} {
+	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# First-party analytics — keep /umami prefix (Umami BASE_PATH=/umami)
+	handle /umami* {
+		reverse_proxy umami:3000
+	}
+
+	# Same-origin object storage proxy
+	handle_path /files/* {
+		reverse_proxy minio:9000
+	}
+
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+umami.{$DOMAIN:localhost} {
+	encode gzip zstd
+	reverse_proxy umami:3000
+}
+
+status.{$DOMAIN:localhost} {
+	encode gzip zstd
+	reverse_proxy uptime-kuma:3001
+}

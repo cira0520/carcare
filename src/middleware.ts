@@ -1,0 +1,75 @@
+import { NextRequest, NextResponse } from "next/server";
+import createIntlMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
+import { SESSION_COOKIE } from "./lib/auth/cookies";
+import { ADMIN_SESSION_COOKIE } from "./features/admin/auth/cookies";
+
+const intlMiddleware = createIntlMiddleware(routing);
+
+function stripLocale(pathname: string) {
+  for (const locale of routing.locales) {
+    if (pathname === `/${locale}`) return "/";
+    if (pathname.startsWith(`/${locale}/`)) {
+      return pathname.slice(locale.length + 1) || "/";
+    }
+  }
+  return pathname;
+}
+
+function getLocaleFromPath(pathname: string) {
+  const segment = pathname.split("/")[1];
+  if (routing.locales.includes(segment as "en" | "sr")) {
+    return segment;
+  }
+  return routing.defaultLocale;
+}
+
+export default function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const pathWithoutLocale = stripLocale(pathname);
+  const locale = getLocaleFromPath(pathname);
+  const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
+  const hasAdminSession = Boolean(
+    request.cookies.get(ADMIN_SESSION_COOKIE)?.value,
+  );
+
+  const isAppRoute =
+    pathWithoutLocale === "/app" || pathWithoutLocale.startsWith("/app/");
+  const isWorkshopRoute =
+    pathWithoutLocale === "/workshop" ||
+    pathWithoutLocale.startsWith("/workshop/");
+  const isAdminPanelRoute =
+    pathWithoutLocale === "/admin" ||
+    (pathWithoutLocale.startsWith("/admin/") &&
+      !pathWithoutLocale.startsWith("/admin/login"));
+  const isAdminLoginRoute = pathWithoutLocale === "/admin/login";
+  const isAuthRoute =
+    pathWithoutLocale === "/login" ||
+    pathWithoutLocale === "/register" ||
+    pathWithoutLocale.startsWith("/login/") ||
+    pathWithoutLocale.startsWith("/register/");
+
+  if (isAdminPanelRoute && !hasAdminSession) {
+    return NextResponse.redirect(new URL(`/${locale}/admin/login`, request.url));
+  }
+
+  if (isAdminLoginRoute && hasAdminSession) {
+    return NextResponse.redirect(new URL(`/${locale}/admin`, request.url));
+  }
+
+  if ((isAppRoute || isWorkshopRoute) && !hasSession) {
+    const loginUrl = new URL(`/${locale}/login`, request.url);
+    loginUrl.searchParams.set("next", pathWithoutLocale);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (isAuthRoute && hasSession) {
+    return NextResponse.redirect(new URL(`/${locale}/app`, request.url));
+  }
+
+  return intlMiddleware(request);
+}
+
+export const config = {
+  matcher: ["/", "/(sr|en)/:path*", "/((?!api|_next|_vercel|.*\\..*).*)"],
+};

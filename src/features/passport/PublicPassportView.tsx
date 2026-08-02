@@ -1,0 +1,326 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { BrandLogo } from "@/components/landing/BrandLogo";
+import { SERVICE_TYPES } from "@/lib/db/schema/service-records";
+import { REMINDER_TYPES } from "@/lib/db/schema/maintenance-reminders";
+import type { PublicPassport } from "./service";
+import {
+  HistoryTrustMeter,
+  VerificationBadge,
+} from "@/features/service-book/VerificationBadge";
+import {
+  computeHistoryTrust,
+  isVerificationStatus,
+} from "@/features/service-book/verification";
+import type { VerificationStatus } from "@/lib/db/schema/service-records";
+import { VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
+
+type PublicPassportViewProps = {
+  passport: PublicPassport;
+  locale: string;
+};
+
+function isServiceType(value: string): value is (typeof SERVICE_TYPES)[number] {
+  return (SERVICE_TYPES as readonly string[]).includes(value);
+}
+
+function isReminderType(
+  value: string,
+): value is (typeof REMINDER_TYPES)[number] {
+  return (REMINDER_TYPES as readonly string[]).includes(value);
+}
+
+export async function PublicPassportView({
+  passport,
+  locale,
+}: PublicPassportViewProps) {
+  const t = await getTranslations("passport");
+  const tv = await getTranslations("vehicles");
+  const ts = await getTranslations("services");
+  const tr = await getTranslations("reminders");
+  const { vehicle } = passport;
+  const trust = computeHistoryTrust(
+    passport.services.map((s) => s.verificationStatus),
+  );
+  const trustLegend = Object.fromEntries(
+    VERIFICATION_STATUSES.map((status) => [
+      status,
+      ts(`verification.${status}`),
+    ]),
+  ) as Record<VerificationStatus, string>;
+
+  const specs: { label: string; value: string }[] = [
+    { label: tv("fields.year"), value: String(vehicle.year) },
+    { label: tv("fields.engine"), value: vehicle.engine || "—" },
+    {
+      label: tv("fields.bodyType"),
+      value: vehicle.bodyType
+        ? tv(`bodyType.${vehicle.bodyType}`)
+        : "—",
+    },
+    { label: tv("fields.fuel"), value: tv(`fuel.${vehicle.fuel}`) },
+    {
+      label: tv("fields.transmission"),
+      value: tv(`transmission.${vehicle.transmission}`),
+    },
+    {
+      label: tv("fields.powerHp"),
+      value: vehicle.powerHp ? `${vehicle.powerHp} HP` : "—",
+    },
+    { label: tv("fields.vin"), value: vehicle.vinMasked || "—" },
+    {
+      label: tv("fields.currentKm"),
+      value: `${vehicle.currentKm.toLocaleString(locale)} km`,
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border bg-surface">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
+          <BrandLogo variant="header" tone="onLight" />
+          <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+            {t("publicBadge")}
+          </p>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-5xl px-5 py-10 md:px-8">
+        <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+          {t("eyebrow")}
+        </p>
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+          {vehicle.make} {vehicle.model}
+        </h1>
+        <p className="mt-2 text-muted">
+          {vehicle.year} · {vehicle.currentKm.toLocaleString(locale)} km ·{" "}
+          {t("buyerHint")}
+        </p>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_1fr]">
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
+            {vehicle.photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={vehicle.photoUrl}
+                alt={`${vehicle.make} ${vehicle.model}`}
+                className="aspect-[16/10] w-full object-cover"
+              />
+            ) : (
+              <div className="flex aspect-[16/10] items-center justify-center text-sm text-muted">
+                {tv("noPhoto")}
+              </div>
+            )}
+          </div>
+
+          <section>
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
+              {t("sections.basics")}
+            </h2>
+            <dl className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
+              {specs.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-[8rem_1fr] gap-3 px-4 py-3 text-sm md:grid-cols-[10rem_1fr]"
+                >
+                  <dt className="text-muted">{row.label}</dt>
+                  <dd className="font-medium text-foreground">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        </div>
+
+        <div className="mt-8">
+          <HistoryTrustMeter
+            trust={trust}
+            title={ts("trust.title")}
+            subtitle={ts("trust.subtitle")}
+            scoreLabel={
+              trust.total === 0
+                ? ts("trust.empty")
+                : ts("trust.scoreLabel", { count: trust.total })
+            }
+            levelLabel={ts(`trust.levels.${trust.level}`)}
+            legend={trustLegend}
+          />
+        </div>
+
+        <section className="mt-12">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
+            {t("sections.mileage")}
+          </h2>
+          <p className="mt-1 text-sm text-muted">{t("mileageSubtitle")}</p>
+          {passport.mileageLog.length === 0 ? (
+            <p className="mt-6 text-sm text-muted">{t("emptyMileage")}</p>
+          ) : (
+            <ul className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+              {passport.mileageLog.map((entry, index) => (
+                <li
+                  key={`${entry.date}-${entry.km}-${index}`}
+                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
+                >
+                  <span className="text-muted">
+                    {entry.label === "current"
+                      ? t("currentMileage")
+                      : isServiceType(entry.label)
+                        ? ts(`types.${entry.label}`)
+                        : entry.label}
+                    {" · "}
+                    {new Intl.DateTimeFormat(
+                      locale === "sr" ? "sr-RS" : "en-GB",
+                      { day: "numeric", month: "short", year: "numeric" },
+                    ).format(new Date(entry.date))}
+                  </span>
+                  <span className="font-semibold tabular-nums text-foreground">
+                    {entry.km.toLocaleString(locale)} km
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="mt-12">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
+            {t("sections.service")}
+          </h2>
+          <p className="mt-1 text-sm text-muted">{t("serviceSubtitle")}</p>
+          {passport.services.length === 0 ? (
+            <p className="mt-6 text-sm text-muted">{t("emptyService")}</p>
+          ) : (
+            <ol className="relative mt-6 space-y-0 border-l border-steel/25 pl-6 md:pl-8">
+              {passport.services.map((service) => {
+                const dateLabel = new Intl.DateTimeFormat(
+                  locale === "sr" ? "sr-RS" : "en-GB",
+                  { day: "numeric", month: "short", year: "numeric" },
+                ).format(new Date(service.servedAt));
+
+                return (
+                  <li key={service.id} className="relative pb-8 last:pb-0">
+                    <span
+                      className="absolute top-1.5 -left-[1.91rem] h-3.5 w-3.5 rounded-full border-2 border-accent bg-surface md:-left-[2.16rem]"
+                      aria-hidden
+                    />
+                    <div className="rounded-xl border border-border bg-surface p-5">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+                              {isServiceType(service.type)
+                                ? ts(`types.${service.type}`)
+                                : service.type}
+                            </p>
+                            <VerificationBadge
+                              status={
+                                isVerificationStatus(service.verificationStatus)
+                                  ? service.verificationStatus
+                                  : "unverified"
+                              }
+                              label={ts(
+                                `verification.${
+                                  isVerificationStatus(service.verificationStatus)
+                                    ? service.verificationStatus
+                                    : "unverified"
+                                }`,
+                              )}
+                            />
+                          </div>
+                          <p className="mt-1 text-sm text-muted">
+                            {dateLabel}
+                            {service.odometerKm != null
+                              ? ` · ${service.odometerKm.toLocaleString(locale)} km`
+                              : ""}
+                            {service.workshop ? ` · ${service.workshop}` : ""}
+                          </p>
+                        </div>
+                        {service.costTotal ? (
+                          <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
+                            {Number(service.costTotal).toLocaleString(locale, {
+                              style: "currency",
+                              currency: service.currency || "EUR",
+                              maximumFractionDigits: 2,
+                            })}
+                          </p>
+                        ) : null}
+                      </div>
+                      {service.notes ? (
+                        <p className="mt-3 text-sm leading-relaxed text-muted">
+                          {service.notes}
+                        </p>
+                      ) : null}
+                      {service.parts.length > 0 ? (
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {service.parts.map((part, i) => (
+                            <li
+                              key={`${part.name}-${i}`}
+                              className="rounded border border-border px-2 py-1 text-xs text-muted"
+                            >
+                              {part.name}
+                              {part.partNumber ? ` · ${part.partNumber}` : ""}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </section>
+
+        <section className="mt-12">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
+            {t("sections.maintenance")}
+          </h2>
+          <p className="mt-1 text-sm text-muted">{t("maintenanceSubtitle")}</p>
+          {passport.reminders.length === 0 ? (
+            <p className="mt-6 text-sm text-muted">{t("emptyMaintenance")}</p>
+          ) : (
+            <ul className="mt-6 divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
+              {passport.reminders.map((item) => {
+                const title =
+                  item.title?.trim() ||
+                  (isReminderType(item.type)
+                    ? tr(`types.${item.type}`)
+                    : item.type);
+                const meta: string[] = [];
+                if (item.dueDate) meta.push(item.dueDate);
+                if (item.dueKm != null) {
+                  meta.push(`${item.dueKm.toLocaleString(locale)} km`);
+                }
+
+                return (
+                  <li
+                    key={item.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                  >
+                    <div>
+                      <p className="text-sm font-semibold text-foreground">
+                        {title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-muted">
+                        {meta.join(" · ") || tr(`triggers.${item.triggerMode}`)}
+                      </p>
+                    </div>
+                    <span className="rounded bg-background px-2 py-0.5 text-xs font-medium text-muted">
+                      {tr(`urgency.${item.urgency}`)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        <footer className="mt-16 border-t border-border pt-6 text-center text-sm text-muted">
+          <p>{t("footerTrust")}</p>
+          <Link href="/" className="mt-2 inline-block font-medium text-accent">
+            CarCare Digital
+          </Link>
+        </footer>
+      </main>
+    </div>
+  );
+}

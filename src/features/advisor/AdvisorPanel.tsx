@@ -1,0 +1,48 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { getAdvisorPanelData } from "./service";
+import { AdvisorChat } from "./AdvisorChat";
+
+type AdvisorPanelProps = {
+  userId: string;
+  vehicleId: string;
+  locale: string;
+};
+
+export async function AdvisorPanel({
+  userId,
+  vehicleId,
+  locale,
+}: AdvisorPanelProps) {
+  const t = await getTranslations("advisor");
+  const data = await getAdvisorPanelData(userId, vehicleId);
+  if (!data) return null;
+
+  return (
+    <section className="mt-12">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+            {t("eyebrow")}
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground">
+            {t("title")}
+          </h2>
+          <p className="mt-1 text-sm text-muted">{t("subtitle")}</p>
+        </div>
+        <Link
+          href={`/app/assistant?vehicle=${vehicleId}`}
+          className="rounded border border-border px-4 py-2.5 text-sm font-medium text-foreground hover:border-steel/40"
+        >
+          {t("openFull")}
+        </Link>
+      </div>
+      <AdvisorChat
+        vehicleId={vehicleId}
+        locale={locale}
+        initialMessages={data.messages}
+        initialQuota={data.quota}
+      />
+    </section>
+  );
+}

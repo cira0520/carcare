@@ -1,0 +1,1163 @@
+{
+  "meta": {
+    "title": "CarCare Digital — Your car's complete digital history",
+    "description": "Digital vehicle passport with service history, cost tracking, QR-shareable records, and an AI car assistant. Built for drivers worldwide.",
+    "ogImageAlt": "CarCare Digital — digital vehicle passport"
+  },
+  "nav": {
+    "features": "Features",
+    "pricing": "Pricing",
+    "forWorkshops": "For workshops",
+    "getApp": "Get the app",
+    "signIn": "Sign in",
+    "getStarted": "Get started"
+  },
+  "hero": {
+    "brand": "CarCare Digital",
+    "headline": "Your car's complete digital history",
+    "subhead": "One place for service records, receipts, mileage, and maintenance — ready when you need it.",
+    "primaryCta": "Start free",
+    "secondaryCta": "See how it works"
+  },
+  "features": {
+    "eyebrow": "Platform",
+    "title": "Everything your vehicle needs on record",
+    "subtitle": "From the garage bay to the next owner — keep a trusted timeline of care.",
+    "items": {
+      "serviceBook": {
+        "title": "Digital Service Book",
+        "description": "Log every service with dates, mileage, workshops, and notes in a clear timeline."
+      },
+      "passport": {
+        "title": "Vehicle Passport",
+        "description": "A living profile of your car — specs, documents, and ownership history in one view."
+      },
+      "ai": {
+        "title": "AI Car Assistant",
+        "description": "Ask what is due next. Get maintenance guidance grounded in your actual records."
+      },
+      "costs": {
+        "title": "Cost Tracking",
+        "description": "See fuel, repairs, and insurance spend by month so ownership costs stay visible."
+      },
+      "qr": {
+        "title": "QR Vehicle History",
+        "description": "Share a verified history link or QR code when selling, insuring, or visiting a shop."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Plans that grow with your garage",
+    "subtitle": "Start free. Upgrade when you need AI, more vehicles, or shareable history.",
+    "perMonth": "/month",
+    "cta": "Choose plan",
+    "ctaFree": "Get started",
+    "ctaManage": "Manage billing",
+    "featured": "Most popular",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "price": "0",
+        "description": "For a single car and essential records.",
+        "features": [
+          "1 vehicle",
+          "Digital service book",
+          "10 AI tips / month (trial)",
+          "Documents (500 MB)"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "6.99",
+        "description": "More cars, full AI, documents, and PDF reports.",
+        "features": [
+          "5 vehicles",
+          "300 AI tips / month + advanced analysis",
+          "Documents (5 GB)",
+          "PDF vehicle reports"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "9.99",
+        "description": "Advanced toolkit for power users.",
+        "features": [
+          "15 vehicles",
+          "1000 AI tips / month + advanced analysis",
+          "Documents (20 GB)",
+          "PDF reports & priority features"
+        ]
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Digital vehicle passport for modern drivers.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "features": "Features",
+    "pricing": "Pricing",
+    "getApp": "Get the app",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "All rights reserved."
+  },
+  "download": {
+    "eyebrow": "Mobile",
+    "title": "Take CarCare with you",
+    "subtitle": "Download the Android or iOS app — or grab the APK for a direct install.",
+    "getItOn": "Get it on",
+    "downloadOn": "Download on the",
+    "direct": "Direct download",
+    "playStore": "Google Play",
+    "appStore": "App Store",
+    "apk": "APK file"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to your CarCare Digital account.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Start your digital vehicle passport in minutes.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters.",
+    "name": "Name",
+    "language": "Language preference",
+    "langEn": "English",
+    "langSr": "Serbian",
+    "loginSubmit": "Sign in",
+    "registerSubmit": "Create account",
+    "submitting": "Please wait…",
+    "haveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "signInLink": "Sign in",
+    "registerLink": "Register",
+    "errors": {
+      "validation": "Please check the form and try again.",
+      "email_taken": "An account with this email already exists.",
+      "invalid_credentials": "Invalid email or password.",
+      "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
+      "server": "Something went wrong. Is the database running?",
+      "unauthorized": "Please sign in again."
+    }
+  },
+  "app": {
+    "dashboard": "Dashboard",
+    "vehicles": "Vehicles",
+    "expenses": "Expenses",
+    "reminders": "Reminders",
+    "assistant": "AI Assistant",
+    "billing": "Billing",
+    "workshop": "Workshop",
+    "profile": "Profile",
+    "logout": "Log out",
+    "welcome": "Hello, {name}",
+    "dashboardHint": "Manage your vehicles and keep a complete digital history.",
+    "openProfile": "Edit profile",
+    "openVehicles": "My vehicles"
+  },
+  "dashboard": {
+    "eyebrow": "Garage overview",
+    "title": "Welcome back, {name}",
+    "subtitle": "Mileage, service timing, and ownership costs — at a glance.",
+    "addVehicle": "Add vehicle",
+    "emptyTitle": "Your garage awaits, {name}",
+    "emptyHint": "Add your first vehicle to unlock mileage tracking, service timing, and cost insights.",
+    "emptyStep": "Start with one car. The rest of the passport builds from there.",
+    "fleetTitle": "My vehicles",
+    "fleetSubtitle": "Health, service windows, and spend per vehicle.",
+    "viewAll": "View all",
+    "none": "No records yet",
+    "notScheduled": "Not scheduled",
+    "metrics": {
+      "vehicles": "Vehicles",
+      "mileage": "Combined mileage",
+      "costs": "Total costs",
+      "attention": "Need attention"
+    },
+    "fields": {
+      "lastService": "Last service",
+      "nextService": "Next service",
+      "totalCosts": "Total costs"
+    },
+    "status": {
+      "good": "Good",
+      "due_soon": "Due soon",
+      "overdue": "Overdue",
+      "unknown": "No history"
+    }
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme"
+  },
+  "profile": {
+    "title": "Your profile",
+    "subtitle": "Manage your name, language, and theme.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Profile updated.",
+    "plan": "Current plan",
+    "manageBilling": "Manage subscription"
+  },
+  "vehicles": {
+    "title": "My vehicles",
+    "subtitle": "Your digital garage — add cars and keep their records.",
+    "add": "Add vehicle",
+    "addFirst": "Add your first vehicle",
+    "emptyTitle": "No vehicles yet",
+    "emptyHint": "Add a car to start your digital service passport.",
+    "createTitle": "Add a vehicle",
+    "createSubtitle": "Enter the basics — you can update details anytime.",
+    "editTitle": "Edit vehicle",
+    "edit": "Edit",
+    "pdfReport": "PDF report",
+    "delete": "Delete",
+    "back": "Back to vehicles",
+    "backToDetails": "Back to details",
+    "createSubmit": "Save vehicle",
+    "editSubmit": "Save changes",
+    "saving": "Saving…",
+    "noPhoto": "No photo",
+    "photoHint": "JPEG, PNG or WebP — max 5 MB.",
+    "selectMake": "Select make",
+    "selectModel": "Select model",
+    "selectEngine": "Select or type engine",
+    "selectBodyType": "Select body type",
+    "selectYear": "Select year",
+    "fields": {
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "engine": "Engine",
+      "bodyType": "Body type",
+      "fuel": "Fuel",
+      "transmission": "Transmission",
+      "powerHp": "Power (HP)",
+      "vin": "VIN",
+      "currentKm": "Current mileage (km)",
+      "photo": "Photo"
+    },
+    "bodyType": {
+      "Limousine": "Saloon / sedan",
+      "EstateCar": "Estate / wagon",
+      "OffRoad": "SUV / off-road / pickup",
+      "SmallCar": "Small car",
+      "SportsCar": "Sports car / coupe",
+      "Cabrio": "Convertible / roadster",
+      "Van": "Van / minibus",
+      "OtherCar": "Other"
+    },
+    "fuel": {
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Electric",
+      "lpg": "LPG",
+      "cng": "CNG",
+      "other": "Other"
+    },
+    "transmission": {
+      "manual": "Manual",
+      "automatic": "Automatic",
+      "dct": "DCT / DSG",
+      "cvt": "CVT",
+      "other": "Other"
+    },
+    "errors": {
+      "validation": "Please check the form fields.",
+      "unauthorized": "Please sign in again.",
+      "not_found": "Vehicle not found.",
+      "server": "Something went wrong. Try again.",
+      "invalid_image_type": "Photo must be JPEG, PNG or WebP.",
+      "image_too_large": "Photo must be 5 MB or smaller.",
+      "plan_limit_vehicles": "Vehicle limit reached for your plan. Upgrade in Billing."
+    }
+  },
+  "services": {
+    "eyebrow": "Service history",
+    "timelineTitle": "Service timeline",
+    "timelineSubtitle": "Every visit, repair, and replacement — in order.",
+    "add": "Add service",
+    "createTitle": "Log a service",
+    "createSubtitle": "Date, mileage, parts, photos, and receipt — one entry.",
+    "editTitle": "Edit service entry",
+    "edit": "Edit",
+    "delete": "Delete",
+    "backToDetails": "Back to entry",
+    "createSubmit": "Save service",
+    "editSubmit": "Save changes",
+    "saving": "Saving…",
+    "emptyTitle": "No service history yet",
+    "emptyHint": "Log oil changes, brakes, tires, and workshop visits here.",
+    "partsTitle": "Parts",
+    "addPart": "Add part",
+    "removePart": "Remove",
+    "imagesHint": "JPEG, PNG or WebP — up to 5 MB each.",
+    "pdfHint": "PDF receipt — up to 10 MB.",
+    "existingAttachments": "{count} file(s) already attached. New uploads will be added.",
+    "verificationActions": "Set verification status",
+    "verificationHint": "PDF receipts upgrade to blue. Workshop confirmation is green.",
+    "fields": {
+      "type": "Service type",
+      "date": "Date",
+      "odometer": "Mileage (km)",
+      "description": "Description",
+      "cost": "Price",
+      "workshop": "Workshop / service",
+      "verification": "Verification",
+      "partName": "Part name",
+      "partNumber": "Part number",
+      "qty": "Qty",
+      "unitCost": "Unit cost",
+      "images": "Photos",
+      "pdf": "PDF receipt"
+    },
+    "verification": {
+      "workshop_confirmed": "Workshop confirmed",
+      "receipt": "Receipt added",
+      "owner": "Owner entered",
+      "unverified": "Unverified"
+    },
+    "trust": {
+      "title": "History trust",
+      "subtitle": "Confidence based on how service entries were verified.",
+      "empty": "Add service records to calculate trust.",
+      "scoreLabel": "Based on {count} service entries",
+      "levels": {
+        "none": "No history",
+        "low": "Low trust",
+        "fair": "Fair trust",
+        "good": "Good trust",
+        "excellent": "Excellent trust"
+      }
+    },
+    "types": {
+      "small_service": "Small service",
+      "major_service": "Major service",
+      "oil": "Oil",
+      "filters": "Filters",
+      "brakes": "Brakes",
+      "tires": "Tires",
+      "repairs": "Repairs"
+    },
+    "errors": {
+      "validation": "Please check the form fields.",
+      "unauthorized": "Please sign in again.",
+      "not_found": "Service entry not found.",
+      "server": "Something went wrong. Try again.",
+      "vehicle_not_found": "Vehicle not found.",
+      "invalid_image_type": "Photos must be JPEG, PNG or WebP.",
+      "image_too_large": "Each photo must be 5 MB or smaller.",
+      "invalid_pdf_type": "Receipt must be a PDF file.",
+      "pdf_too_large": "PDF must be 10 MB or smaller."
+    }
+  },
+  "documents": {
+    "eyebrow": "Documents",
+    "title": "Vehicle documents",
+    "subtitle": "Receipts, service book, registration, and inspection — in one place.",
+    "upload": "Upload document",
+    "uploadTitle": "Upload a document",
+    "uploadSubtitle": "PDF receipts, photos, service book, registration, or technical inspection.",
+    "uploading": "Uploading…",
+    "titlePlaceholder": "Optional label (e.g. April service receipt)",
+    "preview": "Preview",
+    "delete": "Delete",
+    "openOriginal": "Open original",
+    "previewUnavailable": "Preview is not available for this file type.",
+    "emptyTitle": "No documents yet",
+    "emptyHint": "Upload PDF receipts, photos, registration, and inspection papers.",
+    "fields": {
+      "type": "Document type",
+      "title": "Title",
+      "file": "File"
+    },
+    "types": {
+      "receipt_pdf": "Receipt (PDF)",
+      "receipt_image": "Receipt (photo)",
+      "service_book": "Service book",
+      "registration": "Registration",
+      "technical_inspection": "Technical inspection"
+    },
+    "hints": {
+      "receipt_pdf": "PDF only — up to 10 MB.",
+      "receipt_image": "JPEG, PNG or WebP — up to 5 MB.",
+      "service_book": "PDF or image — up to 10 MB (PDF) / 5 MB (image).",
+      "registration": "PDF or image — up to 10 MB (PDF) / 5 MB (image).",
+      "technical_inspection": "PDF or image — up to 10 MB (PDF) / 5 MB (image)."
+    },
+    "errors": {
+      "validation": "Please check the form fields.",
+      "unauthorized": "Please sign in again.",
+      "file_required": "Choose a file to upload.",
+      "server": "Something went wrong. Try again.",
+      "vehicle_not_found": "Vehicle not found.",
+      "invalid_file_type": "This file type is not allowed for the selected document.",
+      "image_too_large": "Image must be 5 MB or smaller.",
+      "pdf_too_large": "PDF must be 10 MB or smaller.",
+      "plan_limit_storage": "Storage limit reached for your plan. Upgrade in Billing."
+    }
+  },
+  "expenses": {
+    "eyebrow": "Expense tracking",
+    "title": "Costs & spend",
+    "subtitle": "Fuel, service, parts, registration, insurance, and tires — with monthly and yearly views.",
+    "panelTitle": "Expenses",
+    "panelSubtitle": "Ownership costs logged for this vehicle.",
+    "add": "Add expense",
+    "back": "Back to expenses",
+    "createTitle": "Log an expense",
+    "createSubtitle": "Pick a category, amount, and currency.",
+    "editTitle": "Edit expense",
+    "edit": "Edit",
+    "delete": "Delete",
+    "createSubmit": "Save expense",
+    "editSubmit": "Save changes",
+    "saving": "Saving…",
+    "listTitle": "Recent expenses",
+    "emptyTitle": "No expenses yet",
+    "emptyHint": "Log fuel, insurance, tires, and other ownership costs here.",
+    "needVehicle": "Add a vehicle before logging expenses.",
+    "addVehicle": "Add vehicle",
+    "viewAnalytics": "Analytics",
+    "allVehicles": "All vehicles",
+    "displayCurrency": "Display in",
+    "applyCurrency": "Apply",
+    "notePlaceholder": "Optional note (station, policy number…)",
+    "perKmUnit": "km",
+    "metrics": {
+      "monthly": "This month",
+      "yearly": "This year",
+      "perKm": "Cost per km",
+      "allTime": "All time"
+    },
+    "charts": {
+      "monthly": "Last 12 months",
+      "yearly": "By year",
+      "byCategory": "By category",
+      "empty": "No data to chart yet."
+    },
+    "fields": {
+      "vehicle": "Vehicle",
+      "date": "Date",
+      "category": "Category",
+      "amount": "Amount",
+      "currency": "Currency",
+      "note": "Note"
+    },
+    "categories": {
+      "fuel": "Fuel",
+      "service": "Service",
+      "parts": "Parts",
+      "registration": "Registration",
+      "insurance": "Insurance",
+      "tires": "Tires"
+    },
+    "errors": {
+      "validation": "Please check the form fields.",
+      "unauthorized": "Please sign in again.",
+      "not_found": "Expense not found.",
+      "server": "Something went wrong. Try again.",
+      "vehicle_not_found": "Vehicle not found."
+    }
+  },
+  "reminders": {
+    "eyebrow": "Maintenance",
+    "title": "Reminders",
+    "subtitle": "Oil, registration, tires, and service — by date or mileage, with email alerts.",
+    "panelTitle": "Maintenance reminders",
+    "panelSubtitle": "Upcoming care for this vehicle.",
+    "add": "Add reminder",
+    "back": "Back to reminders",
+    "createTitle": "New reminder",
+    "createSubtitle": "Choose a type and remind by date, mileage, or both.",
+    "editTitle": "Edit reminder",
+    "edit": "Edit",
+    "delete": "Delete",
+    "complete": "Done",
+    "reopen": "Reopen",
+    "createSubmit": "Save reminder",
+    "editSubmit": "Save changes",
+    "saving": "Saving…",
+    "listTitle": "Your reminders",
+    "emptyTitle": "No reminders yet",
+    "emptyHint": "Add oil change, registration, tires, or service reminders.",
+    "needVehicle": "Add a vehicle before creating reminders.",
+    "addVehicle": "Add vehicle",
+    "viewAll": "All reminders",
+    "allVehicles": "All vehicles",
+    "titlePlaceholder": "Optional custom title",
+    "emailOn": "Email on",
+    "emailOff": "Email off",
+    "emailRun": "Send due emails now",
+    "emailRunning": "Sending…",
+    "emailRunResult": "Sent {sent}, logged locally {skipped}, failed {failed}",
+    "metrics": {
+      "active": "Active",
+      "dueSoon": "Due soon",
+      "overdue": "Overdue"
+    },
+    "fields": {
+      "vehicle": "Vehicle",
+      "type": "Type",
+      "title": "Title",
+      "trigger": "Remind by",
+      "dueDate": "Due date",
+      "dueKm": "Due mileage (km)",
+      "notifyDaysBefore": "Email days before",
+      "notifyKmBefore": "Email km before",
+      "emailEnabled": "Send email notifications",
+      "note": "Note"
+    },
+    "types": {
+      "oil_change": "Oil change",
+      "registration": "Registration",
+      "tires": "Tires",
+      "service": "Service"
+    },
+    "triggers": {
+      "date": "Date",
+      "mileage": "Mileage",
+      "both": "Date and mileage"
+    },
+    "urgency": {
+      "upcoming": "Upcoming",
+      "due_soon": "Due soon",
+      "overdue": "Overdue",
+      "completed": "Done"
+    },
+    "errors": {
+      "validation": "Please check the form fields.",
+      "unauthorized": "Please sign in again.",
+      "not_found": "Reminder not found.",
+      "server": "Something went wrong. Try again.",
+      "vehicle_not_found": "Vehicle not found."
+    }
+  },
+  "passport": {
+    "eyebrow": "Vehicle passport",
+    "open": "Passport",
+    "manageTitle": "Shareable passport",
+    "manageSubtitle": "Publish a public page and QR code so buyers can scan and review this car's history.",
+    "statusOn": "Passport is public",
+    "statusOff": "Passport is private",
+    "statusOnHint": "Anyone with the link or QR can view basics, service history, mileage, and maintenance.",
+    "statusOffHint": "Enable sharing to generate a public link and QR code.",
+    "enable": "Publish passport",
+    "disable": "Unpublish",
+    "publicLink": "Public link",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "openPublic": "Open page",
+    "regenerate": "New QR link",
+    "regenerateHint": "Regenerating invalidates the previous link and QR code.",
+    "qrTitle": "QR code",
+    "qrAlt": "Vehicle passport QR code",
+    "qrHint": "Print or share this QR. A buyer scans it to open the passport.",
+    "qrDisabled": "Publish the passport to generate a QR code.",
+    "downloadQr": "Download QR",
+    "publicBadge": "Public history",
+    "buyerHint": "Verified digital service history",
+    "sections": {
+      "basics": "Vehicle details",
+      "mileage": "Mileage",
+      "service": "Service history",
+      "maintenance": "Maintenance"
+    },
+    "mileageSubtitle": "Current odometer and recorded service readings.",
+    "serviceSubtitle": "Workshop visits, parts, and notes in chronological order.",
+    "maintenanceSubtitle": "Active reminders for upcoming care.",
+    "currentMileage": "Current reading",
+    "emptyMileage": "No mileage records yet.",
+    "emptyService": "No service history published yet.",
+    "emptyMaintenance": "No active maintenance reminders.",
+    "footerTrust": "Shared via CarCare Digital vehicle passport."
+  },
+  "advisor": {
+    "eyebrow": "AI Assistant",
+    "pageTitle": "AI Auto Assistant",
+    "pageSubtitle": "Personalized advice from your vehicle data — maintenance, faults, and DTC codes.",
+    "title": "Ask about this car",
+    "subtitle": "Recommendations based on your model, engine, mileage, and service history.",
+    "openFull": "Open AI Assistant",
+    "selectVehicle": "Vehicle",
+    "noVehicles": "Add a vehicle first to use the AI assistant.",
+    "addVehicle": "Add vehicle",
+    "questionLabel": "Your question",
+    "send": "Ask AI",
+    "sending": "Thinking…",
+    "thinking": "Analyzing your records…",
+    "you": "You",
+    "assistant": "Assistant",
+    "empty": "No questions yet. Pick a suggestion or describe a symptom.",
+    "quota": "{remaining} of {limit} AI conversations left this month · {plan}",
+    "advancedBadge": "Advanced analysis",
+    "limitReached": "Monthly AI limit reached.",
+    "limitHint": "Upgrade to Premium for 300 conversations/month and deeper analysis — or Pro for 1000.",
+    "upgradeCta": "Change plan",
+    "seePlans": "See pricing",
+    "disclaimer": "This is an informational assessment based on available data and cannot replace professional diagnostics at a workshop.",
+    "urgencyLegend": "Urgency scale used in answers",
+    "urgency": {
+      "low": "🟢 Low urgency",
+      "medium": "🟡 Medium urgency",
+      "high": "🔴 High urgency"
+    },
+    "dtcLabel": "DTC code",
+    "dtcPlaceholder": "e.g. P0299",
+    "analyzeDtc": "Analyze DTC",
+    "dtcPrompt": "Analyze DTC code {code} for my vehicle. Explain meaning, likely causes, severity, whether it is safe to drive, diagnostic order, and repair advice.",
+    "suggestions": {
+      "check": "What should I check on my car?",
+      "majorService": "Is it time for a major service?",
+      "watch": "What should I watch out for?",
+      "commonFaults": "What are common faults on my engine?",
+      "safeDrive": "Can I drive safely right now?",
+      "fixProblem": "How do I fix this problem?",
+      "dtcExample": "Analyze DTC P0299"
+    },
+    "plans": {
+      "free": "Free",
+      "premium": "Premium",
+      "pro": "Pro"
+    },
+    "errors": {
+      "unauthorized": "Please sign in again.",
+      "vehicle_not_found": "Vehicle not found.",
+      "validation": "Enter a question (max 2000 characters).",
+      "limit": "Monthly AI limit reached.",
+      "no_api_key": "AI is not configured (missing OPENAI_API_KEY).",
+      "openai": "The AI service failed. Try again shortly.",
+      "server": "Something went wrong. Try again."
+    }
+  },
+  "faults": {
+    "title": "Faults & DTC codes",
+    "subtitle": "Saved codes and issues are sent to the AI automatically.",
+    "empty": "No active faults or DTC codes.",
+    "add": "Add fault or DTC",
+    "save": "Save",
+    "saving": "Saving…",
+    "resolve": "Resolve",
+    "delete": "Delete",
+    "kind": {
+      "fault": "Fault / symptom",
+      "dtc": "DTC code"
+    },
+    "severity": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "fields": {
+      "code": "Code (for DTC)",
+      "title": "Title",
+      "description": "Description",
+      "severityOptional": "Severity (optional)"
+    },
+    "errors": {
+      "unauthorized": "Please sign in again.",
+      "vehicle_not_found": "Vehicle not found.",
+      "validation": "Check the form fields.",
+      "server": "Something went wrong. Try again."
+    }
+  },
+  "billing": {
+    "title": "Billing & plans",
+    "subtitle": "Manage your CarCare Digital subscription.",
+    "currentPlan": "Current plan",
+    "priceLine": "€{price} / month",
+    "status": "Subscription status: {status}",
+    "subscribePremium": "Upgrade to Premium — €6.99/mo",
+    "subscribePro": "Upgrade to Pro — €9.99/mo",
+    "manage": "Open Stripe customer portal",
+    "stripeNotConfigured": "Stripe is not configured. Add STRIPE_SECRET_KEY and price IDs to enable checkout.",
+    "devPlanTitle": "Dev plan switch",
+    "devPlanHint": "Available only in development when Stripe is not configured.",
+    "devPlanSave": "Apply plan",
+    "flash": {
+      "success": "Subscription updated. Welcome aboard!",
+      "canceled": "Checkout was canceled. You can try again anytime."
+    },
+    "usage": {
+      "vehicles": "Vehicles: {used} / {max}",
+      "storage": "Document storage: {used} / {max}",
+      "pdfOn": "PDF vehicle reports: included",
+      "pdfOff": "PDF vehicle reports: upgrade to Premium"
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "priceLine": "Free"
+      },
+      "premium": {
+        "name": "Premium"
+      },
+      "pro": {
+        "name": "Pro"
+      }
+    },
+    "errors": {
+      "not_configured": "Stripe is not configured on this server.",
+      "invalid_plan": "Invalid plan selected.",
+      "price_missing": "Stripe price IDs are missing (STRIPE_PRICE_PREMIUM / STRIPE_PRICE_PRO).",
+      "checkout_failed": "Could not start checkout. Try again.",
+      "portal_failed": "Could not open the billing portal.",
+      "plan_limit_pdf": "PDF reports require Premium or Pro."
+    }
+  },
+  "workshop": {
+    "badge": "Workshop portal",
+    "save": "Save",
+    "saving": "Saving…",
+    "nav": {
+      "dashboard": "Dashboard",
+      "customers": "Customers",
+      "vehicles": "Vehicles",
+      "workOrders": "Work orders",
+      "records": "Records",
+      "calendar": "Calendar",
+      "stats": "Stats",
+      "ai": "AI",
+      "communications": "Messages",
+      "team": "Team",
+      "billing": "Billing",
+      "settings": "Settings",
+      "search": "Search",
+      "publicProfile": "Public profile",
+      "consumerApp": "My garage",
+      "logout": "Log out"
+    },
+    "types": {
+      "auto_service": "Auto service",
+      "garage": "Garage",
+      "electrician": "Auto electrician",
+      "tire": "Tire service",
+      "ac": "AC service",
+      "body_paint": "Body & paint",
+      "diesel": "Diesel specialist",
+      "transmission": "Transmission",
+      "diagnostics": "Diagnostics",
+      "mobile": "Mobile service",
+      "ev_hybrid": "EV / hybrid",
+      "other": "Other"
+    },
+    "roles": {
+      "owner": "Owner",
+      "manager": "Manager",
+      "reception": "Reception",
+      "mechanic": "Mechanic",
+      "accountant": "Accountant"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Today’s work and workshop pulse.",
+      "customers": "Customers",
+      "openOrders": "Open orders",
+      "revenueMonth": "Revenue (month)",
+      "today": "Scheduled today",
+      "todayOrders": "Today’s work orders",
+      "newOrder": "New work order",
+      "noToday": "Nothing scheduled for today.",
+      "aiTip": "Tip: use Workshop AI on a vehicle for diagnostics grounded in your service records."
+    },
+    "onboarding": {
+      "title": "Register your workshop",
+      "subtitle": "Create your B2B workspace — CRM, work orders, and digital service book.",
+      "name": "Workshop name",
+      "type": "Type",
+      "specializations": "Specializations",
+      "specializationsHint": "e.g. brakes, diagnostics, tires",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone",
+      "email": "Email",
+      "description": "Short description",
+      "submit": "Create workshop"
+    },
+    "customers": {
+      "title": "Customers",
+      "subtitle": "CRM for your workshop clients.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "notes": "Notes",
+      "add": "Add customer",
+      "empty": "No customers yet.",
+      "vehicleCount": "{count, plural, one {# vehicle} other {# vehicles}}"
+    },
+    "vehicles": {
+      "title": "Vehicles",
+      "subtitle": "Workshop-owned vehicle records.",
+      "add": "Add vehicle",
+      "empty": "No vehicles yet.",
+      "selectCustomer": "Select customer",
+      "make": "Make",
+      "model": "Model",
+      "plate": "Plate",
+      "vin": "VIN",
+      "km": "Odometer (km)",
+      "engine": "Engine",
+      "color": "Color",
+      "linkedStub": "Linking to a driver passport by VIN will arrive in a later phase (linkedVehicleId)."
+    },
+    "workOrders": {
+      "title": "Work orders",
+      "subtitle": "Schedule and track bay work.",
+      "new": "New work order",
+      "empty": "No work orders yet.",
+      "selectVehicle": "Select vehicle",
+      "problem": "Problem / request",
+      "hours": "Est. hours",
+      "notes": "Notes",
+      "create": "Create",
+      "status": "Status",
+      "priority": "Priority",
+      "recordHint": "Completing a work order creates a service record automatically."
+    },
+    "records": {
+      "title": "Service records",
+      "subtitle": "Digital workshop logbook entries.",
+      "add": "Add record",
+      "empty": "No records yet.",
+      "diagnosis": "Diagnosis",
+      "workDone": "Work done",
+      "labor": "Labor (€)",
+      "parts": "Parts (€)"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "subtitle": "Day view of scheduled work orders.",
+      "prev": "Previous",
+      "next": "Next",
+      "empty": "No orders scheduled this day.",
+      "weekMonthStub": "Week and month views are coming in a later phase."
+    },
+    "stats": {
+      "title": "Stats",
+      "subtitle": "Basic workshop counts and revenue.",
+      "customers": "Customers",
+      "vehicles": "Vehicles",
+      "openOrders": "Open orders",
+      "completed": "Completed orders",
+      "records": "Service records",
+      "revenue": "Revenue this month",
+      "byStatus": "Work orders by status",
+      "empty": "No data yet.",
+      "upgradeHint": "Advanced charts unlock on Professional and higher."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Members: {used} / {max}",
+      "email": "Invite by email",
+      "invite": "Invite"
+    },
+    "settings": {
+      "title": "Settings",
+      "subtitle": "Public profile and workshop details.",
+      "hoursHint": "Hours as JSON or free text",
+      "reviews": "Reviews (owner)",
+      "reviewAuthor": "Author name",
+      "reviewComment": "Comment",
+      "addReview": "Add review"
+    },
+    "billing": {
+      "title": "Workshop billing",
+      "subtitle": "B2B plans for your workshop (separate from driver plans).",
+      "currentPlan": "Current plan",
+      "priceLine": "€{price} / month",
+      "status": "Subscription status: {status}",
+      "enterprise": "Custom enterprise pricing",
+      "enterpriseCta": "Need Enterprise? Contact us for multi-branch and API.",
+      "users": "Users: {max}",
+      "ai": "AI tips / month: {count}",
+      "subscribe": "Subscribe",
+      "manage": "Open Stripe portal",
+      "stripeNotConfigured": "Stripe is not configured. Add STRIPE_SECRET_KEY and B2B price IDs.",
+      "devPlanSave": "Apply plan (dev)",
+      "flash": {
+        "success": "Subscription updated.",
+        "canceled": "Checkout canceled."
+      },
+      "errors": {
+        "not_configured": "Stripe is not configured.",
+        "invalid_plan": "Invalid plan.",
+        "price_missing": "Missing STRIPE_PRICE_B2B_* env vars.",
+        "checkout_failed": "Checkout failed.",
+        "portal_failed": "Portal failed."
+      }
+    },
+    "ai": {
+      "title": "Workshop AI",
+      "subtitle": "Ask about a workshop vehicle using its service history.",
+      "vehicle": "Vehicle",
+      "question": "Question",
+      "placeholder": "e.g. Whistle on acceleration — where to start?",
+      "ask": "Ask",
+      "asking": "Thinking…",
+      "quota": "AI usage this month: {used} / {limit}",
+      "noVehicles": "Add a vehicle first.",
+      "errors": {
+        "unauthorized": "Please sign in again.",
+        "forbidden": "You cannot use AI on this workshop.",
+        "validation": "Select a vehicle and enter a question.",
+        "quota": "Monthly AI quota reached. Upgrade your plan.",
+        "openai_config": "OpenAI is not configured.",
+        "openai_request": "AI request failed.",
+        "vehicle": "Vehicle not found.",
+        "server": "Something went wrong."
+      }
+    },
+    "search": {
+      "title": "Search",
+      "subtitle": "Find by plate, VIN, phone, name, or work-order number.",
+      "placeholder": "Search…",
+      "submit": "Search",
+      "tooShort": "Type at least 2 characters.",
+      "empty": "No matches."
+    },
+    "public": {
+      "contact": "Contact",
+      "location": "Location",
+      "repairs": "Completed repairs",
+      "rating": "Rating",
+      "services": "Services",
+      "hours": "Hours",
+      "photos": "Photos",
+      "reviews": "Reviews",
+      "noReviews": "No reviews yet."
+    },
+    "errors": {
+      "unauthorized": "Please sign in again.",
+      "validation": "Check the form and try again.",
+      "server": "Something went wrong.",
+      "user_not_found": "No user with that email. They must register first.",
+      "already_member": "That user is already a member.",
+      "plan_limit_users": "Team seat limit reached for your plan."
+    }
+  },
+  "communications": {
+    "saving": "Saving…",
+    "hub": {
+      "title": "Communication Hub",
+      "subtitle": "Email, WhatsApp, Viber, push — one outbound pipeline with fallback.",
+      "compose": "Compose",
+      "sent": "Sent",
+      "failed": "Failed",
+      "scheduled": "Scheduled",
+      "pending": "Pending",
+      "recent": "Recent messages",
+      "empty": "No messages yet."
+    },
+    "nav": {
+      "compose": "Compose",
+      "templates": "Templates",
+      "history": "History",
+      "settings": "Settings"
+    },
+    "compose": {
+      "title": "Send message",
+      "subtitle": "Single or group send, with optional schedule and channel override.",
+      "customers": "Customer",
+      "selectCustomer": "Select customer",
+      "groupHint": "Or paste multiple customer IDs (comma-separated) for group send.",
+      "groupPlaceholder": "customer-id-1, customer-id-2",
+      "optionalVehicle": "Vehicle (optional)",
+      "channelAuto": "Auto (preferred + fallback)",
+      "subject": "Subject (email)",
+      "body": "Message body",
+      "marketing": "Marketing message (requires consent)",
+      "send": "Send"
+    },
+    "templates": {
+      "title": "Message templates",
+      "subtitle": "Unlimited templates with {{variables}}.",
+      "vars": "Variables",
+      "seed": "Load starter templates",
+      "name": "Template name",
+      "subject": "Subject",
+      "noTrigger": "No auto-trigger",
+      "anyChannel": "Any channel",
+      "body": "Body",
+      "create": "Create template",
+      "archive": "Archive",
+      "empty": "No templates yet."
+    },
+    "history": {
+      "title": "Message history",
+      "subtitle": "Full outbound log with status and errors.",
+      "all": "All",
+      "failed": "Failed",
+      "scheduled": "Scheduled",
+      "sent": "Sent",
+      "empty": "No messages.",
+      "noSubject": "(no subject)",
+      "retry": "Retry"
+    },
+    "settings": {
+      "title": "Communication settings",
+      "subtitle": "Default channel, quiet hours, signature, and auto triggers.",
+      "providers": "Channel providers",
+      "configured": "Configured",
+      "stub": "Stub / log mode",
+      "displayName": "Display name",
+      "defaultChannel": "Default channel",
+      "priority": "Channel priority (comma-separated)",
+      "quietStart": "Quiet hours start",
+      "quietEnd": "Quiet hours end",
+      "timezone": "Timezone",
+      "signature": "Message signature",
+      "autoReplies": "Enable auto-replies (future)",
+      "triggers": "Automatic notification triggers",
+      "save": "Save settings"
+    },
+    "ai": {
+      "title": "AI message assist",
+      "placeholder": "Describe what to tell the customer…",
+      "run": "Generate",
+      "working": "Working…",
+      "mode": {
+        "generate": "Write",
+        "rewrite": "Rewrite",
+        "translate": "Translate"
+      },
+      "tone": {
+        "professional": "Professional",
+        "friendly": "Friendly",
+        "formal": "Formal",
+        "shorten": "Shorten"
+      },
+      "errors": {
+        "unauthorized": "Please sign in again.",
+        "forbidden": "No permission.",
+        "openai_config": "OpenAI is not configured.",
+        "openai_request": "AI request failed.",
+        "server": "Something went wrong."
+      }
+    },
+    "errors": {
+      "unauthorized": "Please sign in again.",
+      "forbidden": "No permission.",
+      "validation": "Check the form.",
+      "server": "Something went wrong.",
+      "marketing_consent_required": "Customer has not consented to marketing.",
+      "transactional_consent_required": "Customer opted out of transactional messages.",
+      "customer_not_found": "Customer not found."
+    }
+  },
+  "admin": {
+    "badge": "Super Admin",
+    "loginTitle": "Admin sign in",
+    "loginSubtitle": "Platform management — separate from customer accounts.",
+    "logout": "Sign out",
+    "logoutAll": "Sign out all sessions",
+    "dashboardTitle": "Platform overview",
+    "dashboardSubtitle": "Live snapshot of users, workshops, revenue, and AI usage.",
+    "usersTitle": "Users",
+    "usersSubtitle": "Manage B2C accounts, plans, and access.",
+    "workshopsTitle": "Workshops",
+    "workshopsSubtitle": "Auto services and garages on the platform.",
+    "vehiclesTitle": "Vehicles",
+    "vehiclesSubtitle": "Fleet database across all owners.",
+    "billingTitle": "Subscriptions & billing",
+    "billingSubtitle": "Plans, MRR, and Stripe-linked entitlements.",
+    "aiTitle": "AI management",
+    "aiSubtitle": "Usage, costs, and top consumers.",
+    "commsTitle": "Communications",
+    "commsSubtitle": "Email, WhatsApp, Viber, push, and SMS delivery.",
+    "cmsTitle": "Content",
+    "cmsSubtitle": "FAQ, legal pages, and announcements.",
+    "cmsEmpty": "No CMS pages yet. Seed content from the admin tools later.",
+    "supportTitle": "Support",
+    "supportSubtitle": "Tickets, bugs, and customer requests.",
+    "supportEmpty": "No support tickets yet.",
+    "auditTitle": "Audit log",
+    "auditSubtitle": "Every privileged admin action is recorded here.",
+    "systemTitle": "System",
+    "systemSubtitle": "Health, sessions, and database stats.",
+    "settingsTitle": "Admin settings",
+    "settingsSubtitle": "Security for your admin account.",
+    "sectionUsers": "Users",
+    "sectionVehicles": "Vehicles",
+    "sectionB2b": "B2B",
+    "sectionFinance": "Finance",
+    "sectionAi": "AI",
+    "chartUserGrowth": "User growth (30d)",
+    "chartByCountry": "Users by country",
+    "topMakes": "Top manufacturers",
+    "topModels": "Top models",
+    "packages": "Packages",
+    "billingNote": "Stripe webhooks sync subscription status on user and workshop rows. Refunds are handled in Stripe Dashboard for now.",
+    "dbStats": "Table counts",
+    "search": "Search…",
+    "filter": "Filter",
+    "exportCsv": "Export CSV",
+    "allPlans": "All plans",
+    "allStatuses": "All statuses",
+    "view": "View",
+    "save": "Save changes",
+    "results": "results",
+    "page": "Page",
+    "impersonate": "Impersonate",
+    "impersonateHint": "Opens the app as this user. Action is audited.",
+    "resetPassword": "Reset password",
+    "passwordResetOk": "Password updated and user sessions revoked.",
+    "deleteUser": "Delete account",
+    "deleteHint": "Type DELETE to soft-delete this account.",
+    "archiveWorkshop": "Archive / deactivate workshop",
+    "nav": {
+      "dashboard": "Dashboard",
+      "users": "Users",
+      "workshops": "Workshops",
+      "vehicles": "Vehicles",
+      "billing": "Billing",
+      "ai": "AI",
+      "communications": "Comms",
+      "cms": "CMS",
+      "support": "Support",
+      "audit": "Audit",
+      "system": "System",
+      "settings": "Settings"
+    },
+    "col": {
+      "name": "Name",
+      "country": "Country",
+      "plan": "Plan",
+      "status": "Status",
+      "created": "Registered",
+      "city": "City",
+      "when": "When",
+      "action": "Action",
+      "subject": "Subject"
+    },
+    "metric": {
+      "usersTotal": "Total users",
+      "usersActive": "Active",
+      "usersToday": "New today",
+      "usersWeek": "New this week",
+      "usersMonth": "New this month",
+      "active30d": "Active (30d)",
+      "vehiclesTotal": "Vehicles",
+      "avgKm": "Avg. mileage",
+      "workshops": "Workshops",
+      "workshopsActive": "Active workshops",
+      "employees": "Staff seats",
+      "records": "Service records",
+      "completed": "Completed WOs",
+      "activeSubs": "Paid plans",
+      "conversion": "Free→paid",
+      "aiMonth": "AI calls (month)",
+      "aiAvg": "Avg / user",
+      "aiCost": "Est. AI cost"
+    }
+  }
+}

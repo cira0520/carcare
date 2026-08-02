@@ -1,0 +1,1163 @@
+{
+  "meta": {
+    "title": "CarCare Digital — Kompletna digitalna istorija vašeg automobila",
+    "description": "Digitalni pasoš vozila sa servisnom istorijom, praćenjem troškova, QR zapisom i AI asistentom. Za vozače širom sveta.",
+    "ogImageAlt": "CarCare Digital — digitalni pasoš vozila"
+  },
+  "nav": {
+    "features": "Funkcije",
+    "pricing": "Cene",
+    "forWorkshops": "Za servise",
+    "getApp": "Aplikacija",
+    "signIn": "Prijava",
+    "getStarted": "Započni"
+  },
+  "hero": {
+    "brand": "CarCare Digital",
+    "headline": "Kompletna digitalna istorija vašeg automobila",
+    "subhead": "Jedno mesto za servise, račune, kilometražu i održavanje — spremno kad god zatreba.",
+    "primaryCta": "Besplatno kreni",
+    "secondaryCta": "Kako funkcioniše"
+  },
+  "features": {
+    "eyebrow": "Platforma",
+    "title": "Sve što vaše vozilo treba na jednom mestu",
+    "subtitle": "Od radionice do sledećeg vlasnika — pouzdana hronologija brige o automobilu.",
+    "items": {
+      "serviceBook": {
+        "title": "Digitalna servisna knjižica",
+        "description": "Beležite svaki servis sa datumom, kilometražom, radionicom i napomenama u preglednoj istoriji."
+      },
+      "passport": {
+        "title": "Pasoš vozila",
+        "description": "Živi profil automobila — specifikacije, dokumenti i istorija vlasništva na jednom mestu."
+      },
+      "ai": {
+        "title": "AI asistent za auto",
+        "description": "Pitajte šta sledi. Dobijte savete za održavanje zasnovane na vašim stvarnim podacima."
+      },
+      "costs": {
+        "title": "Praćenje troškova",
+        "description": "Pregledajte gorivo, popravke i osiguranje po mesecima — troškovi vlasništva ostaju vidljivi."
+      },
+      "qr": {
+        "title": "QR istorija vozila",
+        "description": "Podelite verifikovanu istoriju linkom ili QR kodom pri prodaji, osiguranju ili servisu."
+      }
+    }
+  },
+  "pricing": {
+    "eyebrow": "Cene",
+    "title": "Planovi koji rastu sa vašom garažom",
+    "subtitle": "Počnite besplatno. Nadogradite kada zatrebaju AI, više vozila ili deljiva istorija.",
+    "perMonth": "/mesec",
+    "cta": "Izaberi plan",
+    "ctaFree": "Započni",
+    "ctaManage": "Upravljaj pretplatom",
+    "featured": "Najpopularniji",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "price": "0",
+        "description": "Za jedan automobil i osnovnu evidenciju.",
+        "features": [
+          "1 vozilo",
+          "Digitalna servisna knjižica",
+          "10 AI saveta / mesec (probni)",
+          "Dokumenti (500 MB)"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "price": "6.99",
+        "description": "Više vozila, puni AI, dokumenti i PDF izveštaji.",
+        "features": [
+          "5 vozila",
+          "300 AI saveta / mesec + napredna analiza",
+          "Dokumenti (5 GB)",
+          "PDF izveštaji vozila"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "9.99",
+        "description": "Napredni paket za zahtevne korisnike.",
+        "features": [
+          "15 vozila",
+          "1000 AI saveta / mesec + napredna analiza",
+          "Dokumenti (20 GB)",
+          "PDF izveštaji i napredne funkcije"
+        ]
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Digitalni pasoš vozila za moderne vozače.",
+    "product": "Proizvod",
+    "company": "Kompanija",
+    "legal": "Pravno",
+    "features": "Funkcije",
+    "pricing": "Cene",
+    "getApp": "Preuzmi aplikaciju",
+    "about": "O nama",
+    "contact": "Kontakt",
+    "privacy": "Privatnost",
+    "terms": "Uslovi",
+    "rights": "Sva prava zadržana."
+  },
+  "download": {
+    "eyebrow": "Mobilna",
+    "title": "Ponesite CarCare sa sobom",
+    "subtitle": "Preuzmite Android ili iOS aplikaciju — ili APK za direktnu instalaciju.",
+    "getItOn": "Get it on",
+    "downloadOn": "Download on the",
+    "direct": "Direktno",
+    "playStore": "Google Play",
+    "appStore": "App Store",
+    "apk": "APK fajl"
+  },
+  "auth": {
+    "loginTitle": "Dobrodošli nazad",
+    "loginSubtitle": "Prijavite se na CarCare Digital nalog.",
+    "registerTitle": "Napravite nalog",
+    "registerSubtitle": "Pokrenite digitalni pasoš vozila za nekoliko minuta.",
+    "email": "Email",
+    "password": "Lozinka",
+    "passwordHint": "Najmanje 8 karaktera.",
+    "name": "Ime",
+    "language": "Preferirani jezik",
+    "langEn": "Engleski",
+    "langSr": "Srpski",
+    "loginSubmit": "Prijava",
+    "registerSubmit": "Registracija",
+    "submitting": "Sačekajte…",
+    "haveAccount": "Već imate nalog?",
+    "noAccount": "Nemate nalog?",
+    "signInLink": "Prijavite se",
+    "registerLink": "Registrujte se",
+    "errors": {
+      "validation": "Proverite formu i pokušajte ponovo.",
+      "email_taken": "Nalog sa ovim emailom već postoji.",
+      "invalid_credentials": "Pogrešan email ili lozinka.",
+      "rate_limited": "Previše pokušaja. Sačekajte nekoliko minuta i pokušajte ponovo.",
+      "server": "Došlo je do greške. Da li je baza pokrenuta?",
+      "unauthorized": "Prijavite se ponovo."
+    }
+  },
+  "app": {
+    "dashboard": "Kontrolna tabla",
+    "vehicles": "Vozila",
+    "expenses": "Troškovi",
+    "reminders": "Podsetnici",
+    "assistant": "AI asistent",
+    "billing": "Pretplata",
+    "workshop": "Radionica",
+    "profile": "Profil",
+    "logout": "Odjava",
+    "welcome": "Zdravo, {name}",
+    "dashboardHint": "Upravljajte vozilima i čuvajte kompletnu digitalnu istoriju.",
+    "openProfile": "Izmeni profil",
+    "openVehicles": "Moja vozila"
+  },
+  "dashboard": {
+    "eyebrow": "Pregled garaže",
+    "title": "Dobrodošli, {name}",
+    "subtitle": "Kilometraža, rokovi servisa i troškovi vlasništva — na jednom mestu.",
+    "addVehicle": "Dodaj vozilo",
+    "emptyTitle": "Vaša garaža čeka, {name}",
+    "emptyHint": "Dodajte prvo vozilo da otključate praćenje kilometraže, servisa i troškova.",
+    "emptyStep": "Počnite sa jednim autom. Pasoš se gradi odavde.",
+    "fleetTitle": "Moja vozila",
+    "fleetSubtitle": "Status, servisni prozor i troškovi po vozilu.",
+    "viewAll": "Vidi sva",
+    "none": "Još nema zapisa",
+    "notScheduled": "Nije zakazano",
+    "metrics": {
+      "vehicles": "Vozila",
+      "mileage": "Ukupna kilometraža",
+      "costs": "Ukupni troškovi",
+      "attention": "Zahtevaju pažnju"
+    },
+    "fields": {
+      "lastService": "Poslednji servis",
+      "nextService": "Sledeći servis",
+      "totalCosts": "Ukupni troškovi"
+    },
+    "status": {
+      "good": "U redu",
+      "due_soon": "Uskoro rok",
+      "overdue": "Prekoračen rok",
+      "unknown": "Bez istorije"
+    }
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Svetla",
+    "dark": "Tamna",
+    "switchToLight": "Prebaci na svetlu temu",
+    "switchToDark": "Prebaci na tamnu temu"
+  },
+  "profile": {
+    "title": "Vaš profil",
+    "subtitle": "Upravljajte imenom, jezikom i temom.",
+    "save": "Sačuvaj izmene",
+    "saving": "Čuvanje…",
+    "saved": "Profil je ažuriran.",
+    "plan": "Trenutni plan",
+    "manageBilling": "Upravljaj pretplatom"
+  },
+  "vehicles": {
+    "title": "Moja vozila",
+    "subtitle": "Vaša digitalna garaža — dodajte automobile i čuvajte evidenciju.",
+    "add": "Dodaj vozilo",
+    "addFirst": "Dodaj prvo vozilo",
+    "emptyTitle": "Još nema vozila",
+    "emptyHint": "Dodajte automobil da pokrenete digitalni pasoš.",
+    "createTitle": "Dodaj vozilo",
+    "createSubtitle": "Unesite osnovne podatke — uvek možete da ih izmenite.",
+    "editTitle": "Izmeni vozilo",
+    "edit": "Izmeni",
+    "pdfReport": "PDF izveštaj",
+    "delete": "Obriši",
+    "back": "Nazad na vozila",
+    "backToDetails": "Nazad na detalje",
+    "createSubmit": "Sačuvaj vozilo",
+    "editSubmit": "Sačuvaj izmene",
+    "saving": "Čuvanje…",
+    "noPhoto": "Nema fotografije",
+    "photoHint": "JPEG, PNG ili WebP — max 5 MB.",
+    "selectMake": "Izaberi marku",
+    "selectModel": "Izaberi model",
+    "selectEngine": "Izaberi ili unesi motor",
+    "selectBodyType": "Izaberi tip karoserije",
+    "selectYear": "Izaberi godište",
+    "fields": {
+      "make": "Marka",
+      "model": "Model",
+      "year": "Godište",
+      "engine": "Motor",
+      "bodyType": "Tip karoserije",
+      "fuel": "Gorivo",
+      "transmission": "Menjač",
+      "powerHp": "Snaga (KS)",
+      "vin": "VIN",
+      "currentKm": "Trenutna kilometraža (km)",
+      "photo": "Fotografija"
+    },
+    "bodyType": {
+      "Limousine": "Limuzina / sedan",
+      "EstateCar": "Karavan",
+      "OffRoad": "SUV / terenac / pickup",
+      "SmallCar": "Mali auto",
+      "SportsCar": "Sportski / kupe",
+      "Cabrio": "Kabriolet / roadster",
+      "Van": "Kombi / minibus",
+      "OtherCar": "Ostalo"
+    },
+    "fuel": {
+      "petrol": "Benzin",
+      "diesel": "Dizel",
+      "hybrid": "Hibrid",
+      "electric": "Električni",
+      "lpg": "TNG",
+      "cng": "CNG",
+      "other": "Ostalo"
+    },
+    "transmission": {
+      "manual": "Manuelni",
+      "automatic": "Automatski",
+      "dct": "DCT / DSG",
+      "cvt": "CVT",
+      "other": "Ostalo"
+    },
+    "errors": {
+      "validation": "Proverite polja u formi.",
+      "unauthorized": "Prijavite se ponovo.",
+      "not_found": "Vozilo nije pronađeno.",
+      "server": "Došlo je do greške. Pokušajte ponovo.",
+      "invalid_image_type": "Fotografija mora biti JPEG, PNG ili WebP.",
+      "image_too_large": "Fotografija sme da ima najviše 5 MB.",
+      "plan_limit_vehicles": "Dostigli ste limit vozila za vaš plan. Nadogradite u Pretplati."
+    }
+  },
+  "services": {
+    "eyebrow": "Servisna istorija",
+    "timelineTitle": "Servisna hronologija",
+    "timelineSubtitle": "Svaki servis, popravka i zamena — po redu.",
+    "add": "Dodaj servis",
+    "createTitle": "Unesi servis",
+    "createSubtitle": "Datum, kilometraža, delovi, slike i račun — jedan zapis.",
+    "editTitle": "Izmeni servisni zapis",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "backToDetails": "Nazad na zapis",
+    "createSubmit": "Sačuvaj servis",
+    "editSubmit": "Sačuvaj izmene",
+    "saving": "Čuvanje…",
+    "emptyTitle": "Još nema servisne istorije",
+    "emptyHint": "Ovde beležite ulje, kočnice, gume i posete radionici.",
+    "partsTitle": "Delovi",
+    "addPart": "Dodaj deo",
+    "removePart": "Ukloni",
+    "imagesHint": "JPEG, PNG ili WebP — do 5 MB po slici.",
+    "pdfHint": "PDF račun — do 10 MB.",
+    "existingAttachments": "Već ima {count} fajl(ova). Novi upload se dodaje.",
+    "verificationActions": "Postavi status verifikacije",
+    "verificationHint": "PDF račun podiže status na plavo. Potvrda servisa je zelena.",
+    "fields": {
+      "type": "Tip servisa",
+      "date": "Datum",
+      "odometer": "Kilometraža (km)",
+      "description": "Opis",
+      "cost": "Cena",
+      "workshop": "Servis / radionica",
+      "verification": "Verifikacija",
+      "partName": "Naziv dela",
+      "partNumber": "Kataloški broj",
+      "qty": "Kol.",
+      "unitCost": "Jed. cena",
+      "images": "Slike",
+      "pdf": "PDF račun"
+    },
+    "verification": {
+      "workshop_confirmed": "Potvrdio servis",
+      "receipt": "Račun dodat",
+      "owner": "Vlasnik uneo",
+      "unverified": "Nepotvrđeno"
+    },
+    "trust": {
+      "title": "Nivo poverenja",
+      "subtitle": "Pouzdanost istorije na osnovu verifikacije servisnih zapisa.",
+      "empty": "Dodajte servisne zapise da bi se izračunao nivo poverenja.",
+      "scoreLabel": "Na osnovu {count} servisnih zapisa",
+      "levels": {
+        "none": "Bez istorije",
+        "low": "Nisko poverenje",
+        "fair": "Srednje poverenje",
+        "good": "Dobro poverenje",
+        "excellent": "Odlično poverenje"
+      }
+    },
+    "types": {
+      "small_service": "Mali servis",
+      "major_service": "Veliki servis",
+      "oil": "Ulje",
+      "filters": "Filteri",
+      "brakes": "Kočnice",
+      "tires": "Gume",
+      "repairs": "Popravke"
+    },
+    "errors": {
+      "validation": "Proverite polja u formi.",
+      "unauthorized": "Prijavite se ponovo.",
+      "not_found": "Servisni zapis nije pronađen.",
+      "server": "Došlo je do greške. Pokušajte ponovo.",
+      "vehicle_not_found": "Vozilo nije pronađeno.",
+      "invalid_image_type": "Slike moraju biti JPEG, PNG ili WebP.",
+      "image_too_large": "Svaka slika sme da ima najviše 5 MB.",
+      "invalid_pdf_type": "Račun mora biti PDF fajl.",
+      "pdf_too_large": "PDF sme da ima najviše 10 MB."
+    }
+  },
+  "documents": {
+    "eyebrow": "Dokumenta",
+    "title": "Dokumenta vozila",
+    "subtitle": "Računi, servisna knjižica, registracija i tehnički pregled — na jednom mestu.",
+    "upload": "Dodaj dokument",
+    "uploadTitle": "Otpremi dokument",
+    "uploadSubtitle": "PDF račun, slika računa, servisna knjižica, registracija ili tehnički pregled.",
+    "uploading": "Otpremanje…",
+    "titlePlaceholder": "Opcioni naziv (npr. Račun servis april)",
+    "preview": "Pregled",
+    "delete": "Obriši",
+    "openOriginal": "Otvori original",
+    "previewUnavailable": "Pregled nije dostupan za ovaj tip fajla.",
+    "emptyTitle": "Još nema dokumenata",
+    "emptyHint": "Otpremite PDF račune, slike, registraciju i papire tehničkog pregleda.",
+    "fields": {
+      "type": "Tip dokumenta",
+      "title": "Naziv",
+      "file": "Fajl"
+    },
+    "types": {
+      "receipt_pdf": "Račun (PDF)",
+      "receipt_image": "Račun (slika)",
+      "service_book": "Servisna knjižica",
+      "registration": "Registracija",
+      "technical_inspection": "Tehnički pregled"
+    },
+    "hints": {
+      "receipt_pdf": "Samo PDF — do 10 MB.",
+      "receipt_image": "JPEG, PNG ili WebP — do 5 MB.",
+      "service_book": "PDF ili slika — do 10 MB (PDF) / 5 MB (slika).",
+      "registration": "PDF ili slika — do 10 MB (PDF) / 5 MB (slika).",
+      "technical_inspection": "PDF ili slika — do 10 MB (PDF) / 5 MB (slika)."
+    },
+    "errors": {
+      "validation": "Proverite polja u formi.",
+      "unauthorized": "Prijavite se ponovo.",
+      "file_required": "Izaberite fajl za otpremanje.",
+      "server": "Došlo je do greške. Pokušajte ponovo.",
+      "vehicle_not_found": "Vozilo nije pronađeno.",
+      "invalid_file_type": "Ovaj tip fajla nije dozvoljen za izabrani dokument.",
+      "image_too_large": "Slika sme da ima najviše 5 MB.",
+      "pdf_too_large": "PDF sme da ima najviše 10 MB.",
+      "plan_limit_storage": "Dostigli ste limit skladišta. Nadogradite u Pretplati."
+    }
+  },
+  "expenses": {
+    "eyebrow": "Praćenje troškova",
+    "title": "Troškovi",
+    "subtitle": "Gorivo, servis, delovi, registracija, osiguranje i gume — mesečno i godišnje.",
+    "panelTitle": "Troškovi",
+    "panelSubtitle": "Troškovi vlasništva za ovo vozilo.",
+    "add": "Dodaj trošak",
+    "back": "Nazad na troškove",
+    "createTitle": "Unesi trošak",
+    "createSubtitle": "Izaberite kategoriju, iznos i valutu.",
+    "editTitle": "Izmeni trošak",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "createSubmit": "Sačuvaj trošak",
+    "editSubmit": "Sačuvaj izmene",
+    "saving": "Čuvanje…",
+    "listTitle": "Nedavni troškovi",
+    "emptyTitle": "Još nema troškova",
+    "emptyHint": "Ovde beležite gorivo, osiguranje, gume i ostale troškove.",
+    "needVehicle": "Dodajte vozilo pre unosa troškova.",
+    "addVehicle": "Dodaj vozilo",
+    "viewAnalytics": "Analitika",
+    "allVehicles": "Sva vozila",
+    "displayCurrency": "Prikaži u",
+    "applyCurrency": "Primeni",
+    "notePlaceholder": "Opciona napomena (pumpa, broj police…)",
+    "perKmUnit": "km",
+    "metrics": {
+      "monthly": "Ovaj mesec",
+      "yearly": "Ova godina",
+      "perKm": "Cena po km",
+      "allTime": "Ukupno"
+    },
+    "charts": {
+      "monthly": "Poslednjih 12 meseci",
+      "yearly": "Po godinama",
+      "byCategory": "Po kategorijama",
+      "empty": "Još nema podataka za grafikone."
+    },
+    "fields": {
+      "vehicle": "Vozilo",
+      "date": "Datum",
+      "category": "Kategorija",
+      "amount": "Iznos",
+      "currency": "Valuta",
+      "note": "Napomena"
+    },
+    "categories": {
+      "fuel": "Gorivo",
+      "service": "Servis",
+      "parts": "Delovi",
+      "registration": "Registracija",
+      "insurance": "Osiguranje",
+      "tires": "Gume"
+    },
+    "errors": {
+      "validation": "Proverite polja u formi.",
+      "unauthorized": "Prijavite se ponovo.",
+      "not_found": "Trošak nije pronađen.",
+      "server": "Došlo je do greške. Pokušajte ponovo.",
+      "vehicle_not_found": "Vozilo nije pronađeno."
+    }
+  },
+  "reminders": {
+    "eyebrow": "Održavanje",
+    "title": "Podsetnici",
+    "subtitle": "Ulje, registracija, gume i servis — po datumu ili kilometraži, sa email obaveštenjima.",
+    "panelTitle": "Podsetnici za održavanje",
+    "panelSubtitle": "Predstojeće održavanje za ovo vozilo.",
+    "add": "Dodaj podsetnik",
+    "back": "Nazad na podsetnike",
+    "createTitle": "Novi podsetnik",
+    "createSubtitle": "Izaberite tip i podsetnik po datumu, kilometraži ili oba.",
+    "editTitle": "Izmeni podsetnik",
+    "edit": "Izmeni",
+    "delete": "Obriši",
+    "complete": "Završeno",
+    "reopen": "Vrati",
+    "createSubmit": "Sačuvaj podsetnik",
+    "editSubmit": "Sačuvaj izmene",
+    "saving": "Čuvanje…",
+    "listTitle": "Vaši podsetnici",
+    "emptyTitle": "Još nema podsetnika",
+    "emptyHint": "Dodajte podsetnike za ulje, registraciju, gume ili servis.",
+    "needVehicle": "Dodajte vozilo pre kreiranja podsetnika.",
+    "addVehicle": "Dodaj vozilo",
+    "viewAll": "Svi podsetnici",
+    "allVehicles": "Sva vozila",
+    "titlePlaceholder": "Opcioni naziv",
+    "emailOn": "Email uključen",
+    "emailOff": "Email isključen",
+    "emailRun": "Pošalji dospjele emailove sada",
+    "emailRunning": "Slanje…",
+    "emailRunResult": "Poslato {sent}, lokalno zabeleženo {skipped}, neuspelo {failed}",
+    "metrics": {
+      "active": "Aktivni",
+      "dueSoon": "Uskoro",
+      "overdue": "Prekoračeni"
+    },
+    "fields": {
+      "vehicle": "Vozilo",
+      "type": "Tip",
+      "title": "Naziv",
+      "trigger": "Podseti po",
+      "dueDate": "Datum roka",
+      "dueKm": "Kilometraža (km)",
+      "notifyDaysBefore": "Email dana unapred",
+      "notifyKmBefore": "Email km unapred",
+      "emailEnabled": "Šalji email obaveštenja",
+      "note": "Napomena"
+    },
+    "types": {
+      "oil_change": "Zamena ulja",
+      "registration": "Registracija",
+      "tires": "Gume",
+      "service": "Servis"
+    },
+    "triggers": {
+      "date": "Datum",
+      "mileage": "Kilometraža",
+      "both": "Datum i kilometraža"
+    },
+    "urgency": {
+      "upcoming": "Predstoji",
+      "due_soon": "Uskoro",
+      "overdue": "Prekoračeno",
+      "completed": "Završeno"
+    },
+    "errors": {
+      "validation": "Proverite polja u formi.",
+      "unauthorized": "Prijavite se ponovo.",
+      "not_found": "Podsetnik nije pronađen.",
+      "server": "Došlo je do greške. Pokušajte ponovo.",
+      "vehicle_not_found": "Vozilo nije pronađeno."
+    }
+  },
+  "passport": {
+    "eyebrow": "Pasoš vozila",
+    "open": "Pasoš",
+    "manageTitle": "Deljivi pasoš",
+    "manageSubtitle": "Objavite javnu stranicu i QR kod kako bi kupac skeniranjem video istoriju vozila.",
+    "statusOn": "Pasoš je javan",
+    "statusOff": "Pasoš je privatan",
+    "statusOnHint": "Svako sa linkom ili QR kodom vidi osnovne podatke, servisnu istoriju, kilometražu i održavanje.",
+    "statusOffHint": "Uključite deljenje da generišete javni link i QR kod.",
+    "enable": "Objavi pasoš",
+    "disable": "Povuci objavu",
+    "publicLink": "Javni link",
+    "copyLink": "Kopiraj link",
+    "copied": "Kopirano",
+    "openPublic": "Otvori stranicu",
+    "regenerate": "Novi QR link",
+    "regenerateHint": "Regenerisanje poništava prethodni link i QR kod.",
+    "qrTitle": "QR kod",
+    "qrAlt": "QR kod pasoša vozila",
+    "qrHint": "Odštampajte ili podelite QR. Kupac skenira i otvara pasoš.",
+    "qrDisabled": "Objavite pasoš da bi se generisao QR kod.",
+    "downloadQr": "Preuzmi QR",
+    "publicBadge": "Javna istorija",
+    "buyerHint": "Proverena digitalna servisna istorija",
+    "sections": {
+      "basics": "Podaci o vozilu",
+      "mileage": "Kilometraža",
+      "service": "Servisna istorija",
+      "maintenance": "Održavanje"
+    },
+    "mileageSubtitle": "Trenutna kilometraža i očitavanja sa servisa.",
+    "serviceSubtitle": "Posete radionicama, delovi i beleške hronološki.",
+    "maintenanceSubtitle": "Aktivni podsetnici za predstojeće održavanje.",
+    "currentMileage": "Trenutno očitavanje",
+    "emptyMileage": "Još nema zapisa kilometraže.",
+    "emptyService": "Još nema objavljene servisne istorije.",
+    "emptyMaintenance": "Nema aktivnih podsetnika za održavanje.",
+    "footerTrust": "Podeljeno preko CarCare Digital pasoša vozila."
+  },
+  "advisor": {
+    "eyebrow": "AI asistent",
+    "pageTitle": "AI Auto Assistant",
+    "pageSubtitle": "Personalizovani saveti iz podataka o vozilu — održavanje, kvarovi i DTC kodovi.",
+    "title": "Pitaj o ovom autu",
+    "subtitle": "Preporuke na osnovu modela, motora, kilometraže i servisne istorije.",
+    "openFull": "Otvori AI asistenta",
+    "selectVehicle": "Vozilo",
+    "noVehicles": "Prvo dodajte vozilo da biste koristili AI asistenta.",
+    "addVehicle": "Dodaj vozilo",
+    "questionLabel": "Vaše pitanje",
+    "send": "Pitaj AI",
+    "sending": "Razmišljam…",
+    "thinking": "Analiziram vaše zapise…",
+    "you": "Vi",
+    "assistant": "Asistent",
+    "empty": "Još nema pitanja. Izaberite predlog ili opišite simptom.",
+    "quota": "{remaining} od {limit} AI razgovora ovog meseca · {plan}",
+    "advancedBadge": "Napredna analiza",
+    "limitReached": "Mesečni AI limit je dostignut.",
+    "limitHint": "Pređite na Premium za 300 razgovora mesečno i dublju analizu — ili Pro za 1000.",
+    "upgradeCta": "Promeni plan",
+    "seePlans": "Pogledaj cene",
+    "disclaimer": "Ovo je informativna procena zasnovana na dostupnim podacima i ne može zameniti profesionalnu dijagnostiku u servisu.",
+    "urgencyLegend": "Skala hitnosti u odgovorima",
+    "urgency": {
+      "low": "🟢 Niska hitnost",
+      "medium": "🟡 Srednja hitnost",
+      "high": "🔴 Visoka hitnost"
+    },
+    "dtcLabel": "DTC kod",
+    "dtcPlaceholder": "npr. P0299",
+    "analyzeDtc": "Analiziraj DTC",
+    "dtcPrompt": "Analiziraj DTC kod {code} za moje vozilo. Objasi značenje, moguće uzroke, ozbiljnost, da li je bezbedna vožnja, redosled dijagnostike i preporuku za popravku.",
+    "suggestions": {
+      "check": "Šta proveriti na mom automobilu?",
+      "majorService": "Da li je vreme za veliki servis?",
+      "watch": "Na šta da obratim pažnju?",
+      "commonFaults": "Koji su česti kvarovi na mom motoru?",
+      "safeDrive": "Da li mogu bezbedno da vozim?",
+      "fixProblem": "Kako da rešim ovaj problem?",
+      "dtcExample": "Analiziraj DTC P0299"
+    },
+    "plans": {
+      "free": "Free",
+      "premium": "Premium",
+      "pro": "Pro"
+    },
+    "errors": {
+      "unauthorized": "Prijavite se ponovo.",
+      "vehicle_not_found": "Vozilo nije pronađeno.",
+      "validation": "Unesite pitanje (max 2000 karaktera).",
+      "limit": "Mesečni AI limit je dostignut.",
+      "no_api_key": "AI nije konfigurisan (nedostaje OPENAI_API_KEY).",
+      "openai": "AI servis nije uspeo. Pokušajte uskoro.",
+      "server": "Nešto nije u redu. Pokušajte ponovo."
+    }
+  },
+  "faults": {
+    "title": "Kvarovi i DTC kodovi",
+    "subtitle": "Sačuvani kodovi i problemi se automatski šalju AI-ju.",
+    "empty": "Nema aktivnih kvarova ni DTC kodova.",
+    "add": "Dodaj kvar ili DTC",
+    "save": "Sačuvaj",
+    "saving": "Čuvanje…",
+    "resolve": "Reši",
+    "delete": "Obriši",
+    "kind": {
+      "fault": "Kvar / simptom",
+      "dtc": "DTC kod"
+    },
+    "severity": {
+      "low": "Niska",
+      "medium": "Srednja",
+      "high": "Visoka"
+    },
+    "fields": {
+      "code": "Kod (za DTC)",
+      "title": "Naslov",
+      "description": "Opis",
+      "severityOptional": "Hitnost (opciono)"
+    },
+    "errors": {
+      "unauthorized": "Prijavite se ponovo.",
+      "vehicle_not_found": "Vozilo nije pronađeno.",
+      "validation": "Proverite polja forme.",
+      "server": "Nešto nije u redu. Pokušajte ponovo."
+    }
+  },
+  "billing": {
+    "title": "Pretplata i planovi",
+    "subtitle": "Upravljajte CarCare Digital pretplatom.",
+    "currentPlan": "Trenutni plan",
+    "priceLine": "€{price} / mesec",
+    "status": "Status pretplate: {status}",
+    "subscribePremium": "Pređi na Premium — €6.99/mes",
+    "subscribePro": "Pređi na Pro — €9.99/mes",
+    "manage": "Otvori Stripe portal",
+    "stripeNotConfigured": "Stripe nije konfigurisan. Dodajte STRIPE_SECRET_KEY i price ID-jeve.",
+    "devPlanTitle": "Dev promena plana",
+    "devPlanHint": "Dostupno samo u development režimu dok Stripe nije podešen.",
+    "devPlanSave": "Primeni plan",
+    "flash": {
+      "success": "Pretplata je ažurirana. Dobrodošli!",
+      "canceled": "Plaćanje je otkazano. Možete pokušati ponovo."
+    },
+    "usage": {
+      "vehicles": "Vozila: {used} / {max}",
+      "storage": "Skladište dokumenata: {used} / {max}",
+      "pdfOn": "PDF izveštaji: uključeno",
+      "pdfOff": "PDF izveštaji: nadogradite na Premium"
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "priceLine": "Besplatno"
+      },
+      "premium": {
+        "name": "Premium"
+      },
+      "pro": {
+        "name": "Pro"
+      }
+    },
+    "errors": {
+      "not_configured": "Stripe nije konfigurisan na serveru.",
+      "invalid_plan": "Neispravan plan.",
+      "price_missing": "Nedostaju Stripe price ID-jevi (STRIPE_PRICE_PREMIUM / STRIPE_PRICE_PRO).",
+      "checkout_failed": "Checkout nije uspeo. Pokušajte ponovo.",
+      "portal_failed": "Portal za naplatu nije dostupan.",
+      "plan_limit_pdf": "PDF izveštaji zahtevaju Premium ili Pro."
+    }
+  },
+  "workshop": {
+    "badge": "Portal za servise",
+    "save": "Sačuvaj",
+    "saving": "Čuvanje…",
+    "nav": {
+      "dashboard": "Kontrolna tabla",
+      "customers": "Mušterije",
+      "vehicles": "Vozila",
+      "workOrders": "Radni nalozi",
+      "records": "Zapisi",
+      "calendar": "Kalendar",
+      "stats": "Statistika",
+      "ai": "AI",
+      "communications": "Poruke",
+      "team": "Tim",
+      "billing": "Pretplata",
+      "settings": "Podešavanja",
+      "search": "Pretraga",
+      "publicProfile": "Javni profil",
+      "consumerApp": "Moja garaža",
+      "logout": "Odjava"
+    },
+    "types": {
+      "auto_service": "Auto servis",
+      "garage": "Garaža",
+      "electrician": "Autoelektričar",
+      "tire": "Vulkanizer",
+      "ac": "Klima servis",
+      "body_paint": "Limarija i farbanje",
+      "diesel": "Dizel specijalista",
+      "transmission": "Menjači",
+      "diagnostics": "Dijagnostika",
+      "mobile": "Mobilni servis",
+      "ev_hybrid": "EV / hibrid",
+      "other": "Ostalo"
+    },
+    "roles": {
+      "owner": "Vlasnik",
+      "manager": "Menadžer",
+      "reception": "Recepcija",
+      "mechanic": "Mehaničar",
+      "accountant": "Računovođa"
+    },
+    "dashboard": {
+      "title": "Kontrolna tabla",
+      "subtitle": "Današnji poslovi i stanje radionice.",
+      "customers": "Mušterije",
+      "openOrders": "Otvoreni nalozi",
+      "revenueMonth": "Prihod (mesec)",
+      "today": "Zakazano danas",
+      "todayOrders": "Današnji radni nalozi",
+      "newOrder": "Novi radni nalog",
+      "noToday": "Nema zakazanog za danas.",
+      "aiTip": "Savet: koristite Workshop AI na vozilu za dijagnostiku na osnovu servisnih zapisa."
+    },
+    "onboarding": {
+      "title": "Registrujte radionicu",
+      "subtitle": "Kreirajte B2B prostor — CRM, nalozi i digitalna servisna knjižica.",
+      "name": "Naziv radionice",
+      "type": "Tip",
+      "specializations": "Specijalizacije",
+      "specializationsHint": "npr. kočnice, dijagnostika, gume",
+      "city": "Grad",
+      "country": "Država",
+      "phone": "Telefon",
+      "email": "Email",
+      "description": "Kratak opis",
+      "submit": "Kreiraj radionicu"
+    },
+    "customers": {
+      "title": "Mušterije",
+      "subtitle": "CRM za klijente radionice.",
+      "firstName": "Ime",
+      "lastName": "Prezime",
+      "phone": "Telefon",
+      "email": "Email",
+      "address": "Adresa",
+      "notes": "Beleške",
+      "add": "Dodaj mušteriju",
+      "empty": "Još nema mušterija.",
+      "vehicleCount": "{count, plural, one {# vozilo} few {# vozila} other {# vozila}}"
+    },
+    "vehicles": {
+      "title": "Vozila",
+      "subtitle": "Vozila u evidenciji radionice.",
+      "add": "Dodaj vozilo",
+      "empty": "Još nema vozila.",
+      "selectCustomer": "Izaberite mušteriju",
+      "make": "Marka",
+      "model": "Model",
+      "plate": "Tablica",
+      "vin": "VIN",
+      "km": "Kilometraža",
+      "engine": "Motor",
+      "color": "Boja",
+      "linkedStub": "Povezivanje sa pasošem vozača preko VIN stiže u kasnijoj fazi (linkedVehicleId)."
+    },
+    "workOrders": {
+      "title": "Radni nalozi",
+      "subtitle": "Zakazivanje i praćenje poslova.",
+      "new": "Novi radni nalog",
+      "empty": "Još nema naloga.",
+      "selectVehicle": "Izaberite vozilo",
+      "problem": "Problem / zahtev",
+      "hours": "Proc. sati",
+      "notes": "Beleške",
+      "create": "Kreiraj",
+      "status": "Status",
+      "priority": "Prioritet",
+      "recordHint": "Završetak naloga automatski kreira servisni zapis."
+    },
+    "records": {
+      "title": "Servisni zapisi",
+      "subtitle": "Digitalna knjižica radionice.",
+      "add": "Dodaj zapis",
+      "empty": "Još nema zapisa.",
+      "diagnosis": "Dijagnoza",
+      "workDone": "Urađeno",
+      "labor": "Rad (€)",
+      "parts": "Delovi (€)"
+    },
+    "calendar": {
+      "title": "Kalendar",
+      "subtitle": "Dnevni prikaz zakazanih naloga.",
+      "prev": "Prethodni",
+      "next": "Sledeći",
+      "empty": "Nema naloga za ovaj dan.",
+      "weekMonthStub": "Nedeljni i mesečni prikaz stižu u kasnijoj fazi."
+    },
+    "stats": {
+      "title": "Statistika",
+      "subtitle": "Osnovni brojevi i prihod.",
+      "customers": "Mušterije",
+      "vehicles": "Vozila",
+      "openOrders": "Otvoreni nalozi",
+      "completed": "Završeni nalozi",
+      "records": "Servisni zapisi",
+      "revenue": "Prihod ovog meseca",
+      "byStatus": "Nalozi po statusu",
+      "empty": "Još nema podataka.",
+      "upgradeHint": "Napredni grafikoni otključavaju se na Professional planu."
+    },
+    "team": {
+      "title": "Tim",
+      "subtitle": "Članovi: {used} / {max}",
+      "email": "Pozovi emailom",
+      "invite": "Pozovi"
+    },
+    "settings": {
+      "title": "Podešavanja",
+      "subtitle": "Javni profil i podaci o radionici.",
+      "hoursHint": "Radno vreme kao JSON ili tekst",
+      "reviews": "Recenzije (vlasnik)",
+      "reviewAuthor": "Ime autora",
+      "reviewComment": "Komentar",
+      "addReview": "Dodaj recenziju"
+    },
+    "billing": {
+      "title": "Pretplata radionice",
+      "subtitle": "B2B planovi (odvojeno od planova za vozače).",
+      "currentPlan": "Trenutni plan",
+      "priceLine": "€{price} / mesec",
+      "status": "Status pretplate: {status}",
+      "enterprise": "Enterprise cena po dogovoru",
+      "enterpriseCta": "Treba vam Enterprise? Kontaktirajte nas za više lokacija i API.",
+      "users": "Korisnici: {max}",
+      "ai": "AI saveti / mesec: {count}",
+      "subscribe": "Pretplati se",
+      "manage": "Otvori Stripe portal",
+      "stripeNotConfigured": "Stripe nije konfigurisan. Dodajte STRIPE_SECRET_KEY i B2B price ID-jeve.",
+      "devPlanSave": "Primeni plan (dev)",
+      "flash": {
+        "success": "Pretplata ažurirana.",
+        "canceled": "Checkout otkazan."
+      },
+      "errors": {
+        "not_configured": "Stripe nije konfigurisan.",
+        "invalid_plan": "Neispravan plan.",
+        "price_missing": "Nedostaju STRIPE_PRICE_B2B_* promenljive.",
+        "checkout_failed": "Checkout nije uspeo.",
+        "portal_failed": "Portal nije dostupan."
+      }
+    },
+    "ai": {
+      "title": "AI radionice",
+      "subtitle": "Pitanja o vozilu na osnovu servisne istorije.",
+      "vehicle": "Vozilo",
+      "question": "Pitanje",
+      "placeholder": "npr. Zviždanje pri ubrzanju — gde početi?",
+      "ask": "Pitaj",
+      "asking": "Razmišljam…",
+      "quota": "AI potrošnja ovog meseca: {used} / {limit}",
+      "noVehicles": "Prvo dodajte vozilo.",
+      "errors": {
+        "unauthorized": "Prijavite se ponovo.",
+        "forbidden": "Nemate pristup AI-u na ovoj radionici.",
+        "validation": "Izaberite vozilo i unesite pitanje.",
+        "quota": "Mesečna AI kvota je potrošena. Nadogradite plan.",
+        "openai_config": "OpenAI nije konfigurisan.",
+        "openai_request": "AI zahtev nije uspeo.",
+        "vehicle": "Vozilo nije pronađeno.",
+        "server": "Došlo je do greške."
+      }
+    },
+    "search": {
+      "title": "Pretraga",
+      "subtitle": "Tražite po tablici, VIN, telefonu, imenu ili broju naloga.",
+      "placeholder": "Pretraga…",
+      "submit": "Traži",
+      "tooShort": "Unesite najmanje 2 karaktera.",
+      "empty": "Nema rezultata."
+    },
+    "public": {
+      "contact": "Kontakt",
+      "location": "Lokacija",
+      "repairs": "Završene popravke",
+      "rating": "Ocena",
+      "services": "Usluge",
+      "hours": "Radno vreme",
+      "photos": "Fotografije",
+      "reviews": "Recenzije",
+      "noReviews": "Još nema recenzija."
+    },
+    "errors": {
+      "unauthorized": "Prijavite se ponovo.",
+      "validation": "Proverite formu i pokušajte ponovo.",
+      "server": "Došlo je do greške.",
+      "user_not_found": "Nema korisnika sa tim emailom. Mora prvo da se registruje.",
+      "already_member": "Taj korisnik je već član.",
+      "plan_limit_users": "Dostignut je limit mesta u timu za vaš plan."
+    }
+  },
+  "communications": {
+    "saving": "Čuvanje…",
+    "hub": {
+      "title": "Centar za komunikaciju",
+      "subtitle": "Email, WhatsApp, Viber, push — jedan pipeline sa rezervnim kanalom.",
+      "compose": "Nova poruka",
+      "sent": "Poslato",
+      "failed": "Neuspešno",
+      "scheduled": "Zakazano",
+      "pending": "Na čekanju",
+      "recent": "Nedavne poruke",
+      "empty": "Još nema poruka."
+    },
+    "nav": {
+      "compose": "Nova poruka",
+      "templates": "Šabloni",
+      "history": "Istorija",
+      "settings": "Podešavanja"
+    },
+    "compose": {
+      "title": "Pošalji poruku",
+      "subtitle": "Pojedinačno ili grupno, sa zakazivanjem i izborom kanala.",
+      "customers": "Mušterija",
+      "selectCustomer": "Izaberite mušteriju",
+      "groupHint": "Ili unesite više ID-jeva (zarezom) za grupno slanje.",
+      "groupPlaceholder": "id-1, id-2",
+      "optionalVehicle": "Vozilo (opciono)",
+      "channelAuto": "Auto (preferirani + rezervni)",
+      "subject": "Naslov (email)",
+      "body": "Tekst poruke",
+      "marketing": "Marketinška poruka (zahteva pristanak)",
+      "send": "Pošalji"
+    },
+    "templates": {
+      "title": "Šabloni poruka",
+      "subtitle": "Neograničen broj šablona sa {{promenljivama}}.",
+      "vars": "Promenljive",
+      "seed": "Učitaj početne šablone",
+      "name": "Naziv šablona",
+      "subject": "Naslov",
+      "noTrigger": "Bez automatskog okidača",
+      "anyChannel": "Bilo koji kanal",
+      "body": "Tekst",
+      "create": "Kreiraj šablon",
+      "archive": "Arhiviraj",
+      "empty": "Još nema šablona."
+    },
+    "history": {
+      "title": "Istorija komunikacije",
+      "subtitle": "Kompletan dnevnik sa statusom i greškama.",
+      "all": "Sve",
+      "failed": "Neuspešno",
+      "scheduled": "Zakazano",
+      "sent": "Poslato",
+      "empty": "Nema poruka.",
+      "noSubject": "(bez naslova)",
+      "retry": "Pokušaj ponovo"
+    },
+    "settings": {
+      "title": "Podešavanja komunikacije",
+      "subtitle": "Podrazumevani kanal, tihi sati, potpis i okidači.",
+      "providers": "Provajderi kanala",
+      "configured": "Podešeno",
+      "stub": "Stub / log režim",
+      "displayName": "Prikazno ime",
+      "defaultChannel": "Podrazumevani kanal",
+      "priority": "Prioritet kanala (zarezom)",
+      "quietStart": "Početak tihih sati",
+      "quietEnd": "Kraj tihih sati",
+      "timezone": "Vremenska zona",
+      "signature": "Potpis poruke",
+      "autoReplies": "Automatski odgovori (buduće)",
+      "triggers": "Automatska obaveštenja",
+      "save": "Sačuvaj"
+    },
+    "ai": {
+      "title": "AI pomoćnik za poruke",
+      "placeholder": "Opišite šta treba reći klijentu…",
+      "run": "Generiši",
+      "working": "Radim…",
+      "mode": {
+        "generate": "Napiši",
+        "rewrite": "Prepiši",
+        "translate": "Prevedi"
+      },
+      "tone": {
+        "professional": "Profesionalno",
+        "friendly": "Prijateljski",
+        "formal": "Formalno",
+        "shorten": "Skrati"
+      },
+      "errors": {
+        "unauthorized": "Prijavite se ponovo.",
+        "forbidden": "Nemate dozvolu.",
+        "openai_config": "OpenAI nije konfigurisan.",
+        "openai_request": "AI zahtev nije uspeo.",
+        "server": "Došlo je do greške."
+      }
+    },
+    "errors": {
+      "unauthorized": "Prijavite se ponovo.",
+      "forbidden": "Nemate dozvolu.",
+      "validation": "Proverite formu.",
+      "server": "Došlo je do greške.",
+      "marketing_consent_required": "Klijent nije dao pristanak za marketing.",
+      "transactional_consent_required": "Klijent je isključio transakcione poruke.",
+      "customer_not_found": "Mušterija nije pronađena."
+    }
+  },
+  "admin": {
+    "badge": "Super Admin",
+    "loginTitle": "Admin prijava",
+    "loginSubtitle": "Upravljanje platformom — odvojeno od korisničkih naloga.",
+    "logout": "Odjava",
+    "logoutAll": "Odjavi sve sesije",
+    "dashboardTitle": "Pregled platforme",
+    "dashboardSubtitle": "Trenutni pregled korisnika, servisa, prihoda i AI potrošnje.",
+    "usersTitle": "Korisnici",
+    "usersSubtitle": "B2C nalozi, paketi i pristup.",
+    "workshopsTitle": "Servisi",
+    "workshopsSubtitle": "Auto servisi i garaže na platformi.",
+    "vehiclesTitle": "Vozila",
+    "vehiclesSubtitle": "Baza vozila svih vlasnika.",
+    "billingTitle": "Pretplate i naplata",
+    "billingSubtitle": "Paketi, MRR i Stripe entitlements.",
+    "aiTitle": "AI upravljanje",
+    "aiSubtitle": "Upotreba, troškovi i najaktivniji korisnici.",
+    "commsTitle": "Komunikacije",
+    "commsSubtitle": "Email, WhatsApp, Viber, push i SMS.",
+    "cmsTitle": "Sadržaj",
+    "cmsSubtitle": "FAQ, pravna dokumenta i obaveštenja.",
+    "cmsEmpty": "Još nema CMS stranica.",
+    "supportTitle": "Podrška",
+    "supportSubtitle": "Tiketi, bagovi i zahtevi.",
+    "supportEmpty": "Još nema tiketa.",
+    "auditTitle": "Audit log",
+    "auditSubtitle": "Sve admin akcije se beleže ovde.",
+    "systemTitle": "Sistem",
+    "systemSubtitle": "Zdravlje, sesije i statistika baze.",
+    "settingsTitle": "Admin podešavanja",
+    "settingsSubtitle": "Bezbednost admin naloga.",
+    "sectionUsers": "Korisnici",
+    "sectionVehicles": "Vozila",
+    "sectionB2b": "B2B",
+    "sectionFinance": "Finansije",
+    "sectionAi": "AI",
+    "chartUserGrowth": "Rast korisnika (30d)",
+    "chartByCountry": "Korisnici po državama",
+    "topMakes": "Najčešći proizvođači",
+    "topModels": "Najčešći modeli",
+    "packages": "Paketi",
+    "billingNote": "Stripe webhook sinhronizuje status pretplate. Refundi za sada preko Stripe Dashboard-a.",
+    "dbStats": "Broj zapisa",
+    "search": "Pretraga…",
+    "filter": "Filtriraj",
+    "exportCsv": "Export CSV",
+    "allPlans": "Svi paketi",
+    "allStatuses": "Svi statusi",
+    "view": "Pregled",
+    "save": "Sačuvaj",
+    "results": "rezultata",
+    "page": "Strana",
+    "impersonate": "Prijavi se kao korisnik",
+    "impersonateHint": "Otvara app kao ovaj korisnik. Akcija se audit-uje.",
+    "resetPassword": "Reset lozinke",
+    "passwordResetOk": "Lozinka ažurirana, sesije korisnika poništene.",
+    "deleteUser": "Obriši nalog",
+    "deleteHint": "Ukucajte DELETE za soft-delete.",
+    "archiveWorkshop": "Arhiviraj / deaktiviraj servis",
+    "nav": {
+      "dashboard": "Dashboard",
+      "users": "Korisnici",
+      "workshops": "Servisi",
+      "vehicles": "Vozila",
+      "billing": "Naplata",
+      "ai": "AI",
+      "communications": "Komunikacije",
+      "cms": "CMS",
+      "support": "Podrška",
+      "audit": "Audit",
+      "system": "Sistem",
+      "settings": "Podešavanja"
+    },
+    "col": {
+      "name": "Ime",
+      "country": "Država",
+      "plan": "Paket",
+      "status": "Status",
+      "created": "Registrovan",
+      "city": "Grad",
+      "when": "Kada",
+      "action": "Akcija",
+      "subject": "Naslov"
+    },
+    "metric": {
+      "usersTotal": "Ukupno korisnika",
+      "usersActive": "Aktivni",
+      "usersToday": "Novi danas",
+      "usersWeek": "Novi ove nedelje",
+      "usersMonth": "Novi ovog meseca",
+      "active30d": "Aktivni (30d)",
+      "vehiclesTotal": "Vozila",
+      "avgKm": "Prosečna km",
+      "workshops": "Servisi",
+      "workshopsActive": "Aktivni servisi",
+      "employees": "Zaposleni",
+      "records": "Servisni zapisi",
+      "completed": "Završeni nalozi",
+      "activeSubs": "Plaćeni paketi",
+      "conversion": "Free→paid",
+      "aiMonth": "AI pozivi (mesec)",
+      "aiAvg": "Prosek / korisnik",
+      "aiCost": "Proc. AI trošak"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
+import { getDb } from "@/lib/db/client";
+import { users } from "@/lib/db/schema";
+import { hashPassword, verifyPassword } from "./password";
+import {
+  createSession,
+  destroySession,
+  getSessionUser,
+} from "./session";
+import {
+  loginSchema,
+  profileSchema,
+  registerSchema,
+} from "./validators";
+import {
+  THEME_COOKIE,
+  isTheme,
+  themeCookieOptions,
+} from "@/lib/theme/cookies";
+import { cookies, headers } from "next/headers";
+import { rateLimit, clientIpFromHeaders } from "@/lib/security/rate-limit";
+
+async function applyThemeCookie(theme: string | null | undefined) {
+  const value = isTheme(theme) ? theme : "light";
+  const cookieStore = await cookies();
+  cookieStore.set(THEME_COOKIE, value, themeCookieOptions());
+}
+
+export type AuthActionState = {
+  ok: boolean;
+  error?: string;
+  fieldErrors?: Record<string, string[]>;
+};
+
+function mapZodErrors(error: {
+  flatten: () => { fieldErrors: Record<string, string[] | undefined> };
+}): AuthActionState {
+  const flat = error.flatten().fieldErrors;
+  const fieldErrors: Record<string, string[]> = {};
+  for (const [key, value] of Object.entries(flat)) {
+    if (value?.length) fieldErrors[key] = value;
+  }
+  return { ok: false, error: "validation", fieldErrors };
+}
+
+export async function registerAction(
+  _prev: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  const hdrs = await headers();
+  const ip = clientIpFromHeaders(hdrs);
+  const limited = rateLimit(`auth:register:${ip}`, 8, 15 * 60_000);
+  if (!limited.ok) {
+    return { ok: false, error: "rate_limited" };
+  }
+
+  const parsed = registerSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+    locale: formData.get("locale"),
+    name: formData.get("name") || undefined,
+  });
+
+  if (!parsed.success) {
+    return mapZodErrors(parsed.error);
+  }
+
+  const { email, password, locale, name } = parsed.data;
+  const normalizedEmail = email.toLowerCase();
+
+  try {
+    const db = await getDb();
+    const existing = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.email, normalizedEmail))
+      .limit(1);
+
+    if (existing[0]) {
+      return { ok: false, error: "email_taken" };
+    }
+
+    const passwordHash = await hashPassword(password);
+    const inserted = await db
+      .insert(users)
+      .values({
+        email: normalizedEmail,
+        passwordHash,
+        locale,
+        name: name || null,
+      })
+      .returning({ id: users.id, locale: users.locale });
+
+    const user = inserted[0];
+    if (!user) {
+      return { ok: false, error: "server" };
+    }
+
+    await createSession(user.id);
+    await applyThemeCookie("light");
+  } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "digest" in error &&
+      typeof (error as { digest?: string }).digest === "string" &&
+      (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+    ) {
+      throw error;
+    }
+    return { ok: false, error: "server" };
+  }
+
+  redirect(`/${locale}/app`);
+}
+
+export async function loginAction(
+  _prev: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  const hdrs = await headers();
+  const ip = clientIpFromHeaders(hdrs);
+  const limited = rateLimit(`auth:login:${ip}`, 20, 15 * 60_000);
+  if (!limited.ok) {
+    return { ok: false, error: "rate_limited" };
+  }
+
+  const parsed = loginSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+  });
+
+  if (!parsed.success) {
+    return mapZodErrors(parsed.error);
+  }
+
+  const normalizedEmail = parsed.data.email.toLowerCase();
+
+  try {
+    const db = await getDb();
+    const found = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, normalizedEmail))
+      .limit(1);
+
+    const user = found[0];
+    if (!user) {
+      return { ok: false, error: "invalid_credentials" };
+    }
+
+    const valid = await verifyPassword(parsed.data.password, user.passwordHash);
+    if (!valid) {
+      return { ok: false, error: "invalid_credentials" };
+    }
+
+    await createSession(user.id);
+    await applyThemeCookie(user.theme);
+    redirect(`/${user.locale}/app`);
+  } catch (error) {
+    if (
+      error &&
+      typeof error === "object" &&
+      "digest" in error &&
+      typeof (error as { digest?: string }).digest === "string" &&
+      (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+    ) {
+      throw error;
+    }
+    return { ok: false, error: "server" };
+  }
+}
+
+export async function logoutAction(): Promise<void> {
+  await destroySession();
+  redirect("/");
+}
+
+export async function updateProfileAction(
+  _prev: AuthActionState,
+  formData: FormData,
+): Promise<AuthActionState> {
+  const sessionUser = await getSessionUser();
+  if (!sessionUser) {
+    return { ok: false, error: "unauthorized" };
+  }
+
+  const parsed = profileSchema.safeParse({
+    name: formData.get("name"),
+    locale: formData.get("locale"),
+    theme: formData.get("theme"),
+  });
+
+  if (!parsed.success) {
+    return mapZodErrors(parsed.error);
+  }
+
+  const name = parsed.data.name?.trim() ? parsed.data.name.trim() : null;
+  const locale = parsed.data.locale;
+  const theme = parsed.data.theme;
+
+  try {
+    const db = await getDb();
+    await db
+      .update(users)
+      .set({
+        name,
+        locale,
+        theme,
+        updatedAt: new Date(),
+      })
+      .where(eq(users.id, sessionUser.id));
+    await applyThemeCookie(theme);
+  } catch {
+    return { ok: false, error: "server" };
+  }
+
+  if (locale !== sessionUser.locale) {
+    redirect(`/${locale}/app/profile`);
+  }
+
+  return { ok: true };
+}
