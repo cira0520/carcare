@@ -10,6 +10,52 @@ type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
+async function loadProfile(userId: string) {
+  const db = await getDb();
+  try {
+    const rows = await db
+      .select({
+        email: users.email,
+        name: users.name,
+        locale: users.locale,
+        theme: users.theme,
+        plan: users.plan,
+        phone: users.phone,
+        preferredReminderChannel: users.preferredReminderChannel,
+        notifyEmail: users.notifyEmail,
+        notifyWhatsapp: users.notifyWhatsapp,
+        notifyViber: users.notifyViber,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+    return rows[0] ?? null;
+  } catch {
+    // Pre-migration DBs may lack reminder-channel columns.
+    const rows = await db
+      .select({
+        email: users.email,
+        name: users.name,
+        locale: users.locale,
+        theme: users.theme,
+        plan: users.plan,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+    const row = rows[0];
+    if (!row) return null;
+    return {
+      ...row,
+      phone: null as string | null,
+      preferredReminderChannel: "email",
+      notifyEmail: true,
+      notifyWhatsapp: false,
+      notifyViber: false,
+    };
+  }
+}
+
 export default async function ProfilePage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -20,13 +66,7 @@ export default async function ProfilePage({ params }: PageProps) {
   }
 
   const t = await getTranslations("profile");
-  const db = await getDb();
-  const rows = await db
-    .select()
-    .from(users)
-    .where(eq(users.id, sessionUser.id))
-    .limit(1);
-  const profile = rows[0] ?? sessionUser;
+  const profile = (await loadProfile(sessionUser.id)) ?? sessionUser;
 
   return (
     <div>
@@ -39,12 +79,12 @@ export default async function ProfilePage({ params }: PageProps) {
           email={profile.email}
           name={profile.name}
           locale={profile.locale}
-          theme={"theme" in profile ? profile.theme : sessionUser.theme}
-          plan={"plan" in profile ? profile.plan : sessionUser.plan}
+          theme={"theme" in profile ? String(profile.theme) : sessionUser.theme}
+          plan={"plan" in profile ? String(profile.plan) : sessionUser.plan}
           phone={"phone" in profile ? profile.phone : null}
           preferredReminderChannel={
             "preferredReminderChannel" in profile
-              ? profile.preferredReminderChannel
+              ? String(profile.preferredReminderChannel)
               : "email"
           }
           notifyEmail={

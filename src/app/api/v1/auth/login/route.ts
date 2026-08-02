@@ -25,7 +25,17 @@ export async function POST(request: Request) {
 
     const db = await getDb();
     const rows = await db
-      .select()
+      .select({
+        id: users.id,
+        email: users.email,
+        passwordHash: users.passwordHash,
+        locale: users.locale,
+        theme: users.theme,
+        name: users.name,
+        plan: users.plan,
+        createdAt: users.createdAt,
+        updatedAt: users.updatedAt,
+      })
       .from(users)
       .where(eq(users.email, parsed.data.email.trim().toLowerCase()))
       .limit(1);

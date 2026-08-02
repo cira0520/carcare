@@ -142,7 +142,13 @@ export async function loginAction(
   try {
     const db = await getDb();
     const found = await db
-      .select()
+      .select({
+        id: users.id,
+        email: users.email,
+        passwordHash: users.passwordHash,
+        locale: users.locale,
+        theme: users.theme,
+      })
       .from(users)
       .where(eq(users.email, normalizedEmail))
       .limit(1);
@@ -170,6 +176,7 @@ export async function loginAction(
     ) {
       throw error;
     }
+    console.error("[auth:login]", error);
     return { ok: false, error: "server" };
   }
 }
@@ -216,20 +223,33 @@ export async function updateProfileAction(
 
   try {
     const db = await getDb();
-    await db
-      .update(users)
-      .set({
-        name,
-        locale,
-        theme,
-        phone,
-        preferredReminderChannel: parsed.data.preferredReminderChannel,
-        notifyEmail: parsed.data.notifyEmail,
-        notifyWhatsapp: parsed.data.notifyWhatsapp,
-        notifyViber: parsed.data.notifyViber,
-        updatedAt: new Date(),
-      })
-      .where(eq(users.id, sessionUser.id));
+    try {
+      await db
+        .update(users)
+        .set({
+          name,
+          locale,
+          theme,
+          phone,
+          preferredReminderChannel: parsed.data.preferredReminderChannel,
+          notifyEmail: parsed.data.notifyEmail,
+          notifyWhatsapp: parsed.data.notifyWhatsapp,
+          notifyViber: parsed.data.notifyViber,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, sessionUser.id));
+    } catch {
+      // Schema without reminder-channel columns — save core profile only.
+      await db
+        .update(users)
+        .set({
+          name,
+          locale,
+          theme,
+          updatedAt: new Date(),
+        })
+        .where(eq(users.id, sessionUser.id));
+    }
     await applyThemeCookie(theme);
   } catch {
     return { ok: false, error: "server" };
