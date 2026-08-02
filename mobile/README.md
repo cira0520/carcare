@@ -31,14 +31,19 @@ npm start
 # or scan QR with Expo Go
 ```
 
+## Design
+
+Dark blue automotive UI aligned with the web app (`#070A10` canvas, `#3B82F6` accent, glass-like cards, gradient primary buttons).
+
 ## Features
 
 | Screen | What it does |
 |--------|----------------|
-| Vehicles | List garage from `GET /api/v1/vehicles` |
+| Login | Sign in / register + **Try interactive demo** |
+| Garage | Vehicle list with dash-style cards |
 | Vehicle detail | History + shortcuts |
 | Add service | `POST /api/v1/vehicles/:id/services` |
-| Scan | Camera / library → stub OCR → prefilled service form |
+| Scan | Camera / library → OCR draft → prefilled service form |
 | QR passport | Enable + show QR / share public link |
 | AI assistant | Chat via `/api/v1/vehicles/:id/advisor` |
 | Auth | Bearer token via SecureStore (`/api/v1/auth/*`) |
@@ -46,3 +51,5 @@ npm start
 ## Auth
 
 Mobile uses `Authorization: Bearer <token>` (same session table as web `cc_session`). Login/register return a token stored in Expo SecureStore.
+
+**Demo mode:** “Try interactive demo” stores a local `demo` token and loads sample vehicles/services/AI without calling the API. Nothing is persisted server-side.
