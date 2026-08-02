@@ -156,6 +156,8 @@ textarea::placeholder {
   .animate-rise-delay-3,
   .animate-hero-media,
   .animate-rule {
-    animation: none;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
