@@ -80,8 +80,16 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           {solid ? <ThemeToggle theme={theme} compact /> : null}
           <LanguageSwitcher />
           <Link
-            href="/demo"
+            href="/sample"
             className={`hidden text-sm font-medium md:inline ${
+              solid ? "text-muted hover:text-foreground" : "text-white/70 hover:text-white"
+            }`}
+          >
+            {t("sample")}
+          </Link>
+          <Link
+            href="/demo"
+            className={`hidden text-sm font-medium lg:inline ${
               solid ? "text-muted hover:text-foreground" : "text-white/70 hover:text-white"
             }`}
           >
