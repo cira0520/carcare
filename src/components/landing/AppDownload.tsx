@@ -65,7 +65,6 @@ type BadgeProps = {
   children: React.ReactNode;
 };
 
-/** Matches official black store badges (white border + white type). */
 function StoreBadge({
   href,
   label,
@@ -73,13 +72,37 @@ function StoreBadge({
   ready,
   children,
 }: BadgeProps) {
+  const className =
+    "inline-flex h-[52px] min-w-[158px] items-center gap-3 rounded-[9px] border-[1.5px] border-white bg-black px-3.5 text-white transition-opacity";
+
+  if (!ready) {
+    return (
+      <div
+        className={`${className} cursor-default opacity-70`}
+        role="status"
+        aria-label={`${label}: ${sublabel}`}
+      >
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
+          {children}
+        </span>
+        <span className="flex flex-col items-start leading-none">
+          <span className="text-[9px] font-medium tracking-[0.06em] text-white/95 uppercase">
+            {sublabel}
+          </span>
+          <span className="mt-0.5 text-[17px] font-semibold tracking-tight text-white">
+            {label}
+          </span>
+        </span>
+      </div>
+    );
+  }
+
   return (
     <a
       href={href}
-      {...(ready
-        ? { target: "_blank", rel: "noopener noreferrer" }
-        : { "aria-disabled": true })}
-      className="inline-flex h-[52px] min-w-[158px] items-center gap-3 rounded-[9px] border-[1.5px] border-white bg-black px-3.5 text-white transition-opacity hover:opacity-90"
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${className} hover:opacity-90`}
     >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
         {children}
@@ -97,7 +120,6 @@ function StoreBadge({
 }
 
 type AppDownloadBadgesProps = {
-  /** Kept for callers; badges always use official black store styling. */
   tone?: "dark" | "light";
   className?: string;
 };
@@ -107,13 +129,14 @@ export async function AppDownloadBadges({
 }: AppDownloadBadgesProps) {
   const t = await getTranslations("download");
   const links = getAppDownloadLinks();
+  const soon = t("comingSoon");
 
   return (
     <div id="download" className={`flex flex-wrap gap-3 ${className}`}>
       <StoreBadge
         href={links.playStore}
         label={t("playStore")}
-        sublabel={t("getItOn")}
+        sublabel={links.playReady ? t("getItOn") : soon}
         ready={links.playReady}
       >
         <GooglePlayMark className="h-7 w-7" />
@@ -121,7 +144,7 @@ export async function AppDownloadBadges({
       <StoreBadge
         href={links.appStore}
         label={t("appStore")}
-        sublabel={t("downloadOn")}
+        sublabel={links.appStoreReady ? t("downloadOn") : soon}
         ready={links.appStoreReady}
       >
         <AppleMark className="h-7 w-7" />
@@ -129,7 +152,7 @@ export async function AppDownloadBadges({
       <StoreBadge
         href={links.apk}
         label={t("apk")}
-        sublabel={t("direct")}
+        sublabel={links.apkReady ? t("direct") : soon}
         ready={links.apkReady}
       >
         <ApkMark className="h-6 w-6" />
@@ -140,6 +163,8 @@ export async function AppDownloadBadges({
 
 export async function AppDownloadSection() {
   const t = await getTranslations("download");
+  const links = getAppDownloadLinks();
+  const anyReady = links.playReady || links.appStoreReady || links.apkReady;
 
   return (
     <section
@@ -155,7 +180,7 @@ export async function AppDownloadSection() {
             {t("title")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-            {t("subtitle")}
+            {anyReady ? t("subtitle") : t("subtitleSoon")}
           </p>
         </div>
         <AppDownloadBadges />

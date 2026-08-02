@@ -49,7 +49,9 @@
   "pricing": {
     "eyebrow": "Cene",
     "title": "Planovi koji rastu sa vašom garažom",
-    "subtitle": "Počnite besplatno. Nadogradite kada zatrebaju AI, više vozila ili deljiva istorija.",
+    "subtitle": "Počnite besplatno. Nadogradite kada zatrebaju više AI, vozila ili deljiva istorija.",
+    "trialNote": "Free uključuje 10 AI saveta svakog meseca — nema vremenskog trial-a koji se naglo gasi. Limiti se resetuju početkom kalendarskog meseca; nadogradnja je moguća u svakom trenutku.",
+    "annualNote": "Godišnja naplata sa dva meseca gratis stiže uskoro. Mesečni planovi su dostupni odmah preko Stripe-a.",
     "perMonth": "/mesec",
     "cta": "Izaberi plan",
     "ctaFree": "Započni",
@@ -63,7 +65,7 @@
         "features": [
           "1 vozilo",
           "Digitalna servisna knjižica",
-          "10 AI saveta / mesec (probni)",
+          "10 AI saveta / mesec (reset svakog meseca)",
           "Dokumenti (500 MB)"
         ]
       },
@@ -99,6 +101,7 @@
     "features": "Funkcije",
     "pricing": "Cene",
     "getApp": "Preuzmi aplikaciju",
+    "faq": "FAQ",
     "about": "O nama",
     "contact": "Kontakt",
     "privacy": "Privatnost",
@@ -109,12 +112,162 @@
     "eyebrow": "Mobilna",
     "title": "Ponesite CarCare sa sobom",
     "subtitle": "Preuzmite Android ili iOS aplikaciju — ili APK za direktnu instalaciju.",
+    "subtitleSoon": "Native aplikacije su u finalnom testiranju. Store listing stiže uskoro — koristite web app danas ili proverite kasnije za Android APK / Play Store.",
+    "comingSoon": "Uskoro",
     "getItOn": "Get it on",
     "downloadOn": "Download on the",
     "direct": "Direktno",
     "playStore": "Google Play",
     "appStore": "App Store",
     "apk": "APK fajl"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Pitanja pre registracije",
+    "subtitle": "Jasni odgovori o prodaji vozila, podacima i AI limitima.",
+    "items": [
+      {
+        "q": "Šta se dešava kad prodam auto?",
+        "a": "Možete podeliti QR / pasoš link kupcu sa verifikovanom istorijom servisa. Nalog ostaje vaš dok ne prenesete pristup; pre prodaje možete arhivirati vozilo ili ukloniti lične dokumente."
+      },
+      {
+        "q": "Da li mogu da obrišem podatke?",
+        "a": "Da. Možete brisati vozila i dokumente, ili zatražiti brisanje naloga preko podrške. Zadržavamo samo ono što zakon ili naplata zahtevaju, kako piše u Politici privatnosti."
+      },
+      {
+        "q": "Kako rade AI limiti?",
+        "a": "Free ima 10 AI saveta po kalendarskom mesecu. Premium 300, Pro 1000. Neiskorišćeni saveti se ne prenose. Limiti se resetuju početkom meseca."
+      },
+      {
+        "q": "Da li je QR istorija bezbedna za deljenje?",
+        "a": "Javni pasoš pokazuje istoriju koju vi omogućite — ne login, plaćanja ni privatne fajlove. Deljenje možete isključiti u svakom trenutku."
+      },
+      {
+        "q": "Da li servis vidi moje privatne podatke?",
+        "a": "Radionički nalozi su odvojeni. Servis vidi samo ono što podelite ili ovlastite. Vaša lična garaža ostaje pod vašim nalogom."
+      }
+    ]
+  },
+  "socialProof": {
+    "eyebrow": "Poverenje",
+    "title": "Za vozače i servise",
+    "subtitle": "Jasnija priča o vlasništvu za svaki kilometar — od prvog servisa do sledećeg kupca.",
+    "stats": [
+      { "value": "Digitalni pasoš", "label": "Istorija koju možete podeliti" },
+      { "value": "QR spreman", "label": "Za prodaju, osiguranje i servis" },
+      { "value": "B2B spreman", "label": "Onboarding za radionice aktivan" }
+    ],
+    "quotes": [
+      {
+        "quote": "Kad je svaki servis na jednoj traci, prodaja auta je manje stresna — kupac veruje onome što može da proveri.",
+        "name": "Rani korisnik",
+        "role": "Privatni vlasnik"
+      },
+      {
+        "quote": "Želimo da kupci uđu sa istorijom već na telefonu. CarCare je napravljen za taj predaja.",
+        "name": "Pilot radionica",
+        "role": "Nezavisni servis"
+      }
+    ]
+  },
+  "legal": {
+    "about": {
+      "eyebrow": "Kompanija",
+      "title": "O CarCare Digital",
+      "metaDescription": "Saznajte više o CarCare Digital — digitalna istorija vozila, QR pasoš i AI za vozače i servise.",
+      "paragraphs": [
+        "CarCare Digital je platforma za pouzdanu digitalnu servisnu knjižicu i pasoš vozila — da istorija održavanja putuje sa autom, a ne sa gomilom papira.",
+        "Gradimo za vozače kojima treba preglednost i za servise kojima treba čistiji kontakt sa klijentom. QR istorija pomaže pri prodaji, osiguranju i u radionici.",
+        "Proizvod se aktivno razvija: web app danas, native mobilne aplikacije uskoro, a alati za radionice su već u onboardingu."
+      ],
+      "sections": []
+    },
+    "contact": {
+      "eyebrow": "Podrška",
+      "title": "Kontakt",
+      "metaDescription": "Kontaktirajte CarCare Digital za podršku, partnerstva i zahteve oko privatnosti.",
+      "paragraphs": [
+        "Pitanja o nalogu, radionicama ili partnerstvima — pišite nam na email. Ciljamo odgovor u roku od jednog do dva radna dana."
+      ],
+      "sections": [],
+      "emailLabel": "Email",
+      "email": "hello@carcaredigital.com",
+      "note": "Za zahteve o privatnosti / podacima stavite „Privacy“ u subject."
+    },
+    "privacy": {
+      "eyebrow": "Pravno",
+      "title": "Politika privatnosti",
+      "metaDescription": "Politika privatnosti CarCare Digital — kako prikupljamo, koristimo i štitimo podatke.",
+      "updated": "Poslednje ažuriranje: 2. avgust 2026.",
+      "paragraphs": [
+        "Ova Politika privatnosti objašnjava kako CarCare Digital („mi“) obrađuje lične podatke kada koristite carcaredigital.com i povezane aplikacije."
+      ],
+      "sections": [
+        {
+          "title": "Šta prikupljamo",
+          "body": "Podaci naloga (email, ime, jezik, tema), vozila i servisni zapisi koje unesete, otpremljeni dokumenti/fotografije, sadržaj AI razgovora potreban za asistenta, identifikatori naplate preko Stripe-a, i osnovni tehnički logovi (IP, uređaj, bezbednosni događaji)."
+        },
+        {
+          "title": "Zašto obrađujemo podatke",
+          "body": "Da pružimo uslugu (garaža, pasoš, podsetnici, AI), obradimo plaćanja, obezbedimo naloge, poboljšamo pouzdanost i poštujemo zakon. Pravni osnovi uključuju izvršenje ugovora, legitimne interese (bezbednost, poboljšanje proizvoda) i pristanak gde je potreban."
+        },
+        {
+          "title": "Deljenje",
+          "body": "Koristimo obrađivače kao što su hosting, email i Stripe. Ne prodajemo lične podatke. Javni pasoš vozila prikazuje samo ono što vi omogućite za deljenje."
+        },
+        {
+          "title": "Čuvanje i brisanje",
+          "body": "Podatke čuvamo dok je nalog aktivan. Možete brisati vozila/dokumente u aplikaciji ili zatražiti brisanje naloga putem kontakta. Neki zapisi mogu ostati gde zakon nalaže (npr. fakture)."
+        },
+        {
+          "title": "Vaša prava",
+          "body": "U zavisnosti od lokacije (uključujući GDPR gde važi), možete zatražiti uvid, ispravku, brisanje, ograničenje, prenosivost ili prigovor na određenu obradu. Kontakt: hello@carcaredigital.com."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Zahtevi oko privatnosti: hello@carcaredigital.com"
+        }
+      ]
+    },
+    "terms": {
+      "eyebrow": "Pravno",
+      "title": "Uslovi korišćenja",
+      "metaDescription": "Uslovi korišćenja platforme CarCare Digital.",
+      "updated": "Poslednje ažuriranje: 2. avgust 2026.",
+      "paragraphs": [
+        "Kreiranjem naloga ili korišćenjem CarCare Digital prihvatate ove Uslove."
+      ],
+      "sections": [
+        {
+          "title": "Usluga",
+          "body": "CarCare Digital pruža digitalnu istoriju vozila, opcioni AI, deljenje i alate za radionice. Funkcije mogu da se menjaju kako proizvod napreduje."
+        },
+        {
+          "title": "Nalozi",
+          "body": "Odgovorni ste za tačne podatke registracije i bezbednost pristupa. Morate biti sposobni da sklopite ugovor u svojoj jurisdikciji."
+        },
+        {
+          "title": "Pretplate",
+          "body": "Plaćeni planovi idu preko Stripe-a prema izabranom paketu. Naknade su generalno nepovratne osim gde zakon nalaže. Obnovu možete otkazati u billing podešavanjima; pristup traje do kraja plaćenog perioda."
+        },
+        {
+          "title": "Prihvatljiva upotreba",
+          "body": "Ne zloupotrebljavajte uslugu, ne pokušavajte neovlašćen pristup, ne otpremajte nezakonit sadržaj i ne zloupotrebljavajte AI kvote. Možemo suspendovati naloge koji štete platformi ili drugim korisnicima."
+        },
+        {
+          "title": "Vaš sadržaj",
+          "body": "Zadržavate prava na podatke koje otpremite. Dajete nam ograničenu licencu da ih hostujemo i obrađujemo radi rada usluge. Javni pasoš je pod vašom kontrolom."
+        },
+        {
+          "title": "Odricanje",
+          "body": "Usluga i AI saveti su informativni — nisu zamena za stručni mehaničarski savet. Platformu pružamo „kakva jeste“ u granicama važećeg prava."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Pitanja o Uslovima: hello@carcaredigital.com"
+        }
+      ]
+    }
   },
   "auth": {
     "loginTitle": "Dobrodošli nazad",

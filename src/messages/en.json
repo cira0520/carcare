@@ -49,7 +49,9 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "Plans that grow with your garage",
-    "subtitle": "Start free. Upgrade when you need AI, more vehicles, or shareable history.",
+    "subtitle": "Start free. Upgrade when you need more AI, vehicles, or shareable history.",
+    "trialNote": "Free includes 10 AI tips every month — no time-limited trial that suddenly cuts off. Limits reset each calendar month; upgrade anytime for higher AI quotas.",
+    "annualNote": "Annual billing with two months free is coming soon. Monthly plans are available today via Stripe.",
     "perMonth": "/month",
     "cta": "Choose plan",
     "ctaFree": "Get started",
@@ -63,7 +65,7 @@
         "features": [
           "1 vehicle",
           "Digital service book",
-          "10 AI tips / month (trial)",
+          "10 AI tips / month (resets monthly)",
           "Documents (500 MB)"
         ]
       },
@@ -99,6 +101,7 @@
     "features": "Features",
     "pricing": "Pricing",
     "getApp": "Get the app",
+    "faq": "FAQ",
     "about": "About",
     "contact": "Contact",
     "privacy": "Privacy",
@@ -109,12 +112,162 @@
     "eyebrow": "Mobile",
     "title": "Take CarCare with you",
     "subtitle": "Download the Android or iOS app — or grab the APK for a direct install.",
+    "subtitleSoon": "Native apps are in final testing. Store listings are coming soon — use the web app today, or check back for Android APK / Play Store.",
+    "comingSoon": "Coming soon",
     "getItOn": "Get it on",
     "downloadOn": "Download on the",
     "direct": "Direct download",
     "playStore": "Google Play",
     "appStore": "App Store",
     "apk": "APK file"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Questions before you start",
+    "subtitle": "Clear answers about ownership transfer, data, and AI limits.",
+    "items": [
+      {
+        "q": "What happens when I sell the car?",
+        "a": "You can share a QR / passport link with the buyer so they see verified service history. Ownership of the account stays with you unless you transfer access; you can archive the vehicle or remove personal documents before the sale."
+      },
+      {
+        "q": "Can I delete my data?",
+        "a": "Yes. You can remove vehicles, documents, and request account deletion from settings / support. We keep only what we must for legal or billing records, as described in the Privacy Policy."
+      },
+      {
+        "q": "How do AI limits work?",
+        "a": "Free includes 10 AI tips per calendar month. Premium includes 300 and Pro 1000. Unused tips do not roll over. Limits reset at the start of each month."
+      },
+      {
+        "q": "Is the QR history safe to share?",
+        "a": "The public passport shows service history you choose to enable — not your login, payment details, or private files. You can disable sharing anytime."
+      },
+      {
+        "q": "Do workshops see my private data?",
+        "a": "Workshop accounts are separate. A shop only sees what you share or what you authorize when you visit them. Your consumer garage stays under your account."
+      }
+    ]
+  },
+  "socialProof": {
+    "eyebrow": "Trust",
+    "title": "Built for drivers and workshops",
+    "subtitle": "A clearer ownership story for every kilometer — from the first service to the next buyer.",
+    "stats": [
+      { "value": "Digital passport", "label": "Shareable vehicle history" },
+      { "value": "QR ready", "label": "For sale, insurance & shops" },
+      { "value": "B2B ready", "label": "Workshop onboarding live" }
+    ],
+    "quotes": [
+      {
+        "quote": "Having every service in one timeline makes selling the car far less stressful — buyers trust what they can verify.",
+        "name": "Early driver",
+        "role": "Private owner"
+      },
+      {
+        "quote": "We want customers walking in with history already on their phone. CarCare is built for that handoff.",
+        "name": "Pilot workshop",
+        "role": "Independent garage"
+      }
+    ]
+  },
+  "legal": {
+    "about": {
+      "eyebrow": "Company",
+      "title": "About CarCare Digital",
+      "metaDescription": "Learn about CarCare Digital — digital vehicle history, QR passports, and AI assistance for drivers and workshops.",
+      "paragraphs": [
+        "CarCare Digital is a platform for keeping a trustworthy digital service book and vehicle passport — so maintenance history travels with the car, not a stack of paper.",
+        "We build for drivers who want clarity, and for workshops that want a cleaner handoff with customers. QR-shareable history helps at sale, insurance, and the service bay.",
+        "The product is actively evolving: web app today, native mobile apps next, and workshop tools already in onboarding."
+      ],
+      "sections": []
+    },
+    "contact": {
+      "eyebrow": "Support",
+      "title": "Contact",
+      "metaDescription": "Contact CarCare Digital for product support, partnerships, and privacy requests.",
+      "paragraphs": [
+        "Questions about your account, workshops, or partnerships — reach us by email. We aim to reply within one to two business days."
+      ],
+      "sections": [],
+      "emailLabel": "Email",
+      "email": "hello@carcaredigital.com",
+      "note": "For privacy or data requests, include “Privacy” in the subject line."
+    },
+    "privacy": {
+      "eyebrow": "Legal",
+      "title": "Privacy Policy",
+      "metaDescription": "Privacy Policy for CarCare Digital — how we collect, use, and protect your data.",
+      "updated": "Last updated: 2 August 2026",
+      "paragraphs": [
+        "This Privacy Policy explains how CarCare Digital (“we”, “us”) processes personal data when you use carcaredigital.com and related apps."
+      ],
+      "sections": [
+        {
+          "title": "What we collect",
+          "body": "Account data (email, name, language, theme), vehicle and service records you enter, uploaded documents/photos, usage and AI conversation content needed to provide the assistant, billing identifiers from Stripe when you subscribe, and basic technical logs (IP, device, security events)."
+        },
+        {
+          "title": "Why we process data",
+          "body": "To provide the service (garage, passport, reminders, AI), process payments, secure accounts, improve reliability, and comply with law. Legal bases include contract performance, legitimate interests (security, product improvement), and consent where required."
+        },
+        {
+          "title": "Sharing",
+          "body": "We use processors such as hosting, email, and Stripe for payments. We do not sell your personal data. Public vehicle passport links only show information you enable for sharing."
+        },
+        {
+          "title": "Retention & deletion",
+          "body": "We keep data while your account is active. You may delete vehicles/documents in-product or request account deletion via contact. Some records may be retained where legally required (e.g. invoices)."
+        },
+        {
+          "title": "Your rights",
+          "body": "Depending on your location (including GDPR where applicable), you may request access, correction, deletion, restriction, portability, or object to certain processing. Contact hello@carcaredigital.com."
+        },
+        {
+          "title": "Contact",
+          "body": "Privacy requests: hello@carcaredigital.com"
+        }
+      ]
+    },
+    "terms": {
+      "eyebrow": "Legal",
+      "title": "Terms of Service",
+      "metaDescription": "Terms of Service for using CarCare Digital.",
+      "updated": "Last updated: 2 August 2026",
+      "paragraphs": [
+        "By creating an account or using CarCare Digital you agree to these Terms."
+      ],
+      "sections": [
+        {
+          "title": "The service",
+          "body": "CarCare Digital provides digital vehicle history tools, optional AI assistance, sharing features, and workshop tools. Features may change as we improve the product."
+        },
+        {
+          "title": "Accounts",
+          "body": "You are responsible for accurate registration details and for keeping credentials secure. You must be able to enter a binding contract in your jurisdiction."
+        },
+        {
+          "title": "Subscriptions",
+          "body": "Paid plans are billed via Stripe according to the selected plan. Fees are generally non-refundable except where required by law. You can cancel renewal from billing settings; access continues until the end of the paid period."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not misuse the service, attempt unauthorized access, upload unlawful content, or abuse AI quotas. We may suspend accounts that harm the platform or other users."
+        },
+        {
+          "title": "Your content",
+          "body": "You retain rights to data you upload. You grant us a limited license to host and process it to operate the service. Public passport content is shared under your control."
+        },
+        {
+          "title": "Disclaimer",
+          "body": "The service and AI tips are informational — not a substitute for professional mechanical advice. We provide the platform “as is” within the limits of applicable law."
+        },
+        {
+          "title": "Contact",
+          "body": "Questions about these Terms: hello@carcaredigital.com"
+        }
+      ]
+    }
   },
   "auth": {
     "loginTitle": "Welcome back",

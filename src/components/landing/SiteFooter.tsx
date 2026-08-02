@@ -1,10 +1,14 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./BrandLogo";
 
 export async function SiteFooter() {
-  const t = await getTranslations("footer");
+  const [t, locale] = await Promise.all([
+    getTranslations("footer"),
+    getLocale(),
+  ]);
   const year = new Date().getFullYear();
+  const home = (hash: string) => `/${locale}${hash}`;
 
   return (
     <footer className="border-t border-border/80 bg-steel text-hero-ink">
@@ -22,18 +26,23 @@ export async function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
             <li>
-              <a href="#features" className="hover:text-white">
+              <a href={home("#features")} className="hover:text-white">
                 {t("features")}
               </a>
             </li>
             <li>
-              <a href="#pricing" className="hover:text-white">
+              <a href={home("#pricing")} className="hover:text-white">
                 {t("pricing")}
               </a>
             </li>
             <li>
-              <a href="#get-app" className="hover:text-white">
+              <a href={home("#get-app")} className="hover:text-white">
                 {t("getApp")}
+              </a>
+            </li>
+            <li>
+              <a href={home("#faq")} className="hover:text-white">
+                {t("faq")}
               </a>
             </li>
           </ul>
@@ -45,12 +54,12 @@ export async function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
             <li>
-              <Link href="/" className="hover:text-white">
+              <Link href="/about" className="hover:text-white">
                 {t("about")}
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-white">
+              <Link href="/contact" className="hover:text-white">
                 {t("contact")}
               </Link>
             </li>
@@ -63,12 +72,12 @@ export async function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
             <li>
-              <Link href="/" className="hover:text-white">
+              <Link href="/privacy" className="hover:text-white">
                 {t("privacy")}
               </Link>
             </li>
             <li>
-              <Link href="/" className="hover:text-white">
+              <Link href="/terms" className="hover:text-white">
                 {t("terms")}
               </Link>
             </li>

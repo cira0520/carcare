@@ -24,6 +24,12 @@ export async function Pricing() {
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
             {t("subtitle")}
           </p>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+            {t("trialNote")}
+          </p>
+          <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
+            {t("annualNote")}
+          </p>
         </div>
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
