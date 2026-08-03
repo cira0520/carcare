@@ -21,6 +21,11 @@
 		reverse_proxy minio:9000
 	}
 
+	# AI Assistant API (profile `ai`) — Swagger at /ai/docs
+	handle_path /ai/* {
+		reverse_proxy ai-assistant:4100
+	}
+
 	handle {
 		reverse_proxy web:3000
 	}

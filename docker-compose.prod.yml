@@ -189,10 +189,97 @@ services:
     networks:
       - carcare
 
-  # Optional local AI (DTC + basic vehicle Q&A) — no paid API keys.
-  # Enable with: docker compose ... --profile local-ai up -d
+  # Optional local AI — legacy profile `local-ai` (Ollama only) or full RAG stack `ai`.
+  #   docker compose ... --profile ai up -d --build
+  #   docker compose ... --profile local-ai up -d
+  redis:
+    profiles: ["ai"]
+    image: redis:7-alpine
+    container_name: carcare-redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - carcare
+
+  ai-postgres:
+    profiles: ["ai"]
+    image: pgvector/pgvector:pg16
+    container_name: carcare-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${AI_POSTGRES_USER:-carcare_ai}
+      POSTGRES_PASSWORD: ${AI_POSTGRES_PASSWORD:-change-me-ai-db}
+      POSTGRES_DB: ${AI_POSTGRES_DB:-carcare_ai}
+    volumes:
+      - ai_postgres_data:/var/lib/postgresql/data
+      - ./services/ai-assistant/scripts/init-pgvector.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${AI_POSTGRES_USER:-carcare_ai} -d ${AI_POSTGRES_DB:-carcare_ai}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - carcare
+
+  ai-assistant:
+    profiles: ["ai"]
+    build:
+      context: ./services/ai-assistant
+      dockerfile: Dockerfile
+    container_name: carcare-ai-assistant
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "4100"
+      HOST: 0.0.0.0
+      LOG_LEVEL: ${AI_LOG_LEVEL:-info}
+      AI_DATABASE_URL: postgresql://${AI_POSTGRES_USER:-carcare_ai}:${AI_POSTGRES_PASSWORD:-change-me-ai-db}@ai-postgres:5432/${AI_POSTGRES_DB:-carcare_ai}
+      CARCARE_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:8b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text}
+      OLLAMA_ALLOWED_MODELS: ${OLLAMA_ALLOWED_MODELS:-qwen3:8b,gemma3:4b,gemma2:9b,llama3.1:8b,llama3.2:3b}
+      AI_JWT_SECRET: ${AI_JWT_SECRET:-change-me-ai-jwt-secret-min-16}
+      AI_JWT_ISSUER: ${AI_JWT_ISSUER:-carcare-digital}
+      AI_JWT_AUDIENCE: ${AI_JWT_AUDIENCE:-carcare-ai}
+      REQUIRE_RAG: ${REQUIRE_RAG:-true}
+      AI_SEED_ON_BOOT: ${AI_SEED_ON_BOOT:-true}
+      RATE_LIMIT_MAX: ${AI_RATE_LIMIT_MAX:-60}
+      RATE_LIMIT_WINDOW_MS: ${AI_RATE_LIMIT_WINDOW_MS:-60000}
+    depends_on:
+      ai-postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "node -e \"fetch('http://127.0.0.1:4100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\"",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+    networks:
+      - carcare
+
   ollama:
-    profiles: ["local-ai"]
+    profiles: ["local-ai", "ai"]
     image: ollama/ollama:latest
     container_name: carcare-ollama
     restart: unless-stopped
@@ -216,7 +303,7 @@ services:
       - carcare
 
   ollama-init:
-    profiles: ["local-ai"]
+    profiles: ["local-ai", "ai"]
     image: ollama/ollama:latest
     container_name: carcare-ollama-init
     depends_on:
@@ -224,7 +311,8 @@ services:
         condition: service_started
     environment:
       OLLAMA_HOST: http://ollama:11434
-      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_MODEL: ${OLLAMA_CHAT_MODEL:-${OLLAMA_MODEL:-qwen3:8b}}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text}
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
@@ -236,9 +324,11 @@ services:
           if [ $$i -gt 90 ]; then echo "Ollama not ready"; exit 1; fi
           sleep 2
         done
-        echo "Pulling $$OLLAMA_MODEL ..."
+        echo "Pulling chat model $$OLLAMA_MODEL ..."
         ollama pull "$$OLLAMA_MODEL"
-        echo "Model ready"
+        echo "Pulling embed model $$OLLAMA_EMBED_MODEL ..."
+        ollama pull "$$OLLAMA_EMBED_MODEL"
+        echo "Models ready"
         ollama list
     networks:
       - carcare
@@ -251,6 +341,7 @@ volumes:
   caddy_config:
   uptime_data:
   ollama_data:
+  ai_postgres_data:
 
 networks:
   carcare:

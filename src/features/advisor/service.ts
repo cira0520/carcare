@@ -28,6 +28,7 @@ import {
   type ChatMessage,
 } from "./openai";
 import { isLocalAiEndpoint, resolveAiConfig } from "./ai-config";
+import { callAiChat, mintAiServiceToken } from "./ai-service-client";
 
 export type AdvisorMessageView = {
   id: string;
@@ -290,6 +291,63 @@ export async function askAdvisor(
           remaining: Math.max(0, entitlements.aiMonthly - used),
         };
         return { ok: true, answer: instant, messages, quota: nextQuota };
+      }
+    }
+
+    // Optional: production RAG microservice (services/ai-assistant)
+    const aiToken = await mintAiServiceToken({
+      userId,
+      plan: quota.plan,
+    });
+    if (aiToken && process.env.AI_SERVICE_URL) {
+      try {
+        const rag = await callAiChat({
+          token: aiToken,
+          question: trimmed,
+          vehicleId,
+          locale,
+        });
+        const answer = [
+          rag.markdown,
+          "",
+          `_confidence: ${rag.confidence.toFixed(2)}_`,
+        ].join("\n");
+
+        const db = await getDb();
+        await db.insert(aiMessages).values([
+          {
+            id: randomUUID(),
+            conversationId: conversation.id,
+            role: "user",
+            content: trimmed,
+          },
+          {
+            id: randomUUID(),
+            conversationId: conversation.id,
+            role: "assistant",
+            content: answer,
+          },
+        ]);
+        await db
+          .update(aiConversations)
+          .set({ updatedAt: new Date() })
+          .where(eq(aiConversations.id, conversation.id));
+
+        const used = await incrementUsage(userId);
+        const entitlements = await resolveUserPlanEntitlements(quota.plan);
+        if (entitlements.aiHistory != null) {
+          await trimConversationHistory(conversation.id, entitlements.aiHistory);
+        }
+
+        const messages = (await listMessages(conversation.id)).map(toView);
+        const nextQuota: AdvisorQuota = {
+          ...quota,
+          used,
+          remaining: Math.max(0, entitlements.aiMonthly - used),
+        };
+        return { ok: true, answer, messages, quota: nextQuota };
+      } catch (ragError) {
+        console.error("AI microservice call failed; falling back", ragError);
       }
     }
 
