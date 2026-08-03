@@ -66,6 +66,10 @@ services:
         condition: service_healthy
       minio:
         condition: service_started
+    # When local-ai profile is enabled, point web at Ollama (override in .env.production):
+    # OPENAI_BASE_URL=http://ollama:11434/v1
+    # OPENAI_MODEL=qwen2.5:3b
+    # OPENAI_API_KEY=local
     healthcheck:
       test:
         [
@@ -185,6 +189,60 @@ services:
     networks:
       - carcare
 
+  # Optional local AI (DTC + basic vehicle Q&A) — no paid API keys.
+  # Enable with: docker compose ... --profile local-ai up -d
+  ollama:
+    profiles: ["local-ai"]
+    image: ollama/ollama:latest
+    container_name: carcare-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    # Uncomment if the VPS has an NVIDIA GPU + nvidia-container-toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+    networks:
+      - carcare
+
+  ollama-init:
+    profiles: ["local-ai"]
+    image: ollama/ollama:latest
+    container_name: carcare-ollama-init
+    depends_on:
+      ollama:
+        condition: service_started
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        export OLLAMA_HOST=http://ollama:11434
+        echo "Waiting for Ollama at $$OLLAMA_HOST ..."
+        i=0
+        until ollama list >/dev/null 2>&1; do
+          i=$$((i+1))
+          if [ $$i -gt 90 ]; then echo "Ollama not ready"; exit 1; fi
+          sleep 2
+        done
+        echo "Pulling $$OLLAMA_MODEL ..."
+        ollama pull "$$OLLAMA_MODEL"
+        echo "Model ready"
+        ollama list
+    networks:
+      - carcare
+
 volumes:
   postgres_data:
   postgres_backups:
@@ -192,6 +250,7 @@ volumes:
   caddy_data:
   caddy_config:
   uptime_data:
+  ollama_data:
 
 networks:
   carcare:

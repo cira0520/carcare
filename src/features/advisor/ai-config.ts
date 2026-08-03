@@ -40,6 +40,25 @@ function normalizeBaseUrl(url: string | null | undefined): string {
   return raw.replace(/\/+$/, "");
 }
 
+/** True for Ollama / vLLM / LAN endpoints (no paid cloud key required). */
+export function isLocalAiEndpoint(baseUrl: string): boolean {
+  try {
+    const host = new URL(baseUrl).hostname.toLowerCase();
+    return (
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "ollama" ||
+      host === "host.docker.internal" ||
+      host.endsWith(".local") ||
+      host.startsWith("10.") ||
+      host.startsWith("192.168.") ||
+      host.startsWith("172.")
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function getStoredAiConfig(): Promise<AiConfigStored> {
   try {
     const db = await getDb();
@@ -61,31 +80,39 @@ export async function resolveAiConfig(): Promise<ResolvedAiConfig> {
   const stored = await getStoredAiConfig();
   const envKey = process.env.OPENAI_API_KEY?.trim() || null;
   const dbKey = stored.apiKey?.trim() || null;
-  const apiKey = dbKey || envKey;
+  const baseUrl = normalizeBaseUrl(
+    stored.baseUrl || process.env.OPENAI_BASE_URL || undefined,
+  );
+  const local = isLocalAiEndpoint(baseUrl);
+  const apiKey = dbKey || envKey || (local ? "local" : null);
   const source: ResolvedAiConfig["source"] = dbKey
     ? "database"
     : envKey
       ? "env"
-      : "none";
+      : local
+        ? "env"
+        : "none";
 
   const temperature =
     typeof stored.temperature === "number" && Number.isFinite(stored.temperature)
       ? stored.temperature
-      : 0.4;
+      : local
+        ? 0.2
+        : 0.4;
+
+  const defaultModel = local ? "qwen2.5:3b" : "gpt-4o-mini";
 
   return {
     apiKey,
-    baseUrl: normalizeBaseUrl(
-      stored.baseUrl || process.env.OPENAI_BASE_URL || undefined,
-    ),
+    baseUrl,
     model:
       stored.model?.trim() ||
       process.env.OPENAI_MODEL?.trim() ||
-      "gpt-4o-mini",
+      defaultModel,
     temperature,
     source,
     apiKeyHint: maskKey(apiKey),
-    envConfigured: Boolean(envKey),
+    envConfigured: Boolean(envKey) || local,
     dbConfigured: Boolean(dbKey),
   };
 }

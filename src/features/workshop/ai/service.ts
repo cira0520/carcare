@@ -10,7 +10,14 @@ import {
   OpenAiConfigError,
   OpenAiRequestError,
 } from "@/features/advisor/openai";
-import { buildSystemPrompt } from "@/features/advisor/context";
+import {
+  buildDtcReferenceForQuestion,
+  buildSystemPrompt,
+} from "@/features/advisor/context";
+import {
+  isLocalAiEndpoint,
+  resolveAiConfig,
+} from "@/features/advisor/ai-config";
 import { normalizeWorkshopPlan } from "../plans";
 import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 
@@ -159,9 +166,17 @@ export async function askWorkshopAi(input: {
       input.workshopId,
       input.vehicleId,
     );
-    const system = buildSystemPrompt(input.locale, quota.advanced);
+    const aiConfig = await resolveAiConfig();
+    const localMode = isLocalAiEndpoint(aiConfig.baseUrl);
+    const system = buildSystemPrompt(input.locale, quota.advanced, {
+      localMode,
+    });
+    const dtcRef = buildDtcReferenceForQuestion(question, context, input.locale);
     const answer = await chatCompletion([
       { role: "system", content: system },
+      ...(dtcRef
+        ? ([{ role: "system" as const, content: dtcRef }] as const)
+        : []),
       {
         role: "user",
         content: `Workshop vehicle dossier:\n${context}\n\nMechanic / advisor question:\n${question}`,
