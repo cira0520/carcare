@@ -11,7 +11,7 @@ export const DEMO_TOKEN = "demo";
 export const demoUser: MobileUser = {
   id: "demo-user",
   email: "demo@carcaredigital.com",
-  name: "Nikola Demo",
+  name: "Demo User",
   locale: "en",
   theme: "dark",
   plan: "premium",

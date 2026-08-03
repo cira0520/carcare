@@ -36,7 +36,7 @@
       "assistant": "Asistent",
       "billing": "Naplata",
       "profile": "Profil",
-      "greeting": "Dobrodošao, Nikola",
+      "greeting": "Dobrodošao",
       "subtitle": "Pregled garaže — prikaz pravog proizvoda",
       "metricVehicles": "Vozila",
       "metricKm": "Ukupno km",
@@ -473,7 +473,7 @@
       ],
       "sections": [],
       "emailLabel": "Email",
-      "email": "hello@carcaredigital.com",
+      "email": "office@carcaredigital.com",
       "note": "Za zahteve o privatnosti / podacima stavite „Privacy“ u subject."
     },
     "privacy": {
@@ -503,11 +503,11 @@
         },
         {
           "title": "Vaša prava",
-          "body": "U zavisnosti od lokacije (uključujući GDPR gde važi), možete zatražiti uvid, ispravku, brisanje, ograničenje, prenosivost ili prigovor na određenu obradu. Kontakt: hello@carcaredigital.com."
+          "body": "U zavisnosti od lokacije (uključujući GDPR gde važi), možete zatražiti uvid, ispravku, brisanje, ograničenje, prenosivost ili prigovor na određenu obradu. Kontakt: office@carcaredigital.com."
         },
         {
           "title": "Kontakt",
-          "body": "Zahtevi oko privatnosti: hello@carcaredigital.com"
+          "body": "Zahtevi oko privatnosti: office@carcaredigital.com"
         }
       ]
     },
@@ -546,7 +546,7 @@
         },
         {
           "title": "Kontakt",
-          "body": "Pitanja o Uslovima: hello@carcaredigital.com"
+          "body": "Pitanja o Uslovima: office@carcaredigital.com"
         }
       ]
     },
@@ -586,7 +586,7 @@
         },
         {
           "title": "Kako zatražiti povraćaj",
-          "body": "Pošaljite email na hello@carcaredigital.com sa subject-om „Refund request“ i navedite:\n\n• Email naloga\n• Približan datum i iznos uplate\n• Naziv plana (npr. Plus, Pro, Business)\n• Razlog zahteva\n\nCiljamo odgovor u roku od 5 radnih dana. Odobreni povraćaji idu na originalni način plaćanja preko procesora; bankovni rok može trajati više radnih dana."
+          "body": "Pošaljite email na office@carcaredigital.com sa subject-om „Refund request“ i navedite:\n\n• Email naloga\n• Približan datum i iznos uplate\n• Naziv plana (npr. Plus, Pro, Business)\n• Razlog zahteva\n\nCiljamo odgovor u roku od 5 radnih dana. Odobreni povraćaji idu na originalni način plaćanja preko procesora; bankovni rok može trajati više radnih dana."
         },
         {
           "title": "Chargeback",
@@ -594,7 +594,7 @@
         },
         {
           "title": "Kontakt",
-          "body": "Naplata i povraćaji: hello@carcaredigital.com"
+          "body": "Naplata i povraćaji: office@carcaredigital.com"
         }
       ]
     }
@@ -628,7 +628,7 @@
     },
     "dash": {
       "eyebrow": "Garaža",
-      "greeting": "Dobrodošao, Nikola",
+      "greeting": "Dobrodošao",
       "subtitle": "Pregled primerne garaže — ovako izgleda prava aplikacija posle prijave.",
       "metricVehicles": "Vozila",
       "metricKm": "Ukupno km",
