@@ -200,6 +200,10 @@ export const LISTING_STATUSES = [
 ] as const;
 export type ListingStatus = (typeof LISTING_STATUSES)[number];
 
+/** Trust ladder: basic → verified → certified */
+export const LISTING_TRUST_TIERS = ["basic", "verified", "certified"] as const;
+export type ListingTrustTier = (typeof LISTING_TRUST_TIERS)[number];
+
 export const marketplaceListings = pgTable(
   "marketplace_listings",
   {
@@ -234,7 +238,10 @@ export const marketplaceListings = pgTable(
     priceAmount: numeric("price_amount", { precision: 12, scale: 2 }).notNull(),
     currency: varchar("currency", { length: 8 }).notNull().default("EUR"),
     status: varchar("status", { length: 32 }).notNull().default("draft"),
+    /** basic | verified | certified */
+    trustTier: varchar("trust_tier", { length: 32 }).notNull().default("basic"),
     verifiedBadge: boolean("verified_badge").notNull().default(false),
+    certifiedBadge: boolean("certified_badge").notNull().default(false),
     vehicleScore: integer("vehicle_score"),
     maintenanceScore: integer("maintenance_score"),
     publishedAt: timestamp("published_at", { withTimezone: true }),
@@ -251,6 +258,7 @@ export const marketplaceListings = pgTable(
   (t) => [
     uniqueIndex("marketplace_listings_slug_uidx").on(t.slug),
     index("marketplace_listings_status_idx").on(t.status),
+    index("marketplace_listings_trust_tier_idx").on(t.trustTier),
     index("marketplace_listings_seller_idx").on(t.sellerUserId),
     index("marketplace_listings_dealer_idx").on(t.dealerId),
     index("marketplace_listings_make_model_idx").on(t.make, t.model),
@@ -259,6 +267,7 @@ export const marketplaceListings = pgTable(
     index("marketplace_listings_mileage_idx").on(t.mileageKm),
     index("marketplace_listings_score_idx").on(t.vehicleScore),
     index("marketplace_listings_verified_idx").on(t.verifiedBadge),
+    index("marketplace_listings_certified_idx").on(t.certifiedBadge),
     uniqueIndex("marketplace_listings_vehicle_active_uidx").on(t.vehicleId),
   ],
 );

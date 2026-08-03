@@ -1,10 +1,11 @@
-import { NextResponse } from "next/server";
-import { jsonError, requireApiUser } from "@/lib/api/auth";
 import {
   createListingFromVehicle,
   listSellerListings,
   searchListings,
 } from "@/features/marketplace/service";
+import { isListingTrustTier } from "@/features/marketplace/tiers";
+import { NextResponse } from "next/server";
+import { jsonError, requireApiUser } from "@/lib/api/auth";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -17,6 +18,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ data });
   }
 
+  const tierRaw = url.searchParams.get("tier");
   const data = await searchListings({
     make: url.searchParams.get("make") || undefined,
     model: url.searchParams.get("model") || undefined,
@@ -27,6 +29,7 @@ export async function GET(request: Request) {
     mileageMax: num(url.searchParams.get("mileageMax")),
     priceMin: num(url.searchParams.get("priceMin")),
     priceMax: num(url.searchParams.get("priceMax")),
+    trustTier: isListingTrustTier(tierRaw) ? tierRaw : undefined,
     verifiedOnly: url.searchParams.get("verified") === "1",
     scoreMin: num(url.searchParams.get("scoreMin")),
     q: url.searchParams.get("q") || undefined,
@@ -50,6 +53,7 @@ export async function POST(request: Request) {
       description?: string;
       photoUrls?: string[];
       publish?: boolean;
+      trustTier?: string;
       ownersCount?: number;
       accidentReported?: boolean;
       locale?: string;
@@ -72,6 +76,7 @@ export async function POST(request: Request) {
         description: body.description,
         photoUrls: body.photoUrls,
         publish: Boolean(body.publish),
+        trustTier: body.trustTier,
         ownersCount: body.ownersCount,
         accidentReported: body.accidentReported,
         locale: body.locale || user.locale || "en",
@@ -85,6 +90,22 @@ export async function POST(request: Request) {
     if (message === "VEHICLE_NOT_FOUND") return jsonError("Vehicle not found", 404);
     if (message === "PLAN_LIMIT_LISTINGS") {
       return jsonError("Listing limit reached for your plan", 402);
+    }
+    if (message === "PLAN_TIER_LOCKED") {
+      return jsonError("Trust tier not available on your plan", 402);
+    }
+    if (message === "TIER_REQUIREMENTS") {
+      const missing =
+        err && typeof err === "object" && "missing" in err
+          ? (err as { missing: string[] }).missing
+          : [];
+      return NextResponse.json(
+        {
+          error: "Listing does not meet trust tier requirements",
+          missing,
+        },
+        { status: 422 },
+      );
     }
     console.error("create listing failed", err);
     return jsonError("Failed to create listing", 500);

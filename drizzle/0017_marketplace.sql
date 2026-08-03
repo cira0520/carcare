@@ -114,7 +114,9 @@ CREATE TABLE IF NOT EXISTS marketplace_listings (
   price_amount numeric(12, 2) NOT NULL,
   currency varchar(8) NOT NULL DEFAULT 'EUR',
   status varchar(32) NOT NULL DEFAULT 'draft',
+  trust_tier varchar(32) NOT NULL DEFAULT 'basic',
   verified_badge boolean NOT NULL DEFAULT false,
+  certified_badge boolean NOT NULL DEFAULT false,
   vehicle_score integer,
   maintenance_score integer,
   published_at timestamptz,
@@ -127,6 +129,7 @@ CREATE TABLE IF NOT EXISTS marketplace_listings (
 CREATE UNIQUE INDEX IF NOT EXISTS marketplace_listings_slug_uidx ON marketplace_listings(slug);
 CREATE UNIQUE INDEX IF NOT EXISTS marketplace_listings_vehicle_active_uidx ON marketplace_listings(vehicle_id);
 CREATE INDEX IF NOT EXISTS marketplace_listings_status_idx ON marketplace_listings(status);
+CREATE INDEX IF NOT EXISTS marketplace_listings_trust_tier_idx ON marketplace_listings(trust_tier);
 CREATE INDEX IF NOT EXISTS marketplace_listings_seller_idx ON marketplace_listings(seller_user_id);
 CREATE INDEX IF NOT EXISTS marketplace_listings_dealer_idx ON marketplace_listings(dealer_id);
 CREATE INDEX IF NOT EXISTS marketplace_listings_make_model_idx ON marketplace_listings(make, model);
@@ -135,6 +138,7 @@ CREATE INDEX IF NOT EXISTS marketplace_listings_year_idx ON marketplace_listings
 CREATE INDEX IF NOT EXISTS marketplace_listings_mileage_idx ON marketplace_listings(mileage_km);
 CREATE INDEX IF NOT EXISTS marketplace_listings_score_idx ON marketplace_listings(vehicle_score);
 CREATE INDEX IF NOT EXISTS marketplace_listings_verified_idx ON marketplace_listings(verified_badge);
+CREATE INDEX IF NOT EXISTS marketplace_listings_certified_idx ON marketplace_listings(certified_badge);
 
 CREATE TABLE IF NOT EXISTS listing_photos (
   id uuid PRIMARY KEY,

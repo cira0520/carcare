@@ -3,13 +3,18 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { createListingFromVehicle } from "@/features/marketplace/service";
+import {
+  createListingFromVehicle,
+  TierRequirementsError,
+} from "@/features/marketplace/service";
 import { createDealerAccount } from "@/features/marketplace/dealer";
+import { normalizeListingTrustTier } from "@/features/marketplace/tiers";
 
 export type MarketplaceActionState = {
   ok: boolean;
   error?: string;
   slug?: string;
+  missing?: string[];
 };
 
 export async function createListingAction(
@@ -23,6 +28,7 @@ export async function createListingAction(
   const priceAmount = String(formData.get("priceAmount") || "");
   const locale = String(formData.get("locale") || "en");
   const publish = formData.get("publish") === "on" || formData.get("publish") === "1";
+  const trustTier = normalizeListingTrustTier(formData.get("trustTier"));
 
   if (!vehicleId || !priceAmount) {
     return { ok: false, error: "validation" };
@@ -41,6 +47,7 @@ export async function createListingAction(
           String(formData.get("locationCountry") || "") || undefined,
         description: String(formData.get("description") || "") || undefined,
         publish,
+        trustTier,
         ownersCount: Number(formData.get("ownersCount") || 1) || 1,
         accidentReported: formData.get("accidentReported") === "on",
         locale,
@@ -62,9 +69,16 @@ export async function createListingAction(
     ) {
       throw err;
     }
+    if (err instanceof TierRequirementsError) {
+      return { ok: false, error: "tier", missing: err.missing };
+    }
     const msg = err instanceof Error ? err.message : "server";
     if (msg === "PLAN_LIMIT_LISTINGS") return { ok: false, error: "limit" };
+    if (msg === "PLAN_TIER_LOCKED") return { ok: false, error: "tierLocked" };
     if (msg === "VEHICLE_NOT_FOUND") return { ok: false, error: "vehicle" };
+    if (msg === "TIER_REQUIREMENTS") {
+      return { ok: false, error: "tier" };
+    }
     console.error(err);
     return { ok: false, error: "server" };
   }

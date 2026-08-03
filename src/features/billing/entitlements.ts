@@ -4,6 +4,8 @@ import { users, vehicles, vehicleDocuments } from "@/lib/db/schema";
 import { normalizeUserPlan, type PlanEntitlements } from "./plans";
 import { resolveUserPlanEntitlements } from "./plan-catalog";
 import type { UserPlan } from "@/lib/db/schema/users";
+import type { ListingTrustTier } from "@/lib/db/schema/marketplace";
+import { canAccessTrustTier } from "@/features/marketplace/tiers";
 
 export async function getUserPlanRow(userId: string): Promise<{
   plan: UserPlan;
@@ -101,5 +103,15 @@ export async function assertCanPublishListing(userId: string): Promise<void> {
   const count = await countActiveListings(userId);
   if (count >= entitlements.maxListings) {
     throw new Error("PLAN_LIMIT_LISTINGS");
+  }
+}
+
+export async function assertCanUseListingTrustTier(
+  userId: string,
+  tier: ListingTrustTier,
+): Promise<void> {
+  const { entitlements } = await getUserPlanRow(userId);
+  if (!canAccessTrustTier(tier, entitlements.marketplaceMaxTrustTier)) {
+    throw new Error("PLAN_TIER_LOCKED");
   }
 }

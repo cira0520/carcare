@@ -6,6 +6,8 @@ import {
   createListingAction,
   type MarketplaceActionState,
 } from "@/features/marketplace/actions";
+import type { ListingTrustTier } from "@/features/marketplace/tiers";
+import { TIER_META } from "@/features/marketplace/tiers";
 
 type VehicleOption = {
   id: string;
@@ -18,18 +20,69 @@ export function CreateListingForm({
   locale,
   vehicles,
   dealerId,
+  allowedTiers,
 }: {
   locale: string;
   vehicles: VehicleOption[];
   dealerId?: string | null;
+  allowedTiers: ListingTrustTier[];
 }) {
   const t = useTranslations("marketplace");
   const [state, action, pending] = useActionState(createListingAction, initial);
+  const tiers =
+    allowedTiers.length > 0 ? allowedTiers : (["basic"] as ListingTrustTier[]);
+  const defaultTier = tiers.includes("verified")
+    ? "verified"
+    : tiers[tiers.length - 1]!;
 
   return (
     <form action={action} className="mx-auto max-w-xl space-y-5">
       <input type="hidden" name="locale" value={locale} />
       {dealerId ? <input type="hidden" name="dealerId" value={dealerId} /> : null}
+
+      <fieldset className="space-y-3">
+        <legend className="text-sm font-medium text-foreground">
+          {t("form.trustTier")}
+        </legend>
+        <p className="text-sm text-muted">{t("form.trustTierHint")}</p>
+        <div className="space-y-2">
+          {(["basic", "verified", "certified"] as ListingTrustTier[]).map(
+            (tier) => {
+              const locked = !tiers.includes(tier);
+              const meta = TIER_META[tier];
+              return (
+                <label
+                  key={tier}
+                  className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-3 text-sm ${
+                    locked
+                      ? "border-border/50 opacity-50"
+                      : "border-border hover:border-accent/40"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="trustTier"
+                    value={tier}
+                    defaultChecked={tier === defaultTier}
+                    disabled={locked}
+                    className="mt-1"
+                  />
+                  <span>
+                    <span className={`font-medium ${meta.colorClass}`}>
+                      {meta.emoji}{" "}
+                      {locale === "sr" ? meta.labelSr : meta.labelEn}
+                    </span>
+                    <span className="mt-0.5 block text-muted">
+                      {locale === "sr" ? meta.shortSr : meta.shortEn}
+                      {locked ? ` — ${t("form.tierLocked")}` : ""}
+                    </span>
+                  </span>
+                </label>
+              );
+            },
+          )}
+        </div>
+      </fieldset>
 
       <label className="block text-sm">
         <span className="text-muted">{t("form.vehicle")}</span>
@@ -117,7 +170,17 @@ export function CreateListingForm({
         {t("form.publish")}
       </label>
 
-      {state.error ? (
+      {state.error === "tier" && state.missing?.length ? (
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-3 text-sm text-amber-200">
+          <p className="font-medium">{t("errors.tier")}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {state.missing.map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {state.error && state.error !== "tier" ? (
         <p className="text-sm text-rose-600">{t(`errors.${state.error}`)}</p>
       ) : null}
       {state.ok && state.slug ? (

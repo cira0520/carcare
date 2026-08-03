@@ -5,6 +5,8 @@ import { listSellerListings } from "@/features/marketplace/service";
 import { getDealerForUser } from "@/features/marketplace/dealer";
 import { getUserPlanRow } from "@/features/billing/entitlements";
 import type { MarketplaceListing } from "@/lib/db/schema";
+import { TrustTierBadge } from "@/features/marketplace/TrustTierBadge";
+import { tierLabel } from "@/features/marketplace/tiers";
 
 export default async function SellerMarketplacePage({
   params,
@@ -61,12 +63,11 @@ export default async function SellerMarketplacePage({
           </p>
         </div>
         <div className="dash-card rounded-xl p-4">
-          <p className="text-xs text-muted">{t("seller.verified")}</p>
+          <p className="text-xs text-muted">{t("seller.maxTier")}</p>
           <p className="mt-1 text-lg font-semibold">
-            {planRow.entitlements.marketplaceVerifiedBadge
-              ? t("badge.verified")
-              : t("seller.verifiedLocked")}
+            {tierLabel(planRow.entitlements.marketplaceMaxTrustTier, locale)}
           </p>
+          <p className="mt-1 text-sm text-muted">{t("seller.tiersHint")}</p>
         </div>
         <div className="dash-card rounded-xl p-4">
           <p className="text-xs text-muted">{t("seller.dealer")}</p>
@@ -95,12 +96,16 @@ export default async function SellerMarketplacePage({
               >
                 <div>
                   <p className="font-medium text-foreground">{l.title}</p>
-                  <p className="text-sm text-muted">
-                    {l.status} · {Number(l.priceAmount).toLocaleString(locale)}{" "}
-                    {l.currency}
-                    {l.vehicleScore != null
-                      ? ` · ${l.vehicleScore}/100`
-                      : ""}
+                  <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted">
+                    <TrustTierBadge tier={l.trustTier} locale={locale} />
+                    <span>
+                      {l.status} ·{" "}
+                      {Number(l.priceAmount).toLocaleString(locale)}{" "}
+                      {l.currency}
+                      {l.vehicleScore != null
+                        ? ` · ${l.vehicleScore}/100`
+                        : ""}
+                    </span>
                   </p>
                 </div>
                 {l.status !== "draft" ? (

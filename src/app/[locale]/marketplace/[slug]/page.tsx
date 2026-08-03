@@ -5,6 +5,11 @@ import { getListingBySlug } from "@/features/marketplace/service";
 import { listServicesForVehicle } from "@/features/service-book/service";
 import { listFaultsForVehicle } from "@/features/faults/service";
 import { BuyerAskPanel } from "@/features/marketplace/BuyerAskPanel";
+import { TrustTierBadge } from "@/features/marketplace/TrustTierBadge";
+import {
+  TIER_META,
+  normalizeListingTrustTier,
+} from "@/features/marketplace/tiers";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -27,6 +32,8 @@ export default async function MarketplaceListingPage({ params }: Props) {
     type: "plus" | "minus";
     text: string;
   }>;
+  const tier = normalizeListingTrustTier(listing.trustTier);
+  const tierMeta = TIER_META[tier];
 
   return (
     <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#0c1a2e_0%,_#060b14_55%,_#04070c_100%)] text-zinc-100">
@@ -35,9 +42,7 @@ export default async function MarketplaceListingPage({ params }: Props) {
           <Link href="/marketplace" className="text-sky-400 hover:text-sky-300">
             ← {t("back")}
           </Link>
-          {listing.verifiedBadge ? (
-            <span className="text-sm text-emerald-400">{t("badge.verified")}</span>
-          ) : null}
+          <TrustTierBadge tier={tier} locale={locale} showShort />
         </div>
       </header>
 
@@ -86,31 +91,37 @@ export default async function MarketplaceListingPage({ params }: Props) {
             </ul>
           </section>
 
-          <section className="mt-10">
-            <h2 className="text-lg font-semibold text-white">
-              {t("detail.askAi")}
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400">{t("detail.askAiHint")}</p>
-            <div className="mt-4">
-              <BuyerAskPanel
-                slug={listing.slug}
-                locale={locale}
-                placeholders={[
-                  t("ask.worthBuying"),
-                  t("ask.mileageRealistic"),
-                  t("ask.checkBefore"),
-                  t("ask.maintenanceCost"),
-                ]}
-                askLabel={t("ask.submit")}
-                thinkingLabel={t("ask.thinking")}
-              />
-            </div>
-          </section>
+          {tier !== "basic" ? (
+            <section className="mt-10">
+              <h2 className="text-lg font-semibold text-white">
+                {t("detail.askAi")}
+              </h2>
+              <p className="mt-2 text-sm text-zinc-400">{t("detail.askAiHint")}</p>
+              <div className="mt-4">
+                <BuyerAskPanel
+                  slug={listing.slug}
+                  locale={locale}
+                  placeholders={[
+                    t("ask.worthBuying"),
+                    t("ask.mileageRealistic"),
+                    t("ask.checkBefore"),
+                    t("ask.maintenanceCost"),
+                  ]}
+                  askLabel={t("ask.submit")}
+                  thinkingLabel={t("ask.thinking")}
+                />
+              </div>
+            </section>
+          ) : null}
         </div>
 
         <aside className="space-y-8">
           <div>
-            <h1 className="font-[family-name:var(--font-display)] text-3xl text-white">
+            <p className={`text-sm ${tierMeta.colorClass}`}>
+              {tierMeta.emoji}{" "}
+              {locale === "sr" ? tierMeta.labelSr : tierMeta.labelEn}
+            </p>
+            <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl text-white">
               {listing.title}
             </h1>
             <p className="mt-2 text-2xl font-semibold text-sky-300">
@@ -131,27 +142,33 @@ export default async function MarketplaceListingPage({ params }: Props) {
             )}
           </div>
 
-          <div className="border border-white/10 bg-white/[0.03] p-5">
-            <p className="text-xs tracking-wide text-zinc-500 uppercase">
-              {t("detail.vehicleScore")}
-            </p>
-            <p className="mt-2 text-4xl font-semibold text-white">
-              {listing.vehicleScore ?? "—"}
-              <span className="text-lg text-zinc-500">/100</span>
-            </p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {reasons.map((r: { type: "plus" | "minus"; text: string }, i: number) => (
-                <li
-                  key={`${r.type}-${i}`}
-                  className={
-                    r.type === "plus" ? "text-emerald-400" : "text-amber-300"
-                  }
-                >
-                  {r.type === "plus" ? "+" : "−"} {r.text}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {tier !== "basic" ? (
+            <div className="border border-white/10 bg-white/[0.03] p-5">
+              <p className="text-xs tracking-wide text-zinc-500 uppercase">
+                {t("detail.vehicleScore")}
+              </p>
+              <p className="mt-2 text-4xl font-semibold text-white">
+                {listing.vehicleScore ?? "—"}
+                <span className="text-lg text-zinc-500">/100</span>
+              </p>
+              <ul className="mt-4 space-y-2 text-sm">
+                {reasons.map(
+                  (r: { type: "plus" | "minus"; text: string }, i: number) => (
+                    <li
+                      key={`${r.type}-${i}`}
+                      className={
+                        r.type === "plus" ? "text-emerald-400" : "text-amber-300"
+                      }
+                    >
+                      {r.type === "plus" ? "+" : "−"} {r.text}
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          ) : (
+            <p className="text-sm text-zinc-500">{t("detail.basicNotice")}</p>
+          )}
 
           <div>
             <h2 className="text-sm font-semibold tracking-wide text-zinc-400 uppercase">

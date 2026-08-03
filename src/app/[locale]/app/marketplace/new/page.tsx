@@ -3,6 +3,8 @@ import { listVehiclesForUser } from "@/features/vehicles/service";
 import { getSessionUser } from "@/lib/auth/session";
 import { getDealerForUser } from "@/features/marketplace/dealer";
 import { CreateListingForm } from "@/features/marketplace/CreateListingForm";
+import { getUserPlanRow } from "@/features/billing/entitlements";
+import { allowedTrustTiers } from "@/features/marketplace/tiers";
 
 export default async function NewListingPage({
   params,
@@ -14,9 +16,10 @@ export default async function NewListingPage({
   const user = await getSessionUser();
   if (!user) return null;
 
-  const [vehicles, dealer] = await Promise.all([
+  const [vehicles, dealer, planRow] = await Promise.all([
     listVehiclesForUser(user.id),
     getDealerForUser(user.id),
+    getUserPlanRow(user.id),
   ]);
 
   return (
@@ -28,6 +31,9 @@ export default async function NewListingPage({
       <CreateListingForm
         locale={locale}
         dealerId={dealer?.id}
+        allowedTiers={allowedTrustTiers(
+          planRow.entitlements.marketplaceMaxTrustTier,
+        )}
         vehicles={vehicles.map((v) => ({
           id: v.id,
           label: `${v.make} ${v.model} (${v.year}) · ${v.currentKm} km`,

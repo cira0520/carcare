@@ -18,6 +18,8 @@ export function normalizeUserPlan(value: unknown): UserPlan {
   return isUserPlan(value) ? value : "free";
 }
 
+export type MarketplaceTrustTierCap = "basic" | "verified" | "certified";
+
 export type PlanEntitlements = {
   maxVehicles: number;
   aiMonthly: number;
@@ -28,8 +30,12 @@ export type PlanEntitlements = {
   priceEur: number | null;
   /** Active marketplace listings allowed (published). */
   maxListings: number;
-  /** CarCare Verified badge on listings. */
+  /** Highest trust tier the plan may publish. */
+  marketplaceMaxTrustTier: MarketplaceTrustTierCap;
+  /** CarCare Verified badge on listings (Verified+). */
   marketplaceVerifiedBadge: boolean;
+  /** CarCare Certified badge path (inspection-grade). */
+  marketplaceCertifiedBadge: boolean;
   /** AI listing copy + buyer assistant. */
   marketplaceAi: boolean;
 };
@@ -44,7 +50,9 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     pdfReports: false,
     priceEur: 0,
     maxListings: 1,
+    marketplaceMaxTrustTier: "basic",
     marketplaceVerifiedBadge: false,
+    marketplaceCertifiedBadge: false,
     marketplaceAi: false,
   },
   premium: {
@@ -57,10 +65,12 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     pdfReports: true,
     priceEur: 2.99,
     maxListings: 999,
+    marketplaceMaxTrustTier: "verified",
     marketplaceVerifiedBadge: true,
+    marketplaceCertifiedBadge: false,
     marketplaceAi: true,
   },
-  // Legacy plan kept for existing subscribers; hidden from landing.
+  // Legacy plan kept for existing subscribers; unlocks Certified path.
   pro: {
     maxVehicles: 15,
     aiMonthly: 1000,
@@ -70,7 +80,9 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     pdfReports: true,
     priceEur: 9.99,
     maxListings: 999,
+    marketplaceMaxTrustTier: "certified",
     marketplaceVerifiedBadge: true,
+    marketplaceCertifiedBadge: true,
     marketplaceAi: true,
   },
 };

@@ -1935,15 +1935,25 @@
     "backHome": "Back to home"
   },
   "marketplace": {
-    "eyebrow": "Verified history marketplace",
+    "eyebrow": "Trust-first marketplace",
     "title": "Buy cars with proof, not promises.",
-    "subtitle": "Every listing can carry a CarCare Digital vehicle score, service timeline, and diagnostics — not just photos and a price.",
+    "subtitle": "Three trust levels — from a simple listing to CarCare Certified. Value is knowing what you buy, not how many ads exist.",
     "sellCta": "Sell with history",
     "signIn": "Log in",
     "back": "All listings",
-    "empty": "No published listings yet. Be the first to list a verified vehicle.",
+    "empty": "No published listings yet. Be the first with a trust-backed vehicle.",
+    "tiers": {
+      "basicLabel": "🟢 Basic listing",
+      "basicDesc": "Simple “car for sale” — no CarCare trust seal.",
+      "verifiedLabel": "🔵 CarCare Verified",
+      "verifiedDesc": "VIN check, service history, score and AI analysis.",
+      "certifiedLabel": "🟣 CarCare Certified",
+      "certifiedDesc": "Service inspection, diagnostics and a full report."
+    },
     "badge": {
       "verified": "CarCare Verified",
+      "certified": "CarCare Certified",
+      "basic": "Basic listing",
       "verifiedDealer": "Verified dealer",
       "score": "Score {score}/100"
     },
@@ -1952,7 +1962,11 @@
       "make": "Make",
       "model": "Model",
       "scoreMin": "Min score",
-      "verifiedOnly": "Verified only",
+      "verifiedOnly": "Verified+ only",
+      "anyTier": "Any trust tier",
+      "tierBasic": "Basic",
+      "tierVerified": "Verified",
+      "tierCertified": "Certified",
       "apply": "Apply filters"
     },
     "detail": {
@@ -1963,7 +1977,8 @@
       "knownIssues": "Known model notes",
       "activeIssues": "Active issues / DTC",
       "askAi": "Ask AI about this vehicle",
-      "askAiHint": "Premium buyers can ask grounded questions before they travel to see the car."
+      "askAiHint": "Premium buyers can ask grounded questions before they travel to see the car.",
+      "basicNotice": "This is a Basic listing — no CarCare Verified score or AI seal yet."
     },
     "ask": {
       "worthBuying": "Is this car worth buying?",
@@ -1974,13 +1989,15 @@
       "thinking": "Thinking…"
     },
     "seller": {
-      "eyebrow": "Verified marketplace",
+      "eyebrow": "Trust marketplace",
       "title": "Your listings",
-      "subtitle": "Turn a CarCare vehicle profile into a trust-first listing with score and history.",
+      "subtitle": "Earn buyer trust with Verified or Certified — not just another classified ad.",
       "create": "Create listing",
       "browse": "Browse market",
       "plan": "Plan",
       "listingQuota": "{used} / {max} active listings",
+      "maxTier": "Max trust tier",
+      "tiersHint": "Free → Basic · Premium → Verified · Pro → Certified",
       "verified": "Verified badge",
       "verifiedLocked": "Unlocks on Premium",
       "dealer": "Dealer",
@@ -1992,8 +2009,11 @@
       "view": "View public page"
     },
     "form": {
-      "title": "Create verified listing",
-      "subtitle": "We attach score, service summary and optional AI description from your vehicle records.",
+      "title": "Create listing",
+      "subtitle": "Pick a trust tier. Higher tiers need real history — that is the moat.",
+      "trustTier": "Trust tier",
+      "trustTierHint": "Buyers prefer CarCare because they know what they are buying.",
+      "tierLocked": "locked on your plan",
       "vehicle": "Vehicle",
       "pickVehicle": "Select vehicle",
       "price": "Price",
@@ -2003,7 +2023,7 @@
       "owners": "Number of owners",
       "accident": "Accident / damage reported",
       "description": "Your description (optional)",
-      "descriptionHint": "Leave blank to use AI copy on Premium.",
+      "descriptionHint": "Leave blank to use AI copy on Verified+.",
       "publish": "Publish now",
       "submit": "Create listing",
       "saving": "Saving…",
@@ -2023,6 +2043,8 @@
       "unauthorized": "Please sign in again.",
       "validation": "Check required fields.",
       "limit": "Listing limit reached — upgrade to Premium.",
+      "tier": "This vehicle does not meet the selected trust tier yet.",
+      "tierLocked": "That trust tier is not on your plan.",
       "vehicle": "Vehicle not found.",
       "server": "Something went wrong."
     }

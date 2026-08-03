@@ -30,6 +30,7 @@ import { listFaultsForVehicle } from "@/features/faults/service";
 import { listDocumentsForVehicle } from "@/features/documents/service";
 import {
   assertCanPublishListing,
+  assertCanUseListingTrustTier,
   getUserPlanRow,
 } from "@/features/billing/entitlements";
 import { computeVehicleScore } from "./scoring";
@@ -37,6 +38,11 @@ import {
   generateListingDescription,
   type MarketplaceAiProvider,
 } from "./ai";
+import {
+  evaluateTierRequirements,
+  normalizeListingTrustTier,
+  type ListingTrustTier,
+} from "./tiers";
 
 function slugify(input: string): string {
   return input
@@ -231,11 +237,27 @@ export type CreateListingInput = {
   description?: string;
   photoUrls?: string[];
   publish?: boolean;
+  /** Requested trust tier — gated by plan + vehicle evidence. */
+  trustTier?: ListingTrustTier | string;
   ownersCount?: number;
   accidentReported?: boolean;
   locale?: string;
   dealerId?: string | null;
 };
+
+export class TierRequirementsError extends Error {
+  missing: string[];
+  hints: string[];
+  tier: ListingTrustTier;
+
+  constructor(tier: ListingTrustTier, missing: string[], hints: string[]) {
+    super("TIER_REQUIREMENTS");
+    this.name = "TierRequirementsError";
+    this.tier = tier;
+    this.missing = missing;
+    this.hints = hints;
+  }
+}
 
 export async function createListingFromVehicle(
   userId: string,
@@ -244,25 +266,40 @@ export async function createListingFromVehicle(
   ai?: MarketplaceAiProvider,
 ) {
   const locale = input.locale || "en";
+  const trustTier = normalizeListingTrustTier(input.trustTier);
   const { vehicle, score, scored, services, faults } =
     await recomputeAndStoreScore(userId, input.vehicleId, locale, {
       ownersCount: input.ownersCount,
       accidentReported: input.accidentReported,
     });
 
+  const documents = await listDocumentsForVehicle(userId, input.vehicleId);
   const { entitlements } = await getUserPlanRow(userId);
+
+  await assertCanUseListingTrustTier(userId, trustTier);
   if (input.publish) {
     await assertCanPublishListing(userId);
   }
 
-  const seller = await ensureSellerProfile(userId, displayName);
-  const title = `${vehicle.make} ${vehicle.model} (${vehicle.year})`;
-  const slug = await uniqueSlug(
-    slugify(`${vehicle.year}-${vehicle.make}-${vehicle.model}`),
-  );
+  const verifiedServiceCount = services.filter(
+    (s) => s.verificationStatus === "workshop_confirmed",
+  ).length;
 
+  const db = await getDb();
+  const report = (
+    await db
+      .select({ id: verificationReports.id, status: verificationReports.status })
+      .from(verificationReports)
+      .where(eq(verificationReports.vehicleId, vehicle.id))
+      .limit(1)
+  )[0];
+
+  // Generate AI for verified+ when plan allows (before requirement check so hasAiAnalysis is true).
   let aiDescription: string | null = null;
-  if (entitlements.marketplaceAi && ai) {
+  const wantsAi =
+    entitlements.marketplaceAi &&
+    (trustTier === "verified" || trustTier === "certified");
+  if (wantsAi && ai) {
     aiDescription = await ai.generateListingDescription({
       vehicle,
       score: scored.totalScore,
@@ -270,7 +307,7 @@ export async function createListingFromVehicle(
       serviceSummary: scored.serviceHistorySummary,
       locale,
     });
-  } else if (entitlements.marketplaceAi) {
+  } else if (wantsAi) {
     aiDescription = await generateListingDescription({
       vehicle,
       score: scored.totalScore,
@@ -280,7 +317,34 @@ export async function createListingFromVehicle(
     });
   }
 
-  const db = await getDb();
+  const tierCheck = evaluateTierRequirements(trustTier, {
+    locale,
+    hasVin: Boolean(vehicle.vin && String(vehicle.vin).trim().length >= 8),
+    serviceCount: services.length,
+    verifiedServiceCount,
+    documentsCount: documents.length,
+    hasScore: true,
+    scoreTotal: score.totalScore,
+    hasAiAnalysis: Boolean(aiDescription),
+    hasVerificationReport: Boolean(report),
+    activeDtcCount: faults.filter((f) => f.status === "active").length,
+    diagnosticsCaptured: faults.length > 0,
+  });
+
+  if (input.publish && !tierCheck.ok) {
+    throw new TierRequirementsError(trustTier, tierCheck.missing, tierCheck.hints);
+  }
+
+  const seller = await ensureSellerProfile(userId, displayName);
+  const title = `${vehicle.make} ${vehicle.model} (${vehicle.year})`;
+  const slug = await uniqueSlug(
+    slugify(`${vehicle.year}-${vehicle.make}-${vehicle.model}`),
+  );
+
+  const verifiedBadge =
+    trustTier === "verified" || trustTier === "certified";
+  const certifiedBadge = trustTier === "certified";
+
   const existing = await db
     .select()
     .from(marketplaceListings)
@@ -303,7 +367,9 @@ export async function createListingFromVehicle(
     priceAmount: String(input.priceAmount),
     currency: input.currency || "EUR",
     status: input.publish ? "published" : "draft",
-    verifiedBadge: entitlements.marketplaceVerifiedBadge,
+    trustTier,
+    verifiedBadge,
+    certifiedBadge,
     vehicleScore: score.totalScore,
     maintenanceScore: score.maintenanceScore,
     publishedAt: input.publish ? new Date() : null,
@@ -359,7 +425,15 @@ export async function createListingFromVehicle(
     }
   }
 
-  return { listing, score, scored, services, faults };
+  return {
+    listing,
+    score,
+    scored,
+    services,
+    faults,
+    trustTier,
+    tierCheck,
+  };
 }
 
 export type ListingSearchFilters = {
@@ -372,6 +446,11 @@ export type ListingSearchFilters = {
   mileageMax?: number;
   priceMin?: number;
   priceMax?: number;
+  /** Exact tier filter */
+  trustTier?: ListingTrustTier;
+  /** Minimum tier (basic < verified < certified) */
+  minTrustTier?: ListingTrustTier;
+  /** @deprecated prefer trustTier / minTrustTier */
   verifiedOnly?: boolean;
   scoreMin?: number;
   q?: string;
@@ -414,8 +493,14 @@ export async function searchListings(filters: ListingSearchFilters) {
       sql`${marketplaceListings.priceAmount}::numeric <= ${filters.priceMax}`,
     );
   }
-  if (filters.verifiedOnly) {
-    conditions.push(eq(marketplaceListings.verifiedBadge, true));
+  if (filters.trustTier) {
+    conditions.push(eq(marketplaceListings.trustTier, filters.trustTier));
+  } else if (filters.minTrustTier === "certified") {
+    conditions.push(eq(marketplaceListings.trustTier, "certified"));
+  } else if (filters.minTrustTier === "verified" || filters.verifiedOnly) {
+    conditions.push(
+      sql`${marketplaceListings.trustTier} IN ('verified', 'certified')`,
+    );
   }
   if (filters.scoreMin != null) {
     conditions.push(gte(marketplaceListings.vehicleScore, filters.scoreMin));

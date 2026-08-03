@@ -1,42 +1,50 @@
-# Verified Vehicle Marketplace
+# Trust-first Vehicle Marketplace
 
-Trust-first marketplace module — not a classic classifieds site.
+Value is **buyer trust**, not listing volume.
 
-Vehicles listed from existing CarCare profiles carry:
+Three trust tiers:
 
-- CarCare Verified badge (Premium+)
-- Vehicle score 0–100 with reasons
-- Service timeline, DTC history, AI listing copy / buyer Q&A
+| Tier | Seal | What’s included | Plan gate |
+|------|------|-----------------|-----------|
+| 🟢 **Basic** | none | Simple “car for sale” | Free+ |
+| 🔵 **CarCare Verified** | verified badge | VIN, service history, CarCare score, AI analysis | Premium+ |
+| 🟣 **CarCare Certified** | certified badge | Inspection-grade history, workshop-verified services, diagnostics, full report | Pro |
+
+Harder for competitors to copy than “another classifieds site.”
 
 ## Schema
 
-Migration: `drizzle/0017_marketplace.sql`
+Migrations:
 
-Tables: `seller_profiles`, `dealer_accounts`, `dealer_members`, `vehicle_profiles`, `vehicle_scores`, `verification_reports`, `marketplace_listings`, `listing_photos`, `listing_favorites`, `marketplace_messages`, `marketplace_subscriptions`, `marketplace_payments`.
+- `drizzle/0017_marketplace.sql` — marketplace tables (includes `trust_tier`, `certified_badge`)
+- `drizzle/0018_marketplace_trust_tiers.sql` — idempotent upgrade for existing DBs
 
-ORM: **Drizzle** (main app stack). Prisma remains only in `services/ai-assistant`.
+Key listing fields: `trust_tier` (`basic` \| `verified` \| `certified`), `verified_badge`, `certified_badge`.
 
-## Plans
+ORM: **Drizzle** (main app). Prisma remains only in `services/ai-assistant`.
 
-| Plan | Listings | Verified badge | Marketplace AI |
-|------|----------|----------------|----------------|
-| Free | 1 | no | no |
-| Premium / Pro | unlimited* | yes | yes |
-| Dealer account | org inventory + badge path | optional verified dealer | via owner plan |
+## Publish gates
 
-\*practical ceiling 999
+Publishing a tier checks:
+
+1. Plan entitlement (`marketplaceMaxTrustTier`)
+2. Vehicle evidence via `evaluateTierRequirements` (`src/features/marketplace/tiers.ts`)
+
+Verified needs VIN + ≥2 services + score.  
+Certified adds ≥4 services, workshop-confirmed service, documents, score ≥70, verification report, diagnostic snapshot.
+
+Drafts may be saved even when requirements are incomplete; publish fails with `TIER_REQUIREMENTS`.
 
 ## Routes
 
 - Public: `/[locale]/marketplace`, `/[locale]/marketplace/[slug]`
 - Seller: `/[locale]/app/marketplace`, `/new`, `/dealer`
-- API: `/api/v1/marketplace/listings`, `/listings/[slug]`, `/ask`, `/favorites`, `/dealer`
+- API: `/api/v1/marketplace/listings` (`?tier=`, `trustTier` on POST), `/listings/[slug]`, `/ask`, `/favorites`, `/dealer`
 
 ## Deploy
 
 ```bash
-# apply SQL migration on Postgres, then rebuild web
 psql "$DATABASE_URL" -f drizzle/0017_marketplace.sql
-# or: npm run db:migrate / drizzle-kit migrate depending on your flow
+psql "$DATABASE_URL" -f drizzle/0018_marketplace_trust_tiers.sql
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
 ```
