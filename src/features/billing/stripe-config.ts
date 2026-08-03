@@ -9,7 +9,9 @@ export type StripeConfigStored = {
   publishableKey?: string | null;
   webhookSecret?: string | null;
   pricePremium?: string | null;
+  pricePremiumYearly?: string | null;
   pricePro?: string | null;
+  priceProYearly?: string | null;
   priceB2bStarter?: string | null;
   priceB2bPro?: string | null;
   priceB2bBusiness?: string | null;
@@ -22,7 +24,9 @@ export type ResolvedStripeConfig = {
   publishableKey: string | null;
   webhookSecret: string | null;
   pricePremium: string | null;
+  pricePremiumYearly: string | null;
   pricePro: string | null;
+  priceProYearly: string | null;
   priceB2bStarter: string | null;
   priceB2bPro: string | null;
   priceB2bBusiness: string | null;
@@ -99,7 +103,15 @@ export async function resolveStripeConfig(): Promise<ResolvedStripeConfig> {
       process.env.STRIPE_WEBHOOK_SECRET,
     ),
     pricePremium: pick(stored.pricePremium, process.env.STRIPE_PRICE_PREMIUM),
+    pricePremiumYearly: pick(
+      stored.pricePremiumYearly,
+      process.env.STRIPE_PRICE_PREMIUM_YEARLY,
+    ),
     pricePro: pick(stored.pricePro, process.env.STRIPE_PRICE_PRO),
+    priceProYearly: pick(
+      stored.priceProYearly,
+      process.env.STRIPE_PRICE_PRO_YEARLY,
+    ),
     priceB2bStarter: pick(
       stored.priceB2bStarter,
       process.env.STRIPE_PRICE_B2B_STARTER,
@@ -151,7 +163,9 @@ export async function saveStripeConfig(input: {
   webhookSecret?: string | null;
   clearWebhookSecret?: boolean;
   pricePremium?: string | null;
+  pricePremiumYearly?: string | null;
   pricePro?: string | null;
+  priceProYearly?: string | null;
   priceB2bStarter?: string | null;
   priceB2bPro?: string | null;
   priceB2bBusiness?: string | null;
@@ -176,7 +190,9 @@ export async function saveStripeConfig(input: {
       Boolean(input.clearWebhookSecret),
     ),
     pricePremium: input.pricePremium?.trim() || null,
+    pricePremiumYearly: input.pricePremiumYearly?.trim() || null,
     pricePro: input.pricePro?.trim() || null,
+    priceProYearly: input.priceProYearly?.trim() || null,
     priceB2bStarter: input.priceB2bStarter?.trim() || null,
     priceB2bPro: input.priceB2bPro?.trim() || null,
     priceB2bBusiness: input.priceB2bBusiness?.trim() || null,

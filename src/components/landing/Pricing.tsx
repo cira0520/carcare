@@ -5,7 +5,8 @@ import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges"
 import { Reveal } from "@/components/ui/Reveal";
 import { Check } from "lucide-react";
 
-const PLAN_KEYS = ["free", "premium"] as const;
+// `premium` is the compatibility slug for the customer-facing Plus plan.
+const PLAN_KEYS = ["free", "premium", "pro", "business"] as const;
 
 export async function Pricing() {
   const t = await getTranslations("pricing");
@@ -30,12 +31,14 @@ export async function Pricing() {
           <p className="mt-5 text-sm text-white/50">{t("annualNote")}</p>
         </Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-4xl gap-5 md:grid-cols-2">
+        <div className="mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-2 xl:grid-cols-4">
           {PLAN_KEYS.map((key, index) => {
             const featured = key === "premium";
             const features = t.raw(`plans.${key}.features`) as string[];
             const href =
-              key === "free"
+              key === "business"
+                ? "/workshop/onboarding"
+                : key === "free"
                 ? user
                   ? "/app/vehicles"
                   : "/register"
@@ -73,9 +76,9 @@ export async function Pricing() {
                   </span>
                   <span className="text-sm text-white/45">{t("perMonth")}</span>
                 </p>
-                {featured ? (
+                {key === "premium" || key === "pro" ? (
                   <p className="mt-2 text-sm font-medium text-sky-200/90">
-                    {t("plans.premium.yearly")}
+                    {t(`plans.${key}.yearly`)}
                   </p>
                 ) : null}
 
@@ -99,7 +102,9 @@ export async function Pricing() {
                       : "w-full border border-white/15 bg-white/[0.04] text-white hover:border-accent/40 hover:bg-white/[0.07]"
                   }`}
                 >
-                  {key === "free"
+                  {key === "business"
+                    ? t("ctaBusiness")
+                    : key === "free"
                     ? t("ctaFree")
                     : user
                       ? t("ctaManage")
@@ -109,6 +114,26 @@ export async function Pricing() {
             );
           })}
         </div>
+
+        <Reveal delay={100} className="mt-10 rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+          <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold">
+            {t("addOns.title")}
+          </h3>
+          <p className="mt-2 text-sm text-white/55">{t("addOns.subtitle")}</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {(t.raw("addOns.items") as string[]).map((item) => (
+              <div
+                key={item}
+                className="rounded-xl border border-dashed border-white/15 bg-black/10 px-4 py-3 text-sm text-white/70"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-white/40">
+            {t("addOns.note")}
+          </p>
+        </Reveal>
 
         <Reveal delay={120}>
           <PaymentMethodsBadges

@@ -16,7 +16,9 @@ type Props = {
     checkoutEnabled: boolean;
     publishableKey: string;
     pricePremium: string;
+    pricePremiumYearly: string;
     pricePro: string;
+    priceProYearly: string;
     priceB2bStarter: string;
     priceB2bPro: string;
     priceB2bBusiness: string;
@@ -34,7 +36,9 @@ type Props = {
     clearWebhookSecret: string;
     checkoutEnabled: string;
     pricePremium: string;
+    pricePremiumYearly: string;
     pricePro: string;
+    priceProYearly: string;
     priceB2bStarter: string;
     priceB2bPro: string;
     priceB2bBusiness: string;
@@ -212,6 +216,22 @@ export function AdminStripeConfigForm({
         </div>
         <div>
           <label
+            htmlFor="pricePremiumYearly"
+            className="text-sm font-medium text-foreground"
+          >
+            {labels.pricePremiumYearly}
+          </label>
+          <input
+            id="pricePremiumYearly"
+            name="pricePremiumYearly"
+            type="text"
+            defaultValue={status.pricePremiumYearly}
+            disabled={!canEdit}
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label
             htmlFor="pricePro"
             className="text-sm font-medium text-foreground"
           >
@@ -222,6 +242,22 @@ export function AdminStripeConfigForm({
             name="pricePro"
             type="text"
             defaultValue={status.pricePro}
+            disabled={!canEdit}
+            className={fieldClass}
+          />
+        </div>
+        <div>
+          <label
+            htmlFor="priceProYearly"
+            className="text-sm font-medium text-foreground"
+          >
+            {labels.priceProYearly}
+          </label>
+          <input
+            id="priceProYearly"
+            name="priceProYearly"
+            type="text"
+            defaultValue={status.priceProYearly}
             disabled={!canEdit}
             className={fieldClass}
           />

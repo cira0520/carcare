@@ -338,7 +338,11 @@ export async function adminUpdateStripeConfigAction(formData: FormData) {
       formData.get("clearWebhookSecret") === "1" ||
       formData.get("clearWebhookSecret") === "on",
     pricePremium: String(formData.get("pricePremium") || "").trim() || null,
+    pricePremiumYearly:
+      String(formData.get("pricePremiumYearly") || "").trim() || null,
     pricePro: String(formData.get("pricePro") || "").trim() || null,
+    priceProYearly:
+      String(formData.get("priceProYearly") || "").trim() || null,
     priceB2bStarter:
       String(formData.get("priceB2bStarter") || "").trim() || null,
     priceB2bPro: String(formData.get("priceB2bPro") || "").trim() || null,

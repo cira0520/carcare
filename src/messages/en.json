@@ -26,7 +26,7 @@
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",
-      "ai": "AI tips on Premium"
+      "ai": "AI tips on Plus"
     },
     "dash": {
       "overview": "Dashboard",
@@ -70,9 +70,9 @@
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",
-    "title": "Premium guidance from your real history",
+    "title": "Plus guidance from your real history",
     "subtitle": "Based on mileage and service records, see what may need attention next — not generic internet advice.",
-    "cta": "Unlock with Premium",
+    "cta": "Unlock with Plus",
     "phone": {
       "eyebrow": "Vehicle scan",
       "title": "Systems checked",
@@ -102,7 +102,7 @@
         "description": "A cleaner history helps pricing conversations when you sell."
       }
     },
-    "premiumBadge": "Premium feature"
+    "premiumBadge": "Plus feature"
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -168,7 +168,7 @@
     "eyebrow": "For workshops · B2B",
     "title": "A digital desk for your bay — not another paper folder",
     "subtitle": "Work orders, customer vehicles, and reminders in one workshop portal. Give owners a clean digital trail after every visit.",
-    "b2bNote": "Built for independent garages and small chains. Onboarding is live — start free and invite your team.",
+    "b2bNote": "Business starts at €29.99/month for workshops, dealers, rental companies, and fleets — team seats, vehicles, customers, and work orders.",
     "primaryCta": "Start workshop account",
     "secondaryCta": "Talk to us about B2B",
     "desk": {
@@ -210,7 +210,7 @@
       },
       "ai": {
         "title": "AI Vehicle Assistant",
-        "description": "Premium: “Based on your mileage and service history, your car may need attention on these items…” — grounded in your records."
+        "description": "Plus: “Based on your mileage and service history, your car may need attention on these items…” — grounded in your records."
       },
       "costs": {
         "title": "Cost Tracking",
@@ -265,13 +265,13 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "Simple pricing",
-    "subtitle": "Start free with one car. Upgrade to Premium when you want unlimited vehicles, PDF export, reminders, and AI.",
+    "title": "A plan for every driver and professional",
+    "subtitle": "Free to try, Plus for most drivers, Pro for enthusiasts and families, Business for workshops and fleets.",
     "billingMonthly": "Monthly",
     "billingYearly": "Yearly",
     "saveBadge": "Save 20%",
-    "trialNote": "Free includes 10 AI tips every month — no time-limited trial that suddenly cuts off. Limits reset each calendar month; upgrade anytime for higher AI quotas.",
-    "annualNote": "Premium is €2.99/month or €24.99/year. Annual billing rolls out with Stripe Checkout.",
+    "trialNote": "Free demonstrates the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI questions per month.",
+    "annualNote": "Annual: Plus €49.99, Pro €99.99 — approximately two months free.",
     "paymentMethodsLabel": "Accepted at checkout",
     "paymentMethods": [
       "Card",
@@ -282,10 +282,11 @@
     "paymentMethodsSoon": "Coming soon",
     "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Stripe Checkout are coming soon — not active yet. Crypto payment is available when wallets are configured.",
     "perMonth": "/month",
-    "cta": "Go Premium",
+    "cta": "Choose plan",
     "ctaFree": "Get started",
     "ctaManage": "Manage billing",
-    "featured": "Best value",
+    "ctaBusiness": "Start Business",
+    "featured": "Most popular",
     "plans": {
       "free": {
         "name": "Free",
@@ -294,35 +295,63 @@
         "features": [
           "1 vehicle",
           "Basic service history",
-          "Digital vehicle profile",
-          "10 AI tips / month"
+          "Maintenance reminders",
+          "Documents up to 100 MB",
+          "10 AI questions / month"
         ]
       },
       "premium": {
-        "name": "Premium",
-        "price": "2.99",
-        "yearly": "or €24.99/year",
-        "description": "Full history toolkit for serious owners.",
+        "name": "Plus",
+        "price": "4.99",
+        "yearly": "€49.99 yearly",
+        "description": "The best fit for most drivers.",
         "features": [
-          "Unlimited vehicles",
+          "3 vehicles",
           "Full service timeline",
           "PDF export",
-          "Maintenance reminders",
-          "Ownership transfer tools",
-          "AI Vehicle Assistant"
+          "Unlimited reminders",
+          "Documents up to 5 GB",
+          "300 AI questions / month"
         ]
       },
       "pro": {
         "name": "Pro",
         "price": "9.99",
-        "description": "Legacy plan for existing subscribers.",
+        "yearly": "€99.99 yearly",
+        "description": "For multiple vehicles and advanced analysis.",
         "features": [
-          "15 vehicles",
+          "Unlimited vehicles",
           "1000 AI tips / month",
           "Documents (20 GB)",
-          "PDF reports"
+          "Advanced AI context",
+          "Cost analysis and PDF",
+          "Shareable digital passport"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "price": "29.99+",
+        "description": "For workshops, dealers, rental companies, and fleets.",
+        "features": [
+          "Multiple employees",
+          "Vehicles, customers, and work orders",
+          "Business AI quotas",
+          "Business statistics",
+          "Higher tiers: API and multi-location"
         ]
       }
+    },
+    "addOns": {
+      "title": "Add-ons — pay only when you need them",
+      "subtitle": "One-off services will not artificially inflate the monthly subscription.",
+      "items": [
+        "Premium VIN report",
+        "AI vehicle valuation",
+        "CarVertical integration",
+        "Vehicle-sale PDF report",
+        "Featured marketplace listing"
+      ],
+      "note": "These services are roadmap items or depend on partner integrations; they are not yet included in an active subscription or charged."
     }
   },
   "footer": {
@@ -371,7 +400,7 @@
       },
       {
         "q": "How do AI limits work?",
-        "a": "Free includes 10 AI tips per calendar month. Premium includes 300 and Pro 1000. Unused tips do not roll over. Limits reset at the start of each month."
+        "a": "Free includes 10 AI tips per calendar month. Plus includes 300 and Pro 1000. Unused tips do not roll over. Limits reset at the start of each month."
       },
       {
         "q": "Is the QR history safe to share?",
@@ -386,7 +415,7 @@
   "socialProof": {
     "eyebrow": "Trust",
     "title": "Built for trust at sale time",
-    "subtitle": "Capacity you get today — Free to start, Premium when you need the full toolkit. No invented user counts.",
+    "subtitle": "Capacity you get today — Free to start, Plus for most drivers, Pro for advanced needs. No invented user counts.",
     "metrics": [
       {
         "value": 1,
@@ -394,14 +423,14 @@
         "label": "Vehicle on Free"
       },
       {
-        "value": 999,
+        "value": 3,
         "suffix": "",
-        "label": "Vehicle slots on Premium"
+        "label": "Vehicles on Plus"
       },
       {
         "value": 300,
         "suffix": "+",
-        "label": "AI tips / month on Premium"
+        "label": "AI tips / month on Plus"
       },
       {
         "value": 2,
@@ -557,7 +586,7 @@
         },
         {
           "title": "How to request a refund",
-          "body": "Email hello@carcaredigital.com with subject “Refund request” and include:\n\n• Account email\n• Approximate payment date and amount\n• Plan name (e.g. Premium, Pro, workshop plan)\n• Reason for the request\n\nWe aim to respond within 5 business days. Approved refunds are returned to the original payment method via the payment processor; bank timing can take several business days."
+          "body": "Email hello@carcaredigital.com with subject “Refund request” and include:\n\n• Account email\n• Approximate payment date and amount\n• Plan name (e.g. Plus, Pro, Business)\n• Reason for the request\n\nWe aim to respond within 5 business days. Approved refunds are returned to the original payment method via the payment processor; bank timing can take several business days."
         },
         {
           "title": "Chargebacks",
@@ -1170,7 +1199,7 @@
     "quota": "{remaining} of {limit} AI conversations left this month · {plan}",
     "advancedBadge": "Advanced analysis",
     "limitReached": "Monthly AI limit reached.",
-    "limitHint": "Upgrade to Premium for 300 conversations/month and deeper analysis — or Pro for 1000.",
+    "limitHint": "Upgrade to Plus for 300 conversations/month and deeper analysis — or Pro for 1000.",
     "upgradeCta": "Change plan",
     "seePlans": "See pricing",
     "disclaimer": "This is an informational assessment based on available data and cannot replace professional diagnostics at a workshop.",
@@ -1195,7 +1224,7 @@
     },
     "plans": {
       "free": "Free",
-      "premium": "Premium",
+      "premium": "Plus",
       "pro": "Pro"
     },
     "errors": {
@@ -1245,8 +1274,13 @@
     "currentPlan": "Current plan",
     "priceLine": "€{price} / month",
     "status": "Subscription status: {status}",
-    "subscribePremium": "Subscribe Premium — €2.99/month",
+    "subscribePremium": "Subscribe Plus — €4.99/month",
+    "subscribePlus": "Choose Plus",
     "subscribePro": "Upgrade to Pro — €9.99/mo",
+    "billingInterval": "Billing interval",
+    "intervalMonthly": "Monthly",
+    "intervalYearlyPlus": "Yearly — €49.99",
+    "intervalYearlyPro": "Yearly — €99.99",
     "manage": "Open Stripe customer portal",
     "stripeNotConfigured": "Stripe is not configured. Add STRIPE_SECRET_KEY and price IDs to enable checkout.",
     "checkoutHint": "Card checkout (including Apple Pay, Google Pay, and PayPal) is coming soon.",
@@ -1272,7 +1306,7 @@
       "vehicles": "Vehicles: {used} / {max}",
       "storage": "Document storage: {used} / {max}",
       "pdfOn": "PDF vehicle reports: included",
-      "pdfOff": "PDF vehicle reports: upgrade to Premium"
+      "pdfOff": "PDF vehicle reports: upgrade to Plus"
     },
     "plans": {
       "free": {
@@ -1280,7 +1314,7 @@
         "priceLine": "Free"
       },
       "premium": {
-        "name": "Premium"
+        "name": "Plus"
       },
       "pro": {
         "name": "Pro"
@@ -1290,10 +1324,10 @@
       "not_configured": "Stripe is not configured on this server.",
       "coming_soon": "Card payments are coming soon.",
       "invalid_plan": "Invalid plan selected.",
-      "price_missing": "Stripe price IDs are missing (STRIPE_PRICE_PREMIUM / STRIPE_PRICE_PRO).",
+      "price_missing": "The Stripe Price ID for this plan and billing interval is missing.",
       "checkout_failed": "Could not start checkout. Try again.",
       "portal_failed": "Could not open the billing portal.",
-      "plan_limit_pdf": "PDF reports require Premium or Pro."
+      "plan_limit_pdf": "PDF reports require Plus or Pro."
     },
     "crypto": {
       "eyebrow": "Alternative payment",
@@ -1303,7 +1337,7 @@
       "selectPlan": "Plan",
       "selectAsset": "Token / network",
       "plans": {
-        "premium": "Premium — €{price} / month",
+        "premium": "Plus — €{price} / month",
         "pro": "Pro — €{price} / month"
       },
       "sendExact": "Send",
@@ -1483,6 +1517,11 @@
       "status": "Subscription status: {status}",
       "enterprise": "Custom enterprise pricing",
       "enterpriseCta": "Need Enterprise? Contact us for multi-branch and API.",
+      "planNames": {
+        "starter": "Business Start",
+        "professional": "Business Pro",
+        "business": "Business Scale"
+      },
       "users": "Users: {max}",
       "ai": "AI tips / month: {count}",
       "subscribe": "Subscribe",
@@ -1778,8 +1817,10 @@
       "webhookSecretPlaceholder": "Paste new webhook secret to replace…",
       "clearWebhookSecret": "Clear webhook secret",
       "checkoutEnabled": "Enable public Stripe checkout (removes Coming soon)",
-      "pricePremium": "Price ID — Premium (B2C)",
-      "pricePro": "Price ID — Pro (B2C)",
+      "pricePremium": "Price ID — Plus monthly (B2C)",
+      "pricePremiumYearly": "Price ID — Plus yearly (B2C)",
+      "pricePro": "Price ID — Pro monthly (B2C)",
+      "priceProYearly": "Price ID — Pro yearly (B2C)",
       "priceB2bStarter": "Price ID — B2B Starter",
       "priceB2bPro": "Price ID — B2B Professional",
       "priceB2bBusiness": "Price ID — B2B Business",
@@ -1918,7 +1959,7 @@
       }
     ],
     "ai": {
-      "badge": "AI Vehicle Assistant · Premium",
+      "badge": "AI Vehicle Assistant · Plus",
       "title": "What the AI would highlight",
       "intro": "Based on your mileage and service history, your Ford Focus may need attention on these items…",
       "items": [
@@ -1926,7 +1967,7 @@
         "Brake fluid due for a 2-year refresh check",
         "Keep timing-belt proof attached for resale conversations"
       ],
-      "premiumNote": "Full AI assistant unlocks on Premium — grounded in the records you keep."
+      "premiumNote": "Full AI assistant unlocks on Plus — grounded in the records you keep."
     },
     "ctaRegister": "Start your free history",
     "ctaDemo": "Open interactive demo",

@@ -64,7 +64,7 @@ export default async function AdminUserDetailPage({
             className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground"
           >
             <option value="free">Free</option>
-            <option value="premium">Premium</option>
+            <option value="premium">Plus</option>
             <option value="pro">Pro</option>
           </select>
         </label>

@@ -4,7 +4,12 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { createCheckoutSession } from "./checkout";
 import { createBillingPortalSession } from "./portal";
-import { isPaidPlan, isStripeCheckoutLive, isStripeConfigured } from "./plans";
+import {
+  isBillingInterval,
+  isPaidPlan,
+  isStripeCheckoutLive,
+  isStripeConfigured,
+} from "./plans";
 
 export type BillingActionState = {
   ok: boolean;
@@ -27,6 +32,7 @@ export async function createCheckoutAction(
   }
 
   const plan = String(formData.get("plan") || "");
+  const intervalRaw = String(formData.get("interval") || "monthly");
   if (!isPaidPlan(plan)) {
     redirect(`/${locale}/app/billing?error=invalid_plan`);
   }
@@ -37,6 +43,7 @@ export async function createCheckoutAction(
       email: user.email,
       name: user.name,
       plan,
+      interval: isBillingInterval(intervalRaw) ? intervalRaw : "monthly",
       locale,
     });
     redirect(url);

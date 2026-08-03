@@ -26,7 +26,7 @@
     "trust": {
       "passport": "Dokaz održavanja",
       "records": "Istorija za kupca",
-      "ai": "AI na Premium"
+      "ai": "AI na Plus"
     },
     "dash": {
       "overview": "Dashboard",
@@ -70,9 +70,9 @@
   },
   "smartInsights": {
     "eyebrow": "AI asistent za vozilo",
-    "title": "Premium saveti iz prave istorije",
+    "title": "Plus saveti iz prave istorije",
     "subtitle": "Na osnovu kilometraže i servisa — šta sledi, bez generičkih saveta sa interneta.",
-    "cta": "Otključaj sa Premium",
+    "cta": "Otključaj sa Plus",
     "phone": {
       "eyebrow": "Sken vozila",
       "title": "Provereni sistemi",
@@ -102,7 +102,7 @@
         "description": "Čistija istorija pomaže u razgovoru o ceni kad prodaješ auto."
       }
     },
-    "premiumBadge": "Premium funkcija"
+    "premiumBadge": "Plus funkcija"
   },
   "howItWorks": {
     "eyebrow": "Kako funkcioniše",
@@ -168,7 +168,7 @@
     "eyebrow": "Za servise · B2B",
     "title": "Digitalni pult za boks — ne još jedna fascikla papira",
     "subtitle": "Radni nalozi, vozila klijenata i podsetnici u jednom portal-u. Vlasniku ostavi čistu digitalnu istoriju posle svake posete.",
-    "b2bNote": "Za nezavisne servise i manje lance. Onboarding je aktivan — kreni besplatno i pozovi tim.",
+    "b2bNote": "Business od €29.99 mesečno za servise, auto-placeve, rent-a-car i flote — više zaposlenih, vozila, klijenti i radni nalozi.",
     "primaryCta": "Otvori nalog za servis",
     "secondaryCta": "Pričajmo o B2B saradnji",
     "desk": {
@@ -210,7 +210,7 @@
       },
       "ai": {
         "title": "AI asistent za vozilo",
-        "description": "Premium: „Na osnovu kilometraže i servisa, Focusu treba pažnja na ovim stavkama…“ — na osnovu vaših podataka."
+        "description": "Plus: „Na osnovu kilometraže i servisa, Focusu treba pažnja na ovim stavkama…“ — na osnovu vaših podataka."
       },
       "costs": {
         "title": "Praćenje troškova",
@@ -265,13 +265,13 @@
   },
   "pricing": {
     "eyebrow": "Cene",
-    "title": "Jednostavne cene",
-    "subtitle": "Počnite besplatno sa jednim autóm. Premium donosi neograničena vozila, PDF, podsetnike i AI.",
+    "title": "Plan za svakog vozača i profesionalca",
+    "subtitle": "Free za probu, Plus za većinu vozača, Pro za entuzijaste i porodice, Business za servise i flote.",
     "billingMonthly": "Mesečno",
     "billingYearly": "Godišnje",
     "saveBadge": "Uštedi 20%",
-    "trialNote": "Free uključuje 10 AI saveta svakog meseca — nema vremenskog trial-a koji se naglo gasi. Limiti se resetuju početkom kalendarskog meseca; nadogradnja je moguća u svakom trenutku.",
-    "annualNote": "Premium je €2.99/mesec ili €24.99/godišnje. Godišnja naplata stiže uz Stripe Checkout.",
+    "trialNote": "Free pokazuje vrednost proizvoda: 1 vozilo, osnovna istorija, podsetnici, dokumenti i 10 AI pitanja mesečno.",
+    "annualNote": "Godišnje: Plus €49.99, Pro €99.99 — približno dva meseca gratis.",
     "paymentMethodsLabel": "Prihvaćeno na checkout-u",
     "paymentMethods": [
       "Kartica",
@@ -282,10 +282,11 @@
     "paymentMethodsSoon": "Uskoro",
     "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Stripe Checkout-a stižu uskoro — trenutno nisu aktivni. Crypto plaćanje je dostupno kad su novčanici podešeni.",
     "perMonth": "/mesec",
-    "cta": "Uzmi Premium",
+    "cta": "Izaberi plan",
     "ctaFree": "Započni",
     "ctaManage": "Upravljaj pretplatom",
-    "featured": "Najbolja vrednost",
+    "ctaBusiness": "Pokreni Business",
+    "featured": "Najpopularniji",
     "plans": {
       "free": {
         "name": "Free",
@@ -294,35 +295,63 @@
         "features": [
           "1 vozilo",
           "Osnovna istorija servisa",
-          "Digitalni profil vozila",
-          "10 AI saveta / mesec"
+          "Podsetnici za održavanje",
+          "Dokumenta do 100 MB",
+          "10 AI pitanja / mesec"
         ]
       },
       "premium": {
-        "name": "Premium",
-        "price": "2.99",
-        "yearly": "ili €24.99/godišnje",
-        "description": "Komplet alat za ozbiljne vlasnike.",
+        "name": "Plus",
+        "price": "4.99",
+        "yearly": "€49.99 godišnje",
+        "description": "Najbolji izbor za većinu vozača.",
         "features": [
-          "Neograničeno vozila",
+          "3 vozila",
           "Puna hronologija servisa",
           "PDF izvoz",
-          "Podsetnici za održavanje",
-          "Alati za prenos vlasništva",
-          "AI asistent za vozilo"
+          "Neograničeni podsetnici",
+          "Dokumenta do 5 GB",
+          "300 AI pitanja / mesec"
         ]
       },
       "pro": {
         "name": "Pro",
         "price": "9.99",
-        "description": "Stari plan za postojeće pretplatnike.",
+        "yearly": "€99.99 godišnje",
+        "description": "Za više vozila i naprednu analizu.",
         "features": [
-          "15 vozila",
+          "Neograničeno vozila",
           "1000 AI saveta / mesec",
           "Dokumenta (20 GB)",
-          "PDF izveštaji"
+          "Napredni AI kontekst",
+          "Analiza troškova i PDF",
+          "Deljenje digitalnog pasoša"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "price": "29.99+",
+        "description": "Za servise, auto-placeve, rent-a-car i flote.",
+        "features": [
+          "Više zaposlenih",
+          "Vozila, klijenti i radni nalozi",
+          "Business AI kvote",
+          "Statistika poslovanja",
+          "Viši nivoi: API i više lokacija"
         ]
       }
+    },
+    "addOns": {
+      "title": "Dodatne usluge — plati samo kada ti trebaju",
+      "subtitle": "Jednokratne usluge neće veštački podizati cenu mesečne pretplate.",
+      "items": [
+        "Premium VIN izveštaj",
+        "AI procena vrednosti vozila",
+        "CarVertical integracija",
+        "Prodajni PDF izveštaj",
+        "Isticanje oglasa"
+      ],
+      "note": "Ove usluge su roadmap / zavise od partnerskih integracija; nisu još uključene u aktivnu pretplatu niti naplaćene."
     }
   },
   "footer": {
@@ -371,7 +400,7 @@
       },
       {
         "q": "Kako rade AI limiti?",
-        "a": "Free ima 10 AI saveta po kalendarskom mesecu. Premium 300, Pro 1000. Neiskorišćeni saveti se ne prenose. Limiti se resetuju početkom meseca."
+        "a": "Free ima 10 AI saveta po kalendarskom mesecu. Plus 300, Pro 1000. Neiskorišćeni saveti se ne prenose. Limiti se resetuju početkom meseca."
       },
       {
         "q": "Da li je QR istorija bezbedna za deljenje?",
@@ -386,7 +415,7 @@
   "socialProof": {
     "eyebrow": "Poverenje",
     "title": "Napravljeno za poverenje pri prodaji",
-    "subtitle": "Kapacitet koji dobijate danas — Free za početak, Premium za pun paket. Bez izmišljenih brojeva korisnika.",
+    "subtitle": "Kapacitet koji dobijate danas — Free za početak, Plus za većinu vozača, Pro za napredne potrebe. Bez izmišljenih brojeva korisnika.",
     "metrics": [
       {
         "value": 1,
@@ -394,14 +423,14 @@
         "label": "Vozilo na Free"
       },
       {
-        "value": 999,
+        "value": 3,
         "suffix": "",
-        "label": "Slotova za vozila na Premium"
+        "label": "Vozila na Plus"
       },
       {
         "value": 300,
         "suffix": "+",
-        "label": "AI saveta / mesec na Premium"
+        "label": "AI saveta / mesec na Plus"
       },
       {
         "value": 2,
@@ -557,7 +586,7 @@
         },
         {
           "title": "Kako zatražiti povraćaj",
-          "body": "Pošaljite email na hello@carcaredigital.com sa subject-om „Refund request“ i navedite:\n\n• Email naloga\n• Približan datum i iznos uplate\n• Naziv plana (npr. Premium, Pro, workshop plan)\n• Razlog zahteva\n\nCiljamo odgovor u roku od 5 radnih dana. Odobreni povraćaji idu na originalni način plaćanja preko procesora; bankovni rok može trajati više radnih dana."
+          "body": "Pošaljite email na hello@carcaredigital.com sa subject-om „Refund request“ i navedite:\n\n• Email naloga\n• Približan datum i iznos uplate\n• Naziv plana (npr. Plus, Pro, Business)\n• Razlog zahteva\n\nCiljamo odgovor u roku od 5 radnih dana. Odobreni povraćaji idu na originalni način plaćanja preko procesora; bankovni rok može trajati više radnih dana."
         },
         {
           "title": "Chargeback",
@@ -1170,7 +1199,7 @@
     "quota": "{remaining} od {limit} AI razgovora ovog meseca · {plan}",
     "advancedBadge": "Napredna analiza",
     "limitReached": "Mesečni AI limit je dostignut.",
-    "limitHint": "Pređite na Premium za 300 razgovora mesečno i dublju analizu — ili Pro za 1000.",
+    "limitHint": "Pređite na Plus za 300 razgovora mesečno i dublju analizu — ili Pro za 1000.",
     "upgradeCta": "Promeni plan",
     "seePlans": "Pogledaj cene",
     "disclaimer": "Ovo je informativna procena zasnovana na dostupnim podacima i ne može zameniti profesionalnu dijagnostiku u servisu.",
@@ -1195,7 +1224,7 @@
     },
     "plans": {
       "free": "Free",
-      "premium": "Premium",
+      "premium": "Plus",
       "pro": "Pro"
     },
     "errors": {
@@ -1245,8 +1274,13 @@
     "currentPlan": "Trenutni plan",
     "priceLine": "€{price} / mesec",
     "status": "Status pretplate: {status}",
-    "subscribePremium": "Premium pretplata — €2.99/mesec",
+    "subscribePremium": "Plus pretplata — €4.99/mesec",
+    "subscribePlus": "Izaberi Plus",
     "subscribePro": "Pređi na Pro — €9.99/mes",
+    "billingInterval": "Period naplate",
+    "intervalMonthly": "Mesečno",
+    "intervalYearlyPlus": "Godišnje — €49.99",
+    "intervalYearlyPro": "Godišnje — €99.99",
     "manage": "Otvori Stripe portal",
     "stripeNotConfigured": "Stripe nije konfigurisan. Dodajte STRIPE_SECRET_KEY i price ID-jeve.",
     "checkoutHint": "Plaćanje karticom (uključujući Apple Pay, Google Pay i PayPal) stiže uskoro.",
@@ -1272,7 +1306,7 @@
       "vehicles": "Vozila: {used} / {max}",
       "storage": "Skladište dokumenata: {used} / {max}",
       "pdfOn": "PDF izveštaji: uključeno",
-      "pdfOff": "PDF izveštaji: nadogradite na Premium"
+      "pdfOff": "PDF izveštaji: nadogradite na Plus"
     },
     "plans": {
       "free": {
@@ -1280,7 +1314,7 @@
         "priceLine": "Besplatno"
       },
       "premium": {
-        "name": "Premium"
+        "name": "Plus"
       },
       "pro": {
         "name": "Pro"
@@ -1290,10 +1324,10 @@
       "not_configured": "Stripe nije konfigurisan na serveru.",
       "coming_soon": "Plaćanje karticom stiže uskoro.",
       "invalid_plan": "Neispravan plan.",
-      "price_missing": "Nedostaju Stripe price ID-jevi (STRIPE_PRICE_PREMIUM / STRIPE_PRICE_PRO).",
+      "price_missing": "Nedostaje Stripe price ID za izabrani plan i period naplate.",
       "checkout_failed": "Checkout nije uspeo. Pokušajte ponovo.",
       "portal_failed": "Portal za naplatu nije dostupan.",
-      "plan_limit_pdf": "PDF izveštaji zahtevaju Premium ili Pro."
+      "plan_limit_pdf": "PDF izveštaji zahtevaju Plus ili Pro."
     },
     "crypto": {
       "eyebrow": "Alternativno plaćanje",
@@ -1303,7 +1337,7 @@
       "selectPlan": "Plan",
       "selectAsset": "Token / mreža",
       "plans": {
-        "premium": "Premium — €{price} / mesec",
+        "premium": "Plus — €{price} / mesec",
         "pro": "Pro — €{price} / mesec"
       },
       "sendExact": "Pošalji",
@@ -1483,6 +1517,11 @@
       "status": "Status pretplate: {status}",
       "enterprise": "Enterprise cena po dogovoru",
       "enterpriseCta": "Treba vam Enterprise? Kontaktirajte nas za više lokacija i API.",
+      "planNames": {
+        "starter": "Business Start",
+        "professional": "Business Pro",
+        "business": "Business Scale"
+      },
       "users": "Korisnici: {max}",
       "ai": "AI saveti / mesec: {count}",
       "subscribe": "Pretplati se",
@@ -1778,8 +1817,10 @@
       "webhookSecretPlaceholder": "Nalepi novi webhook secret za zamenu…",
       "clearWebhookSecret": "Obriši webhook secret",
       "checkoutEnabled": "Uključi javni Stripe checkout (sklanja Coming soon)",
-      "pricePremium": "Price ID — Premium (B2C)",
-      "pricePro": "Price ID — Pro (B2C)",
+      "pricePremium": "Price ID — Plus mesečno (B2C)",
+      "pricePremiumYearly": "Price ID — Plus godišnje (B2C)",
+      "pricePro": "Price ID — Pro mesečno (B2C)",
+      "priceProYearly": "Price ID — Pro godišnje (B2C)",
       "priceB2bStarter": "Price ID — B2B Starter",
       "priceB2bPro": "Price ID — B2B Professional",
       "priceB2bBusiness": "Price ID — B2B Business",
@@ -1918,7 +1959,7 @@
       }
     ],
     "ai": {
-      "badge": "AI asistent · Premium",
+      "badge": "AI asistent · Plus",
       "title": "Šta bi AI istakao",
       "intro": "Na osnovu kilometraže i istorije servisa, vašem Ford Focusu može trebati pažnja na ovim stavkama…",
       "items": [
@@ -1926,7 +1967,7 @@
         "Provera kočione tečnosti na 2 godine",
         "Sačuvajte dokaz o kaišu za razgovor o prodaji"
       ],
-      "premiumNote": "Pun AI asistent je na Premium planu — na osnovu podataka koje vi čuvate."
+      "premiumNote": "Pun AI asistent je na Plus planu — na osnovu podataka koje vi čuvate."
     },
     "ctaRegister": "Pokreni besplatnu istoriju",
     "ctaDemo": "Otvori interaktivni demo",

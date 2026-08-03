@@ -91,8 +91,20 @@ function JsonLd({ locale }: { locale: AppLocale }) {
       },
       {
         "@type": "Offer",
-        name: "Premium",
-        price: "2.99",
+        name: "Plus",
+        price: "4.99",
+        priceCurrency: "EUR",
+      },
+      {
+        "@type": "Offer",
+        name: "Pro",
+        price: "9.99",
+        priceCurrency: "EUR",
+      },
+      {
+        "@type": "Offer",
+        name: "Business",
+        price: "29.99",
         priceCurrency: "EUR",
       },
     ],
