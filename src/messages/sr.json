@@ -700,6 +700,7 @@
     "expenses": "Troškovi",
     "reminders": "Podsetnici",
     "assistant": "AI asistent",
+    "marketplace": "Market",
     "billing": "Pretplata",
     "workshop": "Radionica",
     "profile": "Profil",
@@ -1931,5 +1932,98 @@
     "ctaRegister": "Pokreni besplatnu istoriju",
     "ctaDemo": "Otvori interaktivni demo",
     "backHome": "Nazad na početnu"
+  },
+  "marketplace": {
+    "eyebrow": "Market sa proverenom istorijom",
+    "title": "Kupujte automobile sa dokazima, ne obećanjima.",
+    "subtitle": "Svaki oglas može imati CarCare ocenu, timeline servisa i dijagnostiku — ne samo fotografije i cenu.",
+    "sellCta": "Prodaj uz istoriju",
+    "signIn": "Prijava",
+    "back": "Svi oglasi",
+    "empty": "Još nema objavljenih oglasa. Budite prvi sa verifikovanim vozilom.",
+    "badge": {
+      "verified": "CarCare Verified",
+      "verifiedDealer": "Verifikovani diler",
+      "score": "Ocena {score}/100"
+    },
+    "filters": {
+      "search": "Pretraga",
+      "make": "Marka",
+      "model": "Model",
+      "scoreMin": "Min. ocena",
+      "verifiedOnly": "Samo verified",
+      "apply": "Primeni filtere"
+    },
+    "detail": {
+      "vehicleScore": "Ocena vozila",
+      "description": "Opis",
+      "serviceTimeline": "Istorija servisa",
+      "noServices": "Još nema podeljenih servisnih zapisa.",
+      "knownIssues": "Poznate napomene za model",
+      "activeIssues": "Aktivni problemi / DTC",
+      "askAi": "Pitaj AI o ovom vozilu",
+      "askAiHint": "Premium kupci mogu da postave pitanja pre odlaska na razgledanje."
+    },
+    "ask": {
+      "worthBuying": "Da li vredi kupiti ovaj auto?",
+      "mileageRealistic": "Da li je kilometraža realna?",
+      "checkBefore": "Šta proveriti pre kupovine?",
+      "maintenanceCost": "Koliko će biti skupo održavanje?",
+      "submit": "Pitaj",
+      "thinking": "Razmišljam…"
+    },
+    "seller": {
+      "eyebrow": "Verified marketplace",
+      "title": "Vaši oglasi",
+      "subtitle": "Pretvorite CarCare profil vozila u oglas sa ocenom i istorijom.",
+      "create": "Novi oglas",
+      "browse": "Pregledaj market",
+      "plan": "Plan",
+      "listingQuota": "{used} / {max} aktivnih oglasa",
+      "verified": "Verified bedž",
+      "verifiedLocked": "Otključava se na Premium",
+      "dealer": "Diler",
+      "noDealer": "Nije podešeno",
+      "manageDealer": "Diler panel",
+      "startDealer": "Otvori diler nalog",
+      "myListings": "Inventar",
+      "empty": "Još nema oglasa.",
+      "view": "Javna stranica"
+    },
+    "form": {
+      "title": "Kreiraj verified oglas",
+      "subtitle": "Dodajemo ocenu, rezime servisa i opciono AI opis iz vaših zapisa.",
+      "vehicle": "Vozilo",
+      "pickVehicle": "Izaberite vozilo",
+      "price": "Cena",
+      "currency": "Valuta",
+      "city": "Grad",
+      "country": "Država",
+      "owners": "Broj vlasnika",
+      "accident": "Prijavljen udes / šteta",
+      "description": "Vaš opis (opciono)",
+      "descriptionHint": "Ostavi prazno za AI tekst na Premium planu.",
+      "publish": "Objavi odmah",
+      "submit": "Kreiraj oglas",
+      "saving": "Čuvanje…",
+      "saved": "Nacrt sačuvan."
+    },
+    "dealer": {
+      "title": "Diler nalog",
+      "subtitle": "Inventar za radionice i prodavce sa više vozila.",
+      "company": "Naziv firme",
+      "city": "Grad",
+      "country": "Država",
+      "phone": "Telefon",
+      "submit": "Kreiraj diler nalog",
+      "inventoryCount": "{count} diler oglasa"
+    },
+    "errors": {
+      "unauthorized": "Prijavite se ponovo.",
+      "validation": "Proverite obavezna polja.",
+      "limit": "Dostignut limit oglasa — pređite na Premium.",
+      "vehicle": "Vozilo nije pronađeno.",
+      "server": "Nešto nije u redu."
+    }
   }
 }

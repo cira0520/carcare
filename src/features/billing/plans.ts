@@ -26,6 +26,12 @@ export type PlanEntitlements = {
   storageBytes: number;
   pdfReports: boolean;
   priceEur: number | null;
+  /** Active marketplace listings allowed (published). */
+  maxListings: number;
+  /** CarCare Verified badge on listings. */
+  marketplaceVerifiedBadge: boolean;
+  /** AI listing copy + buyer assistant. */
+  marketplaceAi: boolean;
 };
 
 export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
@@ -37,6 +43,9 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     storageBytes: 500 * 1024 * 1024,
     pdfReports: false,
     priceEur: 0,
+    maxListings: 1,
+    marketplaceVerifiedBadge: false,
+    marketplaceAi: false,
   },
   premium: {
     // Marketing: unlimited — practical ceiling for abuse protection
@@ -47,6 +56,9 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     storageBytes: 5 * 1024 * 1024 * 1024,
     pdfReports: true,
     priceEur: 2.99,
+    maxListings: 999,
+    marketplaceVerifiedBadge: true,
+    marketplaceAi: true,
   },
   // Legacy plan kept for existing subscribers; hidden from landing.
   pro: {
@@ -57,6 +69,9 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     storageBytes: 20 * 1024 * 1024 * 1024,
     pdfReports: true,
     priceEur: 9.99,
+    maxListings: 999,
+    marketplaceVerifiedBadge: true,
+    marketplaceAi: true,
   },
 };
 

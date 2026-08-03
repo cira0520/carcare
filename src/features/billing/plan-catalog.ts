@@ -53,6 +53,18 @@ function mergePlan(
         : base.pdfReports,
     priceEur:
       override.priceEur !== undefined ? override.priceEur : base.priceEur,
+    maxListings:
+      override.maxListings !== undefined
+        ? Number(override.maxListings)
+        : base.maxListings,
+    marketplaceVerifiedBadge:
+      override.marketplaceVerifiedBadge !== undefined
+        ? Boolean(override.marketplaceVerifiedBadge)
+        : base.marketplaceVerifiedBadge,
+    marketplaceAi:
+      override.marketplaceAi !== undefined
+        ? Boolean(override.marketplaceAi)
+        : base.marketplaceAi,
   };
 }
 

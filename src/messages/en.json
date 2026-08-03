@@ -13,7 +13,8 @@
     "signIn": "Log in",
     "getStarted": "Get Started",
     "demo": "Demo",
-    "sample": "Sample report"
+    "sample": "Sample report",
+    "market": "Market"
   },
   "hero": {
     "brand": "CarCare Digital",
@@ -700,6 +701,7 @@
     "expenses": "Expenses",
     "reminders": "Reminders",
     "assistant": "AI Assistant",
+    "marketplace": "Market",
     "billing": "Billing",
     "workshop": "Workshop",
     "profile": "Profile",
@@ -1931,5 +1933,98 @@
     "ctaRegister": "Start your free history",
     "ctaDemo": "Open interactive demo",
     "backHome": "Back to home"
+  },
+  "marketplace": {
+    "eyebrow": "Verified history marketplace",
+    "title": "Buy cars with proof, not promises.",
+    "subtitle": "Every listing can carry a CarCare Digital vehicle score, service timeline, and diagnostics — not just photos and a price.",
+    "sellCta": "Sell with history",
+    "signIn": "Log in",
+    "back": "All listings",
+    "empty": "No published listings yet. Be the first to list a verified vehicle.",
+    "badge": {
+      "verified": "CarCare Verified",
+      "verifiedDealer": "Verified dealer",
+      "score": "Score {score}/100"
+    },
+    "filters": {
+      "search": "Search",
+      "make": "Make",
+      "model": "Model",
+      "scoreMin": "Min score",
+      "verifiedOnly": "Verified only",
+      "apply": "Apply filters"
+    },
+    "detail": {
+      "vehicleScore": "Vehicle score",
+      "description": "Description",
+      "serviceTimeline": "Service timeline",
+      "noServices": "No service records shared yet.",
+      "knownIssues": "Known model notes",
+      "activeIssues": "Active issues / DTC",
+      "askAi": "Ask AI about this vehicle",
+      "askAiHint": "Premium buyers can ask grounded questions before they travel to see the car."
+    },
+    "ask": {
+      "worthBuying": "Is this car worth buying?",
+      "mileageRealistic": "Is this mileage realistic?",
+      "checkBefore": "What should I check before purchase?",
+      "maintenanceCost": "How expensive will maintenance be?",
+      "submit": "Ask",
+      "thinking": "Thinking…"
+    },
+    "seller": {
+      "eyebrow": "Verified marketplace",
+      "title": "Your listings",
+      "subtitle": "Turn a CarCare vehicle profile into a trust-first listing with score and history.",
+      "create": "Create listing",
+      "browse": "Browse market",
+      "plan": "Plan",
+      "listingQuota": "{used} / {max} active listings",
+      "verified": "Verified badge",
+      "verifiedLocked": "Unlocks on Premium",
+      "dealer": "Dealer",
+      "noDealer": "Not set up",
+      "manageDealer": "Dealer dashboard",
+      "startDealer": "Start dealer account",
+      "myListings": "Inventory",
+      "empty": "No listings yet.",
+      "view": "View public page"
+    },
+    "form": {
+      "title": "Create verified listing",
+      "subtitle": "We attach score, service summary and optional AI description from your vehicle records.",
+      "vehicle": "Vehicle",
+      "pickVehicle": "Select vehicle",
+      "price": "Price",
+      "currency": "Currency",
+      "city": "City",
+      "country": "Country",
+      "owners": "Number of owners",
+      "accident": "Accident / damage reported",
+      "description": "Your description (optional)",
+      "descriptionHint": "Leave blank to use AI copy on Premium.",
+      "publish": "Publish now",
+      "submit": "Create listing",
+      "saving": "Saving…",
+      "saved": "Draft saved."
+    },
+    "dealer": {
+      "title": "Dealer account",
+      "subtitle": "Inventory dashboard for workshops and multi-car sellers.",
+      "company": "Company name",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone",
+      "submit": "Create dealer account",
+      "inventoryCount": "{count} dealer listings"
+    },
+    "errors": {
+      "unauthorized": "Please sign in again.",
+      "validation": "Check required fields.",
+      "limit": "Listing limit reached — upgrade to Premium.",
+      "vehicle": "Vehicle not found.",
+      "server": "Something went wrong."
+    }
   }
 }

@@ -80,3 +80,26 @@ export async function assertCanExportPdf(userId: string): Promise<void> {
     throw new Error("PLAN_LIMIT_PDF");
   }
 }
+
+export async function countActiveListings(userId: string): Promise<number> {
+  const db = await getDb();
+  const { marketplaceListings } = await import("@/lib/db/schema");
+  const rows = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(marketplaceListings)
+    .where(
+      and(
+        eq(marketplaceListings.sellerUserId, userId),
+        inArray(marketplaceListings.status, ["published", "reserved"]),
+      ),
+    );
+  return Number(rows[0]?.count ?? 0);
+}
+
+export async function assertCanPublishListing(userId: string): Promise<void> {
+  const { entitlements } = await getUserPlanRow(userId);
+  const count = await countActiveListings(userId);
+  if (count >= entitlements.maxListings) {
+    throw new Error("PLAN_LIMIT_LISTINGS");
+  }
+}

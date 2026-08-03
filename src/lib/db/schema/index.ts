@@ -10,3 +10,4 @@ export * from "./vehicle-faults";
 export * from "./workshop";
 export * from "./communications";
 export * from "./admin";
+export * from "./marketplace";
