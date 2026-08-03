@@ -50,6 +50,7 @@ export function AdvisorChat({
     initialState,
   );
   const bottomRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     setMessages(initialMessages);
@@ -81,8 +82,17 @@ export function AdvisorChat({
 
   function analyzeDtc() {
     const code = dtcCode.trim().toUpperCase();
-    if (!code) return;
-    setQuestion(t("dtcPrompt", { code }));
+    if (!code || pending) return;
+    const prompt = t("dtcPrompt", { code });
+    setQuestion(prompt);
+    // Submit on next tick so controlled textarea has the new value.
+    queueMicrotask(() => {
+      const form = formRef.current;
+      if (!form) return;
+      const q = form.elements.namedItem("question") as HTMLTextAreaElement | null;
+      if (q) q.value = prompt;
+      form.requestSubmit();
+    });
   }
 
   return (
@@ -161,7 +171,11 @@ export function AdvisorChat({
           </div>
         </div>
       ) : (
-        <form action={formAction} className="border-t border-border px-4 py-4">
+        <form
+          ref={formRef}
+          action={formAction}
+          className="border-t border-border px-4 py-4"
+        >
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="vehicleId" value={vehicleId} />
 

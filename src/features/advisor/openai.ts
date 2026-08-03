@@ -40,7 +40,7 @@ export async function chatCompletion(
   }
 
   const controller = new AbortController();
-  const timeoutMs = local ? 120_000 : 60_000;
+  const timeoutMs = local ? 45_000 : 45_000;
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {

@@ -65,9 +65,11 @@ Admin panel → **AI**:
 2. Pitaj npr. `Šta znači P0420?` ili `P0300 na mom autu`
 3. Odgovor treba da ima hitnost 🟢🟡🔴 i korake dijagnostike
 
-## Napomene
+## Brzina
 
-- **Sporije od cloud modela** na čistom CPU — očekuj 5–30s po odgovoru.
+- **DTC analiza** (`Analiziraj DTC` / pitanje sa P0xxx kodom) ide **trenutno** iz lokalne baze — bez čekanja Ollame.
+- Opšta pitanja i dalje idu na lokalni model (CPU može biti spor, 5–30s).
+- Za brži LLM: manji model (`qwen2.5:3b` / `llama3.2:3b`) ili GPU.
 - Ako VPS ima NVIDIA GPU, u `docker-compose.prod.yml` otkomentariši `deploy.resources` blok za `ollama` i instaliraj nvidia-container-toolkit.
 - Pro plan i quota i dalje važe (besplatni limiti); lokalni model samo zamenjuje plaćeni API.
 - DTC baza nije OEM katalog svih proizvođača — pokriva česte kodove; nepoznati kodovi dobijaju oprezan generički odgovor.
