@@ -10,6 +10,7 @@ import { getVehicleForUser, listVehiclesForUser } from "@/features/vehicles/serv
 import { convertAmount, isCurrency } from "./currency";
 import type { ExpenseInput } from "./validators";
 import { EXPENSE_CATEGORIES } from "@/lib/db/schema/expenses";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 export type ExpenseWithVehicle = Expense & {
   vehicleMake: string;
@@ -278,7 +279,7 @@ export async function getExpenseAnalytics(
     }
   }
 
-  const locale = options.locale === "sr" ? "sr-RS" : "en-GB";
+  const locale = toBcp47(options.locale ?? "en");
   const monthly: MonthlyBucket[] = Array.from(monthlyMap.entries()).map(
     ([key, total]) => {
       const [y, m] = key.split("-").map(Number);

@@ -75,6 +75,7 @@ export function RegisterForm() {
         >
           <option value="en">{t("langEn")}</option>
           <option value="sr">{t("langSr")}</option>
+          <option value="de">{t("langDe")}</option>
         </select>
       </div>
 

@@ -39,7 +39,7 @@ export async function generateCommMessage(input: {
   const locale = input.locale || "sr";
   const system = `You write short customer messages for an auto workshop / garage.
 Tone: ${tone}.
-Language: ${locale === "sr" ? "Serbian (Latin)" : locale}.
+Language: ${locale === "sr" ? "Serbian (Latin)" : locale === "de" ? "German" : "English"}.
 Keep placeholders like {{ime}}, {{marka}}, {{model}}, {{naziv_servisa}} when useful.
 Return ONLY the message body, no markdown fences.`;
 

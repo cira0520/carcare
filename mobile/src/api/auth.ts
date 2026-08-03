@@ -26,7 +26,7 @@ export async function register(input: {
   email: string;
   password: string;
   name?: string;
-  locale?: "en" | "sr";
+  locale?: "en" | "sr" | "de";
 }) {
   const data = await apiFetch<{ token: string; user: MobileUser }>(
     "/api/v1/auth/register",

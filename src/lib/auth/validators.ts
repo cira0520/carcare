@@ -6,7 +6,7 @@ export const registerSchema = z.object({
     .string()
     .min(8, "Password must be at least 8 characters")
     .max(128),
-  locale: z.enum(["en", "sr"]),
+  locale: z.enum(["en", "sr", "de"]),
   name: z.string().trim().max(120).optional(),
 });
 
@@ -17,7 +17,7 @@ export const loginSchema = z.object({
 
 export const profileSchema = z.object({
   name: z.string().trim().max(120).optional().or(z.literal("")),
-  locale: z.enum(["en", "sr"]),
+  locale: z.enum(["en", "sr", "de"]),
   theme: z.enum(["light", "dark"]),
   phone: z
     .string()

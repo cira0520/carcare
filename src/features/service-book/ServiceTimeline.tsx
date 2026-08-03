@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { ServiceWithDetails } from "./service";
 import { VerificationBadge } from "./VerificationBadge";
 import { isVerificationStatus } from "./verification";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type ServiceTimelineProps = {
   vehicleId: string;
@@ -48,7 +49,7 @@ export async function ServiceTimeline({
             const images = service.attachments.filter((a) => a.kind === "image");
             const pdfs = service.attachments.filter((a) => a.kind === "pdf");
             const dateLabel = new Intl.DateTimeFormat(
-              locale === "sr" ? "sr-RS" : "en-GB",
+              toBcp47(locale),
               { day: "numeric", month: "short", year: "numeric" },
             ).format(new Date(service.servedAt));
             const status = isVerificationStatus(service.verificationStatus)

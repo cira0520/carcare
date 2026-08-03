@@ -104,6 +104,7 @@ export default async function TemplatesPage({ params }: PageProps) {
           >
             <option value="sr">sr</option>
             <option value="en">en</option>
+            <option value="de">de</option>
           </select>
           <textarea
             name="body"

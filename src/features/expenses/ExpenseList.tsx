@@ -3,6 +3,7 @@ import type { ExpenseWithVehicle } from "./service";
 import { deleteExpenseAction } from "./actions";
 import { formatMoney, isCurrency } from "./currency";
 import type { ExpenseCategory } from "@/lib/db/schema/expenses";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type ExpenseListProps = {
   expenses: ExpenseWithVehicle[];
@@ -40,7 +41,7 @@ export function ExpenseList({
         const currency = isCurrency(item.currency) ? item.currency : "EUR";
         const category = item.category as ExpenseCategory;
         const date = new Intl.DateTimeFormat(
-          locale === "sr" ? "sr-RS" : "en-GB",
+          toBcp47(locale),
           { day: "numeric", month: "short", year: "numeric" },
         ).format(new Date(item.spentAt));
 

@@ -76,9 +76,13 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           )}
         </nav>
 
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          {solid ? <ThemeToggle theme={theme} compact /> : null}
-          <LanguageSwitcher />
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          <ThemeToggle
+            theme={theme}
+            tone={solid ? "default" : "onDark"}
+            compact
+          />
+          <LanguageSwitcher tone={solid ? "default" : "onDark"} />
           <Link
             href="/sample"
             className={`hidden text-sm font-medium md:inline ${

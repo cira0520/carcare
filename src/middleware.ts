@@ -18,7 +18,9 @@ function stripLocale(pathname: string) {
 
 function getLocaleFromPath(pathname: string) {
   const segment = pathname.split("/")[1];
-  if (routing.locales.includes(segment as "en" | "sr")) {
+  if (
+    routing.locales.includes(segment as (typeof routing.locales)[number])
+  ) {
     return segment;
   }
   return routing.defaultLocale;
@@ -71,5 +73,5 @@ export default function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/(sr|en)/:path*", "/((?!api|_next|_vercel|.*\\..*).*)"],
+  matcher: ["/", "/(sr|en|de)/:path*", "/((?!api|_next|_vercel|.*\\..*).*)"],
 };
