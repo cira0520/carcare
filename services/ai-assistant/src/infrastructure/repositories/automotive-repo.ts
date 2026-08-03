@@ -11,10 +11,28 @@ export function createAutomotiveRepository(prisma: PrismaClient): AutomotiveRepo
         include: {
           symptoms: true,
           causes: { orderBy: { likelihood: "desc" } },
-          procedures: true,
+          procedures: { include: { partNumbers: true } },
+          diagnosticSteps: { orderBy: { stepOrder: "asc" } },
         },
       });
-      if (!dtc) return null;
+      if (!dtc) {
+        const prefix = normalized.slice(0, 2);
+        const family = await prisma.codeFamily.findUnique({ where: { prefix } });
+        if (!family) return null;
+        return {
+          code: normalized,
+          titleEn: `${family.titleEn} (${normalized})`,
+          titleSr: family.titleSr,
+          meaningEn: family.meaningEn.replace(/\{code\}/g, normalized),
+          meaningSr: family.meaningSr?.replace(/\{code\}/g, normalized) ?? null,
+          system: family.system,
+          urgency: family.urgency,
+          symptoms: [],
+          causes: [],
+          procedures: [],
+          diagnosticSteps: [],
+        };
+      }
       const view: ObdDtcView = {
         code: dtc.code,
         titleEn: dtc.titleEn,
@@ -33,6 +51,14 @@ export function createAutomotiveRepository(prisma: PrismaClient): AutomotiveRepo
           estimatedCostMin: p.estimatedCostMin,
           estimatedCostMax: p.estimatedCostMax,
           currency: p.currency,
+          partNumbers: p.partNumbers.map((pn) => ({
+            oemNumber: pn.oemNumber,
+            name: pn.name,
+          })),
+        })),
+        diagnosticSteps: dtc.diagnosticSteps.map((s) => ({
+          order: s.stepOrder,
+          instruction: s.instruction,
         })),
       };
       return view;
@@ -45,7 +71,11 @@ export function createAutomotiveRepository(prisma: PrismaClient): AutomotiveRepo
         where: {
           ...(input.locale ? { language: input.locale } : {}),
           ...(input.engineCode
-            ? { engineVariant: { code: { equals: input.engineCode, mode: "insensitive" } } }
+            ? {
+                engineVariant: {
+                  code: { equals: input.engineCode, mode: "insensitive" },
+                },
+              }
             : {}),
           ...(input.make || input.model
             ? {

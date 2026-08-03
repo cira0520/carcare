@@ -2,7 +2,7 @@
 
 export type Urgency = "LOW" | "MEDIUM" | "HIGH";
 export type Difficulty = "EASY" | "MEDIUM" | "HARD" | "EXPERT";
-export type DocumentSource = "PDF" | "MARKDOWN" | "TXT" | "CSV" | "MANUAL" | "WEB";
+export type DocumentSource = "PDF" | "MARKDOWN" | "TXT" | "CSV" | "MANUAL" | "WEB" | "JSON" | "OEM";
 
 export type VehicleProfile = {
   id: string;
@@ -67,6 +67,7 @@ export type ObdDtcView = {
   urgency: Urgency;
   symptoms: string[];
   causes: string[];
+  diagnosticSteps?: Array<{ order: number; instruction: string }>;
   procedures: Array<{
     title: string;
     steps: string;
@@ -75,6 +76,7 @@ export type ObdDtcView = {
     estimatedCostMin: number | null;
     estimatedCostMax: number | null;
     currency: string;
+    partNumbers?: Array<{ oemNumber: string; name: string }>;
   }>;
 };
 

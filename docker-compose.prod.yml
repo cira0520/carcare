@@ -254,6 +254,8 @@ services:
       AI_JWT_AUDIENCE: ${AI_JWT_AUDIENCE:-carcare-ai}
       REQUIRE_RAG: ${REQUIRE_RAG:-true}
       AI_SEED_ON_BOOT: ${AI_SEED_ON_BOOT:-true}
+      AI_IMPORT_KB_ON_BOOT: ${AI_IMPORT_KB_ON_BOOT:-true}
+      AI_EMBED_KB_ON_BOOT: ${AI_EMBED_KB_ON_BOOT:-false}
       RATE_LIMIT_MAX: ${AI_RATE_LIMIT_MAX:-60}
       RATE_LIMIT_WINDOW_MS: ${AI_RATE_LIMIT_WINDOW_MS:-60000}
     depends_on:

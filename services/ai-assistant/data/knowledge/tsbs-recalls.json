@@ -1,0 +1,738 @@
+{
+  "summary": {
+    "noteEn": "ILLUSTRATIVE DATA: TSBs and recalls below are example records for CarCare Digital AI assistant knowledge base development. Campaign numbers, dates, and descriptions are representative — always verify against official NHTSA, RDW, KBA, or manufacturer portals.",
+    "noteSr": "ILUSTRATIVNI PODACI: TSB i opozivi ispod su primeri za razvoj baze znanja. Uvek proveriti na zvaničnim portalima.",
+    "tsbCount": 30,
+    "recallCount": 20
+  },
+  "technicalServiceBulletins": [
+    {
+      "id": "TSB-FORD-2018-0421",
+      "manufacturerName": "Ford",
+      "titleEn": "EcoBoost 1.0 Wet Belt Inspection",
+      "titleSr": "EcoBoost 1.0 inspekcija mokrog kaiša",
+      "model": "Focus",
+      "yearsAffected": "2012-2018",
+      "issueEn": "Premature wear of wet timing belt in 1.0 EcoBoost engines.",
+      "remedyEn": "Inspect belt at service; replace per revised interval.",
+      "relatedCodes": [
+        "P0016",
+        "P0340"
+      ],
+      "publishedDate": "2018-06-15"
+    },
+    {
+      "id": "TSB-FORD-2019-0312",
+      "manufacturerName": "Ford",
+      "titleEn": "Powershift DCT Clutch Shudder",
+      "titleSr": "Powershift DCT proklizavanje kvačila",
+      "model": "Focus",
+      "yearsAffected": "2011-2016",
+      "issueEn": "Low-speed shudder on dry dual-clutch transmission.",
+      "remedyEn": "Clutch pack replacement and PCM calibration update.",
+      "relatedCodes": [
+        "P0900",
+        "P2872"
+      ],
+      "publishedDate": "2019-03-22"
+    },
+    {
+      "id": "TSB-FORD-2020-0118",
+      "manufacturerName": "Ford",
+      "titleEn": "F-150 Cam Phaser Rattle",
+      "titleSr": "F-150 zveckanje cam phaser-a",
+      "model": "F-150",
+      "yearsAffected": "2015-2020",
+      "issueEn": "Cold-start rattle from VCT cam phasers on 5.0L Coyote.",
+      "remedyEn": "Replace cam phasers and update PCM strategy.",
+      "relatedCodes": [
+        "P0012",
+        "P0014"
+      ],
+      "publishedDate": "2020-01-18"
+    },
+    {
+      "id": "TSB-GM-2017-0523",
+      "manufacturerName": "Chevrolet",
+      "titleEn": "1.4T PCV Diaphragm Failure",
+      "titleSr": "1.4T kvar PCV membrane",
+      "model": "Cruze",
+      "yearsAffected": "2016-2019",
+      "issueEn": "PCV diaphragm tear causing rough idle and oil leak.",
+      "remedyEn": "Replace valve cover with updated PCV design.",
+      "relatedCodes": [
+        "P0171",
+        "P0507"
+      ],
+      "publishedDate": "2017-05-23"
+    },
+    {
+      "id": "TSB-GM-2018-0410",
+      "manufacturerName": "Chevrolet",
+      "titleEn": "AFM Lifter Failure Prevention",
+      "titleSr": "AFM lifter prevencija",
+      "model": "Silverado",
+      "yearsAffected": "2014-2019",
+      "issueEn": "Active Fuel Management lifter collapse on V8.",
+      "remedyEn": "Oil flush, lifter replacement, disable AFM via tune optional.",
+      "relatedCodes": [
+        "P0300",
+        "P0301"
+      ],
+      "publishedDate": "2018-04-10"
+    },
+    {
+      "id": "TSB-VW-2016-0812",
+      "manufacturerName": "Volkswagen",
+      "titleEn": "TSI Timing Chain Tensioner",
+      "titleSr": "TSI zatezač lanca",
+      "model": "Golf",
+      "yearsAffected": "2009-2015",
+      "issueEn": "Timing chain tensioner failure on EA111 1.4 TSI.",
+      "remedyEn": "Replace tensioner and inspect chain; update to revised part.",
+      "relatedCodes": [
+        "P0016",
+        "P0341"
+      ],
+      "publishedDate": "2016-08-12"
+    },
+    {
+      "id": "TSB-VW-2019-0205",
+      "manufacturerName": "Volkswagen",
+      "titleEn": "DSG DQ200 Mechatronic",
+      "titleSr": "DSG DQ200 mehatronika",
+      "model": "Golf",
+      "yearsAffected": "2010-2018",
+      "issueEn": "Mechatronic unit faults causing harsh shifts.",
+      "remedyEn": "Mechatronic repair or replacement; software update.",
+      "relatedCodes": [
+        "P17BF",
+        "P189C"
+      ],
+      "publishedDate": "2019-02-05"
+    },
+    {
+      "id": "TSB-VW-2020-0311",
+      "manufacturerName": "Audi",
+      "titleEn": "TFSI High Pressure Fuel Pump",
+      "titleSr": "TFSI visokopritisna pumpa",
+      "model": "A4",
+      "yearsAffected": "2016-2020",
+      "issueEn": "HPFP wear causing long crank and P0087.",
+      "remedyEn": "Replace HPFP and inspect cam follower.",
+      "relatedCodes": [
+        "P0087",
+        "P310B"
+      ],
+      "publishedDate": "2020-03-11"
+    },
+    {
+      "id": "TSB-BMW-2018-0614",
+      "manufacturerName": "BMW",
+      "titleEn": "N47 Timing Chain Rear",
+      "titleSr": "N47 lanac zadnji",
+      "model": "3 Series",
+      "yearsAffected": "2007-2015",
+      "issueEn": "Timing chain stretch at rear of engine on N47 diesel.",
+      "remedyEn": "Replace chain, guides, tensioner; verify correlation.",
+      "relatedCodes": [
+        "P0016",
+        "P000A"
+      ],
+      "publishedDate": "2018-06-14"
+    },
+    {
+      "id": "TSB-BMW-2021-0109",
+      "manufacturerName": "BMW",
+      "titleEn": "B48 Coolant Expansion Tank",
+      "titleSr": "B48 expansion posuda",
+      "model": "3 Series",
+      "yearsAffected": "2019-2022",
+      "issueEn": "Coolant seep from expansion tank seam.",
+      "remedyEn": "Replace tank with revised design.",
+      "relatedCodes": [
+        "P0128",
+        "P2181"
+      ],
+      "publishedDate": "2021-01-09"
+    },
+    {
+      "id": "TSB-MB-2017-0428",
+      "manufacturerName": "Mercedes-Benz",
+      "titleEn": "M274 Timing Chain Stretch",
+      "titleSr": "M274 istegnut lanac",
+      "model": "C-Class",
+      "yearsAffected": "2014-2018",
+      "issueEn": "Timing chain elongation causing correlation codes.",
+      "remedyEn": "Replace chain, tensioner, guides.",
+      "relatedCodes": [
+        "P0016",
+        "P0017"
+      ],
+      "publishedDate": "2017-04-28"
+    },
+    {
+      "id": "TSB-MB-2019-0515",
+      "manufacturerName": "Mercedes-Benz",
+      "titleEn": "AdBlue Quality Sensor",
+      "titleSr": "AdBlue senzor kvaliteta",
+      "model": "E-Class",
+      "yearsAffected": "2016-2019",
+      "issueEn": "False AdBlue quality warnings on OM654 diesel.",
+      "remedyEn": "Sensor replacement and SCR software update.",
+      "relatedCodes": [
+        "P20E8",
+        "P202B"
+      ],
+      "publishedDate": "2019-05-15"
+    },
+    {
+      "id": "TSB-TOYOTA-2018-0319",
+      "manufacturerName": "Toyota",
+      "titleEn": "2AR-FE Excessive Oil Consumption",
+      "titleSr": "2AR-FE potrošnja ulja",
+      "model": "RAV4",
+      "yearsAffected": "2009-2013",
+      "issueEn": "Oil consumption exceeding 1L/1000km on 2.5L.",
+      "remedyEn": "Piston ring replacement campaign in some markets.",
+      "relatedCodes": [
+        "P0172"
+      ],
+      "publishedDate": "2018-03-19"
+    },
+    {
+      "id": "TSB-TOYOTA-2020-0812",
+      "manufacturerName": "Toyota",
+      "titleEn": "Hybrid Coolant Pump",
+      "titleSr": "Hibrid pumpa rashladne",
+      "model": "Corolla",
+      "yearsAffected": "2019-2021",
+      "issueEn": "Electric coolant pump failure on hybrid inverter circuit.",
+      "remedyEn": "Replace pump and bleed cooling system.",
+      "relatedCodes": [
+        "P0A93",
+        "P3125"
+      ],
+      "publishedDate": "2020-08-12"
+    },
+    {
+      "id": "TSB-HONDA-2019-0214",
+      "manufacturerName": "Honda",
+      "titleEn": "1.5T Oil Dilution Cold Climate",
+      "titleSr": "1.5T razređenje ulja",
+      "model": "Civic",
+      "yearsAffected": "2016-2019",
+      "issueEn": "Fuel dilution of engine oil in cold short-trip use.",
+      "remedyEn": "PCM update to reduce idle enrichment; oil change.",
+      "relatedCodes": [
+        "P0300",
+        "P218F"
+      ],
+      "publishedDate": "2019-02-14"
+    },
+    {
+      "id": "TSB-HONDA-2017-1108",
+      "manufacturerName": "Honda",
+      "titleEn": "VTEC Rocker Arm Pressure Switch",
+      "titleSr": "VTEC rocker arm prekidač",
+      "model": "Civic",
+      "yearsAffected": "2006-2011",
+      "issueEn": "P2646/P1259 from low oil pressure to VTEC.",
+      "remedyEn": "Replace pressure switch and verify oil level.",
+      "relatedCodes": [
+        "P2646",
+        "P1259"
+      ],
+      "publishedDate": "2017-11-08"
+    },
+    {
+      "id": "TSB-HYUNDAI-2018-0520",
+      "manufacturerName": "Hyundai",
+      "titleEn": "Theta II Engine Bearing",
+      "titleSr": "Theta II ležajevi",
+      "model": "i30",
+      "yearsAffected": "2011-2019",
+      "issueEn": "Connecting rod bearing wear on GDI engines.",
+      "remedyEn": "Engine inspection/replacement per campaign.",
+      "relatedCodes": [
+        "P1326",
+        "P0300"
+      ],
+      "publishedDate": "2018-05-20"
+    },
+    {
+      "id": "TSB-KIA-2019-0411",
+      "manufacturerName": "Kia",
+      "titleEn": "DCT Clutch Actuator",
+      "titleSr": "DCT aktuator kvačila",
+      "model": "Ceed",
+      "yearsAffected": "2018-2020",
+      "issueEn": "Clutch actuator failure causing no-movement.",
+      "remedyEn": "Replace actuator and clutch if burned.",
+      "relatedCodes": [
+        "P0900",
+        "P2871"
+      ],
+      "publishedDate": "2019-04-11"
+    },
+    {
+      "id": "TSB-PSA-2020-0307",
+      "manufacturerName": "Peugeot",
+      "titleEn": "PureTech Wet Belt Degradation",
+      "titleSr": "PureTech mokri kaiš",
+      "model": "308",
+      "yearsAffected": "2014-2020",
+      "issueEn": "Oil-degraded wet timing belt on 1.2 PureTech.",
+      "remedyEn": "Replace belt at reduced interval; oil spec compliance.",
+      "relatedCodes": [
+        "P0016",
+        "P0340"
+      ],
+      "publishedDate": "2020-03-07"
+    },
+    {
+      "id": "TSB-RENAULT-2018-0915",
+      "manufacturerName": "Renault",
+      "titleEn": "1.5 dCi EGR Cooler Leak",
+      "titleSr": "1.5 dCi EGR hladnjak",
+      "model": "Clio",
+      "yearsAffected": "2012-2018",
+      "issueEn": "Internal EGR cooler leak causing white smoke.",
+      "remedyEn": "Replace EGR valve/cooler assembly.",
+      "relatedCodes": [
+        "P0401",
+        "P042F"
+      ],
+      "publishedDate": "2018-09-15"
+    },
+    {
+      "id": "TSB-FCA-2019-0618",
+      "manufacturerName": "Jeep",
+      "titleEn": "Pentastar Tick",
+      "titleSr": "Pentastar kucanje",
+      "model": "Wrangler",
+      "yearsAffected": "2018-2020",
+      "issueEn": "Exhaust manifold bolt fracture causing tick.",
+      "remedyEn": "Replace broken bolts and manifold gasket.",
+      "relatedCodes": [
+        "P0300"
+      ],
+      "publishedDate": "2019-06-18"
+    },
+    {
+      "id": "TSB-SUBARU-2017-0402",
+      "manufacturerName": "Subaru",
+      "titleEn": "FB Oil Consumption",
+      "titleSr": "FB potrošnja ulja",
+      "model": "Forester",
+      "yearsAffected": "2011-2015",
+      "issueEn": "Excessive oil consumption on FB engines.",
+      "remedyEn": "Short block replacement under extended warranty in some regions.",
+      "relatedCodes": [
+        "P0172"
+      ],
+      "publishedDate": "2017-04-02"
+    },
+    {
+      "id": "TSB-NISSAN-2018-0722",
+      "manufacturerName": "Nissan",
+      "titleEn": "1.2 DIG-T Timing Chain",
+      "titleSr": "1.2 DIG-T lanac",
+      "model": "Qashqai",
+      "yearsAffected": "2014-2018",
+      "issueEn": "Timing chain rattle on cold start.",
+      "remedyEn": "Replace chain, tensioner, guides.",
+      "relatedCodes": [
+        "P0011",
+        "P0340"
+      ],
+      "publishedDate": "2018-07-22"
+    },
+    {
+      "id": "TSB-VOLVO-2020-0510",
+      "manufacturerName": "Volvo",
+      "titleEn": "B5 ERAD Coolant Pump",
+      "titleSr": "B5 ERAD pumpa",
+      "model": "XC60",
+      "yearsAffected": "2019-2021",
+      "issueEn": "Electric rear axle drive coolant pump failure.",
+      "remedyEn": "Replace pump module and bleed system.",
+      "relatedCodes": [
+        "P0C7A",
+        "P3147"
+      ],
+      "publishedDate": "2020-05-10"
+    },
+    {
+      "id": "TSB-JLR-2019-0814",
+      "manufacturerName": "Land Rover",
+      "titleEn": "Ingenium Timing Chain",
+      "titleSr": "Ingenium lanac",
+      "model": "Discovery Sport",
+      "yearsAffected": "2015-2019",
+      "issueEn": "Timing chain noise and correlation faults.",
+      "remedyEn": "Replace chain kit and update PCM.",
+      "relatedCodes": [
+        "P0016",
+        "P0011"
+      ],
+      "publishedDate": "2019-08-14"
+    },
+    {
+      "id": "TSB-ALFA-2021-0203",
+      "manufacturerName": "Alfa Romeo",
+      "titleEn": "Giulia 2.0 Timing Chain Tensioner",
+      "titleSr": "Giulia 2.0 zatezač",
+      "model": "Giulia",
+      "yearsAffected": "2017-2020",
+      "issueEn": "Timing chain tensioner failure on GME engine.",
+      "remedyEn": "Replace tensioner and inspect chain.",
+      "relatedCodes": [
+        "P0016",
+        "P000A"
+      ],
+      "publishedDate": "2021-02-03"
+    },
+    {
+      "id": "TSB-MAZDA-2018-1112",
+      "manufacturerName": "Mazda",
+      "titleEn": "Skyactiv-D DPF Regeneration",
+      "titleSr": "Skyactiv-D DPF regeneracija",
+      "model": "3",
+      "yearsAffected": "2014-2018",
+      "issueEn": "Frequent DPF regen on city driving.",
+      "remedyEn": "PCM update and driver guidance for highway cycle.",
+      "relatedCodes": [
+        "P2002",
+        "P2459"
+      ],
+      "publishedDate": "2018-11-12"
+    },
+    {
+      "id": "TSB-MINI-2020-0406",
+      "manufacturerName": "Mini",
+      "titleEn": "B38 Timing Chain Tension",
+      "titleSr": "B38 zatezač lanca",
+      "model": "Cooper",
+      "yearsAffected": "2014-2018",
+      "issueEn": "Timing chain rattle on 3-cylinder.",
+      "remedyEn": "Replace tensioner and chain.",
+      "relatedCodes": [
+        "P0011",
+        "P0340"
+      ],
+      "publishedDate": "2020-04-06"
+    },
+    {
+      "id": "TSB-TESLA-2021-0615",
+      "manufacturerName": "Tesla",
+      "titleEn": "Model 3 Rear Camera Harness",
+      "titleSr": "Model 3 zadnja kamera",
+      "model": "Model 3",
+      "yearsAffected": "2017-2020",
+      "issueEn": "Rear camera intermittent from trunk harness fatigue.",
+      "remedyEn": "Replace harness with revised routing.",
+      "relatedCodes": [
+        "U0140"
+      ],
+      "publishedDate": "2021-06-15"
+    },
+    {
+      "id": "TSB-STELLANTIS-2022-0108",
+      "manufacturerName": "Fiat",
+      "titleEn": "1.3 MultiJet EGR",
+      "titleSr": "1.3 MultiJet EGR",
+      "model": "500",
+      "yearsAffected": "2008-2016",
+      "issueEn": "EGR valve sticking causing limp mode.",
+      "remedyEn": "Clean or replace EGR; software update.",
+      "relatedCodes": [
+        "P0401",
+        "P0403"
+      ],
+      "publishedDate": "2022-01-08"
+    }
+  ],
+  "recalls": [
+    {
+      "id": "RECALL-EX-FORD-19V123",
+      "manufacturerName": "Ford",
+      "campaignNumber": "19V-123-EXAMPLE",
+      "titleEn": "Door Latch Recall (Example)",
+      "titleSr": "Opoziv brave vrata (primer)",
+      "model": "Focus",
+      "yearsAffected": "2012-2018",
+      "issueEn": "ILLUSTRATIVE: Door latch may fail to secure door.",
+      "remedyEn": "Replace latch assemblies at dealer.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2019-03-01",
+      "sourceNote": "Example data — verify NHTSA"
+    },
+    {
+      "id": "RECALL-EX-GM-20V456",
+      "manufacturerName": "Chevrolet",
+      "campaignNumber": "20V-456-EXAMPLE",
+      "titleEn": "Fuel Pump Module (Example)",
+      "titleSr": "Fuel pump modul (primer)",
+      "model": "Silverado",
+      "yearsAffected": "2014-2018",
+      "issueEn": "ILLUSTRATIVE: Fuel pump may fail causing stall.",
+      "remedyEn": "Replace fuel pump module.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2020-06-15",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-VW-15V789",
+      "manufacturerName": "Volkswagen",
+      "campaignNumber": "15V-789-EXAMPLE",
+      "titleEn": "Airbag Inflator (Example)",
+      "titleSr": "Airbag inflator (primer)",
+      "model": "Golf",
+      "yearsAffected": "2010-2014",
+      "issueEn": "ILLUSTRATIVE: Takata-type inflator concern.",
+      "remedyEn": "Replace passenger airbag module.",
+      "status": "EXAMPLE_CLOSED",
+      "announcedDate": "2015-11-20",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-BMW-21V234",
+      "manufacturerName": "BMW",
+      "campaignNumber": "21V-234-EXAMPLE",
+      "titleEn": "PCV Valve Fire Risk (Example)",
+      "titleSr": "PCV rizik od požara (primer)",
+      "model": "3 Series",
+      "yearsAffected": "2012-2016",
+      "issueEn": "ILLUSTRATIVE: PCV valve heater may short.",
+      "remedyEn": "Replace PCV valve with fused design.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2021-04-10",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-MB-18V567",
+      "manufacturerName": "Mercedes-Benz",
+      "campaignNumber": "18V-567-EXAMPLE",
+      "titleEn": "Sunroof Bonding (Example)",
+      "titleSr": "Lepak šibera (primer)",
+      "model": "C-Class",
+      "yearsAffected": "2014-2017",
+      "issueEn": "ILLUSTRATIVE: Sunroof panel may detach.",
+      "remedyEn": "Rebond or replace sunroof.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2018-08-22",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-TOYOTA-22V890",
+      "manufacturerName": "Toyota",
+      "campaignNumber": "22V-890-EXAMPLE",
+      "titleEn": "Fuel Pump Failure (Example)",
+      "titleSr": "Kvar fuel pumpe (primer)",
+      "model": "Corolla",
+      "yearsAffected": "2018-2020",
+      "issueEn": "ILLUSTRATIVE: Low-pressure fuel pump impeller may fail.",
+      "remedyEn": "Replace fuel pump.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2022-02-14",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-HONDA-19V345",
+      "manufacturerName": "Honda",
+      "campaignNumber": "19V-345-EXAMPLE",
+      "titleEn": "Fuel Pump (Example)",
+      "titleSr": "Gorivna pumpa (primer)",
+      "model": "Civic",
+      "yearsAffected": "2016-2020",
+      "issueEn": "ILLUSTRATIVE: Fuel pump may fail.",
+      "remedyEn": "Replace pump assembly.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2019-07-30",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-HYUNDAI-21V678",
+      "manufacturerName": "Hyundai",
+      "campaignNumber": "21V-678-EXAMPLE",
+      "titleEn": "Engine Bearing Fire Risk (Example)",
+      "titleSr": "Ležajevi rizik (primer)",
+      "model": "i30",
+      "yearsAffected": "2011-2019",
+      "issueEn": "ILLUSTRATIVE: Bearing wear may cause engine fire.",
+      "remedyEn": "Engine inspection/replacement.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2021-09-01",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-FCA-16V901",
+      "manufacturerName": "Jeep",
+      "campaignNumber": "16V-901-EXAMPLE",
+      "titleEn": "Cruise Control Stuck (Example)",
+      "titleSr": "Tempomat zaglavljen (primer)",
+      "model": "Wrangler",
+      "yearsAffected": "2014-2018",
+      "issueEn": "ILLUSTRATIVE: Cruise may not cancel.",
+      "remedyEn": "PCM software flash.",
+      "status": "EXAMPLE_CLOSED",
+      "announcedDate": "2016-12-05",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-TESLA-23V112",
+      "manufacturerName": "Tesla",
+      "campaignNumber": "23V-112-EXAMPLE",
+      "titleEn": "Trunk Latch Camera (Example)",
+      "titleSr": "Zadnja kamera (primer)",
+      "model": "Model 3",
+      "yearsAffected": "2017-2022",
+      "issueEn": "ILLUSTRATIVE: Rearview camera may not display.",
+      "remedyEn": "Replace camera or harness.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2023-01-20",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-PSA-20V445",
+      "manufacturerName": "Peugeot",
+      "campaignNumber": "20V-445-EXAMPLE",
+      "titleEn": "PureTech Belt (Example)",
+      "titleSr": "PureTech kaiš (primer)",
+      "model": "308",
+      "yearsAffected": "2014-2018",
+      "issueEn": "ILLUSTRATIVE: Wet belt may fail prematurely.",
+      "remedyEn": "Replace belt and inspect engine.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2020-05-18",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-RENAULT-18V223",
+      "manufacturerName": "Renault",
+      "campaignNumber": "18V-223-EXAMPLE",
+      "titleEn": "Steering Column (Example)",
+      "titleSr": "Stupac upravljača (primer)",
+      "model": "Clio",
+      "yearsAffected": "2013-2016",
+      "issueEn": "ILLUSTRATIVE: Steering column joint wear.",
+      "remedyEn": "Replace joint.",
+      "status": "EXAMPLE_CLOSED",
+      "announcedDate": "2018-03-12",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-SUBARU-19V334",
+      "manufacturerName": "Subaru",
+      "campaignNumber": "19V-334-EXAMPLE",
+      "titleEn": "Brake Line Corrosion (Example)",
+      "titleSr": "Korozija kočionih cevi (primer)",
+      "model": "Forester",
+      "yearsAffected": "2009-2013",
+      "issueEn": "ILLUSTRATIVE: Salt belt brake line corrosion.",
+      "remedyEn": "Replace lines.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2019-04-25",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-NISSAN-20V556",
+      "manufacturerName": "Nissan",
+      "campaignNumber": "20V-556-EXAMPLE",
+      "titleEn": "Hood Latch (Example)",
+      "titleSr": "Brava haube (primer)",
+      "model": "Qashqai",
+      "yearsAffected": "2014-2017",
+      "issueEn": "ILLUSTRATIVE: Hood may open while driving.",
+      "remedyEn": "Replace latch.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2020-08-08",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-VOLVO-22V778",
+      "manufacturerName": "Volvo",
+      "campaignNumber": "22V-778-EXAMPLE",
+      "titleEn": "Seat Belt Anchorage (Example)",
+      "titleSr": "Sidro pojasa (primer)",
+      "model": "XC60",
+      "yearsAffected": "2018-2020",
+      "issueEn": "ILLUSTRATIVE: Seat belt anchor may detach in crash.",
+      "remedyEn": "Reinforce anchor point.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2022-06-30",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-JLR-21V889",
+      "manufacturerName": "Land Rover",
+      "campaignNumber": "21V-889-EXAMPLE",
+      "titleEn": "Coolant Pump Fire (Example)",
+      "titleSr": "Pumpa rashladne požar (primer)",
+      "model": "Discovery Sport",
+      "yearsAffected": "2015-2018",
+      "issueEn": "ILLUSTRATIVE: Electric coolant pump may short.",
+      "remedyEn": "Replace pump.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2021-11-15",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-KIA-20V667",
+      "manufacturerName": "Kia",
+      "campaignNumber": "20V-667-EXAMPLE",
+      "titleEn": "Trailer Hitch (Example)",
+      "titleSr": "Kuka za prikolicu (primer)",
+      "model": "Sorento",
+      "yearsAffected": "2016-2018",
+      "issueEn": "ILLUSTRATIVE: Hitch may detach.",
+      "remedyEn": "Inspect and replace hitch.",
+      "status": "EXAMPLE_CLOSED",
+      "announcedDate": "2020-10-01",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-STELLANTIS-23V001",
+      "manufacturerName": "Ram",
+      "campaignNumber": "23V-001-EXAMPLE",
+      "titleEn": "Tailgate Latch (Example)",
+      "titleSr": "Brava gepeka (primer)",
+      "model": "1500",
+      "yearsAffected": "2019-2022",
+      "issueEn": "ILLUSTRATIVE: Power tailgate may open unintentionally.",
+      "remedyEn": "Software update and latch inspection.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2023-03-05",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-BYD-24V100",
+      "manufacturerName": "BYD",
+      "campaignNumber": "24V-100-EXAMPLE",
+      "titleEn": "HV Battery Contactor (Example)",
+      "titleSr": "HV kontaktor (primer)",
+      "model": "Atto 3",
+      "yearsAffected": "2022-2024",
+      "issueEn": "ILLUSTRATIVE: Battery contactor may weld shut.",
+      "remedyEn": "Replace contactor module.",
+      "status": "EXAMPLE_OPEN",
+      "announcedDate": "2024-01-12",
+      "sourceNote": "Example data"
+    },
+    {
+      "id": "RECALL-EX-DACIA-19V200",
+      "manufacturerName": "Dacia",
+      "campaignNumber": "19V-200-EXAMPLE",
+      "titleEn": "Passenger Airbag (Example)",
+      "titleSr": "Suvozački airbag (primer)",
+      "model": "Duster",
+      "yearsAffected": "2013-2017",
+      "issueEn": "ILLUSTRATIVE: Airbag inflator defect.",
+      "remedyEn": "Replace airbag module.",
+      "status": "EXAMPLE_CLOSED",
+      "announcedDate": "2019-09-20",
+      "sourceNote": "Example data"
+    }
+  ]
+}

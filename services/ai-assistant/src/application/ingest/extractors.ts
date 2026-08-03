@@ -31,6 +31,22 @@ export const markdownExtractor: TextExtractor = {
   },
 };
 
+export const jsonExtractor: TextExtractor = {
+  supports(mimeOrExt) {
+    const v = mimeOrExt.toLowerCase();
+    return v === "json" || v === "application/json";
+  },
+  async extract(buffer) {
+    const raw = buffer.toString("utf8");
+    try {
+      const data = JSON.parse(raw) as unknown;
+      return JSON.stringify(data, null, 2);
+    } catch {
+      return raw;
+    }
+  },
+};
+
 export const csvExtractor: TextExtractor = {
   supports(mimeOrExt) {
     const v = mimeOrExt.toLowerCase();
@@ -79,6 +95,7 @@ export const pdfExtractor: TextExtractor = {
 export const defaultExtractors: TextExtractor[] = [
   pdfExtractor,
   markdownExtractor,
+  jsonExtractor,
   txtExtractor,
   csvExtractor,
 ];
@@ -101,11 +118,12 @@ export function resolveExtractor(
 export function sourceTypeFromFile(
   fileName: string,
   mimeType?: string,
-): "PDF" | "MARKDOWN" | "TXT" | "CSV" {
+): "PDF" | "MARKDOWN" | "TXT" | "CSV" | "JSON" {
   const ext = extOf(fileName);
   const v = (mimeType || ext).toLowerCase();
   if (v.includes("pdf") || ext === "pdf") return "PDF";
   if (v.includes("markdown") || ext === "md" || ext === "markdown") return "MARKDOWN";
   if (v.includes("csv") || ext === "csv") return "CSV";
+  if (v.includes("json") || ext === "json") return "JSON";
   return "TXT";
 }

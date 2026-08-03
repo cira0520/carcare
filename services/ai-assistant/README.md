@@ -4,6 +4,20 @@ Production-ready **microservice** under `services/ai-assistant`.
 
 The main Next.js app keeps Drizzle for product data. The AI subsystem uses **Prisma + pgvector** on a dedicated database, **Redis** for cache/rate-limit helpers, and **Ollama** for chat + embeddings.
 
+## Automotive knowledge base
+
+Bundled datasets live in `data/knowledge/` (600+ detailed OBD DTCs, 900+ skeletons,
+80+ manufacturers, models/engines, OEM DTCs, TSBs/recalls).
+
+```bash
+npm run kb:generate          # regenerate JSON packs
+npm run kb:import            # load into Prisma tables
+npm run kb:import:embed      # + embed into pgvector for RAG
+```
+
+Importers accept JSON packs, CSV DTC tables, and PDF/MD/TXT OEM manuals.
+See `data/knowledge/README.md`.
+
 ## Architecture
 
 ```

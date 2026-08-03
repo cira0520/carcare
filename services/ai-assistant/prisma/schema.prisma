@@ -37,6 +37,8 @@ enum DocumentSource {
   CSV
   MANUAL
   WEB
+  JSON
+  OEM
 }
 
 model DocumentChunk {
@@ -156,12 +158,16 @@ model ObdDtc {
   meaningSr   String?
   system      String?
   urgency     Urgency  @default(MEDIUM)
+  isSkeleton  Boolean  @default(false)
   createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
   symptoms    Symptom[]
   causes      PossibleCause[]
   procedures  RepairProcedure[]
+  diagnosticSteps DiagnosticStep[]
 
   @@index([urgency])
+  @@index([system])
   @@map("obd_dtcs")
 }
 
@@ -208,6 +214,19 @@ model PossibleCause {
 
   @@index([obdDtcId])
   @@map("possible_causes")
+}
+
+model DiagnosticStep {
+  id          String  @id @default(cuid())
+  obdDtcId    String?
+  obdDtc      ObdDtc? @relation(fields: [obdDtcId], references: [id], onDelete: SetNull)
+  stepOrder   Int     @default(1)
+  instruction String
+  language    String  @default("en")
+  toolsHint   String?
+
+  @@index([obdDtcId, stepOrder])
+  @@map("diagnostic_steps")
 }
 
 model RepairProcedure {
@@ -323,6 +342,34 @@ model KnownFailure {
   @@index([generationId])
   @@index([engineVariantId])
   @@map("known_failures")
+}
+
+model CodeFamily {
+  id          String @id @default(cuid())
+  prefix      String @unique
+  titleEn     String
+  titleSr     String?
+  meaningEn   String
+  meaningSr   String?
+  system      String?
+  urgency     Urgency @default(MEDIUM)
+
+  @@map("code_families")
+}
+
+model KnowledgeImport {
+  id           String   @id @default(cuid())
+  sourceType   String
+  sourcePath   String?
+  checksum     String?
+  recordsUpserted Int   @default(0)
+  status       String   @default("completed")
+  errorMessage String?
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  @@index([sourceType, createdAt])
+  @@map("knowledge_imports")
 }
 
 // ─── Chat audit (optional persistence) ───────────────────────────────────────
