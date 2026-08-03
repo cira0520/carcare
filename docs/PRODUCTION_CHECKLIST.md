@@ -13,14 +13,21 @@ git reset --hard origin/main
 
 python3 -c "import json; json.load(open('src/messages/en.json')); json.load(open('src/messages/sr.json')); json.load(open('src/messages/de.json')); print('JSON OK')"
 
+# Android APK (optional but recommended)
+mkdir -p data/apk
+# cp /path/to/CarCare.apk data/apk/carcare.apk
+
 chmod +x scripts/migrate-with-psql.sh
 ./scripts/migrate-with-psql.sh
 
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 curl -sS 'https://carcaredigital.com/api/health?ready=1'
+# APK (after you place the file):
+curl -sI 'https://carcaredigital.com/apk/carcare.apk' | head -5
 ```
 
-Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optional Stripe / Ollama.
+Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optional Stripe / Ollama.  
+`NEXT_PUBLIC_APK_DOWNLOAD_URL=/apk/carcare.apk` (default) — dashboard and landing show **Download APK**.
 
 ### Host crontab (daily)
 

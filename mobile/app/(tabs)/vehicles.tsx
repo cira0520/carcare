@@ -11,7 +11,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { listVehicles, type Vehicle } from "../../src/api/vehicles";
 import { useAuth } from "../../src/auth/AuthContext";
-import { Badge, Card, Screen } from "../../src/ui";
+import { Badge, Button, Card, Screen } from "../../src/ui";
 import { colors, spacing, typography } from "../../src/theme";
 
 export default function VehiclesScreen() {
@@ -70,9 +70,12 @@ export default function VehiclesScreen() {
               {user?.name ? `Hello, ${user.name}` : "Your garage"}
             </Text>
             <Text style={styles.sub}>
-              Digital service book, costs, and passport — same blue system as
-              the web app.
+              Vehicles, costs, reminders, passport, and AI — aligned with the web app.
             </Text>
+            <Button
+              label="Add vehicle"
+              onPress={() => router.push("/vehicle-new")}
+            />
             {error ? <Text style={styles.error}>{error}</Text> : null}
           </View>
         }
@@ -80,8 +83,7 @@ export default function VehiclesScreen() {
           <Card>
             <Text style={styles.emptyTitle}>No vehicles yet</Text>
             <Text style={styles.empty}>
-              Add one on the web app, then pull to refresh — or try the demo
-              garage from login.
+              Add your first car here, or try the demo garage from login.
             </Text>
           </Card>
         }

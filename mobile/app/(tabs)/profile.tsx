@@ -1,4 +1,4 @@
-import { Alert, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, StyleSheet, Text, View } from "react-native";
 import { useAuth } from "../../src/auth/AuthContext";
 import { getApiBaseUrl } from "../../src/api/client";
 import { Badge, Button, Card, Screen } from "../../src/ui";
@@ -6,6 +6,8 @@ import { colors, spacing, typography } from "../../src/theme";
 
 export default function ProfileScreen() {
   const { user, isDemo, signOut } = useAuth();
+  const webBase = getApiBaseUrl().replace(/\/$/, "");
+  const locale = user?.locale || "en";
 
   return (
     <Screen scroll>
@@ -27,11 +29,31 @@ export default function ProfileScreen() {
         </View>
         <View style={[styles.row, { marginBottom: 0 }]}>
           <Text style={styles.rowLabel}>API</Text>
-          <Text style={[styles.rowValue, { flex: 1, textAlign: "right" }]} numberOfLines={1}>
-            {isDemo ? "local demo data" : getApiBaseUrl()}
+          <Text
+            style={[styles.rowValue, { flex: 1, textAlign: "right" }]}
+            numberOfLines={1}
+          >
+            {isDemo ? "local demo data" : webBase}
           </Text>
         </View>
       </Card>
+
+      {!isDemo ? (
+        <View style={styles.links}>
+          <Button
+            label="Billing on web"
+            variant="ghost"
+            onPress={() =>
+              void Linking.openURL(`${webBase}/${locale}/app/billing`)
+            }
+          />
+          <Button
+            label="Download Android APK"
+            variant="ghost"
+            onPress={() => void Linking.openURL(`${webBase}/apk/carcare.apk`)}
+          />
+        </View>
+      ) : null}
 
       {isDemo ? (
         <Text style={styles.hint}>
@@ -71,6 +93,7 @@ const styles = StyleSheet.create({
   },
   rowLabel: { color: colors.muted, fontSize: 14 },
   rowValue: { color: colors.text, fontWeight: "600", fontSize: 14 },
+  links: { gap: 10, marginBottom: spacing.lg },
   hint: {
     ...typography.meta,
     lineHeight: 20,

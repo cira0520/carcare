@@ -40,13 +40,26 @@ Dark blue automotive UI aligned with the web app (`#070A10` canvas, `#3B82F6` ac
 | Screen | What it does |
 |--------|----------------|
 | Login | Sign in / register + **Try interactive demo** |
-| Garage | Vehicle list with dash-style cards |
-| Vehicle detail | History + shortcuts |
+| Garage | Vehicle list + **Add vehicle** |
+| Costs | Expenses list + add (`/api/v1/expenses`) |
+| Reminders | Service reminders (`/api/v1/reminders`) |
+| Vehicle detail | History + service / passport / AI / expense / reminder shortcuts |
 | Add service | `POST /api/v1/vehicles/:id/services` |
 | Scan | Camera / library → OCR draft → prefilled service form |
 | QR passport | Enable + show QR / share public link |
 | AI assistant | Chat via `/api/v1/vehicles/:id/advisor` |
+| Profile | Plan, billing web link, **APK download** |
 | Auth | Bearer token via SecureStore (`/api/v1/auth/*`) |
+
+## Android APK (production)
+
+```bash
+cd mobile
+npm run build:apk   # EAS preview → APK
+# copy artifact to VPS:
+#   /opt/carcare/data/apk/carcare.apk
+# served at https://carcaredigital.com/apk/carcare.apk
+```
 
 ## Auth
 

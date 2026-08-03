@@ -100,6 +100,18 @@ export default function VehicleDetailScreen() {
                 onPress={() => router.push(`/vehicle/${id}/assistant`)}
                 style={{ flexGrow: 1 }}
               />
+              <Button
+                label="Log expense"
+                variant="ghost"
+                onPress={() => router.push("/expense-new")}
+                style={{ flexGrow: 1 }}
+              />
+              <Button
+                label="Add reminder"
+                variant="ghost"
+                onPress={() => router.push("/reminder-new")}
+                style={{ flexGrow: 1 }}
+              />
             </View>
 
             <Text style={styles.section}>Service history</Text>

@@ -13,6 +13,7 @@ import type {
   VehicleHealthStatus,
 } from "./service";
 import { toBcp47 } from "@/lib/i18n/locale";
+import { DashboardMobileDownload } from "./DashboardMobileDownload";
 
 type DashboardViewProps = {
   summary: DashboardSummary;
@@ -68,9 +69,14 @@ export async function DashboardView({
               {t("emptyTitle", { name: userName })}
             </h1>
             <p className="mt-4 max-w-md text-muted">{t("emptyHint")}</p>
-            <Link href="/app/vehicles/new" className="btn-primary mt-8">
-              {t("addVehicle")}
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/app/vehicles/new" className="btn-primary">
+                {t("addVehicle")}
+              </Link>
+            </div>
+            <div className="mt-8">
+              <DashboardMobileDownload />
+            </div>
           </div>
           <div className="hidden items-end justify-end md:flex">
             <div className="w-full max-w-xs border-l border-border pl-6">
@@ -135,6 +141,8 @@ export async function DashboardView({
           </div>
         </div>
       </section>
+
+      <DashboardMobileDownload />
 
       <section>
         <div className="mb-4 flex items-end justify-between gap-3">

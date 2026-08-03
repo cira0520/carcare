@@ -63,6 +63,40 @@ export async function listVehicles() {
   return apiFetch<Vehicle[]>("/api/v1/vehicles");
 }
 
+export async function createVehicle(input: {
+  make: string;
+  model: string;
+  year: number;
+  fuel: string;
+  transmission: string;
+  currentKm: number;
+  engine?: string;
+  vin?: string;
+}) {
+  if (await isDemo()) {
+    return {
+      id: `demo-new-${Date.now()}`,
+      make: input.make,
+      model: input.model,
+      year: input.year,
+      engine: input.engine || "—",
+      fuel: input.fuel,
+      transmission: input.transmission,
+      vin: input.vin || null,
+      currentKm: input.currentKm,
+      photoUrl: null,
+    } satisfies Vehicle;
+  }
+  return apiFetch<Vehicle>("/api/v1/vehicles", {
+    method: "POST",
+    body: JSON.stringify({
+      ...input,
+      engine: input.engine?.trim() || "—",
+      vin: input.vin || "",
+    }),
+  });
+}
+
 export async function getVehicle(id: string) {
   if (await isDemo()) {
     const v = getDemoVehicle(id);
