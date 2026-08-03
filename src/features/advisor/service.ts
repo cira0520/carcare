@@ -15,6 +15,10 @@ import {
   buildDtcReferenceForQuestion,
   buildSystemPrompt,
 } from "./context";
+import {
+  buildInstantDtcAnswer,
+  isDtcFocusedQuestion,
+} from "./dtc-knowledge";
 import { currentYearMonth, normalizeUserPlan } from "./limits";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import {
@@ -247,6 +251,48 @@ export async function askAdvisor(
   }
 
   try {
+    const conversation = await getOrCreateConversation(userId, vehicleId);
+
+    // Fast path: DTC analysis answered instantly from local knowledge (no LLM wait).
+    if (isDtcFocusedQuestion(trimmed)) {
+      const instant = buildInstantDtcAnswer(trimmed, vehicle, locale);
+      if (instant) {
+        const db = await getDb();
+        await db.insert(aiMessages).values([
+          {
+            id: randomUUID(),
+            conversationId: conversation.id,
+            role: "user",
+            content: trimmed,
+          },
+          {
+            id: randomUUID(),
+            conversationId: conversation.id,
+            role: "assistant",
+            content: instant,
+          },
+        ]);
+        await db
+          .update(aiConversations)
+          .set({ updatedAt: new Date() })
+          .where(eq(aiConversations.id, conversation.id));
+
+        const used = await incrementUsage(userId);
+        const entitlements = await resolveUserPlanEntitlements(quota.plan);
+        if (entitlements.aiHistory != null) {
+          await trimConversationHistory(conversation.id, entitlements.aiHistory);
+        }
+
+        const messages = (await listMessages(conversation.id)).map(toView);
+        const nextQuota: AdvisorQuota = {
+          ...quota,
+          used,
+          remaining: Math.max(0, entitlements.aiMonthly - used),
+        };
+        return { ok: true, answer: instant, messages, quota: nextQuota };
+      }
+    }
+
     const { text: contextBlock } = await buildAdvisorContext({
       userId,
       vehicleId,
@@ -254,7 +300,6 @@ export async function askAdvisor(
       advanced: quota.advanced,
     });
 
-    const conversation = await getOrCreateConversation(userId, vehicleId);
     const history = await listMessages(conversation.id);
     const historyForModel = history.slice(-12).map((m) => ({
       role: (m.role === "assistant" ? "assistant" : "user") as
@@ -287,7 +332,17 @@ export async function askAdvisor(
       { role: "user", content: trimmed },
     ];
 
-    const answer = await chatCompletion(llmMessages);
+    // Local CPU models are slow — keep context short.
+    if (localMode && llmMessages.length > 6) {
+      const systemMsgs = llmMessages.filter((m) => m.role === "system");
+      const tail = llmMessages.filter((m) => m.role !== "system").slice(-4);
+      llmMessages.length = 0;
+      llmMessages.push(...systemMsgs.slice(0, 2), ...tail);
+    }
+
+    const answer = await chatCompletion(llmMessages, {
+      temperature: localMode ? 0.1 : undefined,
+    });
 
     const db = await getDb();
     const userMsgId = randomUUID();

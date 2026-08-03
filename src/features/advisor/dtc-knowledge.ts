@@ -378,3 +378,245 @@ export function formatDtcKnowledgeBlock(
 
   return `${header}\n${lines.join("\n\n")}`;
 }
+
+/** True when the user is mainly asking to analyze one or more DTC codes. */
+export function isDtcFocusedQuestion(question: string): boolean {
+  const codes = extractDtcCodes(question);
+  if (codes.length === 0) return false;
+  const q = question.toLowerCase();
+  const hints = [
+    "dtc",
+    "analiz",
+    "analyz",
+    "kod",
+    "code",
+    "fault",
+    "kvar",
+    "obd",
+    "check engine",
+    "mil",
+    "značenje",
+    "znacenje",
+    "meaning",
+    "uzrok",
+    "cause",
+  ];
+  return hints.some((h) => q.includes(h)) || question.trim().length < 80;
+}
+
+function familyHint(
+  code: string,
+  sr: boolean,
+): {
+  title: string;
+  meaning: string;
+  urgency: DtcEntry["urgency"];
+  causes: string[];
+  checks: string[];
+} {
+  const family = code[0]?.toUpperCase();
+  if (family === "P") {
+    return {
+      title: sr
+        ? "Powertrain kod (proizvođač / generički)"
+        : "Powertrain code (generic / manufacturer)",
+      meaning: sr
+        ? "P-kodovi se odnose na motor, menjač, emisije ili senzore powertrain-a. Tačno OEM značenje može zavisiti od marke."
+        : "P-codes relate to engine, transmission, emissions, or powertrain sensors. Exact OEM meaning can vary by make.",
+      urgency: "medium",
+      causes: sr
+        ? [
+            "Senzor/kolo",
+            "Mehanički problem",
+            "Curenje / emisije",
+            "Žičani snop",
+          ]
+        : [
+            "Sensor/circuit",
+            "Mechanical issue",
+            "Leak / emissions",
+            "Wiring harness",
+          ],
+      checks: sr
+        ? [
+            "Očitaj freeze-frame",
+            "Proveri povezane live podatke",
+            "Vizuelni pregled konektora",
+          ]
+        : [
+            "Read freeze-frame",
+            "Check related live data",
+            "Inspect connectors",
+          ],
+    };
+  }
+  if (family === "C") {
+    return {
+      title: sr ? "Šasija / ABS / kočnice" : "Chassis / ABS / brakes",
+      meaning: sr
+        ? "C-kodovi često pokrivaju ABS, senzore točkova ili stabilnost."
+        : "C-codes often cover ABS, wheel-speed sensors, or stability systems.",
+      urgency: "medium",
+      causes: sr
+        ? ["Senzor brzine točka", "Tone ring", "ABS modul / kablovi"]
+        : ["Wheel speed sensor", "Tone ring", "ABS module / wiring"],
+      checks: sr
+        ? ["Live podaci po točku", "Konektor na glavi", "Oštećenje prstena"]
+        : ["Per-wheel live data", "Knuckle connector", "Ring damage"],
+    };
+  }
+  if (family === "B") {
+    return {
+      title: sr ? "Karoserija / komfort sistemi" : "Body / comfort systems",
+      meaning: sr
+        ? "B-kodovi obično pokrivaju karoseriju, klimu, airbag ili unutrašnje module."
+        : "B-codes usually cover body, HVAC, airbag, or cabin modules.",
+      urgency: "low",
+      causes: sr
+        ? ["Modul / napajanje", "Prekidač", "Kablovi"]
+        : ["Module / power", "Switch", "Wiring"],
+      checks: sr
+        ? ["Osigurači modula", "Konektori", "OEM opis za tačan kod"]
+        : ["Module fuses", "Connectors", "OEM definition for exact code"],
+    };
+  }
+  return {
+    title: sr ? "Mrežna komunikacija (U-kod)" : "Network communication (U-code)",
+    meaning: sr
+      ? "U-kodovi znače da moduli ne komuniciraju ispravno na CAN/mreži."
+      : "U-codes mean modules are not communicating correctly on the vehicle network.",
+    urgency: "high",
+    causes: sr
+      ? ["Nizak napon", "CAN kablovi", "Napajanje/masa modula"]
+      : ["Low voltage", "CAN wiring", "Module power/ground"],
+    checks: sr
+      ? ["Napon baterije", "CAN otpor ~60Ω", "Napajanja modula"]
+      : ["Battery voltage", "CAN resistance ~60Ω", "Module power feeds"],
+  };
+}
+
+type InstantVehicle = {
+  make: string;
+  model: string;
+  year: number;
+  currentKm: number;
+  engine?: string | null;
+};
+
+/**
+ * Instant, deterministic DTC answer — no LLM call.
+ * Used so VPS/local setups respond immediately for code analysis.
+ */
+export function buildInstantDtcAnswer(
+  question: string,
+  vehicle: InstantVehicle,
+  locale: string,
+): string | null {
+  const codes = extractDtcCodes(question);
+  if (codes.length === 0) return null;
+
+  const sr = locale === "sr";
+  const vehicleLine = sr
+    ? `${vehicle.make} ${vehicle.model} (${vehicle.year})${
+        vehicle.engine ? ` · ${vehicle.engine}` : ""
+      } · ${vehicle.currentKm.toLocaleString("sr-RS")} km`
+    : `${vehicle.make} ${vehicle.model} (${vehicle.year})${
+        vehicle.engine ? ` · ${vehicle.engine}` : ""
+      } · ${vehicle.currentKm.toLocaleString("en-US")} km`;
+
+  const parts: string[] = [];
+  parts.push(
+    sr ? `1) Rezime za ${vehicleLine}` : `1) Summary for ${vehicleLine}`,
+  );
+  parts.push(
+    sr
+      ? `Traženi DTC: ${codes.join(", ")}. Odgovor je iz lokalne DTC baze (trenutan, bez čekanja modela).`
+      : `Requested DTC(s): ${codes.join(", ")}. Answer from the local DTC reference (instant, no model wait).`,
+  );
+
+  for (const code of codes.slice(0, 6)) {
+    const entry = lookupDtc(code);
+    const fam = familyHint(code, sr);
+    const title = entry ? (sr ? entry.titleSr : entry.titleEn) : fam.title;
+    const meaning = entry
+      ? sr
+        ? entry.meaningSr
+        : entry.meaningEn
+      : fam.meaning;
+    const urgency = entry?.urgency ?? fam.urgency;
+    const causes = entry
+      ? sr
+        ? entry.causesSr
+        : entry.causesEn
+      : fam.causes;
+    const checks = entry
+      ? sr
+        ? entry.checksSr
+        : entry.checksEn
+      : fam.checks;
+
+    const urgencyLine =
+      urgency === "high"
+        ? sr
+          ? "🔴 Visoka hitnost — ograniči vožnju dok se ne proveri"
+          : "🔴 High urgency — limit driving until checked"
+        : urgency === "medium"
+          ? sr
+            ? "🟡 Srednja hitnost — zakazati dijagnostiku uskoro"
+            : "🟡 Medium urgency — schedule diagnostics soon"
+          : sr
+            ? "🟢 Niska hitnost — obično se može voziti, ne ignoriši"
+            : "🟢 Low urgency — usually drivable, do not ignore";
+
+    const drive =
+      urgency === "high"
+        ? sr
+          ? "Bezbedna vožnja: ne preporučuje se duža vožnja dok se ne uradi osnovna provera."
+          : "Safe to drive: longer trips are not recommended until a basic check is done."
+        : urgency === "medium"
+          ? sr
+            ? "Bezbedna vožnja: kratke vožnje ok ako nema trešnje, dima ili gubitka snage; izbegavaj puno opterećenje."
+            : "Safe to drive: short trips OK if no shaking, smoke, or power loss; avoid full load."
+          : sr
+            ? "Bezbedna vožnja: obično da, uz praćenje simptoma."
+            : "Safe to drive: usually yes, while watching for symptoms.";
+
+    parts.push("");
+    parts.push(`2) ${code} — ${title}`);
+    parts.push(sr ? `Značenje: ${meaning}` : `Meaning: ${meaning}`);
+    if (!entry) {
+      parts.push(
+        sr
+          ? "Napomena: ovaj tačan kod nije u lokalnoj listi čestih DTC — ispod je porodični vodič; potvrdi OEM opis skenerom."
+          : "Note: this exact code is not in the common local list — below is a family guide; confirm OEM text with a scanner.",
+      );
+    }
+    parts.push(urgencyLine);
+    parts.push(drive);
+    parts.push(
+      sr
+        ? `Mogući uzroci: ${causes.join("; ")}.`
+        : `Likely causes: ${causes.join("; ")}.`,
+    );
+    parts.push(
+      sr
+        ? `Redosled dijagnostike: ${checks.join(" → ")}.`
+        : `Diagnostic order: ${checks.join(" → ")}.`,
+    );
+    parts.push(
+      sr
+        ? "Preporuka: sačuvaj kod u evidenciji vozila, zabeleži simptome i kilometražu, pa potvrdi u servisu sa live podacima."
+        : "Recommendation: save the code in the vehicle log, note symptoms and mileage, then confirm at a workshop with live data.",
+    );
+  }
+
+  parts.push("");
+  parts.push(
+    sr
+      ? "3) Šta na sledećem servisu: ponesi skener izveštaj (freeze-frame) i spisak simptoma — to ubrzava dijagnozu."
+      : "3) Next service: bring the scanner report (freeze-frame) and a symptom list — it speeds up diagnosis.",
+  );
+
+  return parts.join("\n");
+}
+
