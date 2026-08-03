@@ -1,0 +1,1988 @@
+{
+  "meta": {
+    "title": "CarCare Digital — Die komplette digitale Historie Ihres Autos",
+    "description": "Speichern Sie Wartung, Reparaturen, Kilometerstand und Besitzdaten an einem sicheren Ort. Steigern Sie den Wiederverkaufswert mit einem teilbaren digitalen Fahrzeugpass.",
+    "ogImageAlt": "CarCare Digital — digitaler Fahrzeugpass"
+  },
+  "nav": {
+    "features": "Funktionen",
+    "pricing": "Preise",
+    "forWorkshops": "Für Unternehmen",
+    "getApp": "App holen",
+    "about": "Über uns",
+    "signIn": "Anmelden",
+    "getStarted": "Jetzt starten",
+    "demo": "Demo",
+    "sample": "Beispielbericht"
+  },
+  "hero": {
+    "brand": "CarCare Digital",
+    "badge": "Wie eine Patientenakte — für Ihr Auto",
+    "headlineBefore": "Die komplette digitale Historie Ihres Autos.",
+    "headlineHighlight": "Für immer.",
+    "subhead": "Speichern Sie Wartung, Reparaturen, Kilometerstand und Besitzdaten an einem sicheren Ort.",
+    "primaryCta": "Kostenlos starten",
+    "secondaryCta": "Beispiel-Fahrzeugbericht ansehen",
+    "trust": {
+      "passport": "Nachweis der Pflege",
+      "records": "Kaufbereite Historie",
+      "ai": "AI-Tipps mit Plus"
+    },
+    "dash": {
+      "overview": "Dashboard",
+      "vehicles": "Fahrzeuge",
+      "expenses": "Kosten",
+      "reminders": "Erinnerungen",
+      "assistant": "Assistent",
+      "billing": "Abrechnung",
+      "profile": "Profil",
+      "greeting": "Willkommen zurück, Nikola",
+      "subtitle": "Ihre Garage im Überblick — Live-Produktvorschau",
+      "metricVehicles": "Fahrzeuge",
+      "metricKm": "Gesamt km",
+      "metricCosts": "Kosten YTD",
+      "metricDue": "Bald fällig",
+      "fleet": "Flotte",
+      "carName": "BMW 520d",
+      "carMeta": "2019 · 124.500 km · Diesel",
+      "status": "Gut",
+      "lastService": "Letzter Service",
+      "lastServiceValue": "Öl + Filter · 12. Mär",
+      "aiTitle": "AI Assistant",
+      "aiHint": "Nächster Service in ca. 1.800 km fällig — kleinen Service vor den Sommerfahrten buchen.",
+      "costsTrend": "Kostentrend"
+    },
+    "preview": {
+      "eyebrow": "Garage",
+      "vehicle": "Ford Focus",
+      "meta": "2016 · 261.500 km",
+      "statusGood": "Gut",
+      "lastService": "Letzter Service",
+      "lastServiceValue": "Öl + Filter · 12. Mär",
+      "costs": "Gesamtkosten",
+      "costsValue": "€1.240",
+      "ai": "AI Assistant",
+      "aiHint": "Nächster Service in ca. 1.800 km fällig — kleinen Service buchen.",
+      "passport": "QR-Pass",
+      "passportHint": "Verifizierte Historie mit einem Scan teilen"
+    },
+    "analogy": "Stellen Sie es sich wie eine Patientenakte für Ihr Fahrzeug vor — klare Historie beim Service, bei der Versicherung oder beim Verkauf."
+  },
+  "smartInsights": {
+    "eyebrow": "AI Vehicle Assistant",
+    "title": "Plus-Empfehlungen aus Ihrer echten Historie",
+    "subtitle": "Basierend auf Kilometerstand und Serviceeinträgen sehen Sie, was als Nächstes Aufmerksamkeit braucht — keine generischen Internettipps.",
+    "cta": "Mit Plus freischalten",
+    "phone": {
+      "eyebrow": "Fahrzeug-Scan",
+      "title": "Systeme geprüft",
+      "status": "Analyse abgeschlossen",
+      "systems": [
+        "Motor",
+        "Getriebe",
+        "Bremsen",
+        "Servicehistorie"
+      ]
+    },
+    "checks": {
+      "accident": {
+        "title": "Klare Historie",
+        "description": "Unfall- und Reparaturnotizen bleiben an der Timeline, die Käufer prüfen können."
+      },
+      "odometer": {
+        "title": "Kilometer-Spur",
+        "description": "Serviceeinträge sichern den Kilometerkontext, damit die Geschichte stimmig bleibt."
+      },
+      "theft": {
+        "title": "Besitzdaten",
+        "description": "Dokumente und Besitznotizen bleiben beim Pass — unter Ihrer Kontrolle."
+      },
+      "market": {
+        "title": "Verkaufsbereitschaft",
+        "description": "Eine saubere Historie erleichtert Preisgespräche beim Verkauf."
+      }
+    },
+    "premiumBadge": "Plus-Funktion"
+  },
+  "howItWorks": {
+    "eyebrow": "So funktioniert es",
+    "title": "Von der Garage zum Käufer — in drei Schritten",
+    "subtitle": "Kein Papierkram-Chaos. Bauen Sie einen vertrauenswürdigen Eintrag auf, dem die nächste Werkstatt oder der Käufer vertrauen kann.",
+    "steps": {
+      "add": {
+        "title": "Fahrzeug hinzufügen",
+        "description": "Marke, Modell, Kilometerstand und Foto eingeben. Ihre digitale Garage startet in unter einer Minute."
+      },
+      "record": {
+        "title": "Wartung erfassen",
+        "description": "Services protokollieren, Rechnungen hochladen und Kosten tracken. Erinnerungen halten den nächsten Termin im Blick."
+      },
+      "share": {
+        "title": "Digitalen Pass teilen",
+        "description": "QR-Code oder Link erzeugen, damit Werkstatt oder Käufer die volle Historie sofort sehen."
+      }
+    }
+  },
+  "productDemo": {
+    "eyebrow": "Produkt ansehen",
+    "title": "Dashboard und Serviceheft — so nutzen Fahrer sie",
+    "subtitle": "Leichte Produktansichten (keine schweren Stockfotos). Eröffnen Sie ein kostenloses Konto, um die echte App zu testen.",
+    "dashboard": {
+      "caption": "Besitzer-Dashboard",
+      "window": "Dashboard",
+      "greeting": "Übersicht",
+      "fleet": "Ihre Garage auf einen Blick",
+      "metricVehicles": "Fahrzeuge|2",
+      "metricCosts": "Kosten YTD|€1.240",
+      "metricDue": "Bald fällig|1",
+      "car": "Ford Focus",
+      "status": "Gut"
+    },
+    "serviceBook": {
+      "caption": "Digitales Serviceheft",
+      "window": "Serviceheft",
+      "heading": "Service-Timeline",
+      "rows": [
+        {
+          "date": "12. Mär",
+          "work": "Öl + Filter",
+          "shop": "Auto Servis Novi",
+          "km": "261.500 km"
+        },
+        {
+          "date": "02. Nov",
+          "work": "Bremsbeläge vorne",
+          "shop": "Auto Servis Novi",
+          "km": "248.200 km"
+        },
+        {
+          "date": "18. Jun",
+          "work": "Zahnriemen-Satz",
+          "shop": "Partnerwerkstatt",
+          "km": "230.010 km"
+        }
+      ]
+    }
+  },
+  "forWorkshops": {
+    "eyebrow": "Für Werkstätten · B2B",
+    "title": "Ein digitaler Schreibtisch für Ihre Hebebühne — kein weiterer Papierordner",
+    "subtitle": "Aufträge, Kundenfahrzeuge und Erinnerungen in einem Werkstattportal. Geben Sie Besitzern nach jedem Besuch eine saubere digitale Spur.",
+    "b2bNote": "Business startet ab €29,99/Monat für Werkstätten, Händler, Vermieter und Flotten — Teamplätze, Fahrzeuge, Kunden und Aufträge.",
+    "primaryCta": "Werkstattkonto starten",
+    "secondaryCta": "Mit uns über B2B sprechen",
+    "desk": {
+      "window": "Werkstatt-Schreibtisch",
+      "today": "Heute in der Werkstatt",
+      "order": "Offener Auftrag",
+      "customer": "Marko · Ford Focus",
+      "plate": "BG-123-AB",
+      "status": "In Bearbeitung",
+      "next": "Als Nächstes · Ölservice · VW Golf"
+    },
+    "points": {
+      "crm": {
+        "title": "Aufträge & Einträge",
+        "description": "Werkstattarbeit planen und für jedes Auto eine saubere digitale Servicespur hinterlassen."
+      },
+      "customers": {
+        "title": "Kunden an einem Ort",
+        "description": "Kennzeichen, VIN, Historie und Kontakt — durchsuchbar, wenn das Telefon klingelt."
+      },
+      "growth": {
+        "title": "Erinnerungen, die Umsatz bringen",
+        "description": "Automatische Follow-ups machen aus einmaligen Besuchen wiederkehrende Serviceeinnahmen."
+      }
+    }
+  },
+  "features": {
+    "eyebrow": "Plattform",
+    "title": "Alles zu Ihrem Fahrzeug. An einem Ort.",
+    "subtitle": "Nicht nur Speicher — eine vertrauenswürdige Timeline, die Ihnen hilft, teurer zu verkaufen und keinen Service zu verpassen.",
+    "items": {
+      "serviceBook": {
+        "title": "Digitales Serviceheft",
+        "description": "Jeden Service mit Datum, Kilometerstand, Werkstatt und Notizen in einer klaren Timeline erfassen."
+      },
+      "passport": {
+        "title": "Fahrzeugpass",
+        "description": "Ein lebendiges Profil Ihres Autos — Specs, Dokumente und Besitzhistorie in einer Ansicht."
+      },
+      "ai": {
+        "title": "AI Vehicle Assistant",
+        "description": "Plus: „Basierend auf Ihrem Kilometerstand und Ihrer Servicehistorie könnte Ihr Auto bei diesen Punkten Aufmerksamkeit brauchen…“ — fundiert auf Ihren Einträgen."
+      },
+      "costs": {
+        "title": "Kostenverfolgung",
+        "description": "Kraftstoff, Reparaturen und Versicherungskosten monatsweise sehen, damit Besitzkosten sichtbar bleiben."
+      },
+      "qr": {
+        "title": "QR-Fahrzeughistorie",
+        "description": "Einen verifizierten Historien-Link oder QR-Code beim Verkauf, bei der Versicherung oder in der Werkstatt teilen."
+      }
+    }
+  },
+  "landingDeepDive": {
+    "eyebrow": "Im Produkt",
+    "title": "Mehr als ein hübsches Dashboard",
+    "subtitle": "Sehen Sie das Produkt vor der Anmeldung — Service-Timeline, Besitzkosten und ein teilbarer Pass.",
+    "garage": {
+      "badge": "Aktives Fahrzeug",
+      "car": "BMW 520d",
+      "meta": "2019 · 124.500 km"
+    },
+    "timelineTitle": "Service-Timeline",
+    "timeline": [
+      {
+        "date": "12. Mär",
+        "work": "Öl + Filter",
+        "shop": "Auto Servis Novi",
+        "km": "122.700 km"
+      },
+      {
+        "date": "02. Nov",
+        "work": "Bremsbeläge vorne",
+        "shop": "Auto Servis Novi",
+        "km": "118.200 km"
+      },
+      {
+        "date": "18. Jun",
+        "work": "Inspektion + Lampen",
+        "shop": "City Garage",
+        "km": "112.450 km"
+      }
+    ],
+    "costsTitle": "Besitzkosten",
+    "costsValue": "€2.140 YTD",
+    "costsHint": "Kraftstoff, Service und Versicherung in einer Trendlinie.",
+    "passportTitle": "QR-Fahrzeugpass",
+    "passportBody": "Verifizierte Historie mit Käufer oder Werkstatt teilen — ohne Login oder private Dateien preiszugeben.",
+    "passportShare": "Historie mit einem Scan",
+    "passportSafe": "Sie steuern, was öffentlich ist",
+    "ctaDemo": "Interaktive Demo öffnen",
+    "ctaRegister": "Kostenloses Konto erstellen",
+    "ctaSample": "Beispiel-Fahrzeugbericht ansehen"
+  },
+  "pricing": {
+    "eyebrow": "Preise",
+    "title": "Ein Plan für jeden Fahrer und Profi",
+    "subtitle": "Kostenlos zum Ausprobieren, Plus für die meisten Fahrer, Pro für Enthusiasten und Familien, Business für Werkstätten und Flotten.",
+    "billingMonthly": "Monatlich",
+    "billingYearly": "Jährlich",
+    "saveBadge": "20 % sparen",
+    "trialNote": "Free zeigt den Produktwert: 1 Fahrzeug, Basis-Historie, Erinnerungen, Dokumente und 10 AI-Fragen pro Monat.",
+    "annualNote": "Jährlich: Plus €49,99, Pro €99,99 — etwa zwei Monate gratis.",
+    "paymentMethodsLabel": "Akzeptiert beim Checkout",
+    "paymentMethods": [
+      "Karte",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ],
+    "paymentMethodsSoon": "Demnächst",
+    "paymentMethodsHint": "Karte, Apple Pay, Google Pay und PayPal über Stripe Checkout kommen bald — noch nicht aktiv. Krypto-Zahlung ist verfügbar, wenn Wallets konfiguriert sind.",
+    "perMonth": "/Monat",
+    "cta": "Plan wählen",
+    "ctaFree": "Jetzt starten",
+    "ctaManage": "Abrechnung verwalten",
+    "ctaBusiness": "Business starten",
+    "featured": "Beliebteste Wahl",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "price": "0",
+        "description": "Ein Auto. Essenzielle Historie.",
+        "features": [
+          "1 Fahrzeug",
+          "Basis-Servicehistorie",
+          "Wartungserinnerungen",
+          "Dokumente bis 100 MB",
+          "10 AI-Fragen / Monat"
+        ]
+      },
+      "premium": {
+        "name": "Plus",
+        "price": "4.99",
+        "yearly": "€49,99 jährlich",
+        "description": "Die beste Wahl für die meisten Fahrer.",
+        "features": [
+          "3 Fahrzeuge",
+          "Volle Service-Timeline",
+          "PDF-Export",
+          "Unbegrenzte Erinnerungen",
+          "Dokumente bis 5 GB",
+          "300 AI-Fragen / Monat"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "9.99",
+        "yearly": "€99,99 jährlich",
+        "description": "Für mehrere Fahrzeuge und erweiterte Analyse.",
+        "features": [
+          "Unbegrenzte Fahrzeuge",
+          "1000 AI-Tipps / Monat",
+          "Dokumente (20 GB)",
+          "Erweiterter AI-Kontext",
+          "Kostenanalyse und PDF",
+          "Teilbarer digitaler Pass"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "price": "29.99+",
+        "description": "Für Werkstätten, Händler, Vermieter und Flotten.",
+        "features": [
+          "Mehrere Mitarbeiter",
+          "Fahrzeuge, Kunden und Aufträge",
+          "Business-AI-Kontingente",
+          "Business-Statistiken",
+          "Höhere Stufen: API und Mehrstandort"
+        ]
+      }
+    },
+    "addOns": {
+      "title": "Add-ons — zahlen Sie nur, wenn Sie sie brauchen",
+      "subtitle": "Einmalige Leistungen blähen das monatliche Abo nicht künstlich auf.",
+      "items": [
+        "Premium-VIN-Bericht",
+        "AI-Fahrzeugbewertung",
+        "CarVertical-Integration",
+        "PDF-Bericht zum Fahrzeugverkauf",
+        "Hervorgehobenes Marketplace-Inserat"
+      ],
+      "note": "Diese Leistungen sind Roadmap-Punkte oder hängen von Partner-Integrationen ab; sie sind noch nicht in einem aktiven Abo enthalten oder berechnet."
+    }
+  },
+  "footer": {
+    "tagline": "Der digitale Pass Ihres Fahrzeugs.",
+    "product": "Produkt",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "howItWorks": "So funktioniert es",
+    "features": "Funktionen",
+    "forWorkshops": "Für Werkstätten",
+    "pricing": "Preise",
+    "getApp": "App holen",
+    "faq": "FAQ",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "refund": "Rückerstattungsrichtlinie",
+    "rights": "Alle Rechte vorbehalten."
+  },
+  "download": {
+    "eyebrow": "Mobil",
+    "title": "Nehmen Sie CarCare mit",
+    "subtitle": "Laden Sie die Android- oder iOS-App herunter — oder holen Sie die APK für die Direktinstallation.",
+    "subtitleSoon": "Native Apps befinden sich in der finalen Testphase. Store-Einträge kommen bald — nutzen Sie heute die Web-App oder schauen Sie später für Android-APK / Play Store vorbei.",
+    "comingSoon": "Demnächst",
+    "getItOn": "Erhältlich bei",
+    "downloadOn": "Laden im",
+    "direct": "Direkter Download",
+    "playStore": "Google Play",
+    "appStore": "App Store",
+    "apk": "APK-Datei"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Fragen vor dem Start",
+    "subtitle": "Klare Antworten zu Eigentumsübertragung, Daten und AI-Limits.",
+    "items": [
+      {
+        "q": "Was passiert, wenn ich das Auto verkaufe?",
+        "a": "Sie können dem Käufer einen QR-/Pass-Link teilen, damit er die verifizierte Servicehistorie sieht. Das Konto bleibt bei Ihnen, sofern Sie den Zugang nicht übertragen; Sie können das Fahrzeug archivieren oder persönliche Dokumente vor dem Verkauf entfernen."
+      },
+      {
+        "q": "Kann ich meine Daten löschen?",
+        "a": "Ja. Sie können Fahrzeuge und Dokumente entfernen und die Kontolöschung in den Einstellungen bzw. beim Support anfordern. Wir behalten nur, was wir für rechtliche oder Abrechnungszwecke müssen, wie in der Datenschutzerklärung beschrieben."
+      },
+      {
+        "q": "Wie funktionieren AI-Limits?",
+        "a": "Free umfasst 10 AI-Tipps pro Kalendermonat. Plus umfasst 300 und Pro 1000. Ungenutzte Tipps verfallen nicht auf den nächsten Monat. Limits werden zu Monatsbeginn zurückgesetzt."
+      },
+      {
+        "q": "Ist die QR-Historie sicher zu teilen?",
+        "a": "Der öffentliche Pass zeigt die Servicehistorie, die Sie freigeben — nicht Ihren Login, Zahlungsdaten oder private Dateien. Sie können das Teilen jederzeit deaktivieren."
+      },
+      {
+        "q": "Sehen Werkstätten meine privaten Daten?",
+        "a": "Werkstattkonten sind getrennt. Eine Werkstatt sieht nur, was Sie teilen oder autorisieren, wenn Sie sie besuchen. Ihre private Garage bleibt unter Ihrem Konto."
+      }
+    ]
+  },
+  "socialProof": {
+    "eyebrow": "Vertrauen",
+    "title": "Gebaut für Vertrauen beim Verkauf",
+    "subtitle": "Kapazität, die Sie heute haben — Free zum Start, Plus für die meisten Fahrer, Pro für erweiterte Anforderungen. Keine erfundenen Nutzerzahlen.",
+    "metrics": [
+      {
+        "value": 1,
+        "suffix": "",
+        "label": "Fahrzeug bei Free"
+      },
+      {
+        "value": 3,
+        "suffix": "",
+        "label": "Fahrzeuge bei Plus"
+      },
+      {
+        "value": 300,
+        "suffix": "+",
+        "label": "AI-Tipps / Monat bei Plus"
+      },
+      {
+        "value": 2,
+        "suffix": "",
+        "label": "Sprachen live (EN + SR + DE)"
+      }
+    ],
+    "quotes": [
+      {
+        "quote": "Jeden Service in einer Timeline zu haben macht den Verkauf deutlich entspannter — Käufer vertrauen, was sie prüfen können.",
+        "name": "Früher Fahrer",
+        "role": "Privatbesitzer · Pilot-Feedback"
+      },
+      {
+        "quote": "Wir möchten, dass Kunden mit der Historie schon auf dem Handy kommen. CarCare ist für diese Übergabe gebaut.",
+        "name": "Pilotwerkstatt",
+        "role": "Unabhängige Garage · Serbien"
+      }
+    ],
+    "honestyNote": "Zähler zeigen Plan-Kapazität, keine behaupteten Nutzerzahlen. Senden Sie echte Stats (Fahrzeuge, Einträge, Zufriedenheit) — dann kommen sie auf die Homepage."
+  },
+  "legal": {
+    "about": {
+      "eyebrow": "Unternehmen",
+      "title": "Über CarCare Digital",
+      "metaDescription": "Erfahren Sie mehr über CarCare Digital — digitale Fahrzeughistorie, QR-Pässe und AI-Unterstützung für Fahrer und Werkstätten.",
+      "paragraphs": [
+        "CarCare Digital ist eine Plattform für ein vertrauenswürdiges digitales Serviceheft und einen Fahrzeugpass — damit die Wartungshistorie mit dem Auto wandert, nicht mit einem Papierstapel.",
+        "Wir bauen für Fahrer, die Klarheit wollen, und für Werkstätten, die eine saubere Übergabe an Kunden brauchen. Per QR teilbare Historie hilft beim Verkauf, bei der Versicherung und in der Werkstatt.",
+        "Das Produkt entwickelt sich aktiv weiter: Web-App heute, native Mobile-Apps als Nächstes, und Werkstatt-Tools bereits im Onboarding."
+      ],
+      "sections": []
+    },
+    "contact": {
+      "eyebrow": "Support",
+      "title": "Kontakt",
+      "metaDescription": "Kontaktieren Sie CarCare Digital für Produktsupport, Partnerschaften und Datenschutzanfragen.",
+      "paragraphs": [
+        "Fragen zu Ihrem Konto, Werkstätten oder Partnerschaften — erreichen Sie uns per E-Mail. Wir antworten in der Regel innerhalb von ein bis zwei Werktagen."
+      ],
+      "sections": [],
+      "emailLabel": "E-Mail",
+      "email": "hello@carcaredigital.com",
+      "note": "Für Datenschutz- oder Datenanfragen bitte „Privacy“ in die Betreffzeile schreiben."
+    },
+    "privacy": {
+      "eyebrow": "Rechtliches",
+      "title": "Datenschutzerklärung",
+      "metaDescription": "Datenschutzerklärung für CarCare Digital — wie wir Ihre Daten erheben, nutzen und schützen.",
+      "updated": "Zuletzt aktualisiert: 2. August 2026",
+      "paragraphs": [
+        "Diese Datenschutzerklärung erläutert, wie CarCare Digital („wir“, „uns“) personenbezogene Daten verarbeitet, wenn Sie carcaredigital.com und zugehörige Apps nutzen."
+      ],
+      "sections": [
+        {
+          "title": "Was wir erheben",
+          "body": "Kontodaten (E-Mail, Name, Sprache, Theme), Fahrzeug- und Serviceeinträge, die Sie eingeben, hochgeladene Dokumente/Fotos, Nutzungs- und AI-Gesprächsinhalte, die für den Assistenten nötig sind, Abrechnungskennungen von Stripe bei Abonnement sowie grundlegende technische Logs (IP, Gerät, Sicherheitsereignisse)."
+        },
+        {
+          "title": "Warum wir Daten verarbeiten",
+          "body": "Zur Bereitstellung des Dienstes (Garage, Pass, Erinnerungen, AI), zur Zahlungsabwicklung, Absicherung von Konten, Verbesserung der Zuverlässigkeit und Einhaltung von Gesetzen. Rechtsgrundlagen umfassen Vertragserfüllung, berechtigte Interessen (Sicherheit, Produktverbesserung) und Einwilligung, wo erforderlich."
+        },
+        {
+          "title": "Weitergabe",
+          "body": "Wir nutzen Auftragsverarbeiter wie Hosting, E-Mail und Stripe für Zahlungen. Wir verkaufen Ihre personenbezogenen Daten nicht. Öffentliche Fahrzeugpass-Links zeigen nur Informationen, die Sie für das Teilen freigeben."
+        },
+        {
+          "title": "Aufbewahrung & Löschung",
+          "body": "Wir speichern Daten, solange Ihr Konto aktiv ist. Sie können Fahrzeuge/Dokumente im Produkt löschen oder die Kontolöschung über den Kontakt anfordern. Einige Datensätze können gesetzlich vorgeschrieben aufbewahrt werden (z. B. Rechnungen)."
+        },
+        {
+          "title": "Ihre Rechte",
+          "body": "Je nach Ihrem Standort (einschließlich DSGVO, soweit anwendbar) können Sie Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit oder Widerspruch gegen bestimmte Verarbeitungen verlangen. Kontakt: hello@carcaredigital.com."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Datenschutzanfragen: hello@carcaredigital.com"
+        }
+      ]
+    },
+    "terms": {
+      "eyebrow": "Rechtliches",
+      "title": "Nutzungsbedingungen",
+      "metaDescription": "Nutzungsbedingungen für die Nutzung von CarCare Digital.",
+      "updated": "Zuletzt aktualisiert: 2. August 2026",
+      "paragraphs": [
+        "Mit der Erstellung eines Kontos oder der Nutzung von CarCare Digital stimmen Sie diesen Bedingungen zu."
+      ],
+      "sections": [
+        {
+          "title": "Der Dienst",
+          "body": "CarCare Digital bietet digitale Fahrzeughistorie-Tools, optionale AI-Unterstützung, Teilen-Funktionen und Werkstatt-Tools. Funktionen können sich ändern, während wir das Produkt verbessern."
+        },
+        {
+          "title": "Konten",
+          "body": "Sie sind für korrekte Registrierungsdaten und die sichere Aufbewahrung Ihrer Zugangsdaten verantwortlich. Sie müssen in Ihrer Rechtsordnung einen bindenden Vertrag eingehen können."
+        },
+        {
+          "title": "Abonnements",
+          "body": "Kostenpflichtige Pläne werden über Stripe gemäß dem gewählten Plan abgerechnet. Gebühren sind in der Regel nicht erstattungsfähig, außer wo gesetzlich vorgeschrieben oder in unserer Rückerstattungs- und Kündigungsrichtlinie (/refund) beschrieben. Sie können die Verlängerung in den Abrechnungseinstellungen kündigen; der Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen."
+        },
+        {
+          "title": "Zulässige Nutzung",
+          "body": "Missbrauchen Sie den Dienst nicht, versuchen Sie keinen unbefugten Zugriff, laden Sie keine rechtswidrigen Inhalte hoch und missbrauchen Sie keine AI-Kontingente. Wir können Konten sperren, die der Plattform oder anderen Nutzern schaden."
+        },
+        {
+          "title": "Ihre Inhalte",
+          "body": "Sie behalten die Rechte an Daten, die Sie hochladen. Sie gewähren uns eine eingeschränkte Lizenz, diese zu hosten und zu verarbeiten, um den Dienst zu betreiben. Öffentliche Pass-Inhalte werden unter Ihrer Kontrolle geteilt."
+        },
+        {
+          "title": "Haftungsausschluss",
+          "body": "Der Dienst und AI-Tipps sind informativ — kein Ersatz für professionelle mechanische Beratung. Wir stellen die Plattform „wie besehen“ im Rahmen des anwendbaren Rechts bereit."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Fragen zu diesen Bedingungen: hello@carcaredigital.com"
+        }
+      ]
+    },
+    "refund": {
+      "eyebrow": "Rechtliches",
+      "title": "Rückerstattungs- und Kündigungsrichtlinie",
+      "metaDescription": "Rückerstattungs- und Kündigungsrichtlinie für CarCare Digital Abonnements.",
+      "updated": "Zuletzt aktualisiert: 2. August 2026",
+      "paragraphs": [
+        "Diese Rückerstattungs- und Kündigungsrichtlinie erläutert, wie Kündigungen und Rückerstattungen für kostenpflichtige CarCare Digital Pläne (Fahrer- und Werkstattabonnements) funktionieren.",
+        "Sie gilt zusammen mit unseren Nutzungsbedingungen. Wo Verbraucherschutzrecht in Ihrem Land stärkere Rechte gewährt, haben diese Vorrang."
+      ],
+      "sections": [
+        {
+          "title": "Free-Plan",
+          "body": "Der Free-Plan hat keine Abonnementgebühr. Für die Free-Nutzung selbst gibt es nichts zu erstatten. Optionale kostenpflichtige Upgrades werden unten behandelt."
+        },
+        {
+          "title": "So funktioniert die Abrechnung",
+          "body": "Kostenpflichtige Pläne werden im Voraus für jeden Abrechnungszeitraum (typischerweise monatlich) über unseren Zahlungsdienstleister (derzeit Stripe) abgerechnet. Die auf der Website gezeigten Preise gelten für den gewählten Plan und Zeitraum. Steuern können je nach Standort und Regeln des Zahlungsanbieters anfallen."
+        },
+        {
+          "title": "Kündigung",
+          "body": "Sie können die automatische Verlängerung jederzeit unter Abrechnung / Abonnementeinstellungen in Ihrem Konto kündigen (oder im Stripe-Kundenportal, wenn verfügbar).\n\nNach Kündigung der Verlängerung behalten Sie den Zugang zu kostenpflichtigen Funktionen bis zum Ende des bereits bezahlten Zeitraums. Danach kehrt Ihr Plan zu Free (oder der entsprechenden unentgeltlichen Stufe) zurück, sofern Sie nicht erneut abonnieren.\n\nEine Kündigung löscht Ihr Konto oder Fahrzeugdaten nicht automatisch."
+        },
+        {
+          "title": "Rückerstattungen — allgemeine Regel",
+          "body": "Da CarCare Digital ein digitales Abonnement ist, das unmittelbar nach dem Kauf bereitgestellt wird, sind Gebühren in der Regel nicht erstattungsfähig, sobald der bezahlte Zeitraum begonnen hat — außer wo gesetzlich vorgeschrieben oder unten beschrieben."
+        },
+        {
+          "title": "Wann wir erstatten können",
+          "body": "Wir können nach unserem Ermessen oder wenn anwendbares Recht es verlangt eine volle oder teilweise Rückerstattung gewähren, zum Beispiel:\n\n• Doppelte oder versehentliche Belastungen, die klar durch einen Abrechnungsfehler unsererseits verursacht wurden.\n• Sie wurden nach einer bestätigten Kündigungs der Verlängerung belastet, die die Belastung hätte stoppen sollen.\n• Der Dienst war aufgrund eines Plattformausfalls unter unserer Kontrolle längere Zeit nicht verfügbar und eine Kulanzgutschrift/-erstattung ist angemessen.\n• Zwingende Verbraucher-Widerrufsrechte gelten in Ihrer Rechtsordnung für Fernabsatzverträge (siehe „EU-/EWR-Verbraucher“)."
+        },
+        {
+          "title": "EU-/EWR-Verbraucher",
+          "body": "Wenn Sie Verbraucher in der EU/im EWR sind, können Sie ein 14-tägiges Widerrufsrecht für Fernabsatzverträge haben. Bei digitalen Inhalten/Diensten, die sofort mit Ihrer ausdrücklichen Zustimmung und dem Hinweis geliefert werden, dass Sie das Widerrufsrecht mit Beginn der Leistung verlieren, gilt dieses Recht nach Freischaltung möglicherweise nicht mehr.\n\nWenn Sie der Meinung sind, dass Ihnen weiterhin ein gesetzliches Widerrufs- oder Erstattungsrecht zusteht, kontaktieren Sie uns umgehend mit Ihrer Konto-E-Mail und Rechnungs-/Belegdaten. Wir prüfen Anfragen nach anwendbarem Verbraucherschutzrecht."
+        },
+        {
+          "title": "So beantragen Sie eine Rückerstattung",
+          "body": "Schreiben Sie an hello@carcaredigital.com mit Betreff „Refund request“ und geben Sie an:\n\n• Konto-E-Mail\n• Ungefähres Zahlungsdatum und Betrag\n• Planname (z. B. Plus, Pro, Business)\n• Grund der Anfrage\n\nWir antworten in der Regel innerhalb von 5 Werktagen. Genehmigte Rückerstattungen gehen über den Zahlungsdienstleister an die ursprüngliche Zahlungsmethode; die Banklaufzeit kann mehrere Werktage dauern."
+        },
+        {
+          "title": "Rückbuchungen",
+          "body": "Bitte kontaktieren Sie uns, bevor Sie eine Rückbuchung einleiten — wir können Abrechnungsprobleme meist schneller lösen. Unbegründete Rückbuchungen können zur Kontosperrung führen, während wir prüfen."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Abrechnung und Rückerstattungen: hello@carcaredigital.com"
+        }
+      ]
+    }
+  },
+  "demo": {
+    "metaTitle": "Demo — CarCare Digital",
+    "metaDescription": "Probieren Sie eine Beispiel-Garage von CarCare Digital ohne Konto.",
+    "badge": "Interaktive Demo",
+    "loginTitle": "Demo-Anmeldung",
+    "loginSubtitle": "Erkunden Sie die Produkt-UI mit Beispielfahrzeugen, Kosten und Erinnerungen. Kein echtes Konto nötig.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "hint": "Demo-Zugangsdaten sind vorausgefüllt. Tippen Sie auf Demo starten, um die Beispielgarage zu öffnen.",
+    "enter": "Demo starten",
+    "entering": "Demo wird geöffnet…",
+    "wantReal": "Bereit für Ihre eigene Garage?",
+    "createAccount": "Kostenloses Konto erstellen",
+    "backHome": "Zurück zur Startseite",
+    "bannerTitle": "Demo-Modus",
+    "bannerBody": "Nur Beispieldaten — nichts wird gespeichert.",
+    "exit": "Demo beenden",
+    "navLabel": "Demo-Navigation",
+    "nav": {
+      "dashboard": "Dashboard",
+      "vehicles": "Fahrzeuge",
+      "expenses": "Kosten",
+      "reminders": "Erinnerungen",
+      "assistant": "Assistent",
+      "billing": "Abrechnung",
+      "profile": "Profil"
+    },
+    "dash": {
+      "eyebrow": "Garage",
+      "greeting": "Willkommen zurück, Nikola",
+      "subtitle": "Beispiel-Garage im Überblick — so sieht die echte App nach dem Login aus.",
+      "metricVehicles": "Fahrzeuge",
+      "metricKm": "Gesamt km",
+      "metricCosts": "Kosten YTD",
+      "metricDue": "Bald fällig",
+      "fleet": "Ihre Flotte",
+      "lastService": "Letzter Service"
+    },
+    "cars": {
+      "bmw": {
+        "name": "BMW 520d",
+        "meta": "2019 · 124.500 km · Diesel",
+        "status": "Gut",
+        "service": "Öl + Filter · 12. Mär"
+      },
+      "focus": {
+        "name": "Ford Focus",
+        "meta": "2016 · 61.700 km · Benzin",
+        "status": "Bald fällig",
+        "service": "Bremsenprüfung · fällig in 1.800 km"
+      }
+    },
+    "vehicles": {
+      "subtitle": "Demo-Fahrzeuge in Ihrer Beispielgarage."
+    },
+    "expenses": {
+      "subtitle": "Kraftstoff, Service und Besitzkosten auf einen Blick.",
+      "trend": "Kostentrend (Demo)",
+      "rows": {
+        "fuel": "Kraftstoff · OMV",
+        "service": "Kleiner Service",
+        "insurance": "Versicherungsverlängerung"
+      }
+    },
+    "reminders": {
+      "subtitle": "Service- und Zulassungstermine im Blick behalten.",
+      "dueSoon": "Bald fällig",
+      "scheduled": "Geplant",
+      "items": {
+        "oil": "Ölservice — BMW 520d",
+        "oilWhen": "In ca. 1.800 km",
+        "reg": "Zulassung — Ford Focus",
+        "regWhen": "14. Aug 2026"
+      }
+    },
+    "assistant": {
+      "subtitle": "Fragen Sie nach Wartung auf Basis Ihrer Einträge.",
+      "user": "Wann sollte ich den nächsten Service für den BMW buchen?",
+      "reply": "Basierend auf dem letzten Ölwechsel bei 122.700 km und Ihrem aktuellen Stand von 124.500 km planen Sie einen kleinen Service innerhalb der nächsten 1.800 km — vor längeren Sommerfahrten.",
+      "placeholder": "AI-Assistenten fragen…",
+      "send": "Senden",
+      "locked": "Der Chat ist in der Demo illustrativ. Erstellen Sie ein Konto für live AI."
+    },
+    "billing": {
+      "subtitle": "Pläne zur Veranschaulichung.",
+      "plan": "Aktueller Plan",
+      "perMonth": "/Monat"
+    },
+    "profile": {
+      "subtitle": "Demo-Profildetails.",
+      "name": "Name",
+      "plan": "Plan"
+    }
+  },
+  "auth": {
+    "loginTitle": "Willkommen zurück",
+    "loginSubtitle": "Melden Sie sich bei Ihrem CarCare Digital Konto an.",
+    "registerTitle": "Konto erstellen",
+    "registerSubtitle": "Starten Sie Ihren digitalen Fahrzeugpass in wenigen Minuten.",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens 8 Zeichen.",
+    "name": "Name",
+    "language": "Spracheinstellung",
+    "langEn": "Englisch",
+    "langSr": "Serbisch",
+    "loginSubmit": "Anmelden",
+    "registerSubmit": "Konto erstellen",
+    "submitting": "Bitte warten…",
+    "haveAccount": "Haben Sie bereits ein Konto?",
+    "noAccount": "Noch kein Konto?",
+    "signInLink": "Anmelden",
+    "registerLink": "Registrieren",
+    "errors": {
+      "validation": "Bitte prüfen Sie das Formular und versuchen Sie es erneut.",
+      "email_taken": "Ein Konto mit dieser E-Mail existiert bereits.",
+      "invalid_credentials": "Ungültige E-Mail oder Passwort.",
+      "rate_limited": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
+      "server": "Etwas ist schiefgelaufen. Läuft die Datenbank?",
+      "unauthorized": "Bitte melden Sie sich erneut an."
+    },
+    "tryDemo": "Interaktive Demo ausprobieren",
+    "or": "oder",
+    "langDe": "Deutsch"
+  },
+  "app": {
+    "dashboard": "Dashboard",
+    "vehicles": "Fahrzeuge",
+    "expenses": "Kosten",
+    "reminders": "Erinnerungen",
+    "assistant": "AI Assistant",
+    "billing": "Abrechnung",
+    "workshop": "Werkstatt",
+    "profile": "Profil",
+    "logout": "Abmelden",
+    "welcome": "Hallo, {name}",
+    "dashboardHint": "Verwalten Sie Ihre Fahrzeuge und halten Sie eine vollständige digitale Historie.",
+    "openProfile": "Profil bearbeiten",
+    "openVehicles": "Meine Fahrzeuge"
+  },
+  "dashboard": {
+    "eyebrow": "Garage im Überblick",
+    "title": "Willkommen zurück, {name}",
+    "subtitle": "Kilometerstand, Servicezeiten und Besitzkosten — auf einen Blick.",
+    "addVehicle": "Fahrzeug hinzufügen",
+    "emptyTitle": "Ihre Garage wartet, {name}",
+    "emptyHint": "Fügen Sie Ihr erstes Fahrzeug hinzu, um Kilometer-Tracking, Servicezeiten und Kosteneinblicke freizuschalten.",
+    "emptyStep": "Beginnen Sie mit einem Auto. Der Rest des Passes baut darauf auf.",
+    "fleetTitle": "Meine Fahrzeuge",
+    "fleetSubtitle": "Zustand, Servicefenster und Ausgaben pro Fahrzeug.",
+    "viewAll": "Alle anzeigen",
+    "none": "Noch keine Einträge",
+    "notScheduled": "Nicht geplant",
+    "metrics": {
+      "vehicles": "Fahrzeuge",
+      "mileage": "Gesamtkilometer",
+      "costs": "Gesamtkosten",
+      "attention": "Brauchen Aufmerksamkeit"
+    },
+    "fields": {
+      "lastService": "Letzter Service",
+      "nextService": "Nächster Service",
+      "totalCosts": "Gesamtkosten"
+    },
+    "status": {
+      "good": "Gut",
+      "due_soon": "Bald fällig",
+      "overdue": "Überfällig",
+      "unknown": "Keine Historie"
+    }
+  },
+  "theme": {
+    "label": "Design",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "switchToLight": "Zum hellen Design wechseln",
+    "switchToDark": "Zum dunklen Design wechseln"
+  },
+  "profile": {
+    "title": "Ihr Profil",
+    "subtitle": "Name, Sprache, Design und Erinnerungskanäle verwalten.",
+    "save": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "saved": "Profil aktualisiert.",
+    "plan": "Aktueller Plan",
+    "manageBilling": "Abonnement verwalten",
+    "phone": "Telefon (WhatsApp / Viber)",
+    "phonePlaceholder": "+49…",
+    "phoneHint": "Erforderlich für WhatsApp- und Viber-Erinnerungen. Internationales Format verwenden.",
+    "notifications": "Erinnerungsbenachrichtigungen",
+    "notificationsHint": "Standard für neue Erinnerungen. Sie können Kanäle pro Erinnerung ändern.",
+    "preferredChannel": "Bevorzugter Kanal",
+    "channels": {
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber"
+    }
+  },
+  "vehicles": {
+    "title": "Meine Fahrzeuge",
+    "subtitle": "Ihre digitale Garage — Autos hinzufügen und deren Einträge führen.",
+    "add": "Fahrzeug hinzufügen",
+    "addFirst": "Erstes Fahrzeug hinzufügen",
+    "emptyTitle": "Noch keine Fahrzeuge",
+    "emptyHint": "Fügen Sie ein Auto hinzu, um Ihren digitalen Servicepass zu starten.",
+    "createTitle": "Fahrzeug hinzufügen",
+    "createSubtitle": "Grunddaten eingeben — Details können Sie jederzeit aktualisieren.",
+    "editTitle": "Fahrzeug bearbeiten",
+    "edit": "Bearbeiten",
+    "pdfReport": "PDF-Bericht",
+    "delete": "Löschen",
+    "back": "Zurück zu Fahrzeugen",
+    "backToDetails": "Zurück zu Details",
+    "createSubmit": "Fahrzeug speichern",
+    "editSubmit": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "noPhoto": "Kein Foto",
+    "photoHint": "JPEG, PNG oder WebP — max. 5 MB.",
+    "selectMake": "Marke wählen",
+    "selectModel": "Modell wählen",
+    "selectEngine": "Motor wählen oder eingeben",
+    "selectBodyType": "Karosserie wählen",
+    "selectYear": "Jahr wählen",
+    "fields": {
+      "make": "Marke",
+      "model": "Modell",
+      "year": "Baujahr",
+      "engine": "Motor",
+      "bodyType": "Karosserie",
+      "fuel": "Kraftstoff",
+      "transmission": "Getriebe",
+      "powerHp": "Leistung (PS)",
+      "vin": "VIN",
+      "currentKm": "Aktueller Kilometerstand (km)",
+      "photo": "Foto"
+    },
+    "bodyType": {
+      "Limousine": "Limousine / Sedan",
+      "EstateCar": "Kombi",
+      "OffRoad": "SUV / Gelände / Pickup",
+      "SmallCar": "Kleinwagen",
+      "SportsCar": "Sportwagen / Coupé",
+      "Cabrio": "Cabriolet / Roadster",
+      "Van": "Van / Kleinbus",
+      "OtherCar": "Sonstiges"
+    },
+    "fuel": {
+      "petrol": "Benzin",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Elektro",
+      "lpg": "LPG",
+      "cng": "CNG",
+      "other": "Sonstiges"
+    },
+    "transmission": {
+      "manual": "Manuell",
+      "automatic": "Automatik",
+      "dct": "DCT / DSG",
+      "cvt": "CVT",
+      "other": "Sonstiges"
+    },
+    "errors": {
+      "validation": "Bitte prüfen Sie die Formularfelder.",
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "not_found": "Fahrzeug nicht gefunden.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "invalid_image_type": "Foto muss JPEG, PNG oder WebP sein.",
+      "image_too_large": "Foto darf maximal 5 MB groß sein.",
+      "plan_limit_vehicles": "Fahrzeuglimit Ihres Plans erreicht. Upgrade unter Abrechnung."
+    }
+  },
+  "services": {
+    "eyebrow": "Servicehistorie",
+    "timelineTitle": "Service-Timeline",
+    "timelineSubtitle": "Jeder Besuch, jede Reparatur und jeder Austausch — chronologisch.",
+    "add": "Service hinzufügen",
+    "createTitle": "Service erfassen",
+    "createSubtitle": "Datum, Kilometerstand, Teile, Fotos und Beleg — ein Eintrag.",
+    "editTitle": "Serviceeintrag bearbeiten",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "backToDetails": "Zurück zum Eintrag",
+    "createSubmit": "Service speichern",
+    "editSubmit": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "emptyTitle": "Noch keine Servicehistorie",
+    "emptyHint": "Ölwechsel, Bremsen, Reifen und Werkstattbesuche hier erfassen.",
+    "partsTitle": "Teile",
+    "addPart": "Teil hinzufügen",
+    "removePart": "Entfernen",
+    "imagesHint": "JPEG, PNG oder WebP — bis 5 MB je Datei.",
+    "pdfHint": "PDF-Beleg — bis 10 MB.",
+    "existingAttachments": "{count} Datei(en) bereits angehängt. Neue Uploads werden hinzugefügt.",
+    "verificationActions": "Verifizierungsstatus setzen",
+    "verificationHint": "PDF-Belege werden blau. Werkstattbestätigung ist grün.",
+    "fields": {
+      "type": "Serviceart",
+      "date": "Datum",
+      "odometer": "Kilometerstand (km)",
+      "description": "Beschreibung",
+      "cost": "Preis",
+      "workshop": "Werkstatt / Service",
+      "verification": "Verifizierung",
+      "partName": "Teilename",
+      "partNumber": "Teilenummer",
+      "qty": "Menge",
+      "unitCost": "Stückpreis",
+      "images": "Fotos",
+      "pdf": "PDF-Beleg"
+    },
+    "verification": {
+      "workshop_confirmed": "Werkstatt bestätigt",
+      "receipt": "Beleg hinzugefügt",
+      "owner": "Vom Besitzer erfasst",
+      "unverified": "Nicht verifiziert"
+    },
+    "trust": {
+      "title": "Historien-Vertrauen",
+      "subtitle": "Vertrauen basierend darauf, wie Serviceeinträge verifiziert wurden.",
+      "empty": "Serviceeinträge hinzufügen, um Vertrauen zu berechnen.",
+      "scoreLabel": "Basierend auf {count} Serviceeinträgen",
+      "levels": {
+        "none": "Keine Historie",
+        "low": "Geringes Vertrauen",
+        "fair": "Mittleres Vertrauen",
+        "good": "Gutes Vertrauen",
+        "excellent": "Ausgezeichnetes Vertrauen"
+      }
+    },
+    "types": {
+      "small_service": "Kleiner Service",
+      "major_service": "Großer Service",
+      "oil": "Öl",
+      "filters": "Filter",
+      "brakes": "Bremsen",
+      "tires": "Reifen",
+      "repairs": "Reparaturen"
+    },
+    "errors": {
+      "validation": "Bitte prüfen Sie die Formularfelder.",
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "not_found": "Serviceeintrag nicht gefunden.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "vehicle_not_found": "Fahrzeug nicht gefunden.",
+      "invalid_image_type": "Fotos müssen JPEG, PNG oder WebP sein.",
+      "image_too_large": "Jedes Foto darf maximal 5 MB groß sein.",
+      "invalid_pdf_type": "Beleg muss eine PDF-Datei sein.",
+      "pdf_too_large": "PDF darf maximal 10 MB groß sein."
+    }
+  },
+  "documents": {
+    "eyebrow": "Dokumente",
+    "title": "Fahrzeugdokumente",
+    "subtitle": "Belege, Serviceheft, Zulassung und Prüfung — an einem Ort.",
+    "upload": "Dokument hochladen",
+    "uploadTitle": "Dokument hochladen",
+    "uploadSubtitle": "PDF-Belege, Fotos, Serviceheft, Zulassung oder technische Prüfung.",
+    "uploading": "Wird hochgeladen…",
+    "titlePlaceholder": "Optionale Bezeichnung (z. B. Servicebeleg April)",
+    "preview": "Vorschau",
+    "delete": "Löschen",
+    "openOriginal": "Original öffnen",
+    "previewUnavailable": "Vorschau für diesen Dateityp nicht verfügbar.",
+    "emptyTitle": "Noch keine Dokumente",
+    "emptyHint": "PDF-Belege, Fotos, Zulassung und Prüfpapiere hochladen.",
+    "fields": {
+      "type": "Dokumenttyp",
+      "title": "Titel",
+      "file": "Datei"
+    },
+    "types": {
+      "receipt_pdf": "Beleg (PDF)",
+      "receipt_image": "Beleg (Foto)",
+      "service_book": "Serviceheft",
+      "registration": "Zulassung",
+      "technical_inspection": "Technische Prüfung"
+    },
+    "hints": {
+      "receipt_pdf": "Nur PDF — bis 10 MB.",
+      "receipt_image": "JPEG, PNG oder WebP — bis 5 MB.",
+      "service_book": "PDF oder Bild — bis 10 MB (PDF) / 5 MB (Bild).",
+      "registration": "PDF oder Bild — bis 10 MB (PDF) / 5 MB (Bild).",
+      "technical_inspection": "PDF oder Bild — bis 10 MB (PDF) / 5 MB (Bild)."
+    },
+    "errors": {
+      "validation": "Bitte prüfen Sie die Formularfelder.",
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "file_required": "Wählen Sie eine Datei zum Hochladen.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "vehicle_not_found": "Fahrzeug nicht gefunden.",
+      "invalid_file_type": "Dieser Dateityp ist für das gewählte Dokument nicht erlaubt.",
+      "image_too_large": "Bild darf maximal 5 MB groß sein.",
+      "pdf_too_large": "PDF darf maximal 10 MB groß sein.",
+      "plan_limit_storage": "Speicherlimit Ihres Plans erreicht. Upgrade unter Abrechnung."
+    }
+  },
+  "expenses": {
+    "eyebrow": "Kostenverfolgung",
+    "title": "Kosten & Ausgaben",
+    "subtitle": "Kraftstoff, Service, Teile, Zulassung, Versicherung und Reifen — mit Monats- und Jahresansicht.",
+    "panelTitle": "Ausgaben",
+    "panelSubtitle": "Erfasste Besitzkosten für dieses Fahrzeug.",
+    "add": "Ausgabe hinzufügen",
+    "back": "Zurück zu Ausgaben",
+    "createTitle": "Ausgabe erfassen",
+    "createSubtitle": "Kategorie, Betrag und Währung wählen.",
+    "editTitle": "Ausgabe bearbeiten",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "createSubmit": "Ausgabe speichern",
+    "editSubmit": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "listTitle": "Letzte Ausgaben",
+    "emptyTitle": "Noch keine Ausgaben",
+    "emptyHint": "Kraftstoff, Versicherung, Reifen und andere Besitzkosten hier erfassen.",
+    "needVehicle": "Fügen Sie ein Fahrzeug hinzu, bevor Sie Ausgaben erfassen.",
+    "addVehicle": "Fahrzeug hinzufügen",
+    "viewAnalytics": "Analysen",
+    "allVehicles": "Alle Fahrzeuge",
+    "displayCurrency": "Anzeigen in",
+    "applyCurrency": "Anwenden",
+    "notePlaceholder": "Optionale Notiz (Tankstelle, Policenummer…)",
+    "perKmUnit": "km",
+    "metrics": {
+      "monthly": "Dieser Monat",
+      "yearly": "Dieses Jahr",
+      "perKm": "Kosten pro km",
+      "allTime": "Gesamt"
+    },
+    "charts": {
+      "monthly": "Letzte 12 Monate",
+      "yearly": "Nach Jahr",
+      "byCategory": "Nach Kategorie",
+      "empty": "Noch keine Daten für Diagramme."
+    },
+    "fields": {
+      "vehicle": "Fahrzeug",
+      "date": "Datum",
+      "category": "Kategorie",
+      "amount": "Betrag",
+      "currency": "Währung",
+      "note": "Notiz"
+    },
+    "categories": {
+      "fuel": "Kraftstoff",
+      "service": "Service",
+      "parts": "Teile",
+      "registration": "Zulassung",
+      "insurance": "Versicherung",
+      "tires": "Reifen"
+    },
+    "errors": {
+      "validation": "Bitte prüfen Sie die Formularfelder.",
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "not_found": "Ausgabe nicht gefunden.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "vehicle_not_found": "Fahrzeug nicht gefunden."
+    }
+  },
+  "reminders": {
+    "eyebrow": "Wartung",
+    "title": "Erinnerungen",
+    "subtitle": "Öl, Zulassung, Reifen und Service — nach Datum oder Kilometerstand, mit E-Mail-, WhatsApp- oder Viber-Benachrichtigungen.",
+    "panelTitle": "Wartungserinnerungen",
+    "panelSubtitle": "Anstehende Pflege für dieses Fahrzeug.",
+    "add": "Erinnerung hinzufügen",
+    "back": "Zurück zu Erinnerungen",
+    "createTitle": "Neue Erinnerung",
+    "createSubtitle": "Typ wählen und nach Datum, Kilometerstand oder beidem erinnern.",
+    "editTitle": "Erinnerung bearbeiten",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "complete": "Erledigt",
+    "reopen": "Wieder öffnen",
+    "createSubmit": "Erinnerung speichern",
+    "editSubmit": "Änderungen speichern",
+    "saving": "Wird gespeichert…",
+    "listTitle": "Ihre Erinnerungen",
+    "emptyTitle": "Noch keine Erinnerungen",
+    "emptyHint": "Ölwechsel-, Zulassungs-, Reifen- oder Serviceerinnerungen hinzufügen.",
+    "needVehicle": "Fügen Sie ein Fahrzeug hinzu, bevor Sie Erinnerungen erstellen.",
+    "addVehicle": "Fahrzeug hinzufügen",
+    "viewAll": "Alle Erinnerungen",
+    "allVehicles": "Alle Fahrzeuge",
+    "titlePlaceholder": "Optionaler eigener Titel",
+    "emailOn": "E-Mail an",
+    "emailOff": "E-Mail aus",
+    "channelsOff": "Keine Kanäle",
+    "channelsHint": "Mindestens einen wählen. WhatsApp/Viber brauchen eine Telefonnummer im Profil. Anbieter gehen live, wenn API-Keys konfiguriert sind.",
+    "channels": {
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp",
+      "viber": "Viber"
+    },
+    "emailRun": "Fällige Erinnerungen jetzt senden",
+    "emailRunning": "Wird gesendet…",
+    "emailRunResult": "Gesendet {sent}, lokal protokolliert {skipped}, fehlgeschlagen {failed}",
+    "metrics": {
+      "active": "Aktiv",
+      "dueSoon": "Bald fällig",
+      "overdue": "Überfällig"
+    },
+    "fields": {
+      "vehicle": "Fahrzeug",
+      "type": "Typ",
+      "title": "Titel",
+      "trigger": "Erinnern nach",
+      "dueDate": "Fälligkeitsdatum",
+      "dueKm": "Fälliger Kilometerstand (km)",
+      "notifyDaysBefore": "Tage vorher benachrichtigen",
+      "notifyKmBefore": "km vorher benachrichtigen",
+      "channels": "Benachrichtigungskanäle",
+      "emailEnabled": "E-Mail-Benachrichtigungen senden",
+      "note": "Notiz"
+    },
+    "types": {
+      "oil_change": "Ölwechsel",
+      "registration": "Zulassung",
+      "tires": "Reifen",
+      "service": "Service"
+    },
+    "triggers": {
+      "date": "Datum",
+      "mileage": "Kilometerstand",
+      "both": "Datum und Kilometerstand"
+    },
+    "urgency": {
+      "upcoming": "Bevorstehend",
+      "due_soon": "Bald fällig",
+      "overdue": "Überfällig",
+      "completed": "Erledigt"
+    },
+    "errors": {
+      "validation": "Bitte prüfen Sie die Formularfelder.",
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "not_found": "Erinnerung nicht gefunden.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "vehicle_not_found": "Fahrzeug nicht gefunden.",
+      "channel_required": "Wählen Sie mindestens einen Benachrichtigungskanal."
+    }
+  },
+  "passport": {
+    "eyebrow": "Fahrzeugpass",
+    "open": "Pass",
+    "manageTitle": "Teilbarer Pass",
+    "manageSubtitle": "Veröffentlichen Sie eine öffentliche Seite und einen QR-Code, damit Käufer scannen und die Historie dieses Autos einsehen können.",
+    "statusOn": "Pass ist öffentlich",
+    "statusOff": "Pass ist privat",
+    "statusOnHint": "Jeder mit dem Link oder QR kann Grundlagen, Servicehistorie, Kilometerstand und Wartung sehen.",
+    "statusOffHint": "Teilen aktivieren, um einen öffentlichen Link und QR-Code zu erzeugen.",
+    "enable": "Pass veröffentlichen",
+    "disable": "Veröffentlichung aufheben",
+    "publicLink": "Öffentlicher Link",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert",
+    "openPublic": "Seite öffnen",
+    "regenerate": "Neuer QR-Link",
+    "regenerateHint": "Neu erzeugen macht den vorherigen Link und QR-Code ungültig.",
+    "qrTitle": "QR-Code",
+    "qrAlt": "QR-Code des Fahrzeugpasses",
+    "qrHint": "Diesen QR drucken oder teilen. Ein Käufer scannt ihn, um den Pass zu öffnen.",
+    "qrDisabled": "Pass veröffentlichen, um einen QR-Code zu erzeugen.",
+    "downloadQr": "QR herunterladen",
+    "publicBadge": "Öffentliche Historie",
+    "buyerHint": "Verifizierte digitale Servicehistorie",
+    "sections": {
+      "basics": "Fahrzeugdetails",
+      "mileage": "Kilometerstand",
+      "service": "Servicehistorie",
+      "maintenance": "Wartung"
+    },
+    "mileageSubtitle": "Aktueller Tacho und erfasste Serviceablesungen.",
+    "serviceSubtitle": "Werkstattbesuche, Teile und Notizen in chronologischer Reihenfolge.",
+    "maintenanceSubtitle": "Aktive Erinnerungen für anstehende Pflege.",
+    "currentMileage": "Aktueller Stand",
+    "emptyMileage": "Noch keine Kilometerstände.",
+    "emptyService": "Noch keine Servicehistorie veröffentlicht.",
+    "emptyMaintenance": "Keine aktiven Wartungserinnerungen.",
+    "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass."
+  },
+  "advisor": {
+    "eyebrow": "AI Assistant",
+    "pageTitle": "AI Auto Assistant",
+    "pageSubtitle": "Personalisierte Tipps aus Ihren Fahrzeugdaten — Wartung, Fehler und DTC-Codes.",
+    "title": "Fragen zu diesem Auto",
+    "subtitle": "Empfehlungen basierend auf Modell, Motor, Kilometerstand und Servicehistorie.",
+    "openFull": "AI Assistant öffnen",
+    "selectVehicle": "Fahrzeug",
+    "noVehicles": "Fügen Sie zuerst ein Fahrzeug hinzu, um den AI-Assistenten zu nutzen.",
+    "addVehicle": "Fahrzeug hinzufügen",
+    "questionLabel": "Ihre Frage",
+    "send": "AI fragen",
+    "sending": "Denkt nach…",
+    "thinking": "Antwort wird vorbereitet…",
+    "you": "Sie",
+    "assistant": "Assistent",
+    "empty": "Noch keine Fragen. Wählen Sie einen Vorschlag oder beschreiben Sie ein Symptom.",
+    "quota": "{remaining} von {limit} AI-Gesprächen diesen Monat übrig · {plan}",
+    "advancedBadge": "Erweiterte Analyse",
+    "limitReached": "Monatliches AI-Limit erreicht.",
+    "limitHint": "Upgrade auf Plus für 300 Gespräche/Monat und tiefere Analyse — oder Pro für 1000.",
+    "upgradeCta": "Plan ändern",
+    "seePlans": "Preise ansehen",
+    "disclaimer": "Dies ist eine informative Einschätzung auf Basis verfügbarer Daten und ersetzt keine professionelle Diagnose in der Werkstatt.",
+    "urgencyLegend": "Dringlichkeitsskala in Antworten",
+    "urgency": {
+      "low": "🟢 Niedrige Dringlichkeit",
+      "medium": "🟡 Mittlere Dringlichkeit",
+      "high": "🔴 Hohe Dringlichkeit"
+    },
+    "dtcLabel": "DTC-Code",
+    "dtcPlaceholder": "z. B. P0299",
+    "analyzeDtc": "DTC analysieren",
+    "dtcPrompt": "Analysiere den DTC-Code {code} für mein Fahrzeug. Erkläre Bedeutung, wahrscheinliche Ursachen, Schwere, ob das Fahren sicher ist, Diagnose-Reihenfolge und Reparaturtipps.",
+    "suggestions": {
+      "check": "Was sollte ich an meinem Auto prüfen?",
+      "majorService": "Ist ein großer Service fällig?",
+      "watch": "Worauf sollte ich achten?",
+      "commonFaults": "Was sind häufige Fehler an meinem Motor?",
+      "safeDrive": "Kann ich jetzt sicher fahren?",
+      "fixProblem": "Wie behebe ich dieses Problem?",
+      "dtcExample": "DTC P0299 analysieren"
+    },
+    "plans": {
+      "free": "Free",
+      "premium": "Plus",
+      "pro": "Pro"
+    },
+    "errors": {
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "vehicle_not_found": "Fahrzeug nicht gefunden.",
+      "validation": "Geben Sie eine Frage ein (max. 2000 Zeichen).",
+      "limit": "Monatliches AI-Limit erreicht.",
+      "no_api_key": "AI ist nicht konfiguriert (fehlender OPENAI_API_KEY).",
+      "openai": "Der AI-Dienst ist fehlgeschlagen. Bitte gleich erneut versuchen.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    }
+  },
+  "faults": {
+    "title": "Fehler & DTC-Codes",
+    "subtitle": "Gespeicherte Codes und Probleme werden automatisch an die AI gesendet.",
+    "empty": "Keine aktiven Fehler oder DTC-Codes.",
+    "add": "Fehler oder DTC hinzufügen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "resolve": "Erledigt",
+    "delete": "Löschen",
+    "kind": {
+      "fault": "Fehler / Symptom",
+      "dtc": "DTC-Code"
+    },
+    "severity": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch"
+    },
+    "fields": {
+      "code": "Code (für DTC)",
+      "title": "Titel",
+      "description": "Beschreibung",
+      "severityOptional": "Schwere (optional)"
+    },
+    "errors": {
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "vehicle_not_found": "Fahrzeug nicht gefunden.",
+      "validation": "Formularfelder prüfen.",
+      "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
+    }
+  },
+  "billing": {
+    "title": "Abrechnung & Pläne",
+    "subtitle": "Verwalten Sie Ihr CarCare Digital Abonnement.",
+    "currentPlan": "Aktueller Plan",
+    "priceLine": "€{price} / Monat",
+    "status": "Abonnementstatus: {status}",
+    "manualExpires": "Bezahlt bis {date} — erneuern, um Plus/Pro danach zu behalten.",
+    "subscribePremium": "Plus abonnieren — €4,99/Monat",
+    "subscribePlus": "Plus wählen",
+    "subscribePro": "Upgrade auf Pro — €9,99/Monat",
+    "billingInterval": "Abrechnungsintervall",
+    "intervalMonthly": "Monatlich",
+    "intervalYearlyPlus": "Jährlich — €49,99",
+    "intervalYearlyPro": "Jährlich — €99,99",
+    "manage": "Stripe-Kundenportal öffnen",
+    "stripeNotConfigured": "Stripe ist nicht konfiguriert. Fügen Sie STRIPE_SECRET_KEY und Price-IDs hinzu, um den Checkout zu aktivieren.",
+    "checkoutHint": "Karten-Checkout (einschließlich Apple Pay, Google Pay und PayPal) kommt bald.",
+    "checkoutHintLive": "Upgrade öffnet Stripe Checkout — zahlen Sie mit Karte, Apple Pay, Google Pay oder PayPal.",
+    "paymentMethodsLabel": "Zahlungsmethoden",
+    "paymentMethods": [
+      "Karte",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ],
+    "paymentMethodsSoon": "Demnächst",
+    "paymentMethodsSoonHint": "Diese Stripe-Methoden sind noch nicht aktiv. Nutzen Sie unten Krypto, falls aktiviert, oder bleiben Sie bei Free, bis Kartenzahlungen live gehen.",
+    "stripeReadyNotLive": "Stripe-Keys sind vorhanden, aber der öffentliche Checkout ist noch aus (aktivieren unter Admin → Abrechnung → Stripe).",
+    "devPlanTitle": "Dev-Planwechsel",
+    "devPlanHint": "Nur in der Entwicklung verfügbar, wenn Stripe nicht konfiguriert ist.",
+    "devPlanSave": "Plan anwenden",
+    "flash": {
+      "success": "Abonnement aktualisiert. Willkommen an Bord!",
+      "canceled": "Checkout wurde abgebrochen. Sie können es jederzeit erneut versuchen."
+    },
+    "usage": {
+      "vehicles": "Fahrzeuge: {used} / {max}",
+      "storage": "Dokumentspeicher: {used} / {max}",
+      "pdfOn": "PDF-Fahrzeugberichte: enthalten",
+      "pdfOff": "PDF-Fahrzeugberichte: Upgrade auf Plus"
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "priceLine": "Free"
+      },
+      "premium": {
+        "name": "Plus"
+      },
+      "pro": {
+        "name": "Pro"
+      }
+    },
+    "errors": {
+      "not_configured": "Stripe ist auf diesem Server nicht konfiguriert.",
+      "coming_soon": "Kartenzahlungen kommen bald.",
+      "invalid_plan": "Ungültiger Plan ausgewählt.",
+      "price_missing": "Die Stripe Price ID für diesen Plan und dieses Abrechnungsintervall fehlt.",
+      "checkout_failed": "Checkout konnte nicht gestartet werden. Bitte erneut versuchen.",
+      "portal_failed": "Abrechnungsportal konnte nicht geöffnet werden.",
+      "plan_limit_pdf": "PDF-Berichte erfordern Plus oder Pro."
+    },
+    "crypto": {
+      "eyebrow": "Alternative Zahlung",
+      "title": "Mit Krypto bezahlen",
+      "subtitle": "Senden Sie den Planbetrag in Stablecoin an unser Wallet und mailen Sie uns danach die Transaktion, damit wir Ihren Plan freischalten können.",
+      "notReady": "Krypto-Checkout ist fast bereit. Das Empfangs-Wallet ist noch nicht verbunden — schauen Sie bald wieder vorbei oder schreiben Sie uns zur Zahlungsabsprache.",
+      "selectPlan": "Plan",
+      "selectAsset": "Token / Netzwerk",
+      "plans": {
+        "premium": "Plus — €{price} / Monat",
+        "pro": "Pro — €{price} / Monat"
+      },
+      "sendExact": "Senden",
+      "amountFiat": "≈ €{price} in {asset}",
+      "network": "Netzwerk: {network}",
+      "volatileNote": "Für BTC / ETH / BNB senden Sie das aktuelle Marktäquivalent des Planpreises. Stablecoins (USDT/USDC) sollten dem Euro-Betrag 1:1 entsprechen.",
+      "addressLabel": "Wallet-Adresse",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "memo": "In der Transfer-Notiz/Memo (falls verfügbar) Ihre Konto-E-Mail angeben: {email}",
+      "manualNote": "Die Freischaltung erfolgt vorerst manuell (meist innerhalb eines Werktags nach Bestätigung der Tx).",
+      "notify": "Ich habe bezahlt — E-Mail-Bestätigung"
+    }
+  },
+  "workshop": {
+    "badge": "Werkstattportal",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "nav": {
+      "dashboard": "Dashboard",
+      "customers": "Kunden",
+      "vehicles": "Fahrzeuge",
+      "workOrders": "Aufträge",
+      "records": "Einträge",
+      "calendar": "Kalender",
+      "stats": "Statistik",
+      "ai": "AI",
+      "communications": "Nachrichten",
+      "team": "Team",
+      "billing": "Abrechnung",
+      "settings": "Einstellungen",
+      "search": "Suche",
+      "publicProfile": "Öffentliches Profil",
+      "consumerApp": "Meine Garage",
+      "logout": "Abmelden"
+    },
+    "types": {
+      "auto_service": "Autoservice",
+      "garage": "Werkstatt",
+      "electrician": "Auto-Elektrik",
+      "tire": "Reifenservice",
+      "ac": "Klimaservice",
+      "body_paint": "Karosserie & Lack",
+      "diesel": "Diesel-Spezialist",
+      "transmission": "Getriebe",
+      "diagnostics": "Diagnose",
+      "mobile": "Mobiler Service",
+      "ev_hybrid": "EV / Hybrid",
+      "other": "Sonstiges"
+    },
+    "roles": {
+      "owner": "Inhaber",
+      "manager": "Manager",
+      "reception": "Empfang",
+      "mechanic": "Mechaniker",
+      "accountant": "Buchhaltung"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Heutige Arbeit und Werkstattpuls.",
+      "customers": "Kunden",
+      "openOrders": "Offene Aufträge",
+      "revenueMonth": "Umsatz (Monat)",
+      "today": "Heute geplant",
+      "todayOrders": "Heutige Aufträge",
+      "newOrder": "Neuer Auftrag",
+      "noToday": "Für heute nichts geplant.",
+      "aiTip": "Tipp: Nutzen Sie Workshop AI an einem Fahrzeug für Diagnosen auf Basis Ihrer Serviceeinträge."
+    },
+    "onboarding": {
+      "title": "Werkstatt registrieren",
+      "subtitle": "Erstellen Sie Ihren B2B-Arbeitsbereich — CRM, Aufträge und digitales Serviceheft.",
+      "name": "Werkstattname",
+      "type": "Typ",
+      "specializations": "Spezialisierungen",
+      "specializationsHint": "z. B. Bremsen, Diagnose, Reifen",
+      "city": "Stadt",
+      "country": "Land",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "description": "Kurzbeschreibung",
+      "submit": "Werkstatt erstellen"
+    },
+    "customers": {
+      "title": "Kunden",
+      "subtitle": "CRM für Ihre Werkstattkunden.",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "address": "Adresse",
+      "notes": "Notizen",
+      "add": "Kunde hinzufügen",
+      "empty": "Noch keine Kunden.",
+      "vehicleCount": "{count, plural, one {# Fahrzeug} other {# Fahrzeuge}}"
+    },
+    "vehicles": {
+      "title": "Fahrzeuge",
+      "subtitle": "Werkstatt-eigene Fahrzeugeinträge.",
+      "add": "Fahrzeug hinzufügen",
+      "empty": "Noch keine Fahrzeuge.",
+      "selectCustomer": "Kunde wählen",
+      "make": "Marke",
+      "model": "Modell",
+      "plate": "Kennzeichen",
+      "vin": "VIN",
+      "km": "Tachostand (km)",
+      "engine": "Motor",
+      "color": "Farbe",
+      "linkedStub": "Die Verknüpfung mit einem Fahrerpass per VIN kommt in einer späteren Phase (linkedVehicleId)."
+    },
+    "workOrders": {
+      "title": "Aufträge",
+      "subtitle": "Werkstattarbeit planen und verfolgen.",
+      "new": "Neuer Auftrag",
+      "empty": "Noch keine Aufträge.",
+      "selectVehicle": "Fahrzeug wählen",
+      "problem": "Problem / Anfrage",
+      "hours": "Geschätzte Stunden",
+      "notes": "Notizen",
+      "create": "Erstellen",
+      "status": "Status",
+      "priority": "Priorität",
+      "recordHint": "Das Abschließen eines Auftrags erstellt automatisch einen Serviceeintrag."
+    },
+    "records": {
+      "title": "Serviceeinträge",
+      "subtitle": "Digitale Werkstatt-Logbucheinträge.",
+      "add": "Eintrag hinzufügen",
+      "empty": "Noch keine Einträge.",
+      "diagnosis": "Diagnose",
+      "workDone": "Ausgeführte Arbeit",
+      "labor": "Arbeitslohn (€)",
+      "parts": "Teile (€)"
+    },
+    "calendar": {
+      "title": "Kalender",
+      "subtitle": "Tagesansicht geplanter Aufträge.",
+      "prev": "Zurück",
+      "next": "Weiter",
+      "empty": "Keine Aufträge an diesem Tag.",
+      "weekMonthStub": "Wochen- und Monatsansichten kommen in einer späteren Phase."
+    },
+    "stats": {
+      "title": "Statistik",
+      "subtitle": "Grundlegende Werkstattzahlen und Umsatz.",
+      "customers": "Kunden",
+      "vehicles": "Fahrzeuge",
+      "openOrders": "Offene Aufträge",
+      "completed": "Abgeschlossene Aufträge",
+      "records": "Serviceeinträge",
+      "revenue": "Umsatz diesen Monat",
+      "byStatus": "Aufträge nach Status",
+      "empty": "Noch keine Daten.",
+      "upgradeHint": "Erweiterte Diagramme freischalten ab Professional und höher."
+    },
+    "team": {
+      "title": "Team",
+      "subtitle": "Mitglieder: {used} / {max}",
+      "email": "Per E-Mail einladen",
+      "invite": "Einladen"
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "subtitle": "Öffentliches Profil und Werkstattdetails.",
+      "hoursHint": "Öffnungszeiten als JSON oder Freitext",
+      "reviews": "Bewertungen (Inhaber)",
+      "reviewAuthor": "Autorenname",
+      "reviewComment": "Kommentar",
+      "addReview": "Bewertung hinzufügen"
+    },
+    "billing": {
+      "title": "Werkstatt-Abrechnung",
+      "subtitle": "B2B-Pläne für Ihre Werkstatt (getrennt von Fahrerplänen).",
+      "currentPlan": "Aktueller Plan",
+      "priceLine": "€{price} / Monat",
+      "status": "Abonnementstatus: {status}",
+      "enterprise": "Individuelle Enterprise-Preise",
+      "enterpriseCta": "Brauchen Sie Enterprise? Kontaktieren Sie uns für Mehrstandort und API.",
+      "planNames": {
+        "starter": "Business Start",
+        "professional": "Business Pro",
+        "business": "Business Scale"
+      },
+      "users": "Nutzer: {max}",
+      "ai": "AI-Tipps / Monat: {count}",
+      "subscribe": "Abonnieren",
+      "manage": "Stripe-Portal öffnen",
+      "stripeNotConfigured": "Stripe ist nicht konfiguriert. Fügen Sie STRIPE_SECRET_KEY und B2B Price-IDs hinzu.",
+      "devPlanSave": "Plan anwenden (Dev)",
+      "flash": {
+        "success": "Abonnement aktualisiert.",
+        "canceled": "Checkout abgebrochen."
+      },
+      "errors": {
+        "not_configured": "Stripe ist nicht konfiguriert.",
+        "invalid_plan": "Ungültiger Plan.",
+        "price_missing": "Fehlende STRIPE_PRICE_B2B_* Umgebungsvariablen.",
+        "checkout_failed": "Checkout fehlgeschlagen.",
+        "portal_failed": "Portal fehlgeschlagen."
+      }
+    },
+    "ai": {
+      "title": "Workshop AI",
+      "subtitle": "Fragen Sie zu einem Werkstattfahrzeug anhand seiner Servicehistorie.",
+      "vehicle": "Fahrzeug",
+      "question": "Frage",
+      "placeholder": "z. B. Pfeifen beim Beschleunigen — wo anfangen?",
+      "ask": "Fragen",
+      "asking": "Denkt nach…",
+      "quota": "AI-Nutzung diesen Monat: {used} / {limit}",
+      "noVehicles": "Zuerst ein Fahrzeug hinzufügen.",
+      "errors": {
+        "unauthorized": "Bitte melden Sie sich erneut an.",
+        "forbidden": "Sie können AI in dieser Werkstatt nicht nutzen.",
+        "validation": "Fahrzeug wählen und eine Frage eingeben.",
+        "quota": "Monatliches AI-Kontingent erreicht. Plan upgraden.",
+        "openai_config": "OpenAI ist nicht konfiguriert.",
+        "openai_request": "AI-Anfrage fehlgeschlagen.",
+        "vehicle": "Fahrzeug nicht gefunden.",
+        "server": "Etwas ist schiefgelaufen."
+      }
+    },
+    "search": {
+      "title": "Suche",
+      "subtitle": "Suchen nach Kennzeichen, VIN, Telefon, Name oder Auftragsnummer.",
+      "placeholder": "Suchen…",
+      "submit": "Suchen",
+      "tooShort": "Mindestens 2 Zeichen eingeben.",
+      "empty": "Keine Treffer."
+    },
+    "public": {
+      "contact": "Kontakt",
+      "location": "Standort",
+      "repairs": "Abgeschlossene Reparaturen",
+      "rating": "Bewertung",
+      "services": "Leistungen",
+      "hours": "Öffnungszeiten",
+      "photos": "Fotos",
+      "reviews": "Bewertungen",
+      "noReviews": "Noch keine Bewertungen."
+    },
+    "errors": {
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "validation": "Formular prüfen und erneut versuchen.",
+      "server": "Etwas ist schiefgelaufen.",
+      "user_not_found": "Kein Nutzer mit dieser E-Mail. Die Person muss sich zuerst registrieren.",
+      "already_member": "Dieser Nutzer ist bereits Mitglied.",
+      "plan_limit_users": "Teamplatz-Limit Ihres Plans erreicht."
+    }
+  },
+  "communications": {
+    "saving": "Wird gespeichert…",
+    "hub": {
+      "title": "Kommunikations-Hub",
+      "subtitle": "E-Mail, WhatsApp, Viber, Push — eine Outbound-Pipeline mit Fallback.",
+      "compose": "Verfassen",
+      "sent": "Gesendet",
+      "failed": "Fehlgeschlagen",
+      "scheduled": "Geplant",
+      "pending": "Ausstehend",
+      "recent": "Letzte Nachrichten",
+      "empty": "Noch keine Nachrichten."
+    },
+    "nav": {
+      "compose": "Verfassen",
+      "templates": "Vorlagen",
+      "history": "Verlauf",
+      "settings": "Einstellungen"
+    },
+    "compose": {
+      "title": "Nachricht senden",
+      "subtitle": "Einzel- oder Gruppensendung, optional mit Zeitplan und Kanal-Override.",
+      "customers": "Kunde",
+      "selectCustomer": "Kunde wählen",
+      "groupHint": "Oder mehrere Kunden-IDs einfügen (kommagetrennt) für Gruppensendung.",
+      "groupPlaceholder": "customer-id-1, customer-id-2",
+      "optionalVehicle": "Fahrzeug (optional)",
+      "channelAuto": "Auto (bevorzugt + Fallback)",
+      "subject": "Betreff (E-Mail)",
+      "body": "Nachrichtentext",
+      "marketing": "Marketingnachricht (Einwilligung erforderlich)",
+      "send": "Senden"
+    },
+    "templates": {
+      "title": "Nachrichtenvorlagen",
+      "subtitle": "Unbegrenzte Vorlagen mit {{variables}}.",
+      "vars": "Variablen",
+      "seed": "Starter-Vorlagen laden",
+      "name": "Vorlagenname",
+      "subject": "Betreff",
+      "noTrigger": "Kein Auto-Trigger",
+      "anyChannel": "Beliebiger Kanal",
+      "body": "Text",
+      "create": "Vorlage erstellen",
+      "archive": "Archivieren",
+      "empty": "Noch keine Vorlagen."
+    },
+    "history": {
+      "title": "Nachrichtenverlauf",
+      "subtitle": "Vollständiges Outbound-Protokoll mit Status und Fehlern.",
+      "all": "Alle",
+      "failed": "Fehlgeschlagen",
+      "scheduled": "Geplant",
+      "sent": "Gesendet",
+      "empty": "Keine Nachrichten.",
+      "noSubject": "(kein Betreff)",
+      "retry": "Erneut versuchen"
+    },
+    "settings": {
+      "title": "Kommunikationseinstellungen",
+      "subtitle": "Standardkanal, Ruhezeiten, Signatur und Auto-Trigger.",
+      "providers": "Kanal-Anbieter",
+      "configured": "Konfiguriert",
+      "stub": "Stub / Log-Modus",
+      "displayName": "Anzeigename",
+      "defaultChannel": "Standardkanal",
+      "priority": "Kanalpriorität (kommagetrennt)",
+      "quietStart": "Ruhezeiten Beginn",
+      "quietEnd": "Ruhezeiten Ende",
+      "timezone": "Zeitzone",
+      "signature": "Nachrichtensignatur",
+      "autoReplies": "Auto-Antworten aktivieren (zukünftig)",
+      "triggers": "Automatische Benachrichtigungs-Trigger",
+      "save": "Einstellungen speichern"
+    },
+    "ai": {
+      "title": "AI-Nachrichtenhilfe",
+      "placeholder": "Beschreiben Sie, was dem Kunden mitgeteilt werden soll…",
+      "run": "Generieren",
+      "working": "Arbeitet…",
+      "mode": {
+        "generate": "Schreiben",
+        "rewrite": "Umschreiben",
+        "translate": "Übersetzen"
+      },
+      "tone": {
+        "professional": "Professionell",
+        "friendly": "Freundlich",
+        "formal": "Formell",
+        "shorten": "Kürzen"
+      },
+      "errors": {
+        "unauthorized": "Bitte melden Sie sich erneut an.",
+        "forbidden": "Keine Berechtigung.",
+        "openai_config": "OpenAI ist nicht konfiguriert.",
+        "openai_request": "AI-Anfrage fehlgeschlagen.",
+        "server": "Etwas ist schiefgelaufen."
+      }
+    },
+    "errors": {
+      "unauthorized": "Bitte melden Sie sich erneut an.",
+      "forbidden": "Keine Berechtigung.",
+      "validation": "Formular prüfen.",
+      "server": "Etwas ist schiefgelaufen.",
+      "marketing_consent_required": "Kunde hat keiner Marketing-Kommunikation zugestimmt.",
+      "transactional_consent_required": "Kunde hat sich von transaktionalen Nachrichten abgemeldet.",
+      "customer_not_found": "Kunde nicht gefunden."
+    }
+  },
+  "admin": {
+    "badge": "Super Admin",
+    "loginTitle": "Admin-Anmeldung",
+    "loginSubtitle": "Plattformverwaltung — getrennt von Kundenkonten.",
+    "logout": "Abmelden",
+    "logoutAll": "Alle Sitzungen beenden",
+    "dashboardTitle": "Plattformübersicht",
+    "dashboardSubtitle": "Kennzahlen auf einen Blick — Abschnitt für Details öffnen.",
+    "quickLinks": "Gehe zu",
+    "navGroup": {
+      "overview": "Übersicht",
+      "platform": "Plattform",
+      "ops": "Ops"
+    },
+    "usersTitle": "Nutzer",
+    "usersSubtitle": "B2C-Konten, Pläne und Zugang verwalten.",
+    "workshopsTitle": "Werkstätten",
+    "workshopsSubtitle": "Autoservices und Garagen auf der Plattform.",
+    "vehiclesTitle": "Fahrzeuge",
+    "vehiclesSubtitle": "Flottendatenbank über alle Besitzer.",
+    "billingTitle": "Abonnements & Abrechnung",
+    "billingSubtitle": "Mitgliedschaftspreise und Planlimits bearbeiten. Änderungen gelten sofort in der App.",
+    "billingSaved": "Plan-Katalog gespeichert.",
+    "billingB2c": "Fahrerpläne (B2C)",
+    "billingB2b": "Werkstattpläne (B2B)",
+    "billingReadOnly": "Ihre Rolle kann Pläne einsehen, aber nicht bearbeiten.",
+    "billingField": {
+      "price": "Preis € / Mo",
+      "maxVehicles": "Max. Fahrzeuge",
+      "maxUsers": "Max. Nutzer",
+      "aiMonthly": "AI / Monat",
+      "aiHistory": "AI-Historie",
+      "storageGb": "Speicher (GB)",
+      "aiAdvanced": "Erweiterte AI",
+      "pdfReports": "PDF-Berichte",
+      "photos": "Fotos",
+      "advancedStats": "Erweiterte Statistik",
+      "multiBranch": "Mehrstandort",
+      "apiAccess": "API-Zugang",
+      "unlimited": "leer = unbegrenzt"
+    },
+    "aiTitle": "AI-Verwaltung",
+    "aiSubtitle": "Provider-Keys, Modelle, Nutzung und Top-Verbraucher.",
+    "aiConfig": {
+      "title": "AI-Provider-Keys",
+      "hint": "OpenAI-kompatiblen API-Key einfügen (OpenAI, Groq, OpenRouter). Key leer lassen, um den aktuellen zu behalten. Env OPENAI_API_KEY dient als Fallback.",
+      "apiKey": "API-Key",
+      "apiKeyPlaceholder": "Neuen Key zum Ersetzen einfügen…",
+      "clearKey": "Datenbank-Key löschen (Fallback auf Env)",
+      "baseUrl": "API-Basis-URL",
+      "model": "Modell",
+      "temperature": "Temperature",
+      "presets": "Schnellvorlagen",
+      "status": "Aktive Quelle",
+      "sourceNone": "Nicht konfiguriert",
+      "sourceEnv": "Umgebungsvariable",
+      "sourceDb": "Admin-Datenbank",
+      "save": "AI-Einstellungen speichern",
+      "saved": "AI-Einstellungen gespeichert."
+    },
+    "commsTitle": "Kommunikation",
+    "commsSubtitle": "E-Mail-, WhatsApp-, Viber-, Push- und SMS-Zustellung.",
+    "cmsTitle": "Inhalte",
+    "cmsSubtitle": "FAQ, Rechtsseiten und Ankündigungen.",
+    "cmsEmpty": "Noch keine CMS-Seiten. Inhalte später über Admin-Tools einspielen.",
+    "supportTitle": "Support",
+    "supportSubtitle": "Tickets, Bugs und Kundenanfragen.",
+    "supportEmpty": "Noch keine Support-Tickets.",
+    "auditTitle": "Audit-Log",
+    "auditSubtitle": "Jede privilegierte Admin-Aktion wird hier erfasst.",
+    "systemTitle": "System",
+    "systemSubtitle": "Gesundheit, Sitzungen und Datenbankstatistik.",
+    "settingsTitle": "Admin-Einstellungen",
+    "settingsSubtitle": "Sicherheit für Ihr Admin-Konto.",
+    "sectionUsers": "Nutzer",
+    "sectionVehicles": "Fahrzeuge",
+    "sectionB2b": "B2B",
+    "sectionFinance": "Finanzen",
+    "sectionAi": "AI",
+    "chartUserGrowth": "Nutzerwachstum (30 T)",
+    "chartByCountry": "Nutzer nach Land",
+    "topMakes": "Top-Hersteller",
+    "topModels": "Top-Modelle",
+    "packages": "Pakete",
+    "billingNote": "Preise, die in der App angezeigt und für MRR genutzt werden. Stripe Checkout verwendet weiterhin Price-IDs aus der Env (STRIPE_PRICE_*). Stripe Dashboard separat aktualisieren, wenn berechnete Beträge ändern. Apple Pay, Google Pay und PayPal unter Stripe → Settings → Payment methods aktivieren (Domain-Verifizierung kann für Apple Pay erforderlich sein).",
+    "cryptoConfig": {
+      "title": "Krypto-Wallets",
+      "hint": "Nur Empfangsadressen einfügen (niemals private Keys). Krypto-Zahlungen aktivieren, dann Netzwerke ausfüllen, die Sie akzeptieren. Leere Felder sind für Kunden ausgeblendet.",
+      "enabled": "Krypto-Zahlungen unter Abrechnung aktivieren",
+      "contactEmail": "Bestätigungs-E-Mail (Nutzer benachrichtigen Sie hier)",
+      "address": "Empfangsadresse",
+      "save": "Krypto-Wallets speichern",
+      "saved": "Krypto-Wallets gespeichert.",
+      "status": "Aktive Quelle",
+      "sourceNone": "Nicht konfiguriert",
+      "sourceEnv": "Umgebungsvariable",
+      "sourceDb": "Admin-Datenbank",
+      "options": {
+        "btc": "Bitcoin (BTC)",
+        "eth": "Ethereum (ETH)",
+        "bnb": "BNB (BSC / BEP20)",
+        "usdt_trc20": "USDT · TRC20 (Tron)",
+        "usdt_erc20": "USDT · ERC20 (Ethereum)",
+        "usdt_bep20": "USDT · BEP20 (BSC)",
+        "usdc_erc20": "USDC · ERC20 (Ethereum)"
+      }
+    },
+    "stripeConfig": {
+      "title": "Stripe API-Keys",
+      "hint": "Keys aus Stripe Dashboard → Developers → API keys einfügen. Secret/Webhook leer lassen, um den aktuellen Wert zu behalten. Price-IDs kommen von Products → Pricing (price_…).",
+      "secretKey": "Secret Key (sk_test_… / sk_live_…)",
+      "secretKeyPlaceholder": "Neuen Secret Key zum Ersetzen einfügen…",
+      "clearSecretKey": "Datenbank-Secret-Key löschen (Fallback auf Env)",
+      "publishableKey": "Publishable Key (pk_test_… / pk_live_…)",
+      "clearPublishableKey": "Publishable Key löschen",
+      "webhookSecret": "Webhook-Signatur-Secret (whsec_…)",
+      "webhookSecretPlaceholder": "Neues Webhook-Secret zum Ersetzen einfügen…",
+      "clearWebhookSecret": "Webhook-Secret löschen",
+      "checkoutEnabled": "Öffentlichen Stripe-Checkout aktivieren (entfernt „Demnächst“)",
+      "pricePremium": "Price ID — Plus monatlich (B2C)",
+      "pricePremiumYearly": "Price ID — Plus jährlich (B2C)",
+      "pricePro": "Price ID — Pro monatlich (B2C)",
+      "priceProYearly": "Price ID — Pro jährlich (B2C)",
+      "priceB2bStarter": "Price ID — B2B Starter",
+      "priceB2bPro": "Price ID — B2B Professional",
+      "priceB2bBusiness": "Price ID — B2B Business",
+      "status": "Aktive Quelle",
+      "sourceNone": "Nicht konfiguriert",
+      "sourceEnv": "Umgebungsvariable",
+      "sourceDb": "Admin-Datenbank",
+      "save": "Stripe-Einstellungen speichern",
+      "saved": "Stripe-Einstellungen gespeichert."
+    },
+    "dbStats": "Tabellenzählungen",
+    "search": "Suchen…",
+    "filter": "Filter",
+    "exportCsv": "CSV exportieren",
+    "allPlans": "Alle Pläne",
+    "allStatuses": "Alle Status",
+    "view": "Ansehen",
+    "save": "Änderungen speichern",
+    "results": "Ergebnisse",
+    "page": "Seite",
+    "impersonate": "Impersonieren",
+    "impersonateHint": "Öffnet die App als dieser Nutzer. Aktion wird auditiert.",
+    "resetPassword": "Passwort zurücksetzen",
+    "passwordResetOk": "Passwort aktualisiert und Nutzersitzungen widerrufen.",
+    "membershipTitle": "Kostenpflichtige Mitgliedschaft aktivieren",
+    "membershipHint": "Nach Krypto-/Bankzahlung nutzen. Gewährt Premium oder Pro für N Monate; ohne Verlängerung kehrt das Konto automatisch zu Free zurück.",
+    "membershipPlan": "Zu aktivierender Plan",
+    "membershipMonths": "Dauer (Monate)",
+    "membershipActivate": "Aktivieren / verlängern",
+    "membershipActivated": "Mitgliedschaft aktiviert. Sie kehrt automatisch zu Free zurück, wenn der Zeitraum endet (Cron + bei Zugriff).",
+    "membershipStatus": "Aktuelle Mitgliedschaft",
+    "membershipStatusLine": "Effektiv: {plan} · Quelle: {source} · Ablauf: {expires}",
+    "membershipNoExpiry": "keine (permanent oder Stripe)",
+    "planOverrideHint": "Permanenter Override (kein Auto-Ablauf). Für 1-Monats-Krypto-/Manuelle Zahlungen „Kostenpflichtige Mitgliedschaft aktivieren“ bevorzugen.",
+    "deleteUser": "Konto löschen",
+    "deleteHint": "DELETE eingeben, um dieses Konto soft zu löschen.",
+    "archiveWorkshop": "Werkstatt archivieren / deaktivieren",
+    "nav": {
+      "dashboard": "Dashboard",
+      "users": "Nutzer",
+      "workshops": "Werkstätten",
+      "vehicles": "Fahrzeuge",
+      "billing": "Abrechnung",
+      "ai": "AI",
+      "communications": "Komm.",
+      "cms": "CMS",
+      "support": "Support",
+      "audit": "Audit",
+      "system": "System",
+      "settings": "Einstellungen"
+    },
+    "col": {
+      "name": "Name",
+      "country": "Land",
+      "plan": "Plan",
+      "status": "Status",
+      "created": "Registriert",
+      "city": "Stadt",
+      "when": "Wann",
+      "action": "Aktion",
+      "subject": "Betreff"
+    },
+    "metric": {
+      "usersTotal": "Nutzer gesamt",
+      "usersActive": "Aktiv",
+      "usersToday": "Neu heute",
+      "usersWeek": "Neu diese Woche",
+      "usersMonth": "Neu diesen Monat",
+      "active30d": "Aktiv (30 T)",
+      "vehiclesTotal": "Fahrzeuge",
+      "avgKm": "Ø Kilometerstand",
+      "workshops": "Werkstätten",
+      "workshopsActive": "Aktive Werkstätten",
+      "employees": "Mitarbeiterplätze",
+      "records": "Serviceeinträge",
+      "completed": "Abgeschlossene WOs",
+      "activeSubs": "Kostenpflichtige Pläne",
+      "conversion": "Free→bezahlt",
+      "aiMonth": "AI-Aufrufe (Monat)",
+      "aiAvg": "Ø / Nutzer",
+      "aiCost": "Geschätzte AI-Kosten"
+    }
+  },
+  "whyItMatters": {
+    "eyebrow": "Warum es zählt",
+    "title": "Sie kaufen keinen Speicher. Sie kaufen Vertrauen.",
+    "subtitle": "CarCare Digital hilft Ihnen, teurer zu verkaufen, Wartung nachzuweisen und den nächsten Service nicht zu vergessen.",
+    "items": {
+      "resale": {
+        "title": "Höherer Preis beim Verkauf",
+        "description": "Eine saubere, teilbare Historie macht Käufer sicherer — und diese Sicherheit zeigt sich im Angebot."
+      },
+      "proof": {
+        "title": "Nachweis der Wartung",
+        "description": "Services, Kilometerstand und Rechnungen bleiben am Auto, damit Sie nie Papierordner suchen müssen."
+      },
+      "trust": {
+        "title": "Käufervertrauen in Sekunden",
+        "description": "Pass-Link oder QR teilen. Der nächste Besitzer sieht die Timeline — ohne Ihren privaten Login."
+      },
+      "reminders": {
+        "title": "Schutz vor vergessenen Services",
+        "description": "Erinnerungen halten Öl, Riemen, Zulassung und Prüfungen im Zeitplan, bevor sie teuer werden."
+      }
+    }
+  },
+  "sampleReport": {
+    "metaTitle": "Beispiel-Fahrzeugbericht — Ford Focus 2016",
+    "metaDescription": "Sehen Sie einen Beispiel-Fahrzeugbericht von CarCare Digital mit Besitz-Timeline und AI-Vorschlägen.",
+    "badge": "Beispielbericht",
+    "eyebrow": "Produktvorschau",
+    "title": "Beispiel-Fahrzeugbericht",
+    "subtitle": "Das versteht ein Käufer oder eine Werkstatt in Sekunden — eine klare digitale Historie für ein Auto.",
+    "vehicle": {
+      "name": "Ford Focus 2016",
+      "meta": "Benzin · Manuell · 61.700 km",
+      "vin": "VIN: ****1234",
+      "status": "Historie bereit"
+    },
+    "timelineTitle": "Besitz- & Service-Timeline",
+    "timeline": [
+      {
+        "year": "2016",
+        "event": "Gekauft",
+        "detail": "Erster Besitzereintrag angelegt"
+      },
+      {
+        "year": "2019",
+        "event": "Bremsenservice",
+        "detail": "Beläge + Scheiben vorne · City Garage"
+      },
+      {
+        "year": "2021",
+        "event": "Zahnriemen gewechselt",
+        "detail": "Riemensatz + Wasserpumpe · Partnerwerkstatt"
+      },
+      {
+        "year": "2023",
+        "event": "Neue Reifen",
+        "detail": "Ganzjahressatz · 48.200 km"
+      },
+      {
+        "year": "2026",
+        "event": "Aktueller Kilometerstand",
+        "detail": "61.700 km · nächster Service in ca. 1.800 km empfohlen"
+      }
+    ],
+    "ai": {
+      "badge": "AI Vehicle Assistant · Plus",
+      "title": "Was die AI hervorheben würde",
+      "intro": "Basierend auf Ihrem Kilometerstand und Ihrer Servicehistorie könnte Ihr Ford Focus bei diesen Punkten Aufmerksamkeit brauchen…",
+      "items": [
+        "Ölservice-Fenster nähert sich (ca. 1.800 km)",
+        "Bremsflüssigkeit zur 2-Jahres-Prüfung fällig",
+        "Zahnriemen-Nachweis für Verkaufsgespräche bereithalten"
+      ],
+      "premiumNote": "Der volle AI-Assistent wird mit Plus freigeschaltet — fundiert auf den Einträgen, die Sie führen."
+    },
+    "ctaRegister": "Kostenlose Historie starten",
+    "ctaDemo": "Interaktive Demo öffnen",
+    "backHome": "Zurück zur Startseite"
+  }
+}

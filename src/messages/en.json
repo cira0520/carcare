@@ -721,7 +721,8 @@
       "unauthorized": "Please sign in again."
     },
     "tryDemo": "Try interactive demo",
-    "or": "or"
+    "or": "or",
+    "langDe": "German"
   },
   "app": {
     "dashboard": "Dashboard",

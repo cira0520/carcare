@@ -721,7 +721,8 @@
       "unauthorized": "Prijavite se ponovo."
     },
     "tryDemo": "Isprobaj interaktivni demo",
-    "or": "ili"
+    "or": "ili",
+    "langDe": "Nemački"
   },
   "app": {
     "dashboard": "Kontrolna tabla",
