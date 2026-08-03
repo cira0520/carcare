@@ -768,6 +768,11 @@
       "due_soon": "Uskoro rok",
       "overdue": "Prekoračen rok",
       "unknown": "Bez istorije"
+    },
+    "getApp": {
+      "title": "Preuzmi Android aplikaciju",
+      "subtitle": "Ista garaža, pasoš i AI kao na webu — direktno na telefon.",
+      "apkCta": "Preuzmi APK"
     }
   },
   "theme": {

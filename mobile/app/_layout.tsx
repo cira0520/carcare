@@ -51,6 +51,9 @@ export default function RootLayout() {
         >
           <Stack.Screen name="login" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="vehicle-new" options={{ title: "Add vehicle" }} />
+          <Stack.Screen name="expense-new" options={{ title: "Add expense" }} />
+          <Stack.Screen name="reminder-new" options={{ title: "Add reminder" }} />
           <Stack.Screen
             name="vehicle/[id]/index"
             options={{ title: "Vehicle" }}

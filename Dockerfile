@@ -47,7 +47,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/docker/web/entrypoint.sh ./entryp
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/migrate-postgres.mjs ./scripts/migrate-postgres.mjs
 
 # Local-disk upload fallback (dev / when MinIO is unavailable)
-RUN mkdir -p ./public/uploads/vehicles ./public/uploads/documents ./public/uploads/services \
+RUN mkdir -p ./public/uploads/vehicles ./public/uploads/documents ./public/uploads/services ./public/apk \
   && chown -R nextjs:nodejs ./public \
   && chmod +x ./entrypoint.sh \
   && mkdir -p ./scripts \

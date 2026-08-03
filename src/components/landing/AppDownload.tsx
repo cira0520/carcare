@@ -1,120 +1,213 @@
 import { getTranslations } from "next-intl/server";
 import { getAppDownloadLinks } from "@/lib/app-downloads";
 
-/** Official-style Google Play mark (multicolor triangle). */
-function GooglePlayMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <path
-        fill="#00A0FF"
-        d="M3.6 2.3c-.3.2-.5.6-.5 1v17.4c0 .4.2.8.5 1l9.7-9.7L3.6 2.3z"
-      />
-      <path
-        fill="#FFD500"
-        d="M15.8 9.4 5.1 3.1l10.1 5.7 2.6 1.5-2 1.1z"
-      />
-      <path
-        fill="#FF3A44"
-        d="M5.1 20.9l10.7-6.1-2.6-1.5-8.1 7.6z"
-      />
-      <path
-        fill="#00F076"
-        d="M18.6 11.1 16.1 9.7l-2.2 2.2 2.2 2.2 2.5-1.4c.6-.4.6-1.2 0-1.6z"
-      />
-    </svg>
-  );
-}
-
-function AppleMark({ className }: { className?: string }) {
+/** Official black Google Play badge lockup. */
+function GooglePlayBadge({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
       className={className}
-      aria-hidden
-      fill="currentColor"
+      viewBox="0 0 155 46"
+      width={155}
+      height={46}
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Get it on Google Play"
     >
-      <path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.8 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-.9 2.7-1.9.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.4zM14.5 5.8c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1 .1 2-.6 2.7-1.4z" />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="153.5"
+        height="44.5"
+        rx="8"
+        fill="#000"
+        stroke="#fff"
+        strokeWidth="1.5"
+      />
+      {/* Multicolor Play mark */}
+      <g transform="translate(14 10)">
+        <path
+          fill="#00A0FF"
+          d="M1.05.55C.55.85.2 1.4.2 2.05v19.9c0 .65.35 1.2.85 1.5L13.1 12 1.05.55z"
+        />
+        <path
+          fill="#FFD500"
+          d="M18.55 8.85 15.2 6.95 1.05.55l12.05 11.45 5.45-3.15z"
+        />
+        <path
+          fill="#FF3A44"
+          d="M1.05 23.45 15.2 17.05l3.35-1.9-5.45-3.15L1.05 23.45z"
+        />
+        <path
+          fill="#00F076"
+          d="M18.55 15.15c.7-.4.7-1.45 0-1.85l-3.35-1.9-3.35 3.15 3.35 3.15 3.35-2.55z"
+        />
+      </g>
+      <text
+        x="50"
+        y="17.5"
+        fill="#fff"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="8"
+        fontWeight="500"
+        letterSpacing="0.55"
+      >
+        GET IT ON
+      </text>
+      <text
+        x="50"
+        y="33"
+        fill="#fff"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="16.5"
+        fontWeight="600"
+      >
+        Google Play
+      </text>
     </svg>
   );
 }
 
-function ApkMark({ className }: { className?: string }) {
+/** Official black App Store badge lockup. */
+function AppStoreBadge({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
       className={className}
-      aria-hidden
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.85"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 155 46"
+      width={155}
+      height={46}
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Download on the App Store"
     >
-      <path d="M12 3v12" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M5 19h14" />
+      <rect
+        x="0.75"
+        y="0.75"
+        width="153.5"
+        height="44.5"
+        rx="8"
+        fill="#000"
+        stroke="#fff"
+        strokeWidth="1.5"
+      />
+      <path
+        fill="#fff"
+        d="M30.4 22.9c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.1-3 .9-3.7.9-.8 0-2-.8-3.3-.8-1.7 0-3.3 1-4.1 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.3 2.5 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.1 3.2-2.2.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-4zM27.8 14.8c.7-.9 1.2-2.1 1.1-3.4-1.1.1-2.4.8-3.2 1.7-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.3-.6 3.2-1.6z"
+      />
+      <text
+        x="46"
+        y="17.5"
+        fill="#fff"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="8.5"
+        fontWeight="400"
+      >
+        Download on the
+      </text>
+      <text
+        x="46"
+        y="33"
+        fill="#fff"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="17"
+        fontWeight="600"
+      >
+        App Store
+      </text>
     </svg>
   );
 }
 
-type BadgeProps = {
+function ApkBadge({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 155 46"
+      width={155}
+      height={46}
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-label="Download APK"
+    >
+      <rect
+        x="0.75"
+        y="0.75"
+        width="153.5"
+        height="44.5"
+        rx="8"
+        fill="#000"
+        stroke="#fff"
+        strokeWidth="1.5"
+      />
+      <g
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.85"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        transform="translate(18 11)"
+      >
+        <path d="M10 1v16" />
+        <path d="m4 11 6 6 6-6" />
+        <path d="M1 23h18" />
+      </g>
+      <text
+        x="50"
+        y="17.5"
+        fill="#fff"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="8"
+        fontWeight="500"
+        letterSpacing="0.45"
+      >
+        DIRECT DOWNLOAD
+      </text>
+      <text
+        x="50"
+        y="33"
+        fill="#fff"
+        fontFamily="Arial, Helvetica, sans-serif"
+        fontSize="16.5"
+        fontWeight="600"
+      >
+        APK file
+      </text>
+    </svg>
+  );
+}
+
+type BadgeLinkProps = {
   href: string;
-  label: string;
-  sublabel: string;
   ready: boolean;
+  label: string;
   children: React.ReactNode;
 };
 
-function StoreBadge({
-  href,
-  label,
-  sublabel,
-  ready,
-  children,
-}: BadgeProps) {
+function BadgeLink({ href, ready, label, children }: BadgeLinkProps) {
   const className =
-    "inline-flex h-[52px] min-w-[158px] items-center gap-3 rounded-[9px] border-[1.5px] border-white bg-black px-3.5 text-white transition-opacity";
+    "inline-block shrink-0 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   if (!ready) {
     return (
-      <div
-        className={`${className} cursor-default opacity-70`}
-        role="status"
-        aria-label={`${label}: ${sublabel}`}
+      <span
+        className={`${className} cursor-default opacity-55`}
+        aria-label={`${label} — coming soon`}
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
-          {children}
-        </span>
-        <span className="flex flex-col items-start leading-none">
-          <span className="text-[9px] font-medium tracking-[0.06em] text-white/95 uppercase">
-            {sublabel}
-          </span>
-          <span className="mt-0.5 text-[17px] font-semibold tracking-tight text-white">
-            {label}
-          </span>
-        </span>
-      </div>
+        {children}
+      </span>
     );
   }
 
+  const isInternal = href.startsWith("/");
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${className} hover:opacity-90`}
+      target={isInternal ? undefined : "_blank"}
+      rel={isInternal ? undefined : "noopener noreferrer"}
+      download={href.includes(".apk") ? true : undefined}
+      className={className}
+      aria-label={label}
     >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
-        {children}
-      </span>
-      <span className="flex flex-col items-start leading-none">
-        <span className="text-[9px] font-medium tracking-[0.06em] text-white/95 uppercase">
-          {sublabel}
-        </span>
-        <span className="mt-0.5 text-[17px] font-semibold tracking-tight text-white">
-          {label}
-        </span>
-      </span>
+      {children}
     </a>
   );
 }
@@ -129,34 +222,29 @@ export async function AppDownloadBadges({
 }: AppDownloadBadgesProps) {
   const t = await getTranslations("download");
   const links = getAppDownloadLinks();
-  const soon = t("comingSoon");
 
   return (
-    <div id="download" className={`flex flex-wrap gap-3 ${className}`}>
-      <StoreBadge
+    <div
+      id="download"
+      className={`flex flex-wrap items-center gap-3 ${className}`}
+    >
+      <BadgeLink
         href={links.playStore}
-        label={t("playStore")}
-        sublabel={links.playReady ? t("getItOn") : soon}
         ready={links.playReady}
+        label={t("playStore")}
       >
-        <GooglePlayMark className="h-7 w-7" />
-      </StoreBadge>
-      <StoreBadge
+        <GooglePlayBadge />
+      </BadgeLink>
+      <BadgeLink
         href={links.appStore}
-        label={t("appStore")}
-        sublabel={links.appStoreReady ? t("downloadOn") : soon}
         ready={links.appStoreReady}
+        label={t("appStore")}
       >
-        <AppleMark className="h-7 w-7" />
-      </StoreBadge>
-      <StoreBadge
-        href={links.apk}
-        label={t("apk")}
-        sublabel={links.apkReady ? t("direct") : soon}
-        ready={links.apkReady}
-      >
-        <ApkMark className="h-6 w-6" />
-      </StoreBadge>
+        <AppStoreBadge />
+      </BadgeLink>
+      <BadgeLink href={links.apk} ready={links.apkReady} label={t("apk")}>
+        <ApkBadge />
+      </BadgeLink>
     </div>
   );
 }

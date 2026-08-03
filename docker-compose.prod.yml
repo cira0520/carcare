@@ -43,7 +43,7 @@ services:
         NEXT_PUBLIC_SENTRY_DSN: ${NEXT_PUBLIC_SENTRY_DSN:-}
         NEXT_PUBLIC_PLAY_STORE_URL: ${NEXT_PUBLIC_PLAY_STORE_URL:-}
         NEXT_PUBLIC_APP_STORE_URL: ${NEXT_PUBLIC_APP_STORE_URL:-}
-        NEXT_PUBLIC_APK_DOWNLOAD_URL: ${NEXT_PUBLIC_APK_DOWNLOAD_URL:-}
+        NEXT_PUBLIC_APK_DOWNLOAD_URL: ${NEXT_PUBLIC_APK_DOWNLOAD_URL:-/apk/carcare.apk}
     container_name: carcare-web
     restart: unless-stopped
     env_file:
@@ -61,6 +61,9 @@ services:
       STORAGE_FORCE_PATH_STYLE: "true"
       STORAGE_PUBLIC_URL: https://${DOMAIN}/files/${STORAGE_BUCKET:-carcare-digital}
       NEXT_PUBLIC_UMAMI_URL: https://${DOMAIN}/umami
+    volumes:
+      # Drop Android APK here → https://$DOMAIN/apk/carcare.apk
+      - ./data/apk:/app/public/apk:ro
     depends_on:
       postgres:
         condition: service_healthy

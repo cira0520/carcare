@@ -768,6 +768,11 @@
       "due_soon": "Bald fällig",
       "overdue": "Überfällig",
       "unknown": "Keine Historie"
+    },
+    "getApp": {
+      "title": "Android-App holen",
+      "subtitle": "Dieselbe Garage, Pass und KI wie im Web — direkt aufs Handy.",
+      "apkCta": "APK herunterladen"
     }
   },
   "theme": {

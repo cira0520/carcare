@@ -768,6 +768,11 @@
       "due_soon": "Due soon",
       "overdue": "Overdue",
       "unknown": "No history"
+    },
+    "getApp": {
+      "title": "Get the Android app",
+      "subtitle": "Install CarCare on your phone — same garage, passport, and AI as the web.",
+      "apkCta": "Download APK"
     }
   },
   "theme": {
