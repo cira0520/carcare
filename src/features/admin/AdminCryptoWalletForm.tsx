@@ -102,10 +102,15 @@ export function AdminCryptoWalletForm({
           id="cryptoContactEmail"
           name="contactEmail"
           type="email"
-          defaultValue={contactEmail}
+          defaultValue={contactEmail || "office@carcaredigital.com"}
+          placeholder="office@carcaredigital.com"
           disabled={!canEdit}
           className={fieldClass}
         />
+        <p className="mt-1 text-xs text-muted">
+          Public “I paid” mailto — use office@carcaredigital.com only (personal
+          Gmail is blocked).
+        </p>
       </div>
 
       <div className="mt-5 grid gap-4">
