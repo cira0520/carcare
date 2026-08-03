@@ -75,6 +75,8 @@ export async function getUserAdminDetail(userId: string) {
       name: users.name,
       country: users.country,
       plan: users.plan,
+      planExpiresAt: users.planExpiresAt,
+      planSource: users.planSource,
       status: users.status,
       locale: users.locale,
       deletedAt: users.deletedAt,
@@ -103,11 +105,26 @@ export async function updateUserAdmin(
   const before = await getUserAdminDetail(userId);
   if (!before) throw new Error("not_found");
 
+  const planPatch =
+    patch.plan !== undefined
+      ? patch.plan === "free"
+        ? {
+            plan: "free" as const,
+            planExpiresAt: null,
+            planSource: "free" as const,
+          }
+        : {
+            plan: patch.plan,
+            planExpiresAt: null,
+            planSource: "manual" as const,
+          }
+      : {};
+
   await db
     .update(users)
     .set({
       ...(patch.name !== undefined ? { name: patch.name } : {}),
-      ...(patch.plan !== undefined ? { plan: patch.plan } : {}),
+      ...planPatch,
       ...(patch.status !== undefined ? { status: patch.status } : {}),
       ...(patch.country !== undefined ? { country: patch.country } : {}),
       updatedAt: new Date(),
@@ -119,9 +136,56 @@ export async function updateUserAdmin(
     action: "user.update",
     entityType: "user",
     entityId: userId,
-    meta: { before: { plan: before.plan, status: before.status }, patch },
+    meta: {
+      before: {
+        plan: before.plan,
+        status: before.status,
+        planExpiresAt: before.planExpiresAt,
+      },
+      patch,
+    },
     ip,
   });
+}
+
+export async function activateUserMembershipAdmin(
+  adminId: string,
+  userId: string,
+  plan: Exclude<UserPlan, "free">,
+  months: number,
+  ip?: string,
+) {
+  const before = await getUserAdminDetail(userId);
+  if (!before) throw new Error("not_found");
+
+  const { activateManualMembership } = await import(
+    "@/features/billing/plan-membership"
+  );
+  const result = await activateManualMembership({
+    userId,
+    plan,
+    months,
+    extend: true,
+  });
+
+  await writeAuditLog({
+    adminId,
+    action: "user.activate_membership",
+    entityType: "user",
+    entityId: userId,
+    meta: {
+      before: {
+        plan: before.plan,
+        planExpiresAt: before.planExpiresAt,
+      },
+      plan: result.plan,
+      planExpiresAt: result.planExpiresAt.toISOString(),
+      months,
+    },
+    ip,
+  });
+
+  return result;
 }
 
 export async function resetUserPasswordAdmin(

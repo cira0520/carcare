@@ -6,6 +6,7 @@ import {
   isActiveSubscriptionStatus,
   planFromStripePriceId,
 } from "./plans";
+import { effectiveUserPlan } from "./plan-membership";
 
 function priceIdFromSubscription(sub: Stripe.Subscription): string | null {
   const item = sub.items?.data?.[0];
@@ -45,10 +46,31 @@ export async function syncSubscriptionToUser(input: {
 
   const sub = input.subscription;
   if (!sub || !isActiveSubscriptionStatus(sub.status)) {
+    const existing = await db
+      .select({
+        plan: users.plan,
+        planExpiresAt: users.planExpiresAt,
+        planSource: users.planSource,
+      })
+      .from(users)
+      .where(eq(users.id, userId))
+      .limit(1);
+
+    const keepManual =
+      existing[0] &&
+      existing[0].planSource === "manual" &&
+      effectiveUserPlan(existing[0]) !== "free";
+
     await db
       .update(users)
       .set({
-        plan: "free",
+        ...(keepManual
+          ? {}
+          : {
+              plan: "free" as const,
+              planExpiresAt: null,
+              planSource: "free",
+            }),
         stripeSubscriptionId: sub?.id ?? null,
         stripeSubscriptionStatus: sub?.status ?? "canceled",
         updatedAt: new Date(),
@@ -68,6 +90,8 @@ export async function syncSubscriptionToUser(input: {
     .update(users)
     .set({
       plan,
+      planSource: "stripe",
+      planExpiresAt: null,
       ...(customerId ? { stripeCustomerId: customerId } : {}),
       stripeSubscriptionId: sub.id,
       stripeSubscriptionStatus: sub.status,

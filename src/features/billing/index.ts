@@ -18,3 +18,8 @@ export {
   assertCanExportPdf,
   getUserPlanRow,
 } from "./entitlements";
+export {
+  activateManualMembership,
+  expireDueManualPlans,
+  effectiveUserPlan,
+} from "./plan-membership";

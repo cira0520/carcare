@@ -78,3 +78,7 @@ next-env.d.ts
 !/public/uploads/services/.gitkeep
 !/public/uploads/documents/
 !/public/uploads/documents/.gitkeep
+
+/test-results/
+/playwright-report/
+**/node_modules/
