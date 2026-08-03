@@ -36,7 +36,7 @@
       "assistant": "Assistent",
       "billing": "Abrechnung",
       "profile": "Profil",
-      "greeting": "Willkommen zurück, Nikola",
+      "greeting": "Willkommen zurück",
       "subtitle": "Ihre Garage im Überblick — Live-Produktvorschau",
       "metricVehicles": "Fahrzeuge",
       "metricKm": "Gesamt km",
@@ -473,7 +473,7 @@
       ],
       "sections": [],
       "emailLabel": "E-Mail",
-      "email": "hello@carcaredigital.com",
+      "email": "office@carcaredigital.com",
       "note": "Für Datenschutz- oder Datenanfragen bitte „Privacy“ in die Betreffzeile schreiben."
     },
     "privacy": {
@@ -503,11 +503,11 @@
         },
         {
           "title": "Ihre Rechte",
-          "body": "Je nach Ihrem Standort (einschließlich DSGVO, soweit anwendbar) können Sie Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit oder Widerspruch gegen bestimmte Verarbeitungen verlangen. Kontakt: hello@carcaredigital.com."
+          "body": "Je nach Ihrem Standort (einschließlich DSGVO, soweit anwendbar) können Sie Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit oder Widerspruch gegen bestimmte Verarbeitungen verlangen. Kontakt: office@carcaredigital.com."
         },
         {
           "title": "Kontakt",
-          "body": "Datenschutzanfragen: hello@carcaredigital.com"
+          "body": "Datenschutzanfragen: office@carcaredigital.com"
         }
       ]
     },
@@ -546,7 +546,7 @@
         },
         {
           "title": "Kontakt",
-          "body": "Fragen zu diesen Bedingungen: hello@carcaredigital.com"
+          "body": "Fragen zu diesen Bedingungen: office@carcaredigital.com"
         }
       ]
     },
@@ -586,7 +586,7 @@
         },
         {
           "title": "So beantragen Sie eine Rückerstattung",
-          "body": "Schreiben Sie an hello@carcaredigital.com mit Betreff „Refund request“ und geben Sie an:\n\n• Konto-E-Mail\n• Ungefähres Zahlungsdatum und Betrag\n• Planname (z. B. Plus, Pro, Business)\n• Grund der Anfrage\n\nWir antworten in der Regel innerhalb von 5 Werktagen. Genehmigte Rückerstattungen gehen über den Zahlungsdienstleister an die ursprüngliche Zahlungsmethode; die Banklaufzeit kann mehrere Werktage dauern."
+          "body": "Schreiben Sie an office@carcaredigital.com mit Betreff „Refund request“ und geben Sie an:\n\n• Konto-E-Mail\n• Ungefähres Zahlungsdatum und Betrag\n• Planname (z. B. Plus, Pro, Business)\n• Grund der Anfrage\n\nWir antworten in der Regel innerhalb von 5 Werktagen. Genehmigte Rückerstattungen gehen über den Zahlungsdienstleister an die ursprüngliche Zahlungsmethode; die Banklaufzeit kann mehrere Werktage dauern."
         },
         {
           "title": "Rückbuchungen",
@@ -594,7 +594,7 @@
         },
         {
           "title": "Kontakt",
-          "body": "Abrechnung und Rückerstattungen: hello@carcaredigital.com"
+          "body": "Abrechnung und Rückerstattungen: office@carcaredigital.com"
         }
       ]
     }
@@ -628,7 +628,7 @@
     },
     "dash": {
       "eyebrow": "Garage",
-      "greeting": "Willkommen zurück, Nikola",
+      "greeting": "Willkommen zurück",
       "subtitle": "Beispiel-Garage im Überblick — so sieht die echte App nach dem Login aus.",
       "metricVehicles": "Fahrzeuge",
       "metricKm": "Gesamt km",

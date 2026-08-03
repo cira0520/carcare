@@ -27,7 +27,7 @@ function defaultContactEmail(): string {
   return (
     process.env.CRYPTO_CONTACT_EMAIL?.trim() ||
     process.env.EMAIL_FROM?.match(/<([^>]+)>/)?.[1]?.trim() ||
-    "hello@carcaredigital.com"
+    "office@carcaredigital.com"
   );
 }
 

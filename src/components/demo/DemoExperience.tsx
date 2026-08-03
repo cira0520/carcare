@@ -499,7 +499,7 @@ function DemoProfile({ t }: { t: DemoT }) {
       <div className="dash-card space-y-3 rounded-xl p-5 text-sm">
         <div className="flex justify-between gap-3">
           <span className="text-muted">{t("profile.name")}</span>
-          <span className="font-medium">Nikola Demo</span>
+          <span className="font-medium">Demo User</span>
         </div>
         <div className="flex justify-between gap-3">
           <span className="text-muted">{t("email")}</span>

@@ -36,7 +36,7 @@
       "assistant": "Assistant",
       "billing": "Billing",
       "profile": "Profile",
-      "greeting": "Welcome back, Nikola",
+      "greeting": "Welcome back",
       "subtitle": "Your garage overview — live product preview",
       "metricVehicles": "Vehicles",
       "metricKm": "Total km",
@@ -473,7 +473,7 @@
       ],
       "sections": [],
       "emailLabel": "Email",
-      "email": "hello@carcaredigital.com",
+      "email": "office@carcaredigital.com",
       "note": "For privacy or data requests, include “Privacy” in the subject line."
     },
     "privacy": {
@@ -503,11 +503,11 @@
         },
         {
           "title": "Your rights",
-          "body": "Depending on your location (including GDPR where applicable), you may request access, correction, deletion, restriction, portability, or object to certain processing. Contact hello@carcaredigital.com."
+          "body": "Depending on your location (including GDPR where applicable), you may request access, correction, deletion, restriction, portability, or object to certain processing. Contact office@carcaredigital.com."
         },
         {
           "title": "Contact",
-          "body": "Privacy requests: hello@carcaredigital.com"
+          "body": "Privacy requests: office@carcaredigital.com"
         }
       ]
     },
@@ -546,7 +546,7 @@
         },
         {
           "title": "Contact",
-          "body": "Questions about these Terms: hello@carcaredigital.com"
+          "body": "Questions about these Terms: office@carcaredigital.com"
         }
       ]
     },
@@ -586,7 +586,7 @@
         },
         {
           "title": "How to request a refund",
-          "body": "Email hello@carcaredigital.com with subject “Refund request” and include:\n\n• Account email\n• Approximate payment date and amount\n• Plan name (e.g. Plus, Pro, Business)\n• Reason for the request\n\nWe aim to respond within 5 business days. Approved refunds are returned to the original payment method via the payment processor; bank timing can take several business days."
+          "body": "Email office@carcaredigital.com with subject “Refund request” and include:\n\n• Account email\n• Approximate payment date and amount\n• Plan name (e.g. Plus, Pro, Business)\n• Reason for the request\n\nWe aim to respond within 5 business days. Approved refunds are returned to the original payment method via the payment processor; bank timing can take several business days."
         },
         {
           "title": "Chargebacks",
@@ -594,7 +594,7 @@
         },
         {
           "title": "Contact",
-          "body": "Billing and refunds: hello@carcaredigital.com"
+          "body": "Billing and refunds: office@carcaredigital.com"
         }
       ]
     }
@@ -628,7 +628,7 @@
     },
     "dash": {
       "eyebrow": "Garage",
-      "greeting": "Welcome back, Nikola",
+      "greeting": "Welcome back",
       "subtitle": "Sample garage overview — this is how the real app looks after login.",
       "metricVehicles": "Vehicles",
       "metricKm": "Total km",
