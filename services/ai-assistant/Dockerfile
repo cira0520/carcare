@@ -20,8 +20,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/prisma ./prisma
+COPY --from=build /app/node_modules/@prisma ./node_modules/@prisma
 COPY package.json ./
-COPY scripts/entrypoint.sh ./scripts/entrypoint.sh
+COPY tsconfig.json ./
+COPY src ./src
+COPY scripts ./scripts
+COPY data ./data
 RUN chmod +x ./scripts/entrypoint.sh
 EXPOSE 4100
 ENTRYPOINT ["./scripts/entrypoint.sh"]
