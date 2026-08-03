@@ -1315,7 +1315,19 @@
       "copied": "Kopirano",
       "memo": "U memo/napomenu transfera (ako postoji) upiši email naloga: {email}",
       "manualNote": "Aktivacija je za sada ručna (obično u roku od jednog radnog dana nakon potvrde tx).",
-      "notify": "Platio sam — pošalji potvrdu"
+      "txHashLabel": "Hash transakcije (opciono)",
+      "txHashPlaceholder": "Nalepi tx id / hash ako ga imaš",
+      "notify": "Platio sam — obavesti office",
+      "notifySending": "Šaljem…",
+      "notifySent": "Obaveštenje poslato",
+      "notifySuccess": "Hvala — poslali smo email na {email}. Plan aktiviramo nakon potvrde uplate.",
+      "notifyErrors": {
+        "unauthorized": "Prijavite se ponovo.",
+        "rate_limited": "Previše obaveštenja. Pokušajte kasnije.",
+        "invalid_plan": "Neispravan plan.",
+        "not_ready": "Crypto plaćanja još nisu spremna.",
+        "send_failed": "Email nije poslat. Pokušajte ponovo ili pišite na office@carcaredigital.com."
+      }
     }
   },
   "workshop": {

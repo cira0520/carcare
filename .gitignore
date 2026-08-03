@@ -78,3 +78,4 @@ next-env.d.ts
 !/public/uploads/services/.gitkeep
 !/public/uploads/documents/
 !/public/uploads/documents/.gitkeep
+**/node_modules/

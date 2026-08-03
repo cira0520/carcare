@@ -1315,7 +1315,19 @@
       "copied": "Copied",
       "memo": "In the transfer memo/note (if available), include your account email: {email}",
       "manualNote": "Activation is manual for now (usually within one business day after we confirm the tx).",
-      "notify": "I paid — email confirmation"
+      "txHashLabel": "Transaction hash (optional)",
+      "txHashPlaceholder": "Paste tx id / hash if you have it",
+      "notify": "I paid — notify office",
+      "notifySending": "Sending…",
+      "notifySent": "Notification sent",
+      "notifySuccess": "Thanks — we emailed {email}. We’ll activate your plan after we confirm the payment.",
+      "notifyErrors": {
+        "unauthorized": "Please sign in again.",
+        "rate_limited": "Too many notifications. Try again later.",
+        "invalid_plan": "Invalid plan.",
+        "not_ready": "Crypto payments are not ready yet.",
+        "send_failed": "Could not send the email. Try again or write to office@carcaredigital.com."
+      }
     }
   },
   "workshop": {
