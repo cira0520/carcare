@@ -59,6 +59,15 @@ export function isLocalAiEndpoint(baseUrl: string): boolean {
   }
 }
 
+export function isDeepSeekEndpoint(baseUrl: string): boolean {
+  try {
+    const host = new URL(baseUrl).hostname.toLowerCase();
+    return host === "api.deepseek.com" || host.endsWith(".deepseek.com");
+  } catch {
+    return false;
+  }
+}
+
 export async function getStoredAiConfig(): Promise<AiConfigStored> {
   try {
     const db = await getDb();
@@ -78,12 +87,20 @@ export async function getStoredAiConfig(): Promise<AiConfigStored> {
 
 export async function resolveAiConfig(): Promise<ResolvedAiConfig> {
   const stored = await getStoredAiConfig();
-  const envKey = process.env.OPENAI_API_KEY?.trim() || null;
+  const openaiEnvKey = process.env.OPENAI_API_KEY?.trim() || null;
+  const deepseekEnvKey = process.env.DEEPSEEK_API_KEY?.trim() || null;
   const dbKey = stored.apiKey?.trim() || null;
   const baseUrl = normalizeBaseUrl(
-    stored.baseUrl || process.env.OPENAI_BASE_URL || undefined,
+    stored.baseUrl ||
+      process.env.OPENAI_BASE_URL ||
+      (deepseekEnvKey ? "https://api.deepseek.com/v1" : undefined),
   );
   const local = isLocalAiEndpoint(baseUrl);
+  const deepseek = isDeepSeekEndpoint(baseUrl);
+  const envKey =
+    deepseek && deepseekEnvKey
+      ? deepseekEnvKey
+      : openaiEnvKey || deepseekEnvKey || null;
   const apiKey = dbKey || envKey || (local ? "local" : null);
   const source: ResolvedAiConfig["source"] = dbKey
     ? "database"
@@ -100,7 +117,11 @@ export async function resolveAiConfig(): Promise<ResolvedAiConfig> {
         ? 0.2
         : 0.4;
 
-  const defaultModel = local ? "qwen2.5:3b" : "gpt-4o-mini";
+  const defaultModel = local
+    ? "qwen2.5:3b"
+    : deepseek
+      ? "deepseek-chat"
+      : "gpt-4o-mini";
 
   return {
     apiKey,
@@ -108,11 +129,12 @@ export async function resolveAiConfig(): Promise<ResolvedAiConfig> {
     model:
       stored.model?.trim() ||
       process.env.OPENAI_MODEL?.trim() ||
+      process.env.DEEPSEEK_MODEL?.trim() ||
       defaultModel,
     temperature,
     source,
     apiKeyHint: maskKey(apiKey),
-    envConfigured: Boolean(envKey) || local,
+    envConfigured: Boolean(openaiEnvKey || deepseekEnvKey) || local,
     dbConfigured: Boolean(dbKey),
   };
 }

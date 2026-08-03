@@ -12,6 +12,18 @@ export const AI_PROVIDER_PRESETS = [
     model: "qwen2.5:3b",
   },
   {
+    id: "deepseek",
+    label: "DeepSeek",
+    baseUrl: "https://api.deepseek.com/v1",
+    model: "deepseek-chat",
+  },
+  {
+    id: "deepseek-reasoner",
+    label: "DeepSeek Reasoner",
+    baseUrl: "https://api.deepseek.com/v1",
+    model: "deepseek-reasoner",
+  },
+  {
     id: "openai",
     label: "OpenAI",
     baseUrl: "https://api.openai.com/v1",
