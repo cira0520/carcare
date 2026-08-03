@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import {
   Alert,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -10,17 +11,19 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { createReminder } from "../src/api/reminders";
 import { listVehicles, type Vehicle } from "../src/api/vehicles";
 import { Button, Field, Screen } from "../src/ui";
-import { spacing, typography } from "../src/theme";
+import { colors, radii, spacing, typography } from "../src/theme";
+
+const TYPES = ["oil_change", "service", "tires", "registration"] as const;
+const TRIGGERS = ["mileage", "date", "both"] as const;
 
 export default function ReminderNewScreen() {
   const router = useRouter();
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [vehicleId, setVehicleId] = useState("");
-  const [type, setType] = useState("oil_change");
+  const [type, setType] = useState<(typeof TYPES)[number]>("oil_change");
   const [title, setTitle] = useState("");
-  const [triggerMode, setTriggerMode] = useState<"date" | "mileage" | "both">(
-    "mileage",
-  );
+  const [triggerMode, setTriggerMode] =
+    useState<(typeof TRIGGERS)[number]>("mileage");
   const [dueDate, setDueDate] = useState("");
   const [dueKm, setDueKm] = useState("");
   const [saving, setSaving] = useState(false);
@@ -30,9 +33,9 @@ export default function ReminderNewScreen() {
       void listVehicles().then((rows) => {
         const list = Array.isArray(rows) ? rows : [];
         setVehicles(list);
-        if (list[0] && !vehicleId) setVehicleId(list[0].id);
+        setVehicleId((prev) => prev || list[0]?.id || "");
       });
-    }, [vehicleId]),
+    }, []),
   );
 
   async function onSave() {
@@ -52,9 +55,7 @@ export default function ReminderNewScreen() {
     try {
       await createReminder({
         vehicleId,
-        type: ["oil_change", "registration", "tires", "service"].includes(type.trim())
-          ? type.trim()
-          : "service",
+        type,
         title: title.trim() || undefined,
         triggerMode,
         dueDate: dueDate || undefined,
@@ -72,26 +73,53 @@ export default function ReminderNewScreen() {
     <Screen padded={false}>
       <ScrollView contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>Add reminder</Text>
-        <Field label="Vehicle id" value={vehicleId} onChangeText={setVehicleId} />
-        {vehicles[0] ? (
-          <Text style={styles.hint}>
-            {vehicles.map((v) => `${v.make} ${v.model}`).join(" · ")}
-          </Text>
-        ) : null}
-        <Field label="Type" value={type} onChangeText={setType} placeholder="oil_change / service / tires / registration" />
+        <Text style={styles.label}>Vehicle</Text>
+        <View style={styles.chips}>
+          {vehicles.map((v) => (
+            <Pressable
+              key={v.id}
+              onPress={() => setVehicleId(v.id)}
+              style={[styles.chip, vehicleId === v.id && styles.chipOn]}
+            >
+              <Text style={[styles.chipText, vehicleId === v.id && styles.chipTextOn]}>
+                {v.make} {v.model}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text style={styles.label}>Type</Text>
+        <View style={styles.chips}>
+          {TYPES.map((t) => (
+            <Pressable
+              key={t}
+              onPress={() => setType(t)}
+              style={[styles.chip, type === t && styles.chipOn]}
+            >
+              <Text style={[styles.chipText, type === t && styles.chipTextOn]}>
+                {t.replace("_", " ")}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+        <Text style={styles.label}>Trigger</Text>
+        <View style={styles.chips}>
+          {TRIGGERS.map((t) => (
+            <Pressable
+              key={t}
+              onPress={() => setTriggerMode(t)}
+              style={[styles.chip, triggerMode === t && styles.chipOn]}
+            >
+              <Text style={[styles.chipText, triggerMode === t && styles.chipTextOn]}>{t}</Text>
+            </Pressable>
+          ))}
+        </View>
         <Field label="Title" value={title} onChangeText={setTitle} placeholder="Optional label" />
-        <Field
-          label="Trigger (date / mileage / both)"
-          value={triggerMode}
-          onChangeText={(v) => {
-            const mode = v.trim().toLowerCase();
-            if (mode === "date" || mode === "mileage" || mode === "both") {
-              setTriggerMode(mode);
-            }
-          }}
-        />
-        <Field label="Due date (YYYY-MM-DD)" value={dueDate} onChangeText={setDueDate} />
-        <Field label="Due km" value={dueKm} onChangeText={setDueKm} keyboardType="number-pad" />
+        {(triggerMode === "date" || triggerMode === "both") && (
+          <Field label="Due date (YYYY-MM-DD)" value={dueDate} onChangeText={setDueDate} />
+        )}
+        {(triggerMode === "mileage" || triggerMode === "both") && (
+          <Field label="Due km" value={dueKm} onChangeText={setDueKm} keyboardType="number-pad" />
+        )}
         <View style={styles.actions}>
           <Button label={saving ? "Saving…" : "Save reminder"} onPress={() => void onSave()} disabled={saving} />
           <Button label="Cancel" variant="ghost" onPress={() => router.back()} />
@@ -103,7 +131,19 @@ export default function ReminderNewScreen() {
 
 const styles = StyleSheet.create({
   list: { padding: spacing.md, paddingBottom: spacing.xl, gap: 4 },
-  title: { ...typography.title, marginBottom: 8 },
-  hint: { ...typography.meta, marginBottom: 8 },
+  title: { ...typography.title, marginBottom: 12 },
+  label: { ...typography.meta, marginBottom: 8 },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 14 },
+  chip: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radii.sm,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    backgroundColor: colors.surface,
+  },
+  chipOn: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
+  chipText: { color: colors.muted, fontWeight: "600", fontSize: 13, textTransform: "capitalize" },
+  chipTextOn: { color: colors.accent },
   actions: { gap: 10, marginTop: 12 },
 });
