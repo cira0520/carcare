@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNull, ne, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { users, vehicles, vehicleDocuments } from "@/lib/db/schema";
 import { normalizeUserPlan, type PlanEntitlements } from "./plans";
@@ -83,24 +83,35 @@ export async function assertCanExportPdf(userId: string): Promise<void> {
   }
 }
 
-export async function countActiveListings(userId: string): Promise<number> {
+export async function countActiveListings(
+  userId: string,
+  opts?: { excludeVehicleId?: string; excludeListingId?: string },
+): Promise<number> {
   const db = await getDb();
   const { marketplaceListings } = await import("@/lib/db/schema");
+  const conditions = [
+    eq(marketplaceListings.sellerUserId, userId),
+    inArray(marketplaceListings.status, ["published", "reserved"]),
+  ];
+  if (opts?.excludeVehicleId) {
+    conditions.push(ne(marketplaceListings.vehicleId, opts.excludeVehicleId));
+  }
+  if (opts?.excludeListingId) {
+    conditions.push(ne(marketplaceListings.id, opts.excludeListingId));
+  }
   const rows = await db
     .select({ count: sql<number>`count(*)::int` })
     .from(marketplaceListings)
-    .where(
-      and(
-        eq(marketplaceListings.sellerUserId, userId),
-        inArray(marketplaceListings.status, ["published", "reserved"]),
-      ),
-    );
+    .where(and(...conditions));
   return Number(rows[0]?.count ?? 0);
 }
 
-export async function assertCanPublishListing(userId: string): Promise<void> {
+export async function assertCanPublishListing(
+  userId: string,
+  opts?: { excludeVehicleId?: string; excludeListingId?: string },
+): Promise<void> {
   const { entitlements } = await getUserPlanRow(userId);
-  const count = await countActiveListings(userId);
+  const count = await countActiveListings(userId, opts);
   if (count >= entitlements.maxListings) {
     throw new Error("PLAN_LIMIT_LISTINGS");
   }

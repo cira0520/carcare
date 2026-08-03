@@ -155,6 +155,16 @@ export function CreateListingForm({
         {t("form.accident")}
       </label>
 
+      <label className="flex items-start gap-2 text-sm">
+        <input type="checkbox" name="diagnosticsCaptured" className="mt-1" />
+        <span>
+          {t("form.diagnostics")}
+          <span className="mt-0.5 block text-muted">
+            {t("form.diagnosticsHint")}
+          </span>
+        </span>
+      </label>
+
       <label className="block text-sm">
         <span className="text-muted">{t("form.description")}</span>
         <textarea

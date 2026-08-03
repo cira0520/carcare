@@ -54,6 +54,7 @@ export async function POST(request: Request) {
       photoUrls?: string[];
       publish?: boolean;
       trustTier?: string;
+      diagnosticsCaptured?: boolean;
       ownersCount?: number;
       accidentReported?: boolean;
       locale?: string;
@@ -77,6 +78,7 @@ export async function POST(request: Request) {
         photoUrls: body.photoUrls,
         publish: Boolean(body.publish),
         trustTier: body.trustTier,
+        diagnosticsCaptured: Boolean(body.diagnosticsCaptured),
         ownersCount: body.ownersCount,
         accidentReported: body.accidentReported,
         locale: body.locale || user.locale || "en",
@@ -88,6 +90,9 @@ export async function POST(request: Request) {
   } catch (err) {
     const message = err instanceof Error ? err.message : "server_error";
     if (message === "VEHICLE_NOT_FOUND") return jsonError("Vehicle not found", 404);
+    if (message === "DEALER_FORBIDDEN") {
+      return jsonError("Dealer access denied", 403);
+    }
     if (message === "PLAN_LIMIT_LISTINGS") {
       return jsonError("Listing limit reached for your plan", 402);
     }

@@ -20,9 +20,7 @@ import {
   vehicleScores,
   verificationReports,
   vehicles,
-  type ListingPhoto,
   type MarketplaceListing,
-  type VehicleScore,
 } from "@/lib/db/schema";
 import { getVehicleForUser } from "@/features/vehicles/service";
 import { listServicesForVehicle } from "@/features/service-book/service";
@@ -43,6 +41,7 @@ import {
   normalizeListingTrustTier,
   type ListingTrustTier,
 } from "./tiers";
+import { assertDealerAccess } from "./dealer";
 
 function slugify(input: string): string {
   return input
@@ -204,16 +203,28 @@ export async function recomputeAndStoreScore(
           .returning()
       )[0]!;
 
-  await db.insert(verificationReports).values({
-    vehicleId,
+  // Auto score snapshot — not a Certified inspection report.
+  const existingReport = (
+    await db
+      .select()
+      .from(verificationReports)
+      .where(eq(verificationReports.vehicleId, vehicleId))
+      .limit(1)
+  )[0];
+
+  const reportPayload = {
     scoreId: scoreRow.id,
-    status: "ready",
+    status:
+      existingReport?.status === "certified"
+        ? "certified"
+        : ("score_snapshot" as const),
     summary:
       locale === "sr"
         ? `CarCare ocena ${scored.totalScore}/100`
         : `CarCare score ${scored.totalScore}/100`,
     serviceHistorySummary: scored.serviceHistorySummary,
     reportJson: {
+      kind: "score_snapshot",
       reasons: scored.reasons,
       breakdown: {
         maintenance: scored.maintenanceScore,
@@ -223,7 +234,20 @@ export async function recomputeAndStoreScore(
         ownership: scored.ownershipScore,
       },
     },
-  });
+    generatedAt: new Date(),
+  };
+
+  if (existingReport) {
+    await db
+      .update(verificationReports)
+      .set(reportPayload)
+      .where(eq(verificationReports.id, existingReport.id));
+  } else {
+    await db.insert(verificationReports).values({
+      vehicleId,
+      ...reportPayload,
+    });
+  }
 
   return { score: scoreRow, scored, profile, vehicle, services, faults };
 }
@@ -239,6 +263,8 @@ export type CreateListingInput = {
   publish?: boolean;
   /** Requested trust tier — gated by plan + vehicle evidence. */
   trustTier?: ListingTrustTier | string;
+  /** Seller confirms a diagnostic scan was done (may be clean). */
+  diagnosticsCaptured?: boolean;
   ownersCount?: number;
   accidentReported?: boolean;
   locale?: string;
@@ -276,9 +302,13 @@ export async function createListingFromVehicle(
   const documents = await listDocumentsForVehicle(userId, input.vehicleId);
   const { entitlements } = await getUserPlanRow(userId);
 
+  if (input.dealerId) {
+    await assertDealerAccess(userId, input.dealerId);
+  }
+
   await assertCanUseListingTrustTier(userId, trustTier);
   if (input.publish) {
-    await assertCanPublishListing(userId);
+    await assertCanPublishListing(userId, { excludeVehicleId: vehicle.id });
   }
 
   const verifiedServiceCount = services.filter(
@@ -317,6 +347,11 @@ export async function createListingFromVehicle(
     });
   }
 
+  const diagnosticsCaptured =
+    Boolean(input.diagnosticsCaptured) || faults.length > 0;
+
+  // Certified report is stamped on successful publish from the score snapshot + evidence.
+  // Presence of a score snapshot is required; status "certified" is the publish outcome.
   const tierCheck = evaluateTierRequirements(trustTier, {
     locale,
     hasVin: Boolean(vehicle.vin && String(vehicle.vin).trim().length >= 8),
@@ -328,11 +363,42 @@ export async function createListingFromVehicle(
     hasAiAnalysis: Boolean(aiDescription),
     hasVerificationReport: Boolean(report),
     activeDtcCount: faults.filter((f) => f.status === "active").length,
-    diagnosticsCaptured: faults.length > 0,
+    diagnosticsCaptured,
   });
 
   if (input.publish && !tierCheck.ok) {
     throw new TierRequirementsError(trustTier, tierCheck.missing, tierCheck.hints);
+  }
+
+  if (input.publish && trustTier === "certified" && report) {
+    const fullReport = (
+      await db
+        .select()
+        .from(verificationReports)
+        .where(eq(verificationReports.id, report.id))
+        .limit(1)
+    )[0];
+    const prevJson =
+      fullReport?.reportJson && typeof fullReport.reportJson === "object"
+        ? fullReport.reportJson
+        : {};
+    await db
+      .update(verificationReports)
+      .set({
+        status: "certified",
+        summary:
+          locale === "sr"
+            ? `CarCare Certified · ocena ${score.totalScore}/100`
+            : `CarCare Certified · score ${score.totalScore}/100`,
+        reportJson: {
+          ...prevJson,
+          kind: "certified",
+          certifiedAt: new Date().toISOString(),
+          score: score.totalScore,
+        },
+        generatedAt: new Date(),
+      })
+      .where(eq(verificationReports.id, report.id));
   }
 
   const seller = await ensureSellerProfile(userId, displayName);
@@ -550,10 +616,14 @@ export async function getListingBySlug(slug: string) {
   )[0];
   if (!listing) return null;
 
-  await db
-    .update(marketplaceListings)
-    .set({ viewCount: sql`${marketplaceListings.viewCount} + 1` })
-    .where(eq(marketplaceListings.id, listing.id));
+  const isPublic =
+    listing.status === "published" || listing.status === "reserved";
+  if (isPublic) {
+    await db
+      .update(marketplaceListings)
+      .set({ viewCount: sql`${marketplaceListings.viewCount} + 1` })
+      .where(eq(marketplaceListings.id, listing.id));
+  }
 
   const [photos, score, profile, vehicle] = await Promise.all([
     db
@@ -579,7 +649,10 @@ export async function getListingBySlug(slug: string) {
   ]);
 
   return {
-    listing: { ...listing, viewCount: listing.viewCount + 1 },
+    listing: {
+      ...listing,
+      viewCount: isPublic ? listing.viewCount + 1 : listing.viewCount,
+    },
     photos,
     score: score[0] ?? null,
     profile: profile[0] ?? null,

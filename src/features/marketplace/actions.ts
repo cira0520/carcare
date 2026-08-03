@@ -48,6 +48,9 @@ export async function createListingAction(
         description: String(formData.get("description") || "") || undefined,
         publish,
         trustTier,
+        diagnosticsCaptured:
+          formData.get("diagnosticsCaptured") === "on" ||
+          formData.get("diagnosticsCaptured") === "1",
         ownersCount: Number(formData.get("ownersCount") || 1) || 1,
         accidentReported: formData.get("accidentReported") === "on",
         locale,
@@ -75,6 +78,7 @@ export async function createListingAction(
     const msg = err instanceof Error ? err.message : "server";
     if (msg === "PLAN_LIMIT_LISTINGS") return { ok: false, error: "limit" };
     if (msg === "PLAN_TIER_LOCKED") return { ok: false, error: "tierLocked" };
+    if (msg === "DEALER_FORBIDDEN") return { ok: false, error: "dealerForbidden" };
     if (msg === "VEHICLE_NOT_FOUND") return { ok: false, error: "vehicle" };
     if (msg === "TIER_REQUIREMENTS") {
       return { ok: false, error: "tier" };
@@ -103,6 +107,14 @@ export async function createDealerAction(
     revalidatePath(`/${locale}/app/marketplace/dealer`);
     redirect(`/${locale}/app/marketplace/dealer`);
   } catch (err) {
+    if (
+      err &&
+      typeof err === "object" &&
+      "digest" in err &&
+      String((err as { digest?: string }).digest || "").startsWith("NEXT_REDIRECT")
+    ) {
+      throw err;
+    }
     console.error(err);
     return { ok: false, error: "server" };
   }

@@ -33,6 +33,8 @@ export async function POST(request: Request) {
         theme: users.theme,
         name: users.name,
         plan: users.plan,
+        status: users.status,
+        deletedAt: users.deletedAt,
         createdAt: users.createdAt,
         updatedAt: users.updatedAt,
       })
@@ -41,6 +43,9 @@ export async function POST(request: Request) {
       .limit(1);
     const user = rows[0];
     if (!user || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
+      return jsonError("Invalid credentials", 401, "invalid_credentials");
+    }
+    if (user.deletedAt || user.status !== "active") {
       return jsonError("Invalid credentials", 401, "invalid_credentials");
     }
 
