@@ -64,8 +64,9 @@ function loadSchemaSql() {
 }
 
 async function createPgliteDb(): Promise<AppDb> {
-  const dataDir = pgliteDataDir(process.env.DATABASE_URL);
+  const dataDir = path.resolve(pgliteDataDir(process.env.DATABASE_URL));
   mkdirSync(dataDir, { recursive: true });
+  // Pass a plain string path (never a URL) — required under Next.js.
   const client = new PGlite(dataDir);
   await client.waitReady;
   await client.exec(loadSchemaSql());

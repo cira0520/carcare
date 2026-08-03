@@ -5,12 +5,11 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000";
 /**
  * CarCare Digital smoke / E2E.
  *
- * Against local:
- *   npm run build && npm run start &
- *   npm run test:e2e
+ * Local (default): spins up `next dev` so `.env.local` + PGlite work.
+ * (`next start` is unsuitable here because the app uses `output: "standalone"`.)
  *
- * Against production:
- *   PLAYWRIGHT_BASE_URL=https://carcaredigital.com npm run test:e2e:smoke
+ * Against a running server / staging:
+ *   PLAYWRIGHT_BASE_URL=https://staging.example.com npm run test:e2e
  */
 export default defineConfig({
   testDir: "./e2e",
@@ -18,8 +17,8 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  timeout: 60_000,
-  expect: { timeout: 15_000 },
+  timeout: 90_000,
+  expect: { timeout: 20_000 },
   reporter: [["list"], ["html", { open: "never", outputFolder: "playwright-report" }]],
   use: {
     baseURL,
@@ -37,9 +36,10 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: "npm run start",
+        // Avoid `next start` — project uses standalone output.
+        command: "npx next dev --port 3000 --hostname 127.0.0.1",
         url: baseURL,
         reuseExistingServer: !process.env.CI,
-        timeout: 120_000,
+        timeout: 180_000,
       },
 });

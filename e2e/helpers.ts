@@ -12,7 +12,13 @@ export function uniqueEmail(prefix = "qa") {
 }
 
 export async function submitForm(page: Page) {
-  await page.locator("form button[type='submit']").first().click();
+  // Prefer the main content form — header also has a logout <form>.
+  const mainSubmit = page.locator("main form button[type='submit']");
+  if (await mainSubmit.count()) {
+    await mainSubmit.first().click();
+    return;
+  }
+  await page.locator("form button[type='submit']").last().click();
 }
 
 export async function registerUser(
@@ -41,7 +47,8 @@ export async function loginUser(page: Page, email: string, password: string) {
 
 export async function logoutUser(page: Page) {
   await page.getByRole("button", { name: /log out|odjava/i }).click();
-  await expect(page).toHaveURL(/\/(login|en|sr)/, { timeout: 15_000 });
+  // logoutAction redirects to "/"
+  await expect(page).toHaveURL(/\/(en|sr)?\/?$/, { timeout: 15_000 });
 }
 
 export async function createVehicle(page: Page) {

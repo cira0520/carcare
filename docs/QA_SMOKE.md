@@ -35,16 +35,17 @@ BASE_URL=http://127.0.0.1:3000 npm run test:smoke:http
 
 ## 2) Playwright E2E
 
-Preduslov: `cp .env.example .env.local`, `npm run build`, baza (PGlite ili Postgres).
+Preduslov: `cp .env.example .env.local` (PGlite), jednom: `npx playwright install chromium`.
 
 ```bash
-npx playwright install chromium   # jednom
-npm run build
-npm run test:e2e                  # diže `npm start` ako server nije up
+npm run test:e2e                  # diže `next dev` na :3000 ako nije up
 
-# samo auth (brže; OK i protiv staging/prod uz oprez)
-PLAYWRIGHT_BASE_URL=https://carcaredigital.com npm run test:e2e:smoke
+# samo auth (brže; na staging/prod uz oprez — ne pravi garage naloge na prod)
+PLAYWRIGHT_BASE_URL=https://staging.example.com npm run test:e2e:smoke
 ```
+
+> App koristi `output: "standalone"`, pa lokalni E2E koristi `next dev` (ne `next start`).  
+> PGlite mora biti u `serverExternalPackages` (već u `next.config.ts`).
 
 | Fajl | Pokrivenost |
 |------|-------------|
