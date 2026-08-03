@@ -12,3 +12,6 @@ npm-debug.log*
 coverage
 docker/data
 *.md
+# AI microservice has its own Docker build context — keep it out of Next.js web image
+services
+mobile
