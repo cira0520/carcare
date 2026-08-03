@@ -1,39 +1,46 @@
 import { getTranslations } from "next-intl/server";
 import { getAppDownloadLinks } from "@/lib/app-downloads";
 
-/** Official-style Google Play mark (multicolor triangle). */
+/** Multicolor Google Play triangle — matches official badge mark. */
 function GooglePlayMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+    <svg
+      viewBox="0 0 28 31"
+      className={className}
+      aria-hidden
+      xmlns="http://www.w3.org/2000/svg"
+    >
       <path
-        fill="#00A0FF"
-        d="M3.6 2.3c-.3.2-.5.6-.5 1v17.4c0 .4.2.8.5 1l9.7-9.7L3.6 2.3z"
+        fill="#EA4335"
+        d="M13.1 14.7 1.1 28.2c.3.4.8.7 1.4.7.4 0 .8-.1 1.2-.4l12.8-7.4-3.4-6.4z"
       />
       <path
-        fill="#FFD500"
-        d="M15.8 9.4 5.1 3.1l10.1 5.7 2.6 1.5-2 1.1z"
+        fill="#FBBC04"
+        d="M26.3 12.7 21.4 9.9l-3.8 3.9 3.5 3.5 5.2-3c.7-.4 1.1-1.1.9-1.9-.1-.3-.4-.6-.9-.7z"
       />
       <path
-        fill="#FF3A44"
-        d="M5.1 20.9l10.7-6.1-2.6-1.5-8.1 7.6z"
+        fill="#4285F4"
+        d="M1.1 2.8C.8 3.2.6 3.7.6 4.3v22.4c0 .6.2 1.1.5 1.5L14.2 14.7 1.1 2.8z"
       />
       <path
-        fill="#00F076"
-        d="M18.6 11.1 16.1 9.7l-2.2 2.2 2.2 2.2 2.5-1.4c.6-.4.6-1.2 0-1.6z"
+        fill="#34A853"
+        d="M13.9 15.5 17.6 11.6 4.1 1.1C3.7.9 3.3.8 2.9.8c-.6 0-1.1.3-1.4.7l12.4 14z"
       />
     </svg>
   );
 }
 
+/** White Apple logo — App Store badge mark. */
 function AppleMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 24 28"
       className={className}
       aria-hidden
+      xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
     >
-      <path d="M16.7 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.8 2.1 1.1 0 1.5-.7 2.9-.7s1.7.7 2.9.7c1.2 0 2-.9 2.7-1.9.8-1.2 1.2-2.3 1.2-2.4-.1 0-2.3-.9-2.3-3.4zM14.5 5.8c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1 .1 2-.6 2.7-1.4z" />
+      <path d="M19.7 23.4c-.9 1.4-1.9 2.7-3.3 2.7-1.4.1-1.9-.8-3.5-.8s-2.2.8-3.5.8c-1.4 0-2.5-1.5-3.4-2.8C4.1 20.7 3 15.9 4.9 12.6c.9-1.7 2.6-2.7 4.4-2.7 1.4 0 2.7.9 3.5.9.8 0 2.3-1.1 3.9-1 1.1 0 2.7.4 3.8 1.8-3.3 1.9-2.8 6.6.7 8.1-.5 1.1-1 2.2-1.5 3.7zM15.9 4.5c.8-1 1.3-2.3 1.1-3.7-1.1.1-2.4.8-3.2 1.7-.7.8-1.4 2.2-1.2 3.5 1.2.1 2.4-.6 3.3-1.5z" />
     </svg>
   );
 }
@@ -62,6 +69,8 @@ type BadgeProps = {
   label: string;
   sublabel: string;
   ready: boolean;
+  /** Official App Store badge keeps sentence case on the top line. */
+  sublabelUppercase?: boolean;
   children: React.ReactNode;
 };
 
@@ -70,10 +79,33 @@ function StoreBadge({
   label,
   sublabel,
   ready,
+  sublabelUppercase = true,
   children,
 }: BadgeProps) {
   const className =
-    "inline-flex h-[52px] min-w-[158px] items-center gap-3 rounded-[9px] border-[1.5px] border-white bg-black px-3.5 text-white transition-opacity";
+    "inline-flex h-[52px] min-w-[168px] items-center gap-3 rounded-[8px] border border-white bg-black px-3.5 py-1.5 text-white shadow-none transition-opacity";
+
+  const content = (
+    <>
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
+        {children}
+      </span>
+      <span className="flex flex-col items-start justify-center leading-none">
+        <span
+          className={
+            sublabelUppercase
+              ? "text-[9px] font-semibold tracking-[0.08em] text-white uppercase"
+              : "text-[10px] font-normal tracking-[-0.01em] text-white"
+          }
+        >
+          {sublabel}
+        </span>
+        <span className="mt-[3px] text-[18px] font-semibold tracking-[-0.02em] text-white">
+          {label}
+        </span>
+      </span>
+    </>
+  );
 
   if (!ready) {
     return (
@@ -82,17 +114,7 @@ function StoreBadge({
         role="status"
         aria-label={`${label}: ${sublabel}`}
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
-          {children}
-        </span>
-        <span className="flex flex-col items-start leading-none">
-          <span className="text-[9px] font-medium tracking-[0.06em] text-white/95 uppercase">
-            {sublabel}
-          </span>
-          <span className="mt-0.5 text-[17px] font-semibold tracking-tight text-white">
-            {label}
-          </span>
-        </span>
+        {content}
       </div>
     );
   }
@@ -103,18 +125,9 @@ function StoreBadge({
       target="_blank"
       rel="noopener noreferrer"
       className={`${className} hover:opacity-90`}
+      aria-label={`${sublabel} ${label}`}
     >
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center text-white">
-        {children}
-      </span>
-      <span className="flex flex-col items-start leading-none">
-        <span className="text-[9px] font-medium tracking-[0.06em] text-white/95 uppercase">
-          {sublabel}
-        </span>
-        <span className="mt-0.5 text-[17px] font-semibold tracking-tight text-white">
-          {label}
-        </span>
-      </span>
+      {content}
     </a>
   );
 }
@@ -122,41 +135,49 @@ function StoreBadge({
 type AppDownloadBadgesProps = {
   tone?: "dark" | "light";
   className?: string;
+  /** When false, hide the APK badge (Play + App Store only). */
+  showApk?: boolean;
 };
 
 export async function AppDownloadBadges({
   className = "",
+  showApk = true,
 }: AppDownloadBadgesProps) {
   const t = await getTranslations("download");
   const links = getAppDownloadLinks();
   const soon = t("comingSoon");
 
   return (
-    <div id="download" className={`flex flex-wrap gap-3 ${className}`}>
+    <div id="download" className={`flex flex-wrap items-center gap-3 ${className}`}>
       <StoreBadge
         href={links.playStore}
         label={t("playStore")}
         sublabel={links.playReady ? t("getItOn") : soon}
         ready={links.playReady}
+        sublabelUppercase
       >
-        <GooglePlayMark className="h-7 w-7" />
+        <GooglePlayMark className="h-[26px] w-[24px]" />
       </StoreBadge>
       <StoreBadge
         href={links.appStore}
         label={t("appStore")}
         sublabel={links.appStoreReady ? t("downloadOn") : soon}
         ready={links.appStoreReady}
+        sublabelUppercase={false}
       >
-        <AppleMark className="h-7 w-7" />
+        <AppleMark className="h-[26px] w-[22px]" />
       </StoreBadge>
-      <StoreBadge
-        href={links.apk}
-        label={t("apk")}
-        sublabel={links.apkReady ? t("direct") : soon}
-        ready={links.apkReady}
-      >
-        <ApkMark className="h-6 w-6" />
-      </StoreBadge>
+      {showApk ? (
+        <StoreBadge
+          href={links.apk}
+          label={t("apk")}
+          sublabel={links.apkReady ? t("direct") : soon}
+          ready={links.apkReady}
+          sublabelUppercase={false}
+        >
+          <ApkMark className="h-6 w-6" />
+        </StoreBadge>
+      ) : null}
     </div>
   );
 }
