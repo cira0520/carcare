@@ -24,6 +24,10 @@ export const users = pgTable(
     locale: varchar("locale", { length: 5 }).notNull().default("en"),
     theme: varchar("theme", { length: 10 }).notNull().default("light"),
     plan: varchar("plan", { length: 20 }).notNull().default("free"),
+    /** When set (manual/crypto), paid plan ends and reverts to free. */
+    planExpiresAt: timestamp("plan_expires_at", { withTimezone: true }),
+    /** free | manual | stripe — how the current plan was granted. */
+    planSource: varchar("plan_source", { length: 20 }),
     status: varchar("status", { length: 20 }).notNull().default("active"),
     country: varchar("country", { length: 2 }),
     phone: varchar("phone", { length: 40 }),

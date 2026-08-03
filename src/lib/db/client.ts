@@ -55,6 +55,7 @@ function loadSchemaSql() {
     "0014_communication_hub.sql",
     "0015_super_admin.sql",
     "0016_reminder_channels.sql",
+    "0017_manual_plan_expiry.sql",
   ];
   return files
     .map((file) =>

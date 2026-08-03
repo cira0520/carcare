@@ -1,29 +1,56 @@
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { users, vehicles, vehicleDocuments } from "@/lib/db/schema";
-import { normalizeUserPlan, type PlanEntitlements } from "./plans";
+import { type PlanEntitlements } from "./plans";
 import { resolveUserPlanEntitlements } from "./plan-catalog";
 import type { UserPlan } from "@/lib/db/schema/users";
+import {
+  effectiveUserPlan,
+  expireDueManualPlans,
+} from "./plan-membership";
 
 export async function getUserPlanRow(userId: string): Promise<{
   plan: UserPlan;
   entitlements: PlanEntitlements;
   stripeSubscriptionStatus: string | null;
+  planExpiresAt: Date | null;
+  planSource: string | null;
 }> {
   const db = await getDb();
   const rows = await db
     .select({
       plan: users.plan,
+      planExpiresAt: users.planExpiresAt,
+      planSource: users.planSource,
       stripeSubscriptionStatus: users.stripeSubscriptionStatus,
     })
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
-  const plan = normalizeUserPlan(rows[0]?.plan);
+
+  const stored = rows[0] ?? {
+    plan: "free",
+    planExpiresAt: null,
+    planSource: null,
+    stripeSubscriptionStatus: null,
+  };
+
+  let plan = effectiveUserPlan(stored);
+  if (
+    plan === "free" &&
+    stored.plan &&
+    stored.plan !== "free" &&
+    stored.planExpiresAt
+  ) {
+    await expireDueManualPlans();
+  }
+
   return {
     plan,
     entitlements: await resolveUserPlanEntitlements(plan),
-    stripeSubscriptionStatus: rows[0]?.stripeSubscriptionStatus ?? null,
+    stripeSubscriptionStatus: stored.stripeSubscriptionStatus ?? null,
+    planExpiresAt: plan === "free" ? null : (stored.planExpiresAt ?? null),
+    planSource: stored.planSource ?? null,
   };
 }
 

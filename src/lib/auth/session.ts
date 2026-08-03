@@ -8,6 +8,7 @@ import {
   SESSION_DAYS,
   sessionCookieOptions,
 } from "./cookies";
+import { effectiveUserPlan } from "@/features/billing/plan-membership";
 
 function hashToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
@@ -20,7 +21,9 @@ function sessionExpiryDate() {
 export type SessionUser = Pick<
   User,
   "id" | "email" | "name" | "locale" | "theme" | "plan" | "createdAt" | "updatedAt"
->;
+> & {
+  planExpiresAt?: Date | null;
+};
 
 function toSessionUser(row: {
   id: string;
@@ -29,16 +32,27 @@ function toSessionUser(row: {
   locale: string;
   theme: string | null;
   plan: string | null;
+  planExpiresAt?: Date | null;
+  planSource?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }): SessionUser {
+  const plan = effectiveUserPlan({
+    plan: row.plan,
+    planExpiresAt: row.planExpiresAt ?? null,
+    planSource: row.planSource ?? null,
+  });
   return {
     id: row.id,
     email: row.email,
     name: row.name,
     locale: row.locale,
     theme: row.theme === "dark" ? "dark" : "light",
-    plan: row.plan === "premium" || row.plan === "pro" ? row.plan : "free",
+    plan,
+    planExpiresAt:
+      plan !== "free" && row.planSource === "manual"
+        ? (row.planExpiresAt ?? null)
+        : null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
@@ -100,6 +114,8 @@ export async function getUserFromToken(
       locale: users.locale,
       theme: users.theme,
       plan: users.plan,
+      planExpiresAt: users.planExpiresAt,
+      planSource: users.planSource,
       createdAt: users.createdAt,
       updatedAt: users.updatedAt,
       expiresAt: sessions.expiresAt,

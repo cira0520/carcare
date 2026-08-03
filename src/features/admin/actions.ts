@@ -14,6 +14,7 @@ import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
 import { can } from "./rbac";
 import {
+  activateUserMembershipAdmin,
   resetUserPasswordAdmin,
   softDeleteUserAdmin,
   updateUserAdmin,
@@ -46,6 +47,30 @@ export async function adminUpdateUserAction(formData: FormData) {
     meta.ip,
   );
   redirect(`/${locale}/admin/users/${userId}`);
+}
+
+/** After crypto/bank payment: grant Premium/Pro for N months (default 1). Auto-reverts via cron. */
+export async function adminActivateMembershipAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "users:write")) {
+    throw new Error("forbidden");
+  }
+  const userId = String(formData.get("userId") || "");
+  const locale = String(formData.get("locale") || "en");
+  const planRaw = String(formData.get("membershipPlan") || "premium");
+  const months = Number(formData.get("months") || 1);
+  if (planRaw !== "premium" && planRaw !== "pro") {
+    throw new Error("validation");
+  }
+  const meta = await requestMeta();
+  await activateUserMembershipAdmin(
+    admin.id,
+    userId,
+    planRaw,
+    Number.isFinite(months) ? months : 1,
+    meta.ip,
+  );
+  redirect(`/${locale}/admin/users/${userId}?membership=1`);
 }
 
 export async function adminResetPasswordAction(formData: FormData) {

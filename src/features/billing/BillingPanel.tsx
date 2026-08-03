@@ -75,6 +75,13 @@ export function BillingPanel({
             {t("status", { status: summary.stripeSubscriptionStatus })}
           </p>
         ) : null}
+        {summary.planExpiresAt ? (
+          <p className="mt-2 text-xs text-muted">
+            {t("manualExpires", {
+              date: new Date(summary.planExpiresAt).toLocaleDateString(locale),
+            })}
+          </p>
+        ) : null}
 
         <ul className="mt-4 space-y-1 text-sm text-muted">
           <li>

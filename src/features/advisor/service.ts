@@ -19,8 +19,9 @@ import {
   buildInstantDtcAnswer,
   isDtcFocusedQuestion,
 } from "./dtc-knowledge";
-import { currentYearMonth, normalizeUserPlan } from "./limits";
+import { currentYearMonth } from "./limits";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
+import { effectiveUserPlan } from "@/features/billing/plan-membership";
 import {
   chatCompletion,
   OpenAiConfigError,
@@ -65,11 +66,17 @@ function toView(m: AiMessage): AdvisorMessageView {
 export async function getUserPlan(userId: string): Promise<UserPlan> {
   const db = await getDb();
   const rows = await db
-    .select({ plan: users.plan })
+    .select({
+      plan: users.plan,
+      planExpiresAt: users.planExpiresAt,
+      planSource: users.planSource,
+    })
     .from(users)
     .where(eq(users.id, userId))
     .limit(1);
-  return normalizeUserPlan(rows[0]?.plan);
+  return effectiveUserPlan(
+    rows[0] ?? { plan: "free", planExpiresAt: null, planSource: null },
+  );
 }
 
 export async function getMonthlyUsage(

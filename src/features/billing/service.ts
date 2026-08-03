@@ -1,18 +1,20 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import { users, type UserPlan } from "@/lib/db/schema";
-import { normalizeUserPlan } from "@/features/billing/plans";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import {
   countActiveVehicles,
   sumDocumentBytesForUser,
 } from "@/features/billing/entitlements";
+import { effectiveUserPlan } from "@/features/billing/plan-membership";
 
 export type BillingSummary = {
   plan: UserPlan;
   stripeCustomerId: string | null;
   stripeSubscriptionId: string | null;
   stripeSubscriptionStatus: string | null;
+  planExpiresAt: Date | null;
+  planSource: string | null;
   vehicleCount: number;
   maxVehicles: number;
   storageUsedBytes: number;
@@ -28,6 +30,8 @@ export async function getBillingSummary(
   const rows = await db
     .select({
       plan: users.plan,
+      planExpiresAt: users.planExpiresAt,
+      planSource: users.planSource,
       stripeCustomerId: users.stripeCustomerId,
       stripeSubscriptionId: users.stripeSubscriptionId,
       stripeSubscriptionStatus: users.stripeSubscriptionStatus,
@@ -36,7 +40,10 @@ export async function getBillingSummary(
     .where(eq(users.id, userId))
     .limit(1);
 
-  const plan = normalizeUserPlan(rows[0]?.plan);
+  const stored = rows[0];
+  const plan = effectiveUserPlan(
+    stored ?? { plan: "free", planExpiresAt: null, planSource: null },
+  );
   const entitlements = await resolveUserPlanEntitlements(plan);
   const [vehicleCount, storageUsedBytes] = await Promise.all([
     countActiveVehicles(userId),
@@ -45,9 +52,14 @@ export async function getBillingSummary(
 
   return {
     plan,
-    stripeCustomerId: rows[0]?.stripeCustomerId ?? null,
-    stripeSubscriptionId: rows[0]?.stripeSubscriptionId ?? null,
-    stripeSubscriptionStatus: rows[0]?.stripeSubscriptionStatus ?? null,
+    stripeCustomerId: stored?.stripeCustomerId ?? null,
+    stripeSubscriptionId: stored?.stripeSubscriptionId ?? null,
+    stripeSubscriptionStatus: stored?.stripeSubscriptionStatus ?? null,
+    planExpiresAt:
+      plan !== "free" && stored?.planSource === "manual"
+        ? (stored.planExpiresAt ?? null)
+        : null,
+    planSource: stored?.planSource ?? null,
     vehicleCount,
     maxVehicles: entitlements.maxVehicles,
     storageUsedBytes,
