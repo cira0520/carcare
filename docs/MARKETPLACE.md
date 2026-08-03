@@ -10,41 +10,45 @@ Three trust tiers:
 | 🔵 **CarCare Verified** | verified badge | VIN, service history, CarCare score, AI analysis | Premium+ |
 | 🟣 **CarCare Certified** | certified badge | Inspection-grade history, workshop-verified services, diagnostics, full report | Pro |
 
-Harder for competitors to copy than “another classifieds site.”
+## Schema / migrations
 
-## Schema
+Canonical apply path: `./scripts/migrate-with-psql.sh` (see `drizzle/README.md`).
 
-Migrations:
+| File | Purpose |
+|------|---------|
+| `0017_marketplace.sql` | Core marketplace tables |
+| `0018_marketplace_trust_tiers.sql` | Idempotent trust tier columns |
+| `0019_marketplace_active_vehicle_uidx.sql` | Partial unique index — new listing after sold/archived |
 
-- `drizzle/0017_marketplace.sql` — marketplace tables (includes `trust_tier`, `certified_badge`)
-- `drizzle/0018_marketplace_trust_tiers.sql` — idempotent upgrade for existing DBs
+ORM: **Drizzle** in the main app. Production AI is `src/features/advisor` (+ marketplace AI). Optional future RAG microservice: `services/ai-assistant/` (scaffold only).
 
-Key listing fields: `trust_tier` (`basic` \| `verified` \| `certified`), `verified_badge`, `certified_badge`.
-
-ORM: **Drizzle** (main app). Prisma remains only in `services/ai-assistant`.
+`marketplace_subscriptions` / `marketplace_payments` are a reporting ledger (`syncMarketplaceSubscription` on listing create). Stripe remains billing source of truth.
 
 ## Publish gates
 
-Publishing a tier checks:
+1. Plan `marketplaceMaxTrustTier` (editable in Admin → Billing)
+2. Vehicle evidence via `evaluateTierRequirements` + seller checklist UI
+3. Drafts allowed incomplete; publish fails with `TIER_REQUIREMENTS`
 
-1. Plan entitlement (`marketplaceMaxTrustTier`)
-2. Vehicle evidence via `evaluateTierRequirements` (`src/features/marketplace/tiers.ts`)
+## Messaging & lifecycle
 
-Verified needs VIN + ≥2 services + score.  
-Certified adds ≥4 services, workshop-confirmed service, documents, score ≥70, verification report, diagnostic snapshot.
-
-Drafts may be saved even when requirements are incomplete; publish fails with `TIER_REQUIREMENTS`.
+- Buyer → seller messages on public listing; inbox on `/app/marketplace`
+- Seller can **Publish / Mark sold / Archive**
+- Sold/archived frees `vehicle_id` for a new active listing
 
 ## Routes
 
 - Public: `/[locale]/marketplace`, `/[locale]/marketplace/[slug]`
 - Seller: `/[locale]/app/marketplace`, `/new`, `/dealer`
-- API: `/api/v1/marketplace/listings` (`?tier=`, `trustTier` on POST), `/listings/[slug]`, `/ask`, `/favorites`, `/dealer`
+- API: see `GET /api/v1` (listings, eligibility, messages, favorites, dealer)
+
+API errors use `{ error, status, message, detail? }` (`src/lib/api/auth.ts`).
 
 ## Deploy
 
 ```bash
-psql "$DATABASE_URL" -f drizzle/0017_marketplace.sql
-psql "$DATABASE_URL" -f drizzle/0018_marketplace_trust_tiers.sql
+cd /opt/carcare
+git pull
+./scripts/migrate-with-psql.sh
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
 ```

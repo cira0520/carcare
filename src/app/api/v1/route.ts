@@ -8,6 +8,12 @@ export async function GET() {
     name: "CarCare Digital API",
     version: "v1",
     status: "ok",
+    errorEnvelope: {
+      error: "machine_code",
+      status: 400,
+      message: "Human readable",
+      detail: "optional",
+    },
     endpoints: [
       "GET /api/health",
       "GET /api/v1",
@@ -25,6 +31,16 @@ export async function GET() {
       "GET|POST /api/v1/vehicles/:id/passport",
       "GET|POST /api/v1/vehicles/:id/advisor",
       "POST /api/v1/receipts/scan",
+      "GET /api/v1/marketplace/listings",
+      "POST /api/v1/marketplace/listings",
+      "GET /api/v1/marketplace/listings/:slug",
+      "POST /api/v1/marketplace/listings/:slug/ask",
+      "GET|POST /api/v1/marketplace/listings/:slug/messages",
+      "PATCH /api/v1/marketplace/listings/by-id/:id",
+      "GET /api/v1/marketplace/eligibility",
+      "GET /api/v1/marketplace/messages",
+      "POST /api/v1/marketplace/favorites",
+      "GET|POST /api/v1/marketplace/dealer",
     ],
   });
 }

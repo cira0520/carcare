@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { sql } from "drizzle-orm";
 import {
   pgTable,
   uuid,
@@ -268,7 +269,9 @@ export const marketplaceListings = pgTable(
     index("marketplace_listings_score_idx").on(t.vehicleScore),
     index("marketplace_listings_verified_idx").on(t.verifiedBadge),
     index("marketplace_listings_certified_idx").on(t.certifiedBadge),
-    uniqueIndex("marketplace_listings_vehicle_active_uidx").on(t.vehicleId),
+    uniqueIndex("marketplace_listings_vehicle_active_uidx")
+      .on(t.vehicleId)
+      .where(sql`${t.status} in ('draft', 'published', 'reserved')`),
   ],
 );
 

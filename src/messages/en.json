@@ -1686,6 +1686,7 @@
     "billingSaved": "Plan catalog saved.",
     "billingB2c": "Driver plans (B2C)",
     "billingB2b": "Workshop plans (B2B)",
+    "billingMarketplace": "Marketplace entitlements",
     "billingReadOnly": "Your role can view plans but not edit them.",
     "billingField": {
       "price": "Price € / mo",
@@ -1700,6 +1701,11 @@
       "advancedStats": "Advanced stats",
       "multiBranch": "Multi-branch",
       "apiAccess": "API access",
+      "maxListings": "Max listings",
+      "maxTrustTier": "Max trust tier",
+      "verifiedBadge": "Verified",
+      "certifiedBadge": "Certified",
+      "marketplaceAi": "Market AI",
       "unlimited": "empty = unlimited"
     },
     "aiTitle": "AI management",
@@ -2006,7 +2012,34 @@
       "startDealer": "Start dealer account",
       "myListings": "Inventory",
       "empty": "No listings yet.",
-      "view": "View public page"
+      "view": "View public page",
+      "publish": "Publish",
+      "markSold": "Mark sold",
+      "archive": "Archive",
+      "inbox": "Messages",
+      "inboxEmpty": "No marketplace messages yet.",
+      "unread": "{count} unread"
+    },
+    "checklist": {
+      "title": "Trust checklist",
+      "subtitle": "What this vehicle still needs for the selected tier.",
+      "pickVehicle": "Select a vehicle to see requirements.",
+      "loading": "Checking records…",
+      "ready": "Ready to publish at this tier.",
+      "missingTitle": "Still missing:",
+      "vin": "VIN",
+      "services": "Services",
+      "score": "Score",
+      "docs": "Documents"
+    },
+    "messages": {
+      "contactSeller": "Contact seller",
+      "signInToContact": "Sign in to message the seller.",
+      "placeholder": "Ask about the car, viewing time, paperwork…",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "Message sent.",
+      "sendFailed": "Could not send message."
     },
     "form": {
       "title": "Create listing",
@@ -2049,6 +2082,7 @@
       "tierLocked": "That trust tier is not on your plan.",
       "dealerForbidden": "You do not have access to that dealer account.",
       "vehicle": "Vehicle not found.",
+      "listing": "Listing not found.",
       "server": "Something went wrong.",
       "askFailed": "Could not get an answer. Try again."
     }

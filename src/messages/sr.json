@@ -1685,6 +1685,7 @@
     "billingSaved": "Katalog paketa sačuvan.",
     "billingB2c": "Paketi za vozače (B2C)",
     "billingB2b": "Paketi za servise (B2B)",
+    "billingMarketplace": "Marketplace prava",
     "billingReadOnly": "Vaša uloga može da pregleda pakete, ali ne i da ih menja.",
     "billingField": {
       "price": "Cena € / mes",
@@ -1699,6 +1700,11 @@
       "advancedStats": "Napredna statistika",
       "multiBranch": "Više lokacija",
       "apiAccess": "API pristup",
+      "maxListings": "Max oglasa",
+      "maxTrustTier": "Max nivo poverenja",
+      "verifiedBadge": "Verified",
+      "certifiedBadge": "Certified",
+      "marketplaceAi": "Market AI",
       "unlimited": "prazno = neograničeno"
     },
     "aiTitle": "AI upravljanje",
@@ -2005,7 +2011,34 @@
       "startDealer": "Otvori diler nalog",
       "myListings": "Inventar",
       "empty": "Još nema oglasa.",
-      "view": "Javna stranica"
+      "view": "Javna stranica",
+      "publish": "Objavi",
+      "markSold": "Označi kao prodato",
+      "archive": "Arhiviraj",
+      "inbox": "Poruke",
+      "inboxEmpty": "Još nema marketplace poruka.",
+      "unread": "{count} nepročitanih"
+    },
+    "checklist": {
+      "title": "Checklist poverenja",
+      "subtitle": "Šta vozilu još fali za izabrani nivo.",
+      "pickVehicle": "Izaberite vozilo da vidite uslove.",
+      "loading": "Provera zapisa…",
+      "ready": "Spremano za objavu na ovom nivou.",
+      "missingTitle": "Još fali:",
+      "vin": "VIN",
+      "services": "Servisi",
+      "score": "Ocena",
+      "docs": "Dokumenti"
+    },
+    "messages": {
+      "contactSeller": "Kontaktiraj prodavca",
+      "signInToContact": "Prijavite se da pošaljete poruku prodavcu.",
+      "placeholder": "Pitajte o autu, razgledanju, papirima…",
+      "send": "Pošalji poruku",
+      "sending": "Slanje…",
+      "sent": "Poruka poslata.",
+      "sendFailed": "Slanje nije uspelo."
     },
     "form": {
       "title": "Kreiraj oglas",
@@ -2048,6 +2081,7 @@
       "tierLocked": "Taj nivo poverenja nije na vašem planu.",
       "dealerForbidden": "Nemate pristup tom diler nalogu.",
       "vehicle": "Vozilo nije pronađeno.",
+      "listing": "Oglas nije pronađen.",
       "server": "Nešto nije u redu.",
       "askFailed": "Nije moguće dobiti odgovor. Pokušajte ponovo."
     }

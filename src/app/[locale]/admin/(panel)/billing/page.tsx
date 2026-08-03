@@ -128,10 +128,16 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
           save: t("save"),
           b2cTitle: t("billingB2c"),
           b2bTitle: t("billingB2b"),
+          marketplaceTitle: t("billingMarketplace"),
           price: t("billingField.price"),
           maxVehicles: t("billingField.maxVehicles"),
           maxUsers: t("billingField.maxUsers"),
           aiMonthly: t("billingField.aiMonthly"),
+          maxListings: t("billingField.maxListings"),
+          maxTrustTier: t("billingField.maxTrustTier"),
+          verifiedBadge: t("billingField.verifiedBadge"),
+          certifiedBadge: t("billingField.certifiedBadge"),
+          marketplaceAi: t("billingField.marketplaceAi"),
         }}
       />
 

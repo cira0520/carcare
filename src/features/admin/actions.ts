@@ -2,10 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { isUserPlan } from "@/features/billing/plans";
-import {
-  getPlanCatalogOverrides,
-  savePlanCatalogOverrides,
-} from "@/features/billing/plan-catalog";
+import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
 import { saveAiConfig } from "@/features/advisor/ai-config";
 import {
   CRYPTO_WALLET_OPTIONS,
@@ -109,7 +106,6 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
     throw new Error("forbidden");
   }
   const locale = String(formData.get("locale") || "en");
-  const previous = await getPlanCatalogOverrides();
 
   function readNum(name: string, fallback: number) {
     const raw = String(formData.get(name) ?? "").trim();
@@ -138,21 +134,14 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
 
   const gb = (n: number) => Math.round(n * 1024 * 1024 * 1024);
 
-  // Preserve marketplace entitlement overrides not edited by this form.
-  const keepMarketplace = (plan: "free" | "premium" | "pro") => {
-    const prev = previous.b2c?.[plan] ?? {};
-    const out: Record<string, unknown> = {};
-    for (const key of [
-      "maxListings",
-      "marketplaceMaxTrustTier",
-      "marketplaceVerifiedBadge",
-      "marketplaceCertifiedBadge",
-      "marketplaceAi",
-    ] as const) {
-      if (prev[key] !== undefined) out[key] = prev[key];
-    }
-    return out;
-  };
+  function readTrustTier(
+    name: string,
+    fallback: "basic" | "verified" | "certified",
+  ): "basic" | "verified" | "certified" {
+    const raw = String(formData.get(name) || fallback);
+    if (raw === "basic" || raw === "verified" || raw === "certified") return raw;
+    return fallback;
+  }
 
   const b2c = {
     free: {
@@ -163,7 +152,14 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
       aiAdvanced: readBool("b2c_free_aiAdvanced"),
       storageBytes: gb(Math.max(0, readNum("b2c_free_storageGb", 0.5))),
       pdfReports: readBool("b2c_free_pdfReports"),
-      ...keepMarketplace("free"),
+      maxListings: Math.max(0, Math.round(readNum("b2c_free_maxListings", 1))),
+      marketplaceMaxTrustTier: readTrustTier(
+        "b2c_free_marketplaceMaxTrustTier",
+        "basic",
+      ),
+      marketplaceVerifiedBadge: readBool("b2c_free_marketplaceVerifiedBadge"),
+      marketplaceCertifiedBadge: readBool("b2c_free_marketplaceCertifiedBadge"),
+      marketplaceAi: readBool("b2c_free_marketplaceAi"),
     },
     premium: {
       priceEur: readPrice("b2c_premium_priceEur"),
@@ -173,7 +169,19 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
       aiAdvanced: readBool("b2c_premium_aiAdvanced"),
       storageBytes: gb(Math.max(0, readNum("b2c_premium_storageGb", 5))),
       pdfReports: readBool("b2c_premium_pdfReports"),
-      ...keepMarketplace("premium"),
+      maxListings: Math.max(
+        0,
+        Math.round(readNum("b2c_premium_maxListings", 999)),
+      ),
+      marketplaceMaxTrustTier: readTrustTier(
+        "b2c_premium_marketplaceMaxTrustTier",
+        "verified",
+      ),
+      marketplaceVerifiedBadge: readBool("b2c_premium_marketplaceVerifiedBadge"),
+      marketplaceCertifiedBadge: readBool(
+        "b2c_premium_marketplaceCertifiedBadge",
+      ),
+      marketplaceAi: readBool("b2c_premium_marketplaceAi"),
     },
     pro: {
       priceEur: readPrice("b2c_pro_priceEur"),
@@ -183,7 +191,14 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
       aiAdvanced: readBool("b2c_pro_aiAdvanced"),
       storageBytes: gb(Math.max(0, readNum("b2c_pro_storageGb", 20))),
       pdfReports: readBool("b2c_pro_pdfReports"),
-      ...keepMarketplace("pro"),
+      maxListings: Math.max(0, Math.round(readNum("b2c_pro_maxListings", 999))),
+      marketplaceMaxTrustTier: readTrustTier(
+        "b2c_pro_marketplaceMaxTrustTier",
+        "certified",
+      ),
+      marketplaceVerifiedBadge: readBool("b2c_pro_marketplaceVerifiedBadge"),
+      marketplaceCertifiedBadge: readBool("b2c_pro_marketplaceCertifiedBadge"),
+      marketplaceAi: readBool("b2c_pro_marketplaceAi"),
     },
   };
 

@@ -5,11 +5,13 @@ import { getListingBySlug } from "@/features/marketplace/service";
 import { listServicesForVehicle } from "@/features/service-book/service";
 import { listFaultsForVehicle } from "@/features/faults/service";
 import { BuyerAskPanel } from "@/features/marketplace/BuyerAskPanel";
+import { ContactSellerPanel } from "@/features/marketplace/ContactSellerPanel";
 import { TrustTierBadge } from "@/features/marketplace/TrustTierBadge";
 import {
   TIER_META,
   normalizeListingTrustTier,
 } from "@/features/marketplace/tiers";
+import { getSessionUser } from "@/lib/auth/session";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -18,8 +20,17 @@ type Props = {
 export default async function MarketplaceListingPage({ params }: Props) {
   const { locale, slug } = await params;
   const t = await getTranslations("marketplace");
-  const detail = await getListingBySlug(slug);
-  if (!detail || detail.listing.status === "draft") notFound();
+  const [detail, sessionUser] = await Promise.all([
+    getListingBySlug(slug),
+    getSessionUser(),
+  ]);
+  if (
+    !detail ||
+    detail.listing.status === "draft" ||
+    detail.listing.status === "archived"
+  ) {
+    notFound();
+  }
 
   const { listing, photos, score, profile } = detail;
   const [services, faults] = await Promise.all([
@@ -179,6 +190,14 @@ export default async function MarketplaceListingPage({ params }: Props) {
               {listing.aiDescription || listing.description || "—"}
             </p>
           </div>
+
+          {listing.status === "published" || listing.status === "reserved" ? (
+            <ContactSellerPanel
+              slug={listing.slug}
+              sellerUserId={listing.sellerUserId}
+              currentUserId={sessionUser?.id ?? null}
+            />
+          ) : null}
 
           {profile?.knownIssuesSummary ? (
             <div>
