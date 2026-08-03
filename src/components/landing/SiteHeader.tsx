@@ -27,14 +27,14 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           : "absolute inset-x-0 top-0 z-30 glass-nav"
       }
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 md:px-8 md:py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:gap-4 md:px-8 md:py-3.5">
         <BrandLogo
           variant="header"
           tone={solid ? (theme === "dark" ? "onDark" : "onLight") : "onDark"}
         />
 
         <nav
-          className={`hidden items-center gap-6 text-sm font-medium md:flex ${
+          className={`hidden min-w-0 flex-1 items-center justify-center gap-3 whitespace-nowrap text-sm font-medium lg:flex lg:gap-4 xl:gap-5 ${
             solid ? "text-muted" : "text-white/70"
           }`}
           aria-label="Primary"
@@ -54,8 +54,8 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
                 href={solid ? home(href) : href}
                 className={
                   solid
-                    ? "transition-colors hover:text-foreground"
-                    : "transition-colors hover:text-white"
+                    ? "shrink-0 transition-colors hover:text-foreground"
+                    : "shrink-0 transition-colors hover:text-white"
                 }
               >
                 {t(key)}
@@ -66,8 +66,8 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
                 href={href}
                 className={
                   solid
-                    ? "transition-colors hover:text-foreground"
-                    : "transition-colors hover:text-white"
+                    ? "shrink-0 transition-colors hover:text-foreground"
+                    : "shrink-0 transition-colors hover:text-white"
                 }
               >
                 {t(key)}
@@ -76,7 +76,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           )}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
           <ThemeToggle
             theme={theme}
             tone={solid ? "default" : "onDark"}
@@ -85,7 +85,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           <LanguageSwitcher tone={solid ? "default" : "onDark"} />
           <Link
             href="/sample"
-            className={`hidden text-sm font-medium md:inline ${
+            className={`hidden text-sm font-medium xl:inline ${
               solid ? "text-muted hover:text-foreground" : "text-white/70 hover:text-white"
             }`}
           >
@@ -93,7 +93,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           </Link>
           <Link
             href="/demo"
-            className={`hidden text-sm font-medium lg:inline ${
+            className={`hidden text-sm font-medium xl:inline ${
               solid ? "text-muted hover:text-foreground" : "text-white/70 hover:text-white"
             }`}
           >
@@ -109,7 +109,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           </Link>
           <Link
             href="/register"
-            className="btn-primary hidden !px-3.5 !py-2 sm:inline-flex"
+            className="btn-primary hidden !whitespace-nowrap !px-3 !py-1.5 sm:inline-flex"
           >
             {t("getStarted")}
           </Link>

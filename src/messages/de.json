@@ -7,13 +7,13 @@
   "nav": {
     "features": "Funktionen",
     "pricing": "Preise",
-    "forWorkshops": "Für Unternehmen",
-    "getApp": "App holen",
+    "forWorkshops": "Business",
+    "getApp": "App",
     "about": "Über uns",
-    "signIn": "Anmelden",
-    "getStarted": "Jetzt starten",
+    "signIn": "Login",
+    "getStarted": "Starten",
     "demo": "Demo",
-    "sample": "Beispielbericht"
+    "sample": "Beispiel"
   },
   "hero": {
     "brand": "CarCare Digital",
