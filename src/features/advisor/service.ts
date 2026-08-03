@@ -12,6 +12,7 @@ import {
 import { getVehicleForUser } from "@/features/vehicles/service";
 import {
   buildAdvisorContext,
+  buildDtcReferenceForQuestion,
   buildSystemPrompt,
 } from "./context";
 import { currentYearMonth, normalizeUserPlan } from "./limits";
@@ -22,6 +23,7 @@ import {
   OpenAiRequestError,
   type ChatMessage,
 } from "./openai";
+import { isLocalAiEndpoint, resolveAiConfig } from "./ai-config";
 
 export type AdvisorMessageView = {
   id: string;
@@ -261,15 +263,26 @@ export async function askAdvisor(
       content: m.content,
     }));
 
+    const aiConfig = await resolveAiConfig();
+    const localMode = isLocalAiEndpoint(aiConfig.baseUrl);
+    const dtcRef = buildDtcReferenceForQuestion(
+      trimmed,
+      contextBlock,
+      locale,
+    );
+
     const llmMessages: ChatMessage[] = [
       {
         role: "system",
-        content: buildSystemPrompt(locale, quota.advanced),
+        content: buildSystemPrompt(locale, quota.advanced, { localMode }),
       },
       {
         role: "system",
         content: contextBlock,
       },
+      ...(dtcRef
+        ? ([{ role: "system", content: dtcRef }] as ChatMessage[])
+        : []),
       ...historyForModel,
       { role: "user", content: trimmed },
     ];

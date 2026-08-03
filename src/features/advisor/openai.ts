@@ -1,4 +1,4 @@
-import { resolveAiConfig } from "./ai-config";
+import { resolveAiConfig, isLocalAiEndpoint } from "./ai-config";
 
 export type ChatMessage = {
   role: "system" | "user" | "assistant";
@@ -25,43 +25,63 @@ type OpenAiChatResponse = {
 };
 
 /**
- * Minimal OpenAI-compatible Chat Completions client (OpenAI, Groq, OpenRouter, …).
- * API key / base URL / model resolve from admin platform_settings, then env.
+ * Minimal OpenAI-compatible Chat Completions client
+ * (OpenAI, Groq, OpenRouter, Ollama, vLLM, …).
  */
 export async function chatCompletion(
   messages: ChatMessage[],
   options?: { model?: string; temperature?: number },
 ): Promise<string> {
   const config = await resolveAiConfig();
-  if (!config.apiKey) {
+  const local = isLocalAiEndpoint(config.baseUrl);
+  const apiKey = config.apiKey || (local ? "local" : null);
+  if (!apiKey) {
     throw new OpenAiConfigError();
   }
 
-  const res = await fetch(`${config.baseUrl}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${config.apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      model: options?.model ?? config.model,
-      temperature: options?.temperature ?? config.temperature,
-      messages,
-    }),
-  });
+  const controller = new AbortController();
+  const timeoutMs = local ? 120_000 : 60_000;
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  const data = (await res.json()) as OpenAiChatResponse;
+  try {
+    const res = await fetch(`${config.baseUrl}/chat/completions`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: options?.model ?? config.model,
+        temperature: options?.temperature ?? config.temperature,
+        messages,
+      }),
+      signal: controller.signal,
+    });
 
-  if (!res.ok) {
-    throw new OpenAiRequestError(
-      data.error?.message || `AI HTTP ${res.status}`,
-    );
+    const data = (await res.json()) as OpenAiChatResponse;
+
+    if (!res.ok) {
+      throw new OpenAiRequestError(
+        data.error?.message || `AI HTTP ${res.status}`,
+      );
+    }
+
+    const content = data.choices?.[0]?.message?.content?.trim();
+    if (!content) {
+      throw new OpenAiRequestError("Empty response from AI provider");
+    }
+
+    return content;
+  } catch (e) {
+    if (e instanceof Error && e.name === "AbortError") {
+      throw new OpenAiRequestError(
+        local
+          ? "Local AI timed out — model may still be loading or the VPS is under load"
+          : "AI request timed out",
+      );
+    }
+    throw e;
+  } finally {
+    clearTimeout(timer);
   }
-
-  const content = data.choices?.[0]?.message?.content?.trim();
-  if (!content) {
-    throw new OpenAiRequestError("Empty response from AI provider");
-  }
-
-  return content;
 }

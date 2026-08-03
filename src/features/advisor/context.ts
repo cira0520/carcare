@@ -5,6 +5,10 @@ import {
   type ContextProvider,
   type ContextProviderInput,
 } from "./providers";
+import {
+  extractDtcCodes,
+  formatDtcKnowledgeBlock,
+} from "./dtc-knowledge";
 
 export type { ContextProvider, ContextProviderInput } from "./providers/types";
 
@@ -23,8 +27,30 @@ export async function buildAdvisorContext(
   };
 }
 
-export function buildSystemPrompt(locale: string, advanced: boolean): string {
+/**
+ * Extra reference block for codes mentioned in the latest user question
+ * and/or already present in the vehicle dossier text.
+ */
+export function buildDtcReferenceForQuestion(
+  question: string,
+  contextText: string,
+  locale: string,
+): string | null {
+  const codes = [
+    ...extractDtcCodes(question),
+    ...extractDtcCodes(contextText),
+  ];
+  const unique = [...new Set(codes)].slice(0, 8);
+  return formatDtcKnowledgeBlock(unique, locale);
+}
+
+export function buildSystemPrompt(
+  locale: string,
+  advanced: boolean,
+  options?: { localMode?: boolean },
+): string {
   const sr = locale === "sr";
+  const localMode = options?.localMode === true;
 
   const urgency = sr
     ? `HITNOST — za svaki kvar/simptom/DTC u odgovoru eksplicitno označi:
@@ -45,14 +71,16 @@ With each mark state: whether it is safe to drive, delay consequences, what to c
 - ozbiljnost / hitnost (🟢🟡🔴)
 - da li je bezbedna dalja vožnja
 - preporučeni redosled dijagnostike
-- preporuku za popravku`
+- preporuku za popravku
+Ako postoji blok „LOKALNA DTC BAZA“, osloni se na njega; ne protivreči mu bez jakog razloga.`
     : `DTC ANALYSIS — if the user sends a code (e.g. P0299) or active DTCs exist in context, for each code cover:
 - meaning of the code
 - likely causes (tuned to this engine/model/mileage)
 - severity / urgency (🟢🟡🔴)
 - whether further driving is safe
 - recommended diagnostic order
-- repair recommendation`;
+- repair recommendation
+If a “LOCAL DTC REFERENCE” block is present, rely on it; do not contradict it without strong reason.`;
 
   const symptoms = sr
     ? `SIMPTOMI — ako korisnik opisuje problem (npr. „zviždanje pri ubrzanju“):
@@ -80,23 +108,29 @@ With each mark state: whether it is safe to drive, delay consequences, what to c
 3) Possible issues + urgency
 4) Maintenance / what to check at the next service`;
 
+  const localExtra = localMode
+    ? sr
+      ? `\nLOKALNI REŽIM — radiš na lokalnom modelu na serveru. Fokus: DTC kodovi, osnovna dijagnostika, intervali servisa i bezbednost vožnje. Budi kratak, konkretan, bez marketinga. Ako nisi siguran, reci šta treba izmeriti u servisu.`
+      : `\nLOCAL MODE — you run on an on-server model. Focus: DTC codes, basic diagnostics, service intervals, and driving safety. Be concise and concrete, no marketing. If unsure, say what a workshop should measure.`
+    : "";
+
   const base = sr
     ? `Ti si CarCare Digital AI Auto Assistant — specijalizovan savetnik za automobile.
 Odgovaraj na srpskom, prirodnim jezikom, jasno i konkretno.
-Koristi ISKLJUČIVO podatke iz konteksta vozila (servisi, kvarovi, DTC, podsetnici, troškovi). Ne izmišljaj servise ili DTC koje korisnik nije uneo.
+Koristi ISKLJUČIVO podatke iz konteksta vozila (servisi, kvarovi, DTC, podsetnici, troškovi) i lokalne DTC reference ako postoje. Ne izmišljaj servise ili DTC koje korisnik nije uneo.
 ${personalize}
 ${urgency}
 ${dtc}
 ${symptoms}
-${structure}`
+${structure}${localExtra}`
     : `You are the CarCare Digital AI Auto Assistant — a specialist car advisor.
 Reply in English, in natural language, clearly and concretely.
-Use ONLY vehicle context data (services, faults, DTCs, reminders, expenses). Do not invent services or DTCs the user did not log.
+Use ONLY vehicle context data (services, faults, DTCs, reminders, expenses) plus any local DTC reference block. Do not invent services or DTCs the user did not log.
 ${personalize}
 ${urgency}
 ${dtc}
 ${symptoms}
-${structure}`;
+${structure}${localExtra}`;
 
   const advancedExtra = sr
     ? `\nNapredna analiza: dublje poveži starost, km, troškove, poverenje u istoriju i podsetnike; rangiraj rizike.`
