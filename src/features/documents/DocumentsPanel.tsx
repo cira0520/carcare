@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { VehicleDocument } from "@/lib/db/schema";
 import { deleteDocumentAction } from "./actions";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type DocumentsPanelProps = {
   vehicleId: string;
@@ -55,7 +56,7 @@ export async function DocumentsPanel({
           {documents.map((doc) => {
             const isImage = doc.mime.startsWith("image/");
             const created = new Intl.DateTimeFormat(
-              locale === "sr" ? "sr-RS" : "en-GB",
+              toBcp47(locale),
               { day: "numeric", month: "short", year: "numeric" },
             ).format(new Date(doc.createdAt));
 

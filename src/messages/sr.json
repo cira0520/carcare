@@ -107,7 +107,7 @@
   "howItWorks": {
     "eyebrow": "Kako funkcioniše",
     "title": "Od garaže do kupca — u tri koraka",
-    "subtitle": "Bez papira i haosa. Gradite pouzdan zapis koji sledeći servis ili kupac može da veruje.",
+    "subtitle": "Bez papira i haosa. Napravite jasan zapis kojem sledeći servis ili kupac može da veruje.",
     "steps": {
       "add": {
         "title": "Dodajte vozilo",
@@ -721,7 +721,8 @@
       "unauthorized": "Prijavite se ponovo."
     },
     "tryDemo": "Isprobaj interaktivni demo",
-    "or": "ili"
+    "or": "ili",
+    "langDe": "Nemački"
   },
   "app": {
     "dashboard": "Kontrolna tabla",

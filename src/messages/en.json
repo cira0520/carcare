@@ -107,7 +107,7 @@
   "howItWorks": {
     "eyebrow": "How it works",
     "title": "From garage to buyer — in three steps",
-    "subtitle": "No paperwork chaos. Build a trusted record your next workshop or buyer can trust.",
+    "subtitle": "No paperwork chaos. Build a clear record your next workshop or buyer can trust.",
     "steps": {
       "add": {
         "title": "Add your vehicle",
@@ -721,7 +721,8 @@
       "unauthorized": "Please sign in again."
     },
     "tryDemo": "Try interactive demo",
-    "or": "or"
+    "or": "or",
+    "langDe": "German"
   },
   "app": {
     "dashboard": "Dashboard",

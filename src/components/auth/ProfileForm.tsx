@@ -111,6 +111,7 @@ export function ProfileForm({
         >
           <option value="en">{ta("langEn")}</option>
           <option value="sr">{ta("langSr")}</option>
+          <option value="de">{ta("langDe")}</option>
         </select>
       </div>
 

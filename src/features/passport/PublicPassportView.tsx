@@ -14,6 +14,7 @@ import {
 } from "@/features/service-book/verification";
 import type { VerificationStatus } from "@/lib/db/schema/service-records";
 import { VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type PublicPassportViewProps = {
   passport: PublicPassport;
@@ -168,7 +169,7 @@ export async function PublicPassportView({
                         : entry.label}
                     {" · "}
                     {new Intl.DateTimeFormat(
-                      locale === "sr" ? "sr-RS" : "en-GB",
+                      toBcp47(locale),
                       { day: "numeric", month: "short", year: "numeric" },
                     ).format(new Date(entry.date))}
                   </span>
@@ -192,7 +193,7 @@ export async function PublicPassportView({
             <ol className="relative mt-6 space-y-0 border-l border-steel/25 pl-6 md:pl-8">
               {passport.services.map((service) => {
                 const dateLabel = new Intl.DateTimeFormat(
-                  locale === "sr" ? "sr-RS" : "en-GB",
+                  toBcp47(locale),
                   { day: "numeric", month: "short", year: "numeric" },
                 ).format(new Date(service.servedAt));
 

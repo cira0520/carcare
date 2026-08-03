@@ -12,6 +12,7 @@ import type {
   VehicleDashboardItem,
   VehicleHealthStatus,
 } from "./service";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type DashboardViewProps = {
   summary: DashboardSummary;
@@ -33,7 +34,7 @@ function statusTone(status: VehicleHealthStatus) {
 }
 
 function formatMoney(amount: number, locale: string, currency: string) {
-  return new Intl.NumberFormat(locale === "sr" ? "sr-RS" : "en-US", {
+  return new Intl.NumberFormat(toBcp47(locale), {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
@@ -41,7 +42,7 @@ function formatMoney(amount: number, locale: string, currency: string) {
 }
 
 function formatDate(value: string, locale: string) {
-  return new Intl.DateTimeFormat(locale === "sr" ? "sr-RS" : "en-GB", {
+  return new Intl.DateTimeFormat(toBcp47(locale), {
     day: "numeric",
     month: "short",
     year: "numeric",

@@ -13,6 +13,7 @@ import {
 import { VerificationBadge } from "@/features/service-book/VerificationBadge";
 import { isVerificationStatus } from "@/features/service-book/verification";
 import { VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type PageProps = {
   params: Promise<{ locale: string; id: string; serviceId: string }>;
@@ -32,7 +33,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   const t = await getTranslations("services");
   const dateLabel = new Intl.DateTimeFormat(
-    locale === "sr" ? "sr-RS" : "en-GB",
+    toBcp47(locale),
     { day: "numeric", month: "long", year: "numeric" },
   ).format(new Date(service.servedAt));
 

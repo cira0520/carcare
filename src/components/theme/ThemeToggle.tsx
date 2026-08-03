@@ -34,32 +34,78 @@ export function ThemeToggle({
     });
   }
 
-  const base =
+  if (compact) {
+    const compactClass =
+      tone === "onDark"
+        ? "border-white/20 bg-white/10 text-white hover:bg-white/18"
+        : "border-border bg-surface text-foreground hover:border-accent/40 hover:bg-background";
+
+    return (
+      <button
+        type="button"
+        onClick={onToggle}
+        disabled={pending}
+        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-60 ${compactClass}`}
+        aria-label={label}
+        title={label}
+      >
+        {theme === "dark" ? (
+          <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+        ) : (
+          <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+        )}
+      </button>
+    );
+  }
+
+  const track =
     tone === "onDark"
-      ? "border-white/25 text-hero-ink/90 hover:border-white/50 hover:bg-white/10 hover:text-hero-ink"
-      : "border-border bg-background/60 text-muted hover:border-accent/40 hover:bg-surface hover:text-foreground";
+      ? "border-white/20 bg-black/35 text-white/55"
+      : "border-border bg-surface text-muted";
+
+  const activePill =
+    tone === "onDark"
+      ? "bg-white text-slate-900 shadow-sm"
+      : "bg-foreground text-background shadow-sm";
+
+  const idle = tone === "onDark" ? "hover:text-white" : "hover:text-foreground";
 
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      disabled={pending}
-      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border transition-colors disabled:opacity-60 ${
-        compact ? "h-9 w-9 p-0" : "px-2.5 py-1.5 text-sm font-medium"
-      } ${base}`}
-      aria-label={label}
-      title={label}
+    <div
+      className={`inline-flex items-center rounded-full border p-0.5 text-xs font-semibold tracking-wide backdrop-blur-sm ${track}`}
+      role="group"
+      aria-label={t("label")}
     >
-      {theme === "dark" ? (
-        <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-      ) : (
-        <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-      )}
-      {!compact ? (
-        <span className="hidden sm:inline">
-          {theme === "dark" ? t("light") : t("dark")}
-        </span>
-      ) : null}
-    </button>
+      <button
+        type="button"
+        onClick={() => {
+          if (theme !== "light") onToggle();
+        }}
+        disabled={pending || theme === "light"}
+        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-colors disabled:opacity-100 ${
+          theme === "light" ? activePill : idle
+        }`}
+        aria-pressed={theme === "light"}
+        title={t("switchToLight")}
+      >
+        <Sun className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+        <span className="hidden sm:inline">{t("light")}</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => {
+          if (theme !== "dark") onToggle();
+        }}
+        disabled={pending || theme === "dark"}
+        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 transition-colors disabled:opacity-100 ${
+          theme === "dark" ? activePill : idle
+        }`}
+        aria-pressed={theme === "dark"}
+        title={t("switchToDark")}
+      >
+        <Moon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden />
+        <span className="hidden sm:inline">{t("dark")}</span>
+      </button>
+    </div>
   );
 }

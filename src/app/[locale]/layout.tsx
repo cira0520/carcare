@@ -64,7 +64,7 @@ export default async function LocaleLayout({
       className={`${outfit.variable} ${sourceSans.variable}${theme === "dark" ? " dark" : ""}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen antialiased leading-relaxed">
+      <body className="min-h-screen font-sans antialiased leading-relaxed">
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

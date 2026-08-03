@@ -15,6 +15,7 @@ import { AppDownloadSection } from "@/components/landing/AppDownload";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 import { routing, type AppLocale } from "@/i18n/routing";
+import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -45,8 +46,8 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "website",
-      locale: locale === "sr" ? "sr_RS" : "en_US",
-      alternateLocale: locale === "sr" ? ["en_US"] : ["sr_RS"],
+      locale: toOgLocale(locale),
+      alternateLocale: alternateOgLocales(locale),
       url: `/${locale}`,
       siteName: "CarCare Digital",
       title: t("title"),
@@ -66,6 +67,8 @@ export async function generateMetadata({
       "CarCare Digital",
       "digitalna servisna knjižica",
       "pasoš vozila",
+      "digitale Serviceakte",
+      "Fahrzeugpass",
     ],
   };
 }
@@ -77,11 +80,13 @@ function JsonLd({ locale }: { locale: AppLocale }) {
     name: "CarCare Digital",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    inLanguage: locale === "sr" ? "sr" : "en",
+    inLanguage: locale,
     description:
       locale === "sr"
         ? "Digitalni pasoš vozila — pratite servise, račune i troškove, i povećajte vrednost auta pri prodaji."
-        : "Your vehicle's digital passport — track services, store invoices, monitor costs, and raise resale value.",
+        : locale === "de"
+          ? "Der digitale Fahrzeugpass — Services, Rechnungen und Kosten im Blick, höherer Wiederverkaufswert."
+          : "Your vehicle's digital passport — track services, store invoices, monitor costs, and raise resale value.",
     offers: [
       {
         "@type": "Offer",

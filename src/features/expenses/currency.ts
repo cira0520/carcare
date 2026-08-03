@@ -2,6 +2,7 @@ import {
   CURRENCIES,
   type CurrencyCode,
 } from "@/lib/db/schema/expenses";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 /** Units of each currency per 1 EUR (approx. display rates). */
 export const EUR_TO: Record<CurrencyCode, number> = {
@@ -33,7 +34,7 @@ export function formatMoney(
   locale: string,
 ): string {
   try {
-    return new Intl.NumberFormat(locale === "sr" ? "sr-RS" : "en-GB", {
+    return new Intl.NumberFormat(toBcp47(locale), {
       style: "currency",
       currency,
       maximumFractionDigits: currency === "RSD" ? 0 : 2,

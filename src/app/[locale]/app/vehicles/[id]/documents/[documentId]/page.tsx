@@ -7,6 +7,7 @@ import {
   getDocumentForUser,
 } from "@/features/documents/service";
 import { deleteDocumentAction } from "@/features/documents/actions";
+import { toBcp47 } from "@/lib/i18n/locale";
 
 type PageProps = {
   params: Promise<{ locale: string; id: string; documentId: string }>;
@@ -28,7 +29,7 @@ export default async function DocumentPreviewPage({ params }: PageProps) {
   const isImage = doc.mime.startsWith("image/");
   const isPdf = doc.mime === "application/pdf";
   const created = new Intl.DateTimeFormat(
-    locale === "sr" ? "sr-RS" : "en-GB",
+    toBcp47(locale),
     { day: "numeric", month: "long", year: "numeric" },
   ).format(new Date(doc.createdAt));
 

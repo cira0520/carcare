@@ -55,18 +55,34 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-family: var(--font-body), "Source Sans 3", "Segoe UI", sans-serif;
   font-size: 1.015rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display), var(--font-body), "Source Sans 3",
+    "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Form controls only — do not force color on all buttons (breaks toggles). */
 input,
 textarea,
-select,
-button {
+select {
   color: var(--foreground);
+  font-family: inherit;
+}
+
+button {
+  font-family: inherit;
 }
 
 input::placeholder,
