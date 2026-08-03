@@ -17,18 +17,40 @@ export {
 
 export const CRYPTO_CONFIG_KEY = "billing.crypto";
 
+/** Only company addresses are allowed on the public crypto “I paid” mailto. */
+export const PUBLIC_CRYPTO_CONTACT_EMAIL = "office@carcaredigital.com";
+
 export type CryptoConfigStored = {
   enabled?: boolean;
   contactEmail?: string | null;
   wallets?: Partial<Record<CryptoWalletOptionId, string>>;
 };
 
-function defaultContactEmail(): string {
+export function isAllowedPublicContactEmail(
+  email: string | null | undefined,
+): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
   return (
-    process.env.CRYPTO_CONTACT_EMAIL?.trim() ||
-    process.env.EMAIL_FROM?.match(/<([^>]+)>/)?.[1]?.trim() ||
-    "office@carcaredigital.com"
+    normalized === PUBLIC_CRYPTO_CONTACT_EMAIL ||
+    normalized.endsWith("@carcaredigital.com")
   );
+}
+
+function defaultContactEmail(): string {
+  const fromEnv = process.env.CRYPTO_CONTACT_EMAIL?.trim();
+  if (isAllowedPublicContactEmail(fromEnv)) return fromEnv!;
+  return PUBLIC_CRYPTO_CONTACT_EMAIL;
+}
+
+/** Resolve contact shown to users — never leaks personal Gmail from DB/env. */
+export function resolvePublicCryptoContactEmail(
+  storedEmail?: string | null,
+): string {
+  if (isAllowedPublicContactEmail(storedEmail)) {
+    return storedEmail!.trim().toLowerCase();
+  }
+  return defaultContactEmail();
 }
 
 function isOptionId(value: string): value is CryptoWalletOptionId {
@@ -122,7 +144,7 @@ export async function resolveCryptoWalletConfig(): Promise<CryptoWalletConfig> {
   return {
     enabled,
     ready: enabled && wallets.length > 0,
-    contactEmail: stored.contactEmail?.trim() || defaultContactEmail(),
+    contactEmail: resolvePublicCryptoContactEmail(stored.contactEmail),
     wallets,
     source,
   };
@@ -158,7 +180,7 @@ export async function saveCryptoWalletConfig(input: {
 
   const next: CryptoConfigStored = {
     enabled: input.enabled,
-    contactEmail: input.contactEmail?.trim() || null,
+    contactEmail: resolvePublicCryptoContactEmail(input.contactEmail),
     wallets: cleaned,
   };
 
