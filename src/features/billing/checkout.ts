@@ -1,4 +1,4 @@
-import type { PaidPlan } from "./plans";
+import type { BillingInterval, PaidPlan } from "./plans";
 import { getStripePriceId } from "./plans";
 import { getOrCreateStripeCustomer } from "./customers";
 import { getAppBaseUrl, getStripe } from "./stripe";
@@ -8,9 +8,11 @@ export async function createCheckoutSession(input: {
   email: string;
   name?: string | null;
   plan: PaidPlan;
+  interval?: BillingInterval;
   locale: string;
 }): Promise<string> {
-  const priceId = await getStripePriceId(input.plan);
+  const interval = input.interval ?? "monthly";
+  const priceId = await getStripePriceId(input.plan, interval);
   if (!priceId) {
     throw new Error("STRIPE_PRICE_MISSING");
   }
@@ -32,15 +34,17 @@ export async function createCheckoutSession(input: {
     metadata: {
       userId: input.userId,
       plan: input.plan,
+      interval,
     },
     subscription_data: {
       metadata: {
         userId: input.userId,
         plan: input.plan,
+        interval,
       },
     },
     line_items: [{ price: priceId, quantity: 1 }],
-    success_url: `${base}/${locale}/app/billing?success=1&plan=${input.plan}`,
+    success_url: `${base}/${locale}/app/billing?success=1&plan=${input.plan}&interval=${interval}`,
     cancel_url: `${base}/${locale}/app/billing?canceled=1`,
     allow_promotion_codes: true,
     // Do not set payment_method_types — Stripe Dynamic Payment Methods

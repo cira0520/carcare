@@ -57,7 +57,7 @@ export default async function AdminUsersPage({ params, searchParams }: Props) {
           >
             <option value="">{t("allPlans")}</option>
             <option value="free">Free</option>
-            <option value="premium">Premium</option>
+            <option value="premium">Plus</option>
             <option value="pro">Pro</option>
           </select>
           <select

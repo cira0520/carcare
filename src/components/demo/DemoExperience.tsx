@@ -476,9 +476,9 @@ function DemoBilling({ t }: { t: DemoT }) {
           {t("billing.plan")}
         </p>
         <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold">
-          Premium
+          Plus
         </p>
-        <p className="mt-1 text-sm text-muted">€2.99{t("billing.perMonth")}</p>
+        <p className="mt-1 text-sm text-muted">€4.99{t("billing.perMonth")}</p>
         <Link href="/register" className="btn-primary mt-6 inline-flex">
           {t("createAccount")}
         </Link>
@@ -507,7 +507,7 @@ function DemoProfile({ t }: { t: DemoT }) {
         </div>
         <div className="flex justify-between gap-3">
           <span className="text-muted">{t("profile.plan")}</span>
-          <span className="font-medium">Premium</span>
+          <span className="font-medium">Plus</span>
         </div>
       </div>
     </div>

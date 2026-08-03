@@ -85,7 +85,9 @@ export default async function WorkshopBillingPage({
           const e = workshopPlans[plan];
           return (
             <div key={plan} className="border-b border-border pb-4 md:border-0">
-              <h2 className="text-lg font-semibold capitalize">{plan}</h2>
+              <h2 className="text-lg font-semibold">
+                {t(`billing.planNames.${plan}`)}
+              </h2>
               <p className="mt-1 text-sm text-muted">
                 {t("billing.priceLine", { price: e.priceEur ?? 0 })}
               </p>

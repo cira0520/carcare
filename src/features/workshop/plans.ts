@@ -25,7 +25,8 @@ export const WORKSHOP_ENTITLEMENTS: Record<WorkshopPlan, WorkshopEntitlements> =
       advancedStats: false,
       multiBranch: false,
       apiAccess: false,
-      priceEur: 19.99,
+      // Business starts here; higher tiers scale by seats/capabilities.
+      priceEur: 29.99,
     },
     professional: {
       maxUsers: 10,

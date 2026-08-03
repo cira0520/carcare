@@ -136,21 +136,39 @@ export function BillingPanel({
         {stripeCheckoutLive ? (
           <>
             {summary.plan !== "premium" ? (
-              <form action={createCheckoutAction}>
+              <form action={createCheckoutAction} className="flex flex-wrap gap-2">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="plan" value="premium" />
+                <select
+                  name="interval"
+                  defaultValue="monthly"
+                  className="rounded border border-border bg-background px-3 py-2.5 text-sm"
+                  aria-label={t("billingInterval")}
+                >
+                  <option value="monthly">{t("intervalMonthly")}</option>
+                  <option value="yearly">{t("intervalYearlyPlus")}</option>
+                </select>
                 <button
                   type="submit"
                   className="btn-primary w-full sm:w-auto"
                 >
-                  {t("subscribePremium")}
+                  {t("subscribePlus")}
                 </button>
               </form>
             ) : null}
             {summary.plan !== "pro" ? (
-              <form action={createCheckoutAction}>
+              <form action={createCheckoutAction} className="flex flex-wrap gap-2">
                 <input type="hidden" name="locale" value={locale} />
                 <input type="hidden" name="plan" value="pro" />
+                <select
+                  name="interval"
+                  defaultValue="monthly"
+                  className="rounded border border-border bg-background px-3 py-2.5 text-sm"
+                  aria-label={t("billingInterval")}
+                >
+                  <option value="monthly">{t("intervalMonthly")}</option>
+                  <option value="yearly">{t("intervalYearlyPro")}</option>
+                </select>
                 <button
                   type="submit"
                   className="w-full rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40 sm:w-auto"

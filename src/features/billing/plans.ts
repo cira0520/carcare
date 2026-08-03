@@ -28,29 +28,46 @@ export type PlanEntitlements = {
   priceEur: number | null;
 };
 
+/**
+ * Database/Stripe compatibility:
+ * the internal `premium` key is intentionally kept for existing subscribers,
+ * while every customer-facing surface calls this plan "Plus".
+ */
+export const PLAN_DISPLAY_NAMES: Record<UserPlan, string> = {
+  free: "Free",
+  premium: "Plus",
+  pro: "Pro",
+};
+
+export type BillingInterval = "monthly" | "yearly";
+
+export function isBillingInterval(value: unknown): value is BillingInterval {
+  return value === "monthly" || value === "yearly";
+}
+
 export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
   free: {
     maxVehicles: 1,
     aiMonthly: 10,
     aiHistory: 5,
     aiAdvanced: false,
-    storageBytes: 500 * 1024 * 1024,
+    storageBytes: 100 * 1024 * 1024,
     pdfReports: false,
     priceEur: 0,
   },
   premium: {
-    // Marketing: unlimited — practical ceiling for abuse protection
-    maxVehicles: 999,
+    // Plus: the mainstream private-driver plan.
+    maxVehicles: 3,
     aiMonthly: 300,
     aiHistory: null,
     aiAdvanced: true,
     storageBytes: 5 * 1024 * 1024 * 1024,
     pdfReports: true,
-    priceEur: 2.99,
+    priceEur: 4.99,
   },
-  // Legacy plan kept for existing subscribers; hidden from landing.
   pro: {
-    maxVehicles: 15,
+    // Marketing: unlimited — practical ceiling for abuse protection.
+    maxVehicles: 999,
     aiMonthly: 1000,
     aiHistory: null,
     aiAdvanced: true,
@@ -73,9 +90,15 @@ export function getPlanEntitlements(
   return PLAN_ENTITLEMENTS[normalizeUserPlan(plan)];
 }
 
-/** Stripe Price IDs (Dashboard EUR monthly) — DB admin config overrides env. */
-export async function getStripePriceId(plan: PaidPlan): Promise<string | null> {
+/** Stripe Price IDs — DB admin config overrides env. */
+export async function getStripePriceId(
+  plan: PaidPlan,
+  interval: BillingInterval = "monthly",
+): Promise<string | null> {
   const c = await resolveStripeConfig();
+  if (interval === "yearly") {
+    return plan === "premium" ? c.pricePremiumYearly : c.priceProYearly;
+  }
   return plan === "premium" ? c.pricePremium : c.pricePro;
 }
 
@@ -84,8 +107,18 @@ export async function planFromStripePriceId(
 ): Promise<UserPlan> {
   if (!priceId) return "free";
   const c = await resolveStripeConfig();
-  if (c.pricePremium && priceId === c.pricePremium) return "premium";
-  if (c.pricePro && priceId === c.pricePro) return "pro";
+  if (
+    (c.pricePremium && priceId === c.pricePremium) ||
+    (c.pricePremiumYearly && priceId === c.pricePremiumYearly)
+  ) {
+    return "premium";
+  }
+  if (
+    (c.pricePro && priceId === c.pricePro) ||
+    (c.priceProYearly && priceId === c.priceProYearly)
+  ) {
+    return "pro";
+  }
   return "free";
 }
 
