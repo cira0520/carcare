@@ -25,7 +25,10 @@ ENV BASE_PATH=${BASE_PATH}
 ENV DATABASE_TYPE=${DATABASE_TYPE}
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV DATABASE_URL=postgresql://build:build@127.0.0.1:5432/umami
-RUN npm run build-docker
+RUN npm run build-docker \
+  && test -n "$BASE_PATH" \
+  && grep -rq "$BASE_PATH" .next/static/chunks/ \
+  && echo "OK: BASE_PATH=$BASE_PATH found in client bundle"
 
 FROM node:22-alpine AS runner
 WORKDIR /app
@@ -48,10 +51,12 @@ COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/scripts ./scripts
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-RUN mv ./.next/routes-manifest.json ./.next/routes-manifest-orig.json
+COPY --chown=nextjs:nodejs entrypoint.sh ./entrypoint.sh
+RUN mv ./.next/routes-manifest.json ./.next/routes-manifest-orig.json \
+  && chmod +x ./entrypoint.sh
 
 USER nextjs
 EXPOSE 3000
 ENV HOSTNAME=0.0.0.0
 ENV PORT=3000
-CMD ["pnpm", "start-docker"]
+CMD ["./entrypoint.sh"]
