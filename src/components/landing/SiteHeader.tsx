@@ -17,8 +17,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
   ]);
 
   const solid = variant === "solid";
-  const overlayOnDark = !solid && theme === "dark";
-  const chromeOnDark = overlayOnDark;
+  const chromeOnDark = !solid && theme === "dark";
   const home = (hash: string) => `/${locale}${hash}`;
 
   const navItems = [
@@ -37,38 +36,39 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           : "absolute inset-x-0 top-0 z-30 glass-nav"
       }
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:gap-4 md:px-8 md:py-3.5">
-        <BrandLogo
-          variant="header"
-          tone={chromeOnDark ? "onDark" : "onLight"}
-        />
+      <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 md:py-3.5 lg:px-8">
+        <div className="min-w-0 shrink-0 justify-self-start">
+          <BrandLogo
+            variant="header"
+            tone={chromeOnDark ? "onDark" : "onLight"}
+            className="max-w-[11.5rem] sm:max-w-none"
+          />
+        </div>
 
         <nav
-          className="header-nav-cluster hidden min-w-0 flex-1 justify-center lg:flex"
+          className="hidden min-w-0 justify-self-center xl:flex"
           aria-label="Primary"
         >
-          {navItems.map(([href, key]) =>
-            href.startsWith("#") ? (
-              <a
-                key={href}
-                href={solid ? home(href) : href}
-                className="header-nav-link shrink-0"
-              >
-                {t(key)}
-              </a>
-            ) : (
-              <Link
-                key={href}
-                href={href}
-                className="header-nav-link shrink-0"
-              >
-                {t(key)}
-              </Link>
-            ),
-          )}
+          <div className="header-nav-cluster">
+            {navItems.map(([href, key]) =>
+              href.startsWith("#") ? (
+                <a
+                  key={href}
+                  href={solid ? home(href) : href}
+                  className="header-nav-link"
+                >
+                  {t(key)}
+                </a>
+              ) : (
+                <Link key={href} href={href} className="header-nav-link">
+                  {t(key)}
+                </Link>
+              ),
+            )}
+          </div>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5">
+        <div className="flex shrink-0 items-center justify-self-end gap-1.5 sm:gap-2">
           <div className="header-tools">
             <ThemeToggle
               theme={theme}
@@ -78,16 +78,22 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
             <LanguageSwitcher tone={chromeOnDark ? "onDark" : "default"} />
           </div>
 
-          <Link href="/sample" className="header-ghost-link hidden xl:inline-flex">
+          <Link
+            href="/sample"
+            className="header-ghost-link hidden 2xl:inline-flex"
+          >
             {t("sample")}
           </Link>
-          <Link href="/demo" className="header-ghost-link hidden xl:inline-flex">
+          <Link
+            href="/demo"
+            className="header-ghost-link hidden 2xl:inline-flex"
+          >
             {t("demo")}
           </Link>
-          <Link href="/login" className="header-sign-in hidden sm:inline-flex">
+          <Link href="/login" className="header-sign-in hidden md:inline-flex">
             {t("signIn")}
           </Link>
-          <Link href="/register" className="header-cta hidden sm:inline-flex">
+          <Link href="/register" className="header-cta hidden md:inline-flex">
             {t("getStarted")}
           </Link>
         </div>

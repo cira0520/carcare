@@ -86,10 +86,10 @@ export function BrandLogo({
     >
       <LogoMark className={`h-9 w-9 ${ink}`} />
       <span
-        className={`font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight md:text-xl ${ink}`}
+        className={`font-[family-name:var(--font-display)] text-base font-semibold tracking-tight sm:text-lg md:text-xl ${ink}`}
       >
         CarCare
-        <span className="ml-1.5 font-medium text-accent">Digital</span>
+        <span className="ml-1 font-medium text-accent sm:ml-1.5">Digital</span>
       </span>
     </Link>
   );

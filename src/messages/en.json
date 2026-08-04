@@ -7,13 +7,13 @@
   "nav": {
     "features": "Features",
     "pricing": "Pricing",
-    "forWorkshops": "For businesses",
-    "getApp": "Get the app",
+    "forWorkshops": "Business",
+    "getApp": "App",
     "about": "About",
     "signIn": "Log in",
-    "getStarted": "Get Started",
+    "getStarted": "Get started",
     "demo": "Demo",
-    "sample": "Sample report",
+    "sample": "Sample",
     "market": "Market"
   },
   "hero": {
