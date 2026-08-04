@@ -43,7 +43,7 @@ export function LanguageSwitcher({ tone = "default" }: LanguageSwitcherProps) {
             key={code}
             type="button"
             onClick={() => router.replace(pathname, { locale: code })}
-            className={`min-w-[2.125rem] rounded-full px-2 py-1.5 transition-all duration-200 ${
+            className={`nav-chip min-w-[2.125rem] rounded-full px-2 py-1.5 ${
               active ? activePill : idle
             }`}
             aria-pressed={active}

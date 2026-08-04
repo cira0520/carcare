@@ -51,7 +51,7 @@ export async function RemindersPageView({
         <div className="flex flex-wrap gap-2">
           <Link
             href="/app/reminders"
-            className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
+            className={`tab-pill rounded-lg px-3 py-1.5 text-sm ${
               !selectedVehicleId
                 ? "bg-steel text-hero-ink"
                 : "border border-border/80 text-muted hover:text-foreground"
@@ -63,7 +63,7 @@ export async function RemindersPageView({
             <Link
               key={v.id}
               href={`/app/reminders?vehicle=${v.id}`}
-              className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
+              className={`tab-pill rounded-lg px-3 py-1.5 text-sm ${
                 selectedVehicleId === v.id
                   ? "bg-steel text-hero-ink"
                   : "border border-border/80 text-muted hover:text-foreground"

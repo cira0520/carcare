@@ -74,7 +74,7 @@ export async function FuelDashboard({
         <nav className="mt-2 flex flex-wrap gap-2" aria-label={t("filter")}>
           <Link
             href="/app/fuel"
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+            className={`tab-pill rounded-full border px-3 py-1.5 text-xs font-medium ${
               selectedVehicleId
                 ? "border-border text-muted hover:text-foreground"
                 : "border-accent bg-accent/10 text-accent"
@@ -86,7 +86,7 @@ export async function FuelDashboard({
             <Link
               key={v.id}
               href={`/app/fuel?vehicle=${v.id}`}
-              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+              className={`tab-pill rounded-full border px-3 py-1.5 text-xs font-medium ${
                 selectedVehicleId === v.id
                   ? "border-accent bg-accent/10 text-accent"
                   : "border-border text-muted hover:text-foreground"

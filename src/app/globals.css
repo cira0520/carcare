@@ -20,6 +20,13 @@
   --shadow-soft: 0 28px 70px -30px rgba(0, 0, 0, 0.75);
   --landing-card: color-mix(in oklab, #0a1017 95%, transparent);
   --landing-card-border: rgba(255, 255, 255, 0.12);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --motion-instant: 70ms;
+  --motion-fast: 120ms;
+  --motion-base: 160ms;
+  --motion-enter: 280ms;
+  --motion-reveal: 400ms;
   color-scheme: dark;
 }
 
@@ -39,6 +46,72 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+:where(button, [role="button"], a[href], summary) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:where(button, [role="button"], a[href][class*="rounded"]) {
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-base) var(--ease-premium),
+    border-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium),
+    filter var(--motion-base) ease;
+}
+
+:where(button:not(:disabled), [role="button"], a[href][class*="rounded"]):active {
+  transform: translateY(0.5px) scale(0.975);
+  transition-duration: var(--motion-instant) !important;
+}
+
+:where(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea
+) {
+  transition:
+    border-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    background-color var(--motion-base) ease;
+}
+
+:where(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea
+):focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+:where(button, a[href])[class*="hover:border"],
+:where(button, a[href])[class*="hover:brightness"],
+:where(button, a[href])[class*="transition-colors"] {
+  will-change: transform;
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-base) var(--ease-premium),
+    border-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium),
+    filter var(--motion-base) ease;
+}
+
+:where(button, a[href])[class*="hover:border"]:hover,
+:where(button, a[href])[class*="hover:brightness"]:hover {
+  transform: translateY(-1px);
+}
+
+tbody tr {
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
 body {
@@ -242,7 +315,7 @@ textarea::placeholder {
 }
 
 .btn-primary:hover:not(:disabled)::after {
-  animation: btn-shine 520ms var(--btn-ease);
+  animation: btn-shine 380ms var(--btn-ease);
 }
 
 .btn-primary:active:not(:disabled) {
@@ -263,17 +336,22 @@ textarea::placeholder {
 
 .hover-glow {
   transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease,
-    background-color 180ms ease;
+    border-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium),
+    background-color var(--motion-base) ease;
 }
 
 .hover-glow:hover {
   border-color: color-mix(in oklab, var(--accent) 45%, transparent);
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent),
     0 20px 50px -24px color-mix(in oklab, var(--accent) 45%, transparent);
-  transform: translateY(-2px);
+  transform: translateY(-1.5px);
+}
+
+.hover-glow:active {
+  transform: translateY(0) scale(0.99);
+  transition-duration: var(--motion-instant);
 }
 
 .app-shell-bg {
@@ -395,6 +473,26 @@ textarea::placeholder {
   }
 }
 
+@keyframes content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 @keyframes hero-zoom {
   from {
     transform: scale(1.08);
@@ -447,19 +545,19 @@ textarea::placeholder {
 }
 
 .animate-rise {
-  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in 0.46s var(--ease-premium) both;
 }
 
 .animate-rise-delay-1 {
-  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: rise-in 0.46s var(--ease-premium) 60ms both;
 }
 
 .animate-rise-delay-2 {
-  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  animation: rise-in 0.46s var(--ease-premium) 120ms both;
 }
 
 .animate-rise-delay-3 {
-  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+  animation: rise-in 0.46s var(--ease-premium) 180ms both;
 }
 
 .animate-hero-media {
@@ -470,7 +568,7 @@ textarea::placeholder {
 
 .animate-rule {
   transform-origin: left;
-  animation: fade-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+  animation: fade-line 0.5s var(--ease-premium) 180ms both;
 }
 
 .animate-status-pulse {
@@ -479,10 +577,10 @@ textarea::placeholder {
 
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(14px);
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--motion-reveal) var(--ease-premium),
+    transform var(--motion-reveal) var(--ease-premium);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -506,7 +604,11 @@ textarea::placeholder {
   .auth-enter,
   .auth-enter-delay-1,
   .auth-enter-delay-2,
-  .auth-alert {
+  .auth-alert,
+  .page-enter,
+  .faq-answer,
+  .content-enter,
+  .skeleton-premium {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -906,15 +1008,15 @@ html:not(.dark) .header-sign-in:active {
 
 /* Auth / CTA motion */
 .auth-enter {
-  animation: auth-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: auth-enter 300ms var(--ease-premium) both;
 }
 
 .auth-enter-delay-1 {
-  animation: auth-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  animation: auth-enter 300ms var(--ease-premium) 40ms both;
 }
 
 .auth-enter-delay-2 {
-  animation: auth-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  animation: auth-enter 300ms var(--ease-premium) 80ms both;
 }
 
 .auth-field {
@@ -1051,4 +1153,175 @@ html:not(.dark) .header-sign-in:active {
   border-radius: 9999px;
   animation: auth-spin 0.65s linear infinite;
   flex-shrink: 0;
+}
+
+/* Site-wide interaction motion */
+.page-enter {
+  min-width: 0;
+  animation: auth-enter var(--motion-enter) var(--ease-premium) both;
+}
+
+.nav-chip {
+  will-change: transform;
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-base) var(--ease-premium),
+    border-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium);
+}
+
+.nav-chip:hover {
+  transform: translateY(-1px);
+}
+
+.nav-chip:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: var(--motion-instant);
+}
+
+.nav-chip-icon {
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium);
+}
+
+.nav-chip:hover .nav-chip-icon {
+  transform: scale(1.06);
+}
+
+.tab-pill {
+  will-change: transform;
+  transition:
+    color var(--motion-fast) ease,
+    background-color var(--motion-base) var(--ease-premium),
+    border-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium);
+}
+
+.tab-pill:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+}
+
+.tab-pill:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: var(--motion-instant);
+}
+
+.btn-outline,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.625rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  will-change: transform;
+  transition:
+    color var(--motion-fast) ease,
+    border-color var(--motion-base) var(--ease-premium),
+    background-color var(--motion-base) var(--ease-premium),
+    box-shadow var(--motion-base) var(--ease-premium),
+    transform var(--motion-base) var(--ease-premium),
+    filter var(--motion-base) ease;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  background: color-mix(in oklab, var(--surface) 55%, transparent);
+}
+
+.btn-secondary {
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  color: var(--hero-ink);
+  background: var(--steel);
+}
+
+.btn-outline:hover,
+.btn-secondary:hover {
+  transform: translateY(-1.5px);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  box-shadow: 0 12px 24px -18px color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+.btn-secondary:hover {
+  filter: brightness(1.18);
+}
+
+.btn-outline:active,
+.btn-secondary:active {
+  transform: translateY(0.5px) scale(0.975);
+  transition-duration: var(--motion-instant);
+}
+
+.row-interactive {
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-base) ease,
+    transform var(--motion-base) var(--ease-premium);
+}
+
+.row-interactive:hover {
+  transform: translateX(2px);
+}
+
+.faq-answer {
+  animation: auth-alert-in 180ms var(--ease-premium) both;
+}
+
+.content-enter {
+  animation: content-enter 220ms var(--ease-premium) both;
+}
+
+.skeleton-premium {
+  background-image: linear-gradient(
+    105deg,
+    rgba(255, 255, 255, 0.055) 30%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.055) 66%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.15s ease-in-out infinite;
+}
+
+.faq-toggle {
+  transition: transform var(--motion-base) var(--ease-premium);
+}
+
+details[open] .faq-toggle {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, [role="button"], a[href], summary),
+  .nav-chip,
+  .nav-chip-icon,
+  .tab-pill,
+  .btn-outline,
+  .btn-secondary,
+  .row-interactive {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  :where(button, [role="button"], a[href]):hover,
+  :where(button, [role="button"], a[href]):active,
+  .nav-chip:hover,
+  .nav-chip:active,
+  .nav-chip:hover .nav-chip-icon,
+  .tab-pill:hover,
+  .tab-pill:active,
+  .btn-outline:hover,
+  .btn-outline:active,
+  .btn-secondary:hover,
+  .btn-secondary:active,
+  .row-interactive:hover {
+    transform: none !important;
+  }
 }

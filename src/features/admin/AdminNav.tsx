@@ -65,14 +65,14 @@ export function AdminNav({ groups }: Props) {
           <Link
             key={item.href}
             href={item.href}
-            className={`flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm whitespace-nowrap transition-colors ${
+            className={`nav-chip flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm whitespace-nowrap ${
               active
                 ? "bg-accent/15 font-medium text-foreground"
                 : "text-muted hover:bg-background/70 hover:text-foreground"
             }`}
           >
             <Icon
-              className={`h-4 w-4 shrink-0 ${active ? "text-accent" : ""}`}
+              className={`nav-chip-icon h-4 w-4 shrink-0 ${active ? "text-accent" : ""}`}
             />
             {item.label}
           </Link>

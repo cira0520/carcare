@@ -69,14 +69,14 @@ export function AppChromeNav({ items }: { items: Item[] }) {
           <Link
             key={item.href}
             href={item.href}
-            className={`group relative inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
+            className={`nav-chip group relative inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
               active
                 ? "bg-accent/12 text-foreground"
                 : "text-muted hover:bg-background/80 hover:text-foreground"
             }`}
           >
             <span
-              className={`inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+              className={`nav-chip-icon inline-flex h-7 w-7 items-center justify-center rounded-md ${
                 active
                   ? "bg-accent text-white shadow-[0_8px_18px_-10px_color-mix(in_oklab,var(--accent)_90%,black)]"
                   : "bg-background text-muted group-hover:text-accent"

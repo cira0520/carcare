@@ -64,9 +64,9 @@ export function IconNavLink({ href, label, Icon }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-muted transition-colors hover:text-accent"
+      className="nav-chip inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-muted hover:bg-accent/8 hover:text-accent"
     >
-      <Icon className={iconProps.className} strokeWidth={iconProps.strokeWidth} aria-hidden />
+      <Icon className={`nav-chip-icon ${iconProps.className}`} strokeWidth={iconProps.strokeWidth} aria-hidden />
       <span>{label}</span>
     </Link>
   );
