@@ -2260,5 +2260,18 @@
       "server": "Nešto nije u redu.",
       "askFailed": "Nije moguće dobiti odgovor. Pokušajte ponovo."
     }
+  },
+  "errorPages": {
+    "genericTitle": "Došlo je do greške",
+    "genericBody": "Stranica nije mogla da se učita. Greška je zabeležena — probajte ponovo, a ako se ponavlja kontaktirajte podršku.",
+    "retry": "Probaj ponovo",
+    "notFoundTitle": "Stranica nije pronađena",
+    "notFoundBody": "Stranica koju tražite ne postoji ili je premeštena.",
+    "notFoundCta": "Vrati se na početnu",
+    "appNotFoundCta": "Vrati se na dashboard",
+    "adminNotFoundTitle": "Nije dostupno",
+    "adminNotFoundBody": "Ova sekcija ne postoji ili vaša admin rola nema pristup.",
+    "adminNotFoundCta": "Vrati se na admin dashboard",
+    "loading": "Učitavanje…"
   }
 }

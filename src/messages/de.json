@@ -2094,5 +2094,18 @@
     "ctaRegister": "Kostenlose Historie starten",
     "ctaDemo": "Interaktive Demo öffnen",
     "backHome": "Zurück zur Startseite"
+  },
+  "errorPages": {
+    "genericTitle": "Etwas ist schiefgelaufen",
+    "genericBody": "Diese Seite konnte nicht geladen werden. Der Fehler wurde protokolliert — versuchen Sie es erneut und wenden Sie sich an den Support, wenn das Problem bestehen bleibt.",
+    "retry": "Erneut versuchen",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "notFoundCta": "Zur Startseite",
+    "appNotFoundCta": "Zum Dashboard",
+    "adminNotFoundTitle": "Nicht verfügbar",
+    "adminNotFoundBody": "Dieser Bereich existiert nicht oder Ihre Admin-Rolle hat keinen Zugriff.",
+    "adminNotFoundCta": "Zum Admin-Dashboard",
+    "loading": "Wird geladen…"
   }
 }
