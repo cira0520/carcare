@@ -67,11 +67,25 @@ export default async function SettingsPage({ params }: PageProps) {
           <input
             name="specializations"
             defaultValue={w.specializations || ""}
+            placeholder={t("onboarding.specializations")}
+            className="rounded border border-border bg-background px-3 py-2 text-sm"
+          />
+          <input
+            name="taxId"
+            defaultValue={w.taxId || ""}
+            placeholder={t("onboarding.taxId")}
+            className="rounded border border-border bg-background px-3 py-2 text-sm"
+          />
+          <input
+            name="companyNumber"
+            defaultValue={w.companyNumber || ""}
+            placeholder={t("onboarding.companyNumber")}
             className="rounded border border-border bg-background px-3 py-2 text-sm"
           />
           <input
             name="phone"
             defaultValue={w.phone || ""}
+            placeholder={t("onboarding.phone")}
             className="rounded border border-border bg-background px-3 py-2 text-sm"
           />
           <input

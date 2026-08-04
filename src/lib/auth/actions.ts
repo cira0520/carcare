@@ -46,6 +46,18 @@ function mapZodErrors(error: {
   return { ok: false, error: "validation", fieldErrors };
 }
 
+/** Only allow same-origin relative paths (open-redirect safe). */
+function safeNextPath(raw: FormDataEntryValue | null, locale: string): string {
+  const value = String(raw || "").trim();
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("://")) {
+    return `/${locale}/app`;
+  }
+  if (value.startsWith(`/${locale}/`) || value === `/${locale}`) {
+    return value;
+  }
+  return `/${locale}${value.startsWith("/") ? value : `/${value}`}`;
+}
+
 export async function registerAction(
   _prev: AuthActionState,
   formData: FormData,
@@ -70,6 +82,10 @@ export async function registerAction(
 
   const { email, password, locale, name } = parsed.data;
   const normalizedEmail = email.toLowerCase();
+  const intent = String(formData.get("intent") || "driver");
+  const nextRaw =
+    formData.get("next") ||
+    (intent === "workshop" ? "/workshop/onboarding" : "/app");
 
   try {
     const db = await getDb();
@@ -114,7 +130,7 @@ export async function registerAction(
     return { ok: false, error: "server" };
   }
 
-  redirect(`/${locale}/app`);
+  redirect(safeNextPath(nextRaw, locale));
 }
 
 export async function loginAction(
@@ -165,7 +181,7 @@ export async function loginAction(
 
     await createSession(user.id);
     await applyThemeCookie(user.theme);
-    redirect(`/${user.locale}/app`);
+    redirect(safeNextPath(formData.get("next"), user.locale));
   } catch (error) {
     if (
       error &&

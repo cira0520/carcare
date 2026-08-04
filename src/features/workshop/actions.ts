@@ -33,11 +33,17 @@ const onboardingSchema = z.object({
   name: z.string().trim().min(2).max(160),
   type: z.enum(WORKSHOP_TYPES),
   specializations: z.string().trim().max(500).optional().or(z.literal("")),
-  city: z.string().trim().max(120).optional().or(z.literal("")),
-  country: z.string().trim().max(80).optional().or(z.literal("")),
-  phone: z.string().trim().max(40).optional().or(z.literal("")),
-  email: z.string().trim().email().optional().or(z.literal("")),
+  taxId: z.string().trim().min(5).max(40),
+  companyNumber: z.string().trim().min(5).max(40),
+  address: z.string().trim().min(3).max(255),
+  city: z.string().trim().min(2).max(120),
+  country: z.string().trim().min(2).max(80),
+  phone: z.string().trim().min(6).max(40),
+  email: z.string().trim().email(),
+  website: z.string().trim().max(255).optional().or(z.literal("")),
+  contactPerson: z.string().trim().min(2).max(120),
   description: z.string().trim().max(4000).optional().or(z.literal("")),
+  employeeCount: z.coerce.number().int().min(1).max(5000).optional(),
 });
 
 export type WorkshopActionState = { ok: boolean; error?: string };
@@ -56,28 +62,51 @@ export async function onboardWorkshopAction(
     redirect(`/${locale}/workshop`);
   }
 
+  const websiteRaw = String(formData.get("website") || "").trim();
   const parsed = onboardingSchema.safeParse({
     name: formData.get("name"),
     type: formData.get("type") || "auto_service",
     specializations: formData.get("specializations") || "",
+    taxId: formData.get("taxId") || "",
+    companyNumber: formData.get("companyNumber") || "",
+    address: formData.get("address") || "",
     city: formData.get("city") || "",
     country: formData.get("country") || "",
     phone: formData.get("phone") || "",
     email: formData.get("email") || "",
+    website: websiteRaw,
+    contactPerson: formData.get("contactPerson") || "",
     description: formData.get("description") || "",
+    employeeCount: formData.get("employeeCount") || undefined,
   });
   if (!parsed.success) return { ok: false, error: "validation" };
 
   try {
+    if (parsed.data.contactPerson && parsed.data.contactPerson !== user.name) {
+      const { getDb } = await import("@/lib/db/client");
+      const { users } = await import("@/lib/db/schema");
+      const { eq } = await import("drizzle-orm");
+      const db = await getDb();
+      await db
+        .update(users)
+        .set({ name: parsed.data.contactPerson, updatedAt: new Date() })
+        .where(eq(users.id, user.id));
+    }
+
     const workshop = await createWorkshopForOwner(user.id, {
       name: parsed.data.name,
       type: parsed.data.type,
       specializations: parsed.data.specializations || undefined,
-      city: parsed.data.city || null,
-      country: parsed.data.country || null,
-      phone: parsed.data.phone || null,
-      email: parsed.data.email || null,
+      taxId: parsed.data.taxId,
+      companyNumber: parsed.data.companyNumber,
+      address: parsed.data.address,
+      city: parsed.data.city,
+      country: parsed.data.country,
+      phone: parsed.data.phone,
+      email: parsed.data.email,
+      website: parsed.data.website || null,
       description: parsed.data.description || null,
+      employeeCount: parsed.data.employeeCount ?? null,
     });
     await setActiveWorkshopId(workshop.id);
     redirect(`/${locale}/workshop`);
@@ -340,6 +369,8 @@ export async function updateWorkshopSettingsAction(
       name: String(formData.get("name") || ""),
       type: String(formData.get("type") || "auto_service") as (typeof WORKSHOP_TYPES)[number],
       specializations: String(formData.get("specializations") || "") || undefined,
+      taxId: String(formData.get("taxId") || "") || null,
+      companyNumber: String(formData.get("companyNumber") || "") || null,
       phone: String(formData.get("phone") || "") || null,
       email: String(formData.get("email") || "") || null,
       website: String(formData.get("website") || "") || null,

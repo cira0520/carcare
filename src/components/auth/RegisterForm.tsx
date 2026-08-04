@@ -10,29 +10,54 @@ import {
 
 const initialState: AuthActionState = { ok: false };
 
-export function RegisterForm() {
+const fieldClass =
+  "rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent";
+
+type RegisterFormProps = {
+  intent?: "driver" | "workshop";
+};
+
+export function RegisterForm({ intent = "driver" }: RegisterFormProps) {
   const t = useTranslations("auth");
   const locale = useLocale();
   const [state, action, pending] = useActionState(registerAction, initialState);
+  const isWorkshop = intent === "workshop";
 
   return (
     <form action={action} className="flex flex-col gap-4">
+      <input type="hidden" name="intent" value={intent} />
+      {isWorkshop ? (
+        <input type="hidden" name="next" value="/workshop/onboarding" />
+      ) : null}
+
+      <div className="rounded-xl border border-border/70 bg-surface/60 px-3.5 py-3 text-xs leading-relaxed text-muted">
+        {isWorkshop ? t("workshopAccountHint") : t("driverAccountHint")}
+      </div>
+
       <div className="flex flex-col gap-1.5">
         <label htmlFor="name" className="text-sm font-medium text-foreground">
-          {t("name")}
+          {isWorkshop ? t("contactPerson") : t("name")}
+          {isWorkshop ? (
+            <span className="ml-1 text-accent">*</span>
+          ) : (
+            <span className="ml-1 font-normal text-muted">({t("optional")})</span>
+          )}
         </label>
         <input
           id="name"
           name="name"
           type="text"
+          required={isWorkshop}
           autoComplete="name"
-          className="rounded border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent"
+          placeholder={isWorkshop ? t("contactPersonPlaceholder") : t("namePlaceholder")}
+          className={fieldClass}
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="email" className="text-sm font-medium text-foreground">
           {t("email")}
+          <span className="ml-1 text-accent">*</span>
         </label>
         <input
           id="email"
@@ -40,8 +65,12 @@ export function RegisterForm() {
           type="email"
           required
           autoComplete="email"
-          className="rounded border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent"
+          placeholder={t("emailPlaceholder")}
+          className={fieldClass}
         />
+        <p className="text-xs text-muted">
+          {isWorkshop ? t("workshopEmailHint") : t("emailHint")}
+        </p>
       </div>
 
       <div className="flex flex-col gap-1.5">
@@ -50,6 +79,7 @@ export function RegisterForm() {
           className="text-sm font-medium text-foreground"
         >
           {t("password")}
+          <span className="ml-1 text-accent">*</span>
         </label>
         <input
           id="password"
@@ -58,7 +88,7 @@ export function RegisterForm() {
           required
           minLength={8}
           autoComplete="new-password"
-          className="rounded border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent"
+          className={fieldClass}
         />
         <p className="text-xs text-muted">{t("passwordHint")}</p>
       </div>
@@ -71,7 +101,7 @@ export function RegisterForm() {
           id="locale"
           name="locale"
           defaultValue={locale}
-          className="rounded border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent"
+          className={fieldClass}
         >
           <option value="en">{t("langEn")}</option>
           <option value="sr">{t("langSr")}</option>
@@ -81,24 +111,31 @@ export function RegisterForm() {
 
       {state.error ? (
         <p
-          className="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
+          className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
           role="alert"
         >
           {t(`errors.${state.error}`)}
         </p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="btn-primary mt-2"
-      >
-        {pending ? t("submitting") : t("registerSubmit")}
+      <button type="submit" disabled={pending} className="btn-primary mt-1">
+        {pending
+          ? t("submitting")
+          : isWorkshop
+            ? t("registerWorkshopSubmit")
+            : t("registerSubmit")}
       </button>
 
       <p className="text-center text-sm text-muted">
         {t("haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-accent hover:underline">
+        <Link
+          href={
+            isWorkshop
+              ? "/login?next=/workshop/onboarding"
+              : "/login"
+          }
+          className="font-medium text-accent hover:underline"
+        >
           {t("signInLink")}
         </Link>
       </p>

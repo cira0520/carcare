@@ -91,7 +91,7 @@ export async function ForWorkshops() {
             {t("b2bNote")}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <Link href="/workshop/onboarding" className="btn-primary">
+            <Link href="/register?intent=workshop" className="btn-primary">
               {t("primaryCta")}
             </Link>
             <Link
