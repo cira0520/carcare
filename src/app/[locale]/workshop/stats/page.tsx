@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { resolveWorkshopContext } from "@/features/workshop/resolve";
 import { getWorkshopStats } from "@/features/workshop/service/stats";
@@ -50,9 +51,10 @@ export default async function StatsPage({ params }: PageProps) {
         ))}
       </div>
 
-      <section className="mt-10">
-        <h2 className="text-lg font-semibold">{t("stats.byStatus")}</h2>
-        <ul className="mt-4 space-y-3">
+      {entitlements.advancedStats ? (
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold">{t("stats.byStatus")}</h2>
+          <ul className="mt-4 space-y-3">
           {stats.byStatus.length === 0 ? (
             <li className="text-sm text-muted">{t("stats.empty")}</li>
           ) : (
@@ -70,13 +72,20 @@ export default async function StatsPage({ params }: PageProps) {
                 </div>
               </li>
             ))
-          )}
-        </ul>
-      </section>
-
-      {!entitlements.advancedStats ? (
-        <p className="mt-8 text-sm text-muted">{t("stats.upgradeHint")}</p>
-      ) : null}
+            )}
+          </ul>
+        </section>
+      ) : (
+        <section className="mt-10 rounded-xl border border-dashed border-border bg-surface px-5 py-8 text-center">
+          <p className="font-medium text-foreground">
+            {t("stats.lockedTitle")}
+          </p>
+          <p className="mt-2 text-sm text-muted">{t("stats.upgradeHint")}</p>
+          <Link href="/workshop/billing" className="btn-primary mt-5">
+            {t("stats.upgradeCta")}
+          </Link>
+        </section>
+      )}
     </div>
   );
 }

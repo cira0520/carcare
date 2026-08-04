@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getSessionUser } from "@/lib/auth/session";
@@ -8,6 +9,7 @@ import { setActiveWorkshopId } from "./cookies";
 import { createWorkshopForOwner } from "./service/workshops";
 import { createCustomer, updateCustomer } from "./service/customers";
 import { createVehicle, updateVehicle } from "./service/vehicles";
+import { requestVehicleLink } from "./service/vehicle-links";
 import {
   createWorkOrder,
   updateWorkOrderStatus,
@@ -166,6 +168,32 @@ export async function updateCustomerAction(
       transactionalConsent: formData.get("transactionalConsent") === "on",
     });
     redirect(`/${locale}/workshop/customers/${customerId}`);
+  } catch (error) {
+    rethrowRedirect(error);
+    return { ok: false, error: "server" };
+  }
+}
+
+/**
+ * Asks the owner to attach this workshop's service history to their vehicle.
+ * The workshop never learns whether the VIN exists until the owner approves.
+ */
+export async function requestVehicleLinkAction(
+  _prev: WorkshopActionState,
+  formData: FormData,
+): Promise<WorkshopActionState> {
+  const user = await getSessionUser();
+  if (!user) return { ok: false, error: "unauthorized" };
+  const locale = String(formData.get("locale") || "en");
+  const workshopId = String(formData.get("workshopId") || "");
+  const vehicleId = String(formData.get("vehicleId") || "");
+
+  try {
+    await requireWorkshopPermission(user.id, workshopId, "vehicles.write");
+    const result = await requestVehicleLink(workshopId, vehicleId);
+    if (!result.ok) return { ok: false, error: result.error };
+    revalidatePath(`/${locale}/workshop/vehicles/${vehicleId}`);
+    return { ok: true };
   } catch (error) {
     rethrowRedirect(error);
     return { ok: false, error: "server" };

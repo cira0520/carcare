@@ -8,6 +8,8 @@ import { getCustomer } from "@/features/workshop/service/customers";
 import { WorkshopForm } from "@/features/workshop/WorkshopForm";
 import { updateVehicleAction } from "@/features/workshop/actions";
 import { roleHasPermission } from "@/features/workshop/rbac";
+import { VehicleLinkRequestPanel } from "@/features/workshop/VehicleLinkRequestPanel";
+import { getWorkshopLinkState } from "@/features/workshop/service/vehicle-links";
 
 type PageProps = {
   params: Promise<{ locale: string; id: string }>;
@@ -24,6 +26,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
   const customer = await getCustomer(access.workshop.id, vehicle.customerId);
   const t = await getTranslations("workshop");
   const canWrite = roleHasPermission(access.role, "vehicles.write");
+  const linkState = await getWorkshopLinkState(access.workshop.id, vehicle.id);
 
   return (
     <div>
@@ -136,7 +139,13 @@ export default async function VehicleDetailPage({ params }: PageProps) {
         </WorkshopForm>
       ) : null}
 
-      <p className="mt-6 text-xs text-muted">{t("vehicles.linkedStub")}</p>
+      <VehicleLinkRequestPanel
+        workshopId={access.workshop.id}
+        vehicleId={vehicle.id}
+        hasVin={Boolean(vehicle.vin && vehicle.vin.trim().length >= 11)}
+        linkState={linkState}
+        canWrite={canWrite}
+      />
     </div>
   );
 }

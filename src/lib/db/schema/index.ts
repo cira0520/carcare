@@ -9,6 +9,7 @@ export * from "./maintenance-reminders";
 export * from "./ai-advisor";
 export * from "./vehicle-faults";
 export * from "./workshop";
+export * from "./vehicle-links";
 export * from "./communications";
 export * from "./admin";
 export * from "./marketplace";

@@ -908,6 +908,16 @@
       "plan_limit_vehicles": "Fahrzeuglimit Ihres Plans erreicht. Upgrade unter Abrechnung."
     }
   },
+  "vehicleLinks": {
+    "title": "Werkstatt-Historie",
+    "subtitle": "Bestätigen Sie eine Werkstatt, und deren Serviceeinträge erscheinen hier als verifizierte Historie.",
+    "pendingTitle": "{workshop} möchte Servicehistorie hinzufügen",
+    "pendingBody": "Ihre VIN wurde gefunden. Nach Bestätigung erscheinen die Einträge als werkstattbestätigt.",
+    "approve": "Bestätigen",
+    "reject": "Ablehnen",
+    "linkedTo": "Verknüpft mit {workshop}",
+    "revoke": "Verknüpfung lösen"
+  },
   "services": {
     "eyebrow": "Servicehistorie",
     "timelineTitle": "Service-Timeline",
@@ -1589,7 +1599,22 @@
       "km": "Tachostand (km)",
       "engine": "Motor",
       "color": "Farbe",
-      "linkedStub": "Die Verknüpfung mit einem Fahrerpass per VIN kommt in einer späteren Phase (linkedVehicleId)."
+      "link": {
+        "title": "Mit Halterpass verknüpfen",
+        "body": "Bitten Sie den Halter, die Servicehistorie dieses Fahrzeugs mit seinem CarCare-Pass zu verknüpfen. Ihre Einträge gelten dann als werkstattbestätigt.",
+        "vinRequired": "Tragen Sie zuerst die VIN ein — der Halter wird über die VIN gefunden.",
+        "request": "Anfrage senden",
+        "requesting": "Wird gesendet…",
+        "awaiting": "Warten auf Bestätigung des Halters.",
+        "linked": "Verknüpft. Neue Serviceeinträge werden automatisch in die Historie des Halters übernommen.",
+        "errors": {
+          "vin_required": "Bitte zuerst eine gültige VIN eintragen.",
+          "no_match": "Für diese VIN wurde kein Halterpass gefunden.",
+          "not_found": "Fahrzeug nicht gefunden.",
+          "unauthorized": "Bitte melden Sie sich erneut an.",
+          "server": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+        }
+      }
     },
     "workOrders": {
       "title": "Aufträge",
@@ -1634,7 +1659,9 @@
       "revenue": "Umsatz diesen Monat",
       "byStatus": "Aufträge nach Status",
       "empty": "Noch keine Daten.",
-      "upgradeHint": "Erweiterte Diagramme freischalten ab Professional und höher."
+      "upgradeHint": "Erweiterte Diagramme freischalten ab Professional und höher.",
+      "lockedTitle": "Erweiterte Statistiken",
+      "upgradeCta": "Tarife ansehen"
     },
     "team": {
       "title": "Team",

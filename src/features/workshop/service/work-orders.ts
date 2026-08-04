@@ -10,6 +10,7 @@ import {
   type WorkshopWorkOrder,
 } from "@/lib/db/schema/workshop";
 import { writeAudit } from "./workshops";
+import { publishWorkshopRecord } from "./vehicle-links";
 
 export type WorkOrderInput = {
   customerId: string;
@@ -253,6 +254,10 @@ async function createRecordFromWorkOrder(
     entityType: "service_record",
     entityId: inserted[0]?.id,
   });
+
+  if (inserted[0]?.id) {
+    await publishWorkshopRecord(inserted[0].id);
+  }
 }
 
 export async function countOpenWorkOrders(workshopId: string): Promise<number> {
@@ -347,6 +352,10 @@ export async function createServiceRecord(
     entityType: "service_record",
     entityId: row.id,
   });
+
+  // No-op unless the owner approved the link for this vehicle.
+  await publishWorkshopRecord(row.id);
+
   return row;
 }
 
