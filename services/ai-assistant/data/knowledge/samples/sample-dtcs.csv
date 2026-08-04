@@ -1,0 +1,2 @@
+code,titleEn,titleSr,meaningEn,meaningSr,system,urgency,symptoms,causes,diagnosticSteps
+P9998,Example Import Code,Primer uvoznog koda,CSV importer smoke-test code,CSV importer smoke-test (SR),powertrain,LOW,MIL on|Rough idle,Wiring fault|Sensor drift,Scan freeze frame|Check connectors|Clear and retest

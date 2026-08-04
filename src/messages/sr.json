@@ -1834,9 +1834,9 @@
     "aiSubtitle": "Provajder ključevi, modeli, upotreba i najaktivniji korisnici.",
     "aiConfig": {
       "title": "AI provajder ključevi",
-      "hint": "Nalepi OpenAI-kompatibilan API ključ (OpenAI, Groq, OpenRouter). Ostavi prazno da zadržiš postojeći. Env OPENAI_API_KEY je rezervni izvor.",
+      "hint": "Nalepi OpenAI-kompatibilan API ključ (DeepSeek, OpenAI, Groq, OpenRouter). Ostavi prazno da zadržiš postojeći. Env DEEPSEEK_API_KEY / OPENAI_API_KEY su rezervni izvori.",
       "apiKey": "API ključ",
-      "apiKeyPlaceholder": "Nalepi novi ključ za zamenu…",
+      "apiKeyPlaceholder": "npr. sk-… DeepSeek ključ…",
       "clearKey": "Obriši ključ iz baze (koristi env)",
       "baseUrl": "API base URL",
       "model": "Model",

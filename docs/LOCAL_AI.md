@@ -68,8 +68,9 @@ Admin panel → **AI**:
 ## Brzina
 
 - **DTC analiza** (`Analiziraj DTC` / pitanje sa P0xxx kodom) ide **trenutno** iz lokalne baze — bez čekanja Ollame.
+- Produkcijski RAG stack (Prisma + pgvector + Redis + streaming): `docker compose ... --profile ai` — vidi `docs/AI_ASSISTANT.md`.
 - Opšta pitanja i dalje idu na lokalni model (CPU može biti spor, 5–30s).
-- Za brži LLM: manji model (`qwen2.5:3b` / `llama3.2:3b`) ili GPU.
+- Za brži LLM: manji model (`qwen2.5:3b` / `llama3.2:3b`) ili GPU (`qwen3:8b` u AI profilu).
 - Ako VPS ima NVIDIA GPU, u `docker-compose.prod.yml` otkomentariši `deploy.resources` blok za `ollama` i instaliraj nvidia-container-toolkit.
 - Pro plan i quota i dalje važe (besplatni limiti); lokalni model samo zamenjuje plaćeni API.
 - DTC baza nije OEM katalog svih proizvođača — pokriva česte kodove; nepoznati kodovi dobijaju oprezan generički odgovor.

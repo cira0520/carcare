@@ -1835,9 +1835,9 @@
     "aiSubtitle": "Provider keys, models, usage, and top consumers.",
     "aiConfig": {
       "title": "AI provider keys",
-      "hint": "Paste an OpenAI-compatible API key (OpenAI, Groq, OpenRouter). Leave the key blank to keep the current one. Env OPENAI_API_KEY is used as fallback.",
+      "hint": "Paste an OpenAI-compatible API key (DeepSeek, OpenAI, Groq, OpenRouter). Leave the key blank to keep the current one. Env DEEPSEEK_API_KEY / OPENAI_API_KEY are fallbacks.",
       "apiKey": "API key",
-      "apiKeyPlaceholder": "Paste new key to replace…",
+      "apiKeyPlaceholder": "e.g. sk-… DeepSeek key…",
       "clearKey": "Clear database key (fall back to env)",
       "baseUrl": "API base URL",
       "model": "Model",

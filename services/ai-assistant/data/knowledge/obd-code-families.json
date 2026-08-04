@@ -1,0 +1,462 @@
+[
+  {
+    "family": "P0",
+    "range": "P0001-P0999",
+    "descriptionEn": "Generic (SAE standard) powertrain codes — same definition across manufacturers for emissions-related and standardized faults.",
+    "descriptionSr": "Generički (SAE standard) powertrain kodovi — ista definicija kod svih proizvođača za emisije i standardizovane greške.",
+    "meaningTemplateEn": "P0xxx indicates a generic OBD-II fault in the {subsystem} subsystem. Code {code} specifically relates to {detail}. Check generic SAE definition first, then manufacturer TSBs.",
+    "meaningTemplateSr": "P0xxx označava generičku OBD-II grešku u podsistemu {subsystem}. Kod {code} se odnosi na {detail}. Prvo proveriti SAE definiciju, zatim TSB proizvođača.",
+    "subsystems": [
+      {
+        "range": "P0001-P0099",
+        "name": "Fuel/Air Metering Auxiliary",
+        "nameSr": "Pomoćno merenje goriva/vazduha"
+      },
+      {
+        "range": "P0100-P0199",
+        "name": "Fuel/Air Metering",
+        "nameSr": "Merenje goriva i vazduha"
+      },
+      {
+        "range": "P0200-P0299",
+        "name": "Fuel Injector / Cylinder",
+        "nameSr": "Brizgaljke i cilindri"
+      },
+      {
+        "range": "P0300-P0399",
+        "name": "Ignition / Misfire",
+        "nameSr": "Paljenje / propust"
+      },
+      {
+        "range": "P0400-P0499",
+        "name": "Auxiliary Emissions",
+        "nameSr": "Pomoćne emisije"
+      },
+      {
+        "range": "P0500-P0599",
+        "name": "Vehicle Speed / Idle / Aux Inputs",
+        "nameSr": "Brzina / ler / pomoćni ulazi"
+      },
+      {
+        "range": "P0600-P0699",
+        "name": "ECM/PCM Internal & Outputs",
+        "nameSr": "Interno ECU i izlazi"
+      },
+      {
+        "range": "P0700-P0799",
+        "name": "Transmission",
+        "nameSr": "Menjač"
+      },
+      {
+        "range": "P0800-P0899",
+        "name": "Transmission (continued)",
+        "nameSr": "Menjač (nastavak)"
+      },
+      {
+        "range": "P0900-P0999",
+        "name": "Transmission / Clutch Control",
+        "nameSr": "Menjač / kvačilo"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  },
+  {
+    "family": "P1",
+    "range": "P1000-P1999",
+    "descriptionEn": "Manufacturer-defined powertrain codes. Definitions vary by OEM; always cross-reference with brand-specific databases.",
+    "descriptionSr": "Kodovi motora definisani od proizvođača. Definicije variraju po OEM-u.",
+    "meaningTemplateEn": "P1xxx code {code} is manufacturer-specific. For {manufacturer}, consult OEM service information. May correlate with generic code {relatedGeneric}.",
+    "meaningTemplateSr": "P1xxx kod {code} je specifičan za proizvođača. Za {manufacturer} konsultovati OEM dokumentaciju.",
+    "subsystems": [
+      {
+        "range": "P1000-P1099",
+        "name": "Manufacturer Powertrain General",
+        "nameSr": "Proizvođač powertrain opšte"
+      },
+      {
+        "range": "P1100-P1199",
+        "name": "Manufacturer Air/Fuel",
+        "nameSr": "Proizvođač vazduh/gorivo"
+      },
+      {
+        "range": "P1200-P1299",
+        "name": "Manufacturer Fuel/Injector",
+        "nameSr": "Proizvođač gorivo/brizgaljke"
+      },
+      {
+        "range": "P1300-P1399",
+        "name": "Manufacturer Ignition",
+        "nameSr": "Proizvođač paljenje"
+      },
+      {
+        "range": "P1400-P1499",
+        "name": "Manufacturer Emissions",
+        "nameSr": "Proizvođač emisije"
+      },
+      {
+        "range": "P1500-P1599",
+        "name": "Manufacturer Vehicle Speed/Idle",
+        "nameSr": "Proizvođač brzina/ler"
+      },
+      {
+        "range": "P1600-P1699",
+        "name": "Manufacturer ECM/PCM",
+        "nameSr": "Proizvođač ECU"
+      },
+      {
+        "range": "P1700-P1799",
+        "name": "Manufacturer Transmission",
+        "nameSr": "Proizvođač menjač"
+      },
+      {
+        "range": "P1800-P1899",
+        "name": "Manufacturer Transmission Aux",
+        "nameSr": "Proizvođač menjač pomoćno"
+      },
+      {
+        "range": "P1900-P1999",
+        "name": "Manufacturer Driveline",
+        "nameSr": "Proizvođač pogonski sklop"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  },
+  {
+    "family": "P2",
+    "range": "P2000-P2999",
+    "descriptionEn": "Generic (SAE) and expanded powertrain codes introduced with OBD-II updates — DPF, SCR, advanced emissions.",
+    "descriptionSr": "Prošireni generički powertrain kodovi — DPF, SCR, napredne emisije.",
+    "meaningTemplateEn": "P2xxx generic code {code} covers advanced emissions/powertrain systems such as {subsystem}. Common on diesel and GDI engines post-2008.",
+    "meaningTemplateSr": "P2xxx generički kod {code} pokriva napredne sisteme kao {subsystem}.",
+    "subsystems": [
+      {
+        "range": "P2000-P2099",
+        "name": "Diesel Aftertreatment / PM Filter",
+        "nameSr": "Dizel naknadna obrada / DPF"
+      },
+      {
+        "range": "P2100-P2199",
+        "name": "Throttle Actuator / Fuel/Air",
+        "nameSr": "Aktuator papučice"
+      },
+      {
+        "range": "P2200-P2299",
+        "name": "NOx Sensor / SCR",
+        "nameSr": "NOx senzor / SCR"
+      },
+      {
+        "range": "P2300-P2399",
+        "name": "Ignition Coil Secondary",
+        "nameSr": "Sekundarno paljenje"
+      },
+      {
+        "range": "P2400-P2499",
+        "name": "EVAP Leak Detection Advanced",
+        "nameSr": "Napredna EVAP detekcija"
+      },
+      {
+        "range": "P2500-P2599",
+        "name": "Electrical / Charging",
+        "nameSr": "Elektrika / punjenje"
+      },
+      {
+        "range": "P2600-P2699",
+        "name": "Cooling / Pump Control",
+        "nameSr": "Hlađenje / pumpa"
+      },
+      {
+        "range": "P2700-P2799",
+        "name": "Transmission Clutch/Friction",
+        "nameSr": "Kvačilo menjača"
+      },
+      {
+        "range": "P2800-P2899",
+        "name": "Transmission Range/Clutch B",
+        "nameSr": "Opseg menjača"
+      },
+      {
+        "range": "P2900-P2999",
+        "name": "Hybrid/EV Auxiliary (early)",
+        "nameSr": "Hibrid/EV pomoćno"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  },
+  {
+    "family": "P3",
+    "range": "P3000-P3999",
+    "descriptionEn": "Manufacturer-defined hybrid, electric vehicle, and advanced powertrain codes.",
+    "descriptionSr": "Proizvođački kodovi za hibrid, EV i napredni pogonski sklop.",
+    "meaningTemplateEn": "P3xxx code {code} typically relates to hybrid battery, inverter, or EV power electronics on {manufacturer} vehicles.",
+    "meaningTemplateSr": "P3xxx kod {code} obično se odnosi na hibridni akumulator, inverter ili EV elektroniku.",
+    "subsystems": [
+      {
+        "range": "P3000-P3099",
+        "name": "Hybrid Battery / Motor",
+        "nameSr": "Hibridni akumulator / motor"
+      },
+      {
+        "range": "P3100-P3199",
+        "name": "Hybrid Electronics",
+        "nameSr": "Hibridna elektronika"
+      },
+      {
+        "range": "P3200-P3299",
+        "name": "EV Battery Management",
+        "nameSr": "EV BMS"
+      },
+      {
+        "range": "P3300-P3399",
+        "name": "EV Motor/Inverter",
+        "nameSr": "EV motor/inverter"
+      },
+      {
+        "range": "P3400-P3499",
+        "name": "Cylinder Deactivation / Advanced ICE",
+        "nameSr": "Deaktivacija cilindara"
+      },
+      {
+        "range": "P3500-P3599",
+        "name": "Manufacturer Hybrid Aux",
+        "nameSr": "Proizvođač hibrid pomoćno"
+      },
+      {
+        "range": "P3600-P3999",
+        "name": "Reserved / OEM Specific",
+        "nameSr": "Rezervisano / OEM"
+      }
+    ],
+    "urgencyDefault": "HIGH"
+  },
+  {
+    "family": "B0",
+    "range": "B0001-B0999",
+    "descriptionEn": "Generic body codes — airbags, seat belts, BCM, lighting, HVAC, comfort systems.",
+    "descriptionSr": "Generički kodovi karoserije — airbag, pojasevi, BCM, svetla, klima.",
+    "meaningTemplateEn": "B0xxx body code {code} indicates a fault in {subsystem}. Safety systems (SRS) may disable airbag deployment until repaired.",
+    "meaningTemplateSr": "B0xxx kod karoserije {code} ukazuje na grešku u {subsystem}.",
+    "subsystems": [
+      {
+        "range": "B0001-B0099",
+        "name": "Airbag / SRS",
+        "nameSr": "Airbag / SRS"
+      },
+      {
+        "range": "B0100-B0199",
+        "name": "Seat Belt Pretensioner",
+        "nameSr": "Pretensioner pojasa"
+      },
+      {
+        "range": "B0200-B0299",
+        "name": "Occupant Classification",
+        "nameSr": "Klasifikacija putnika"
+      },
+      {
+        "range": "B0300-B0399",
+        "name": "Body Control Module",
+        "nameSr": "BCM modul"
+      },
+      {
+        "range": "B0400-B0499",
+        "name": "Door / Ajar Switches",
+        "nameSr": "Prekidači vrata"
+      },
+      {
+        "range": "B0500-B0599",
+        "name": "Lighting Systems",
+        "nameSr": "Sistemi osvetljenja"
+      },
+      {
+        "range": "B0600-B0699",
+        "name": "Window / Sunroof",
+        "nameSr": "Prozori / šiber"
+      },
+      {
+        "range": "B0700-B0799",
+        "name": "HVAC / Climate",
+        "nameSr": "Klima"
+      },
+      {
+        "range": "B0800-B0899",
+        "name": "Instrument Cluster",
+        "nameSr": "Instrument tabla"
+      },
+      {
+        "range": "B0900-B0999",
+        "name": "Body Aux / Security",
+        "nameSr": "Karoserija pomoćno"
+      }
+    ],
+    "urgencyDefault": "LOW"
+  },
+  {
+    "family": "B1",
+    "range": "B1000-B1999",
+    "descriptionEn": "Manufacturer-defined body and comfort system codes.",
+    "descriptionSr": "Proizvođački kodovi karoserije i komfora.",
+    "meaningTemplateEn": "B1xxx manufacturer body code {code}. Check BCM/SRS module scan data for {manufacturer}.",
+    "meaningTemplateSr": "B1xxx proizvođački kod karoserije {code}.",
+    "subsystems": [
+      {
+        "range": "B1000-B1999",
+        "name": "OEM Body/Comfort",
+        "nameSr": "OEM karoserija/komfor"
+      }
+    ],
+    "urgencyDefault": "LOW"
+  },
+  {
+    "family": "C0",
+    "range": "C0001-C0999",
+    "descriptionEn": "Generic chassis codes — ABS, ESC, steering, suspension, brake systems.",
+    "descriptionSr": "Generički kodovi šasije — ABS, ESC, upravljanje, ogibljenje, kočnice.",
+    "meaningTemplateEn": "C0xxx chassis code {code} relates to {subsystem}. ABS/ESC faults may disable stability assist.",
+    "meaningTemplateSr": "C0xxx kod šasije {code} odnosi se na {subsystem}.",
+    "subsystems": [
+      {
+        "range": "C0001-C0099",
+        "name": "ABS Wheel Speed",
+        "nameSr": "ABS brzina točka"
+      },
+      {
+        "range": "C0100-C0199",
+        "name": "ABS Pump/Valve",
+        "nameSr": "ABS pumpa/ventil"
+      },
+      {
+        "range": "C0200-C0299",
+        "name": "Steering Angle Sensor",
+        "nameSr": "Senzor ugla upravljača"
+      },
+      {
+        "range": "C0300-C0399",
+        "name": "Yaw/Lateral Acceleration",
+        "nameSr": "Žiroskop/lateralno ubrzanje"
+      },
+      {
+        "range": "C0400-C0499",
+        "name": "Brake Pressure",
+        "nameSr": "Pritisak kočnica"
+      },
+      {
+        "range": "C0500-C0599",
+        "name": "ESP/ESC Module",
+        "nameSr": "ESP/ESC modul"
+      },
+      {
+        "range": "C0600-C0699",
+        "name": "Suspension Level",
+        "nameSr": "Nivo ogibljenja"
+      },
+      {
+        "range": "C0700-C0799",
+        "name": "Parking Brake",
+        "nameSr": "Ručna kočnica"
+      },
+      {
+        "range": "C0800-C0899",
+        "name": "TPMS",
+        "nameSr": "TPMS"
+      },
+      {
+        "range": "C0900-C0999",
+        "name": "Chassis Aux",
+        "nameSr": "Šasija pomoćno"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  },
+  {
+    "family": "C1",
+    "range": "C1000-C1999",
+    "descriptionEn": "Manufacturer-defined chassis and brake system codes.",
+    "descriptionSr": "Proizvođački kodovi šasije i kočnica.",
+    "meaningTemplateEn": "C1xxx manufacturer chassis code {code}. Scan ABS/ESP module on {manufacturer} for freeze frame.",
+    "meaningTemplateSr": "C1xxx proizvođački kod šasije {code}.",
+    "subsystems": [
+      {
+        "range": "C1000-C1999",
+        "name": "OEM Chassis/Brake",
+        "nameSr": "OEM šasija/kočnice"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  },
+  {
+    "family": "U0",
+    "range": "U0001-U0999",
+    "descriptionEn": "Generic network/communication codes — CAN bus, lost communication with modules.",
+    "descriptionSr": "Generički mrežni kodovi — CAN magistrala, gubitak komunikacije.",
+    "meaningTemplateEn": "U0xxx network code {code} indicates {subsystem}. Often caused by low voltage, corroded connectors, or failed gateway/module.",
+    "meaningTemplateSr": "U0xxx mrežni kod {code} ukazuje na {subsystem}.",
+    "subsystems": [
+      {
+        "range": "U0001-U0099",
+        "name": "CAN Bus General",
+        "nameSr": "CAN magistrala opšte"
+      },
+      {
+        "range": "U0100-U0199",
+        "name": "Lost Comm with Powertrain Modules",
+        "nameSr": "Gubitak komunikacije powertrain"
+      },
+      {
+        "range": "U0200-U0299",
+        "name": "Lost Comm with Body Modules",
+        "nameSr": "Gubitak komunikacije karoserija"
+      },
+      {
+        "range": "U0300-U0399",
+        "name": "Lost Comm with Chassis Modules",
+        "nameSr": "Gubitak komunikacije šasija"
+      },
+      {
+        "range": "U0400-U0499",
+        "name": "Invalid Data Received",
+        "nameSr": "Nevažeći primljeni podaci"
+      },
+      {
+        "range": "U0500-U0599",
+        "name": "LIN Bus",
+        "nameSr": "LIN magistrala"
+      },
+      {
+        "range": "U0600-U0699",
+        "name": "Gateway Module",
+        "nameSr": "Gateway modul"
+      },
+      {
+        "range": "U0700-U0799",
+        "name": "FlexRay / Ethernet (early)",
+        "nameSr": "FlexRay / Ethernet"
+      },
+      {
+        "range": "U0800-U0899",
+        "name": "Module Authentication",
+        "nameSr": "Autentifikacija modula"
+      },
+      {
+        "range": "U0900-U0999",
+        "name": "Network Aux",
+        "nameSr": "Mreža pomoćno"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  },
+  {
+    "family": "U1",
+    "range": "U1000-U1999",
+    "descriptionEn": "Manufacturer-defined network and communication codes.",
+    "descriptionSr": "Proizvođački mrežni kodovi.",
+    "meaningTemplateEn": "U1xxx manufacturer network code {code}. Verify bus termination and module power on {manufacturer}.",
+    "meaningTemplateSr": "U1xxx proizvođački mrežni kod {code}.",
+    "subsystems": [
+      {
+        "range": "U1000-U1999",
+        "name": "OEM Network/Diagnostics",
+        "nameSr": "OEM mreža/dijagnostika"
+      }
+    ],
+    "urgencyDefault": "MEDIUM"
+  }
+]

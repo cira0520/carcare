@@ -26,7 +26,7 @@ type OpenAiChatResponse = {
 
 /**
  * Minimal OpenAI-compatible Chat Completions client
- * (OpenAI, Groq, OpenRouter, Ollama, vLLM, …).
+ * (OpenAI, DeepSeek, Groq, OpenRouter, Ollama, vLLM, …).
  */
 export async function chatCompletion(
   messages: ChatMessage[],
