@@ -118,6 +118,11 @@ if [ "$status" != "200" ] || [ -z "$body" ]; then
   echo "" >&2
   echo "Recent Umami logs:" >&2
   $COMPOSE logs umami --tail 30 >&2
+  if $COMPOSE logs umami --tail 30 2>&1 | grep -q 'share_id'; then
+    echo "" >&2
+    echo "Schema drift detected. Run:" >&2
+    echo "  ./scripts/repair-umami-db.sh ${ENV_FILE}" >&2
+  fi
   exit 1
 fi
 

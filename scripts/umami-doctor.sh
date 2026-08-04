@@ -45,6 +45,18 @@ $COMPOSE exec -T postgres psql -U "$(env_get "$ENV_FILE" POSTGRES_USER)" -d umam
   || true
 
 echo ""
+echo "=== Schema check (website.share_id) ==="
+$COMPOSE exec -T postgres psql -U "$(env_get "$ENV_FILE" POSTGRES_USER)" -d umami -tc \
+  "SELECT column_name FROM information_schema.columns
+   WHERE table_name = 'website' AND column_name IN ('share_id','team_id','created_by')
+   ORDER BY 1;" 2>/dev/null \
+  || echo "Could not inspect website columns"
+if ! $COMPOSE exec -T postgres psql -U "$(env_get "$ENV_FILE" POSTGRES_USER)" -d umami -tc \
+  "SELECT 1 FROM information_schema.columns WHERE table_name='website' AND column_name='share_id';" 2>/dev/null | grep -q 1; then
+  echo "MISSING share_id — run: ./scripts/repair-umami-db.sh ${ENV_FILE}"
+fi
+
+echo ""
 echo "=== Wait for Umami ==="
 chmod +x "$ROOT/scripts/umami-wait.sh"
 "$ROOT/scripts/umami-wait.sh" "$ENV_FILE" 12 || true

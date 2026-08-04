@@ -45,6 +45,7 @@ UMAMI_PASSWORD=...
 | Umami container restarting | `./scripts/ensure-umami-db.sh` — DB `umami` missing on old Postgres volume |
 | `/umami` 502 | `docker compose logs umami --tail 50` — wait for healthcheck (90s start) |
 | **Add website: "Unexpected end of JSON input"** | Run `./scripts/umami-doctor.sh` then `./scripts/create-umami-website.sh` (API bypasses UI). Log out/in after password change. |
+| **`website.share_id` does not exist** (HTTP 500) | `./scripts/repair-umami-db.sh .env.production` then re-run create script |
 | Admin analytics empty | Set `UMAMI_USERNAME` / `UMAMI_PASSWORD`, restart `web` |
 
 ### "Unexpected end of JSON input" when adding a website
