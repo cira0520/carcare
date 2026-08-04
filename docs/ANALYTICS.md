@@ -44,7 +44,31 @@ UMAMI_PASSWORD=...
 | Build: `Missing or invalid database` | Pull latest — `DATABASE_TYPE=postgresql` in builder |
 | Umami container restarting | `./scripts/ensure-umami-db.sh` — DB `umami` missing on old Postgres volume |
 | `/umami` 502 | `docker compose logs umami --tail 50` — wait for healthcheck (90s start) |
+| **Add website: "Unexpected end of JSON input"** | Run `./scripts/umami-doctor.sh` then `./scripts/create-umami-website.sh` (API bypasses UI). Log out/in after password change. |
 | Admin analytics empty | Set `UMAMI_USERNAME` / `UMAMI_PASSWORD`, restart `web` |
+
+### "Unexpected end of JSON input" when adding a website
+
+The Umami UI calls `POST /umami/api/websites`. That error means the response body was **empty** (not valid JSON).
+
+On the VPS:
+
+```bash
+cd /opt/carcare
+git pull origin main
+chmod +x scripts/umami-doctor.sh scripts/create-umami-website.sh
+./scripts/umami-doctor.sh
+```
+
+If the doctor shows internal create works but the browser fails: log out, hard-refresh, log in again.
+
+Create the website via CLI (set `UMAMI_PASSWORD` in `.env.production` first):
+
+```bash
+./scripts/create-umami-website.sh .env.production "CarCare Digital" carcaredigital.com
+```
+
+Then add `NEXT_PUBLIC_UMAMI_WEBSITE_ID` from the script output and rebuild `web`.
 
 ## Architecture
 

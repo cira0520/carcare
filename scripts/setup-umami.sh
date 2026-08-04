@@ -67,3 +67,6 @@ $COMPOSE ps umami caddy
 echo ""
 echo "Open: https://${DOMAIN}/umami"
 echo "Login: admin / umami  (change password immediately)"
+echo ""
+echo "If Add website fails in the UI, run:"
+echo "  UMAMI_PASSWORD=<new password> ./scripts/create-umami-website.sh ${ENV_FILE}"

@@ -40,6 +40,8 @@ chmod +x scripts/setup-umami.sh scripts/ensure-umami-db.sh
 
 Then: login `admin` / `umami` → change password → create website → set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` → `docker compose … up -d --build web`.
 
+If **Add website** shows *Unexpected end of JSON input*, run `./scripts/create-umami-website.sh .env.production` instead (see `docs/ANALYTICS.md`).
+
 See `docs/ANALYTICS.md` for troubleshooting.
 
 ### Host crontab (daily)
