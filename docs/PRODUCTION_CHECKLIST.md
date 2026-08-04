@@ -31,23 +31,16 @@ Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optio
 
 ### Site analytics (Umami)
 
-Dashboard: **`https://carcaredigital.com/umami`** (same DNS/SSL as main site — no subdomain).
+Dashboard: **`https://carcaredigital.com/umami`**.
 
-1. Build & start Umami (first time ~10–15 min):
-   ```bash
-   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build umami caddy
-   ```
-2. Open `/umami`, login `admin` / `umami` → **change password**.
-3. Create website → copy **Website ID** into `.env.production`:
-   ```bash
-   NEXT_PUBLIC_UMAMI_WEBSITE_ID=<id>
-   NEXT_PUBLIC_UMAMI_URL=https://carcaredigital.com/umami
-   UMAMI_API_URL=http://umami:3000/umami
-   UMAMI_USERNAME=admin
-   UMAMI_PASSWORD=<password>
-   ```
-4. Rebuild web: `docker compose … up -d --build web`
-5. Admin → **Site analytics**
+```bash
+chmod +x scripts/setup-umami.sh scripts/ensure-umami-db.sh
+./scripts/setup-umami.sh .env.production
+```
+
+Then: login `admin` / `umami` → change password → create website → set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` → `docker compose … up -d --build web`.
+
+See `docs/ANALYTICS.md` for troubleshooting.
 
 ### Host crontab (daily)
 

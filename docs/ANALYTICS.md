@@ -1,41 +1,49 @@
 # Site analytics (Umami)
 
-CarCare uses **self-hosted Umami** on the **main domain** (no extra DNS):
+Dashboard: **`https://carcaredigital.com/umami`** (same domain — no subdomain DNS).
 
-| Surface | URL |
-|---------|-----|
-| Umami dashboard | **`https://carcaredigital.com/umami`** |
-| Admin summary | `/admin/analytics` |
-| Tracker script | `https://carcaredigital.com/umami/script.js` |
-
-The Umami image is **built with `BASE_PATH=/umami`** (`docker/umami/Dockerfile`) because the official image does not support runtime subpaths.
-
-## One-time setup on VPS
+## Quick setup (VPS)
 
 ```bash
 cd /opt/carcare
 git fetch origin && git reset --hard origin/main
+chmod +x scripts/setup-umami.sh scripts/ensure-umami-db.sh
+./scripts/setup-umami.sh .env.production
+```
 
-# First build takes ~10–15 min (clones Umami + npm build)
-docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build umami caddy
+First build takes **~10–15 minutes**. Then open `/umami`, login `admin` / `umami`, change password, create website, set `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, rebuild `web`.
 
-# Open https://carcaredigital.com/umami
-# Login: admin / umami  → change password immediately
-# Settings → Websites → Add → copy Website ID
+## Manual steps
 
-# .env.production:
-# NEXT_PUBLIC_UMAMI_WEBSITE_ID=<id>
-# NEXT_PUBLIC_UMAMI_URL=https://carcaredigital.com/umami
-# UMAMI_DASHBOARD_URL=https://carcaredigital.com/umami
-# UMAMI_API_URL=http://umami:3000/umami
-# UMAMI_USERNAME=admin
-# UMAMI_PASSWORD=<new-password>
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.production build umami
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d umami caddy
+```
 
-docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
+## Required `.env.production`
+
+```bash
+UMAMI_APP_SECRET=...          # openssl rand -hex 32
+NEXT_PUBLIC_UMAMI_WEBSITE_ID= # after creating website in Umami UI
+NEXT_PUBLIC_UMAMI_URL=https://carcaredigital.com/umami
+UMAMI_API_URL=http://umami:3000/umami
+UMAMI_USERNAME=admin
+UMAMI_PASSWORD=...
 ```
 
 ## Troubleshooting
 
-- **Page not found** — rebuild umami: `docker compose … up -d --build umami caddy`
-- **Admin stats empty** — set `UMAMI_USERNAME` / `UMAMI_PASSWORD` in `.env.production`, restart `web`
-- Subdomain `umami.$DOMAIN` is **not required** (optional; was causing Cloudflare 525)
+| Symptom | Fix |
+|---------|-----|
+| Build: `Ignored build scripts` | Pull latest main — Dockerfile pins **pnpm 9** |
+| Build: `Missing or invalid database` | Pull latest — `DATABASE_TYPE=postgresql` in builder |
+| Umami container restarting | `./scripts/ensure-umami-db.sh` — DB `umami` missing on old Postgres volume |
+| `/umami` 502 | `docker compose logs umami --tail 50` — wait for healthcheck (90s start) |
+| Admin analytics empty | Set `UMAMI_USERNAME` / `UMAMI_PASSWORD`, restart `web` |
+
+## Architecture
+
+- Image: `docker/umami/Dockerfile` (Umami **v2.18.1**, `BASE_PATH=/umami`)
+- Proxy: Caddy `handle /umami*` → `umami:3000`
+- Tracker: `https://$DOMAIN/umami/script.js`
+- Admin stats: `/admin/analytics` via Umami API

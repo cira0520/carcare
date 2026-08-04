@@ -1,5 +1,5 @@
-# Umami v2.18.1 built with BASE_PATH=/umami for https://$DOMAIN/umami
-# Dockerfile aligned with upstream v2.18.1 (not master — different layout).
+# Umami v2.18.1 with BASE_PATH=/umami — mirrors upstream Dockerfile + git clone.
+# Tested build args: BASE_PATH, DATABASE_TYPE, UMAMI_REF.
 
 FROM node:22-alpine AS source
 ARG UMAMI_REF=v2.18.1
@@ -7,13 +7,12 @@ RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone --depth 1 --branch "${UMAMI_REF}" https://github.com/umami-software/umami.git .
 
+# deps — pnpm 9 avoids pnpm10 "Ignored build scripts" failure (Prisma/esbuild/sharp).
 FROM node:22-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY --from=source /src/package.json /src/pnpm-lock.yaml ./
-# pnpm 10+ blocks postinstall scripts unless strictDepBuilds is disabled (Prisma, esbuild, sharp).
-RUN npm install -g pnpm@10.15.1 \
-  && printf 'strictDepBuilds: false\n' > pnpm-workspace.yaml \
+RUN npm install -g pnpm@9.15.4 \
   && pnpm install --frozen-lockfile
 
 FROM node:22-alpine AS builder
@@ -21,10 +20,11 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=source /src/ .
 ARG BASE_PATH=/umami
+ARG DATABASE_TYPE=postgresql
 ENV BASE_PATH=${BASE_PATH}
+ENV DATABASE_TYPE=${DATABASE_TYPE}
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV DATABASE_TYPE=postgresql
-ENV DATABASE_URL=postgresql://umami:umami@postgres:5432/umami
+ENV DATABASE_URL=postgresql://build:build@127.0.0.1:5432/umami
 RUN npm run build-docker
 
 FROM node:22-alpine AS runner
@@ -37,11 +37,10 @@ ENV BASE_PATH=/umami
 
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs \
-  && npm install -g pnpm@10.15.1 \
+  && npm install -g pnpm@9.15.4 \
   && apk add --no-cache curl
 
-RUN printf 'strictDepBuilds: false\n' > pnpm-workspace.yaml \
-  && pnpm add npm-run-all dotenv prisma@6.7.0 \
+RUN pnpm add npm-run-all dotenv prisma@6.7.0 \
   && chown -R nextjs:nodejs node_modules/.pnpm/ 2>/dev/null || true
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
