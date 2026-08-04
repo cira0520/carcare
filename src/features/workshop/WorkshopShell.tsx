@@ -1,10 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "@/components/landing/BrandLogo";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { IconSidebarLink, WorkshopNavIcons } from "@/components/ui/IconNav";
 import { logoutAction } from "@/lib/auth/actions";
-import { getTheme } from "@/lib/theme/get-theme";
 import type { Workshop } from "@/lib/db/schema/workshop";
 import { roleHasPermission } from "@/features/workshop/rbac";
 import type { WorkshopRole } from "@/lib/db/schema/workshop";
@@ -48,7 +46,6 @@ export async function WorkshopShell({
   children,
 }: WorkshopShellProps) {
   const t = await getTranslations("workshop");
-  const theme = await getTheme();
 
   const links = NAV.filter(
     (item) => !item.permission || roleHasPermission(role, item.permission),
@@ -63,10 +60,7 @@ export async function WorkshopShell({
       <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
           <div className="flex items-center gap-4">
-            <BrandLogo
-              variant="header"
-              tone={theme === "dark" ? "onDark" : "onLight"}
-            />
+            <BrandLogo variant="header" tone="onDark" />
             <div className="hidden sm:block">
               <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
                 {t("badge")}
@@ -84,7 +78,6 @@ export async function WorkshopShell({
               <LayoutDashboard className="h-4 w-4 opacity-80" strokeWidth={1.75} aria-hidden />
               {t("nav.consumerApp")}
             </Link>
-            <ThemeToggle theme={theme} compact />
             <form action={logoutAction}>
               <button
                 type="submit"

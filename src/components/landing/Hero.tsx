@@ -10,13 +10,6 @@ export async function Hero() {
 
   return (
     <section className="landing-section relative isolate overflow-hidden bg-background text-foreground">
-      {/* Light theme — clean white hero */}
-      <div
-        className="landing-hero-light pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white via-slate-50/80 to-white"
-        aria-hidden
-      />
-
-      {/* Dark theme — cinematic hero */}
       <div className="landing-hero-fx pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070c_0%,#0a1220_45%,#070a10_100%)]" />
         <div className="absolute inset-0 landing-radial" />

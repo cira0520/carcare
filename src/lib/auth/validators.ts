@@ -18,7 +18,6 @@ export const loginSchema = z.object({
 export const profileSchema = z.object({
   name: z.string().trim().max(120).optional().or(z.literal("")),
   locale: z.enum(["en", "sr", "de"]),
-  theme: z.enum(["light", "dark"]),
   phone: z
     .string()
     .trim()

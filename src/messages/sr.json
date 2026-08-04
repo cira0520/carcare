@@ -814,16 +814,9 @@
       "apkCta": "Preuzmi APK"
     }
   },
-  "theme": {
-    "label": "Tema",
-    "light": "Svetla",
-    "dark": "Tamna",
-    "switchToLight": "Prebaci na svetlu temu",
-    "switchToDark": "Prebaci na tamnu temu"
-  },
   "profile": {
     "title": "Vaš profil",
-    "subtitle": "Upravljajte imenom, jezikom, temom i kanalima za podsetnike.",
+    "subtitle": "Upravljajte imenom, jezikom i kanalima za podsetnike.",
     "save": "Sačuvaj izmene",
     "saving": "Čuvanje…",
     "saved": "Profil je ažuriran.",

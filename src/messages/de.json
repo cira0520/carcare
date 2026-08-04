@@ -813,16 +813,9 @@
       "apkCta": "APK herunterladen"
     }
   },
-  "theme": {
-    "label": "Erscheinungsbild",
-    "light": "Hell",
-    "dark": "Dunkel",
-    "switchToLight": "Zum hellen Design wechseln",
-    "switchToDark": "Zum dunklen Design wechseln"
-  },
   "profile": {
     "title": "Ihr Profil",
-    "subtitle": "Name, Sprache, Design und Erinnerungskanäle verwalten.",
+    "subtitle": "Name, Sprache und Erinnerungskanäle verwalten.",
     "save": "Änderungen speichern",
     "saving": "Wird gespeichert…",
     "saved": "Profil aktualisiert.",
