@@ -2,7 +2,7 @@
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`animate-pulse rounded-lg bg-foreground/10 ${className}`}
+      className={`skeleton-premium rounded-lg bg-foreground/10 ${className}`}
       aria-hidden
     />
   );
@@ -11,7 +11,7 @@ export function Skeleton({ className = "" }: { className?: string }) {
 /** Generic page shell: title, subtitle, and a few content rows. */
 export function PageSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="space-y-6" role="status" aria-busy="true">
+    <div className="page-enter space-y-6" role="status" aria-busy="true">
       <span className="sr-only">Loading…</span>
       <div className="space-y-3">
         <Skeleton className="h-3 w-24" />
@@ -30,7 +30,7 @@ export function PageSkeleton({ rows = 4 }: { rows?: number }) {
 /** Stat-card grid used by dashboards. */
 export function StatGridSkeleton({ cards = 4 }: { cards?: number }) {
   return (
-    <div className="space-y-6" role="status" aria-busy="true">
+    <div className="page-enter space-y-6" role="status" aria-busy="true">
       <span className="sr-only">Loading…</span>
       <div className="space-y-3">
         <Skeleton className="h-3 w-24" />

@@ -13,7 +13,7 @@ type CountUpProps = {
 
 export function CountUp({
   value,
-  durationMs = 1200,
+  durationMs = 700,
   suffix = "",
   prefix = "",
   className = "",

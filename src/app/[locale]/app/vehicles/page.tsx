@@ -37,7 +37,7 @@ export default async function VehiclesPage({ params }: PageProps) {
           <p className="mt-2 text-sm text-muted">{t("emptyHint")}</p>
           <Link
             href="/app/vehicles/new"
-            className="mt-6 inline-flex rounded-lg bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink hover:brightness-125"
+            className="btn-secondary mt-6"
           >
             {t("addFirst")}
           </Link>
@@ -48,7 +48,7 @@ export default async function VehiclesPage({ params }: PageProps) {
             <li key={vehicle.id}>
               <Link
                 href={`/app/vehicles/${vehicle.id}`}
-                className="hover-glow dash-card block overflow-hidden rounded-xl"
+                className="hover-glow group dash-card block overflow-hidden rounded-xl"
               >
                 <div className="aspect-[16/10] bg-background">
                   {vehicle.photoUrl ? (
@@ -56,7 +56,7 @@ export default async function VehiclesPage({ params }: PageProps) {
                     <img
                       src={vehicle.photoUrl}
                       alt=""
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center text-sm text-muted">

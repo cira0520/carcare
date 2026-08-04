@@ -65,7 +65,7 @@ export async function ServiceTimeline({
                 />
                 <Link
                   href={`/app/vehicles/${vehicleId}/services/${service.id}`}
-                  className="block dash-card rounded-xl p-5 transition-colors hover:border-steel/40"
+                  className="hover-glow block dash-card rounded-xl p-5"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>

@@ -81,7 +81,7 @@ export async function ExpensesDashboard({
         <div className="flex flex-wrap gap-2">
           <Link
             href="/app/expenses"
-            className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
+            className={`tab-pill rounded-lg px-3 py-1.5 text-sm ${
               !selectedVehicleId
                 ? "bg-steel text-hero-ink"
                 : "border border-border/80 text-muted hover:text-foreground"
@@ -93,7 +93,7 @@ export async function ExpensesDashboard({
             <Link
               key={v.id}
               href={`/app/expenses?vehicle=${v.id}`}
-              className={`rounded-lg px-3 py-1.5 text-sm transition-colors ${
+              className={`tab-pill rounded-lg px-3 py-1.5 text-sm ${
                 selectedVehicleId === v.id
                   ? "bg-steel text-hero-ink"
                   : "border border-border/80 text-muted hover:text-foreground"
@@ -129,7 +129,7 @@ export async function ExpensesDashboard({
           </select>
           <button
             type="submit"
-            className="rounded-lg border border-border/80 px-3 py-2 text-sm font-medium text-foreground hover:border-steel/40"
+            className="btn-outline"
           >
             {t("applyCurrency")}
           </button>

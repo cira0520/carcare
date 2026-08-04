@@ -86,7 +86,7 @@ export function ReminderList({
         return (
           <li
             key={item.id}
-            className="flex flex-wrap items-center gap-3 px-4 py-3 md:px-5"
+            className="row-interactive flex flex-wrap items-center gap-3 px-4 py-3 hover:bg-background/45 md:px-5"
           >
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -120,7 +120,7 @@ export function ReminderList({
                   <input type="hidden" name="returnTo" value={returnTo} />
                   <button
                     type="submit"
-                    className="rounded border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:border-steel/40"
+                    className="btn-outline !px-3 !py-1.5"
                   >
                     {labels.complete}
                   </button>
@@ -133,7 +133,7 @@ export function ReminderList({
                   <input type="hidden" name="returnTo" value={returnTo} />
                   <button
                     type="submit"
-                    className="rounded border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:border-steel/40"
+                    className="btn-outline !px-3 !py-1.5"
                   >
                     {labels.reopen}
                   </button>
@@ -141,7 +141,7 @@ export function ReminderList({
               )}
               <Link
                 href={`/app/reminders/${item.id}/edit`}
-                className="rounded border border-border px-3 py-1.5 text-sm font-medium text-foreground hover:border-steel/40"
+                className="btn-outline !px-3 !py-1.5"
               >
                 {labels.edit}
               </Link>

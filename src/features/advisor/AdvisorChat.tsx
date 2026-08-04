@@ -134,8 +134,8 @@ export function AdvisorChat({
               key={m.id}
               className={
                 m.role === "user"
-                  ? "ml-8 rounded-lg bg-accent/10 px-3 py-2 text-sm text-foreground"
-                  : "mr-4 whitespace-pre-wrap rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
+                  ? "content-enter ml-8 rounded-lg bg-accent/10 px-3 py-2 text-sm text-foreground"
+                  : "content-enter mr-4 whitespace-pre-wrap rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground"
               }
             >
               <p className="mb-1 text-[10px] font-semibold tracking-wide text-muted uppercase">
@@ -146,7 +146,7 @@ export function AdvisorChat({
           ))
         )}
         {pending ? (
-          <p className="text-sm text-muted">{t("thinking")}</p>
+          <p className="content-enter text-sm text-muted">{t("thinking")}</p>
         ) : null}
         <div ref={bottomRef} />
       </div>

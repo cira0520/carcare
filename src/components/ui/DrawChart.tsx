@@ -50,7 +50,8 @@ export function DrawChart({
         style={{
           strokeDasharray: length || undefined,
           strokeDashoffset: visible ? 0 : length || undefined,
-          transition: "stroke-dashoffset 1s ease-out",
+          transition:
+            "stroke-dashoffset 600ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       />
     </svg>

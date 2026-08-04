@@ -6,8 +6,12 @@ import {
   adminVerify2faAction,
   type AdminActionState,
 } from "@/features/admin/auth/actions";
+import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 
 const initial: AdminActionState = { ok: false };
+
+const fieldClass =
+  "auth-field mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground outline-none";
 
 export function AdminLoginForm({ locale }: { locale: string }) {
   const [state, action, pending] = useActionState(adminLoginAction, initial);
@@ -35,21 +39,20 @@ export function AdminLoginForm({ locale }: { locale: string }) {
             inputMode="numeric"
             autoComplete="one-time-code"
             required
-            className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground"
+            className={fieldClass}
           />
         </label>
         {twoFaState.error ? (
-          <p className="text-sm text-red-600 dark:text-red-400">
+          <p className="auth-alert text-sm text-red-600 dark:text-red-400">
             {twoFaState.error}
           </p>
         ) : null}
-        <button
-          type="submit"
-          disabled={twoFaPending}
-          className="btn-primary w-full"
-        >
-          {twoFaPending ? "…" : "Verify"}
-        </button>
+        <AuthSubmitButton
+          pending={twoFaPending}
+          pendingLabel="…"
+          label="Verify"
+          className="w-full"
+        />
       </form>
     );
   }
@@ -64,7 +67,7 @@ export function AdminLoginForm({ locale }: { locale: string }) {
           type="email"
           required
           autoComplete="username"
-          className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground"
+          className={fieldClass}
         />
       </label>
       <label className="block text-sm">
@@ -74,19 +77,20 @@ export function AdminLoginForm({ locale }: { locale: string }) {
           type="password"
           required
           autoComplete="current-password"
-          className="mt-1 w-full rounded-lg border border-border bg-background px-3 py-2 text-foreground"
+          className={fieldClass}
         />
       </label>
       {state.error ? (
-        <p className="text-sm text-red-600 dark:text-red-400">{state.error}</p>
+        <p className="auth-alert text-sm text-red-600 dark:text-red-400">
+          {state.error}
+        </p>
       ) : null}
-      <button
-        type="submit"
-        disabled={pending}
-        className="btn-primary w-full"
-      >
-        {pending ? "…" : "Sign in"}
-      </button>
+      <AuthSubmitButton
+        pending={pending}
+        pendingLabel="…"
+        label="Sign in"
+        className="w-full"
+      />
     </form>
   );
 }

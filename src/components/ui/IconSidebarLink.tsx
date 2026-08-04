@@ -21,14 +21,14 @@ export function IconSidebarLink({ href, label, Icon }: NavLinkProps) {
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors ${
+      className={`nav-chip inline-flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm ${
         active
           ? "bg-accent/15 font-medium text-foreground"
           : "text-muted hover:bg-accent/10 hover:text-accent"
       }`}
     >
       <Icon
-        className={`h-4 w-4 shrink-0 ${active ? "text-accent opacity-100" : "opacity-80"}`}
+        className={`nav-chip-icon h-4 w-4 shrink-0 ${active ? "text-accent opacity-100" : "opacity-80"}`}
         strokeWidth={1.75}
         aria-hidden
       />

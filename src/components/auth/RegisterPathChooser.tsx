@@ -18,13 +18,7 @@ export async function RegisterPathChooser({
     <div className={`grid gap-3 sm:grid-cols-2 ${choosing ? "" : "mb-6"}`}>
       <Link
         href="/register?intent=driver"
-        className={`rounded-xl border px-4 py-4 transition-colors ${
-          driverActive
-            ? "border-accent bg-accent/10 shadow-[var(--shadow-soft)]"
-            : choosing
-              ? "border-border bg-background/60 hover:border-accent/50 hover:bg-accent/5"
-              : "border-border bg-background/50 hover:border-accent/40"
-        }`}
+        className={`auth-path-card ${driverActive ? "is-active" : ""}`}
       >
         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent">
           <Car className="h-5 w-5" aria-hidden />
@@ -36,21 +30,15 @@ export async function RegisterPathChooser({
           {t("pathDriverHint")}
         </span>
         {choosing ? (
-          <span className="mt-3 inline-block text-xs font-semibold text-accent">
-            {t("pathDriverCta")} →
+          <span className="auth-path-cta">
+            {t("pathDriverCta")} <span aria-hidden>→</span>
           </span>
         ) : null}
       </Link>
 
       <Link
         href="/register?intent=workshop"
-        className={`rounded-xl border px-4 py-4 transition-colors ${
-          workshopActive
-            ? "border-accent bg-accent/10 shadow-[var(--shadow-soft)]"
-            : choosing
-              ? "border-border bg-background/60 hover:border-accent/50 hover:bg-accent/5"
-              : "border-border bg-background/50 hover:border-accent/40"
-        }`}
+        className={`auth-path-card ${workshopActive ? "is-active" : ""}`}
       >
         <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent">
           <Wrench className="h-5 w-5" aria-hidden />
@@ -62,8 +50,8 @@ export async function RegisterPathChooser({
           {t("pathWorkshopHint")}
         </span>
         {choosing ? (
-          <span className="mt-3 inline-block text-xs font-semibold text-accent">
-            {t("pathWorkshopCta")} →
+          <span className="auth-path-cta">
+            {t("pathWorkshopCta")} <span aria-hidden>→</span>
           </span>
         ) : null}
       </Link>

@@ -80,12 +80,12 @@ export function WorkshopAiChat({
         </button>
       </form>
       {state && "ok" in state && !state.ok && state.error ? (
-        <p className="text-sm text-red-600" role="alert">
+        <p className="auth-alert text-sm text-red-600" role="alert">
           {t(`errors.${state.error}` as "errors.server")}
         </p>
       ) : null}
       {answer ? (
-        <div className="rounded border border-border bg-surface p-4 text-sm whitespace-pre-wrap text-foreground">
+        <div className="content-enter rounded border border-border bg-surface p-4 text-sm whitespace-pre-wrap text-foreground">
           {answer}
         </div>
       ) : null}

@@ -22,7 +22,7 @@ export default async function AdminLoginPage({ params }: Props) {
         className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-accent/20 blur-[100px]"
         aria-hidden
       />
-      <div className="glass relative w-full max-w-md rounded-2xl p-8 shadow-[var(--shadow-soft)]">
+      <div className="auth-enter glass relative w-full max-w-md rounded-2xl p-8 shadow-[var(--shadow-soft)]">
         <BrandLogo variant="header" tone="onDark" />
         <p className="mt-2 text-[10px] font-semibold tracking-[0.16em] text-accent uppercase">
           {t("badge")}
@@ -31,7 +31,7 @@ export default async function AdminLoginPage({ params }: Props) {
           {t("loginTitle")}
         </h1>
         <p className="mt-2 text-sm text-muted">{t("loginSubtitle")}</p>
-        <div className="mt-6">
+        <div className="auth-enter-delay-1 mt-6">
           <AdminLoginForm locale={locale} />
         </div>
       </div>

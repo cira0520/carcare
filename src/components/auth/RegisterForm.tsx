@@ -7,11 +7,12 @@ import {
   registerAction,
   type AuthActionState,
 } from "@/lib/auth/actions";
+import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 
 const initialState: AuthActionState = { ok: false };
 
 const fieldClass =
-  "rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent";
+  "auth-field rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none";
 
 type RegisterFormProps = {
   intent?: "driver" | "workshop";
@@ -111,20 +112,21 @@ export function RegisterForm({ intent = "driver" }: RegisterFormProps) {
 
       {state.error ? (
         <p
-          className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
+          className="auth-alert rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
           role="alert"
         >
           {t(`errors.${state.error}`)}
         </p>
       ) : null}
 
-      <button type="submit" disabled={pending} className="btn-primary mt-1">
-        {pending
-          ? t("submitting")
-          : isWorkshop
-            ? t("registerWorkshopSubmit")
-            : t("registerSubmit")}
-      </button>
+      <AuthSubmitButton
+        pending={pending}
+        pendingLabel={t("submitting")}
+        label={
+          isWorkshop ? t("registerWorkshopSubmit") : t("registerSubmit")
+        }
+        className="mt-1"
+      />
 
       <p className="text-center text-sm text-muted">
         {t("haveAccount")}{" "}
@@ -134,7 +136,7 @@ export function RegisterForm({ intent = "driver" }: RegisterFormProps) {
               ? "/login?next=/workshop/onboarding"
               : "/login"
           }
-          className="font-medium text-accent hover:underline"
+          className="auth-link"
         >
           {t("signInLink")}
         </Link>
