@@ -58,6 +58,7 @@ function loadSchemaSql() {
     "0017_manual_plan_expiry.sql",
     "0018_marketplace.sql",
     "0019_marketplace_trust_tiers.sql",
+    "0020_marketplace_active_vehicle_uidx.sql",
   ];
   return files
     .map((file) =>
