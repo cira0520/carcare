@@ -7,8 +7,13 @@ Dashboard: **`https://carcaredigital.com/umami`** (same domain — no subdomain 
 ```bash
 cd /opt/carcare
 git fetch origin && git reset --hard origin/main
+
+# If .env.production does not exist yet:
+cp .env.production.example .env.production
+nano .env.production   # DOMAIN, POSTGRES_*, UMAMI_APP_SECRET
+
 chmod +x scripts/setup-umami.sh scripts/ensure-umami-db.sh
-./scripts/setup-umami.sh .env.production
+./scripts/setup-umami.sh
 ```
 
 First build takes **~10–15 minutes**. Then open `/umami`, login `admin` / `umami`, change password, create website, set `NEXT_PUBLIC_UMAMI_WEBSITE_ID`, rebuild `web`.
