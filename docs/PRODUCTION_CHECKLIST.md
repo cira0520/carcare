@@ -31,26 +31,23 @@ Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optio
 
 ### Site analytics (Umami)
 
-Dashboard: **`https://umami.$DOMAIN`** (DNS A/AAAA for `umami` required).  
-`https://$DOMAIN/umami` redirects there. Tracker stays at `/$DOMAIN/umami/script.js`.
+Dashboard: **`https://carcaredigital.com/umami`** (same DNS/SSL as main site — no subdomain).
 
-1. `docker compose … up -d umami caddy`
-2. Open `https://umami.carcaredigital.com` (first login `admin` / `umami` — **change password**).
-3. Settings → Websites → Add → copy **Website ID**.
-4. In `.env.production`:
+1. Build & start Umami (first time ~10–15 min):
    ```bash
-   NEXT_PUBLIC_UMAMI_WEBSITE_ID=<paste-id>
+   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build umami caddy
+   ```
+2. Open `/umami`, login `admin` / `umami` → **change password**.
+3. Create website → copy **Website ID** into `.env.production`:
+   ```bash
+   NEXT_PUBLIC_UMAMI_WEBSITE_ID=<id>
    NEXT_PUBLIC_UMAMI_URL=https://carcaredigital.com/umami
-   UMAMI_DASHBOARD_URL=https://umami.carcaredigital.com
-   UMAMI_API_URL=http://umami:3000
+   UMAMI_API_URL=http://umami:3000/umami
    UMAMI_USERNAME=admin
-   UMAMI_PASSWORD=<your-umami-password>
+   UMAMI_PASSWORD=<password>
    ```
-5. Rebuild web:
-   ```bash
-   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
-   ```
-6. Admin → **Site analytics** for monthly visitors / countries.
+4. Rebuild web: `docker compose … up -d --build web`
+5. Admin → **Site analytics**
 
 ### Host crontab (daily)
 
