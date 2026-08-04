@@ -47,7 +47,7 @@ function toSessionUser(row: {
     email: row.email,
     name: row.name,
     locale: row.locale,
-    theme: row.theme === "dark" ? "dark" : "light",
+    theme: "dark",
     plan,
     planExpiresAt:
       plan !== "free" && row.planSource === "manual"

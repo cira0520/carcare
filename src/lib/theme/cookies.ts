@@ -1,9 +1,9 @@
 export const THEME_COOKIE = "cc_theme";
-export const THEME_VALUES = ["light", "dark"] as const;
+export const THEME_VALUES = ["dark"] as const;
 export type Theme = (typeof THEME_VALUES)[number];
 
 export function isTheme(value: unknown): value is Theme {
-  return value === "light" || value === "dark";
+  return value === "dark";
 }
 
 export function themeCookieOptions(maxAgeSeconds = 60 * 60 * 24 * 365) {

@@ -1,5 +1,4 @@
 import { BrandLogo } from "@/components/landing/BrandLogo";
-import { getTheme } from "@/lib/theme/get-theme";
 
 type AuthShellProps = {
   title: string;
@@ -17,8 +16,6 @@ export async function AuthShell({
   wide = false,
   eyebrow,
 }: AuthShellProps) {
-  const theme = await getTheme();
-
   return (
     <div className="relative min-h-screen overflow-hidden app-shell-bg text-foreground">
       <div
@@ -36,10 +33,7 @@ export async function AuthShell({
         }`}
       >
         <div className="mb-7 flex justify-center">
-          <BrandLogo
-            variant="header"
-            tone={theme === "dark" ? "onDark" : "onLight"}
-          />
+          <BrandLogo variant="header" tone="onDark" />
         </div>
 
         <div className="glass rounded-2xl p-6 shadow-[var(--shadow-soft)] md:p-8">

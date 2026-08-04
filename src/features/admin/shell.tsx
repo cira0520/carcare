@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import {
   adminLogoutAllFormAction,
@@ -10,7 +9,6 @@ import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { AdminNav } from "@/features/admin/AdminNav";
 import { ADMIN_NAV_GROUPS } from "@/features/admin/nav";
 import { can, type AdminPermission } from "@/features/admin/rbac";
-import { getTheme } from "@/lib/theme/get-theme";
 
 export async function AdminPanelShell({
   children,
@@ -22,10 +20,7 @@ export async function AdminPanelShell({
   const admin = await getAdminSessionUser();
   if (!admin) redirect(`/${locale}/admin/login`);
 
-  const [t, theme] = await Promise.all([
-    getTranslations("admin"),
-    getTheme(),
-  ]);
+  const t = await getTranslations("admin");
 
   const groups = ADMIN_NAV_GROUPS.map((group) => ({
     groupKey: group.groupKey,
@@ -43,8 +38,6 @@ export async function AdminPanelShell({
       })),
   })).filter((g) => g.items.length > 0);
 
-  const logoTone = theme === "dark" ? "onDark" : "onLight";
-
   return (
     <div className="relative min-h-screen app-shell-bg text-foreground md:flex">
       <div
@@ -55,7 +48,7 @@ export async function AdminPanelShell({
         <div className="border-b border-border/60 px-3 py-4">
           <BrandLogo
             variant="header"
-            tone={logoTone}
+            tone="onDark"
             className="max-w-full origin-left scale-90"
           />
           <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-accent uppercase">
@@ -66,12 +59,9 @@ export async function AdminPanelShell({
         <AdminNav groups={groups} />
 
         <div className="mt-auto border-t border-border/60 px-3 py-3">
-          <div className="mb-2 flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-xs text-foreground">
-              {admin.email}
-            </p>
-            <ThemeToggle theme={theme} compact />
-          </div>
+          <p className="mb-2 min-w-0 truncate text-xs text-foreground">
+            {admin.email}
+          </p>
           <div className="flex flex-wrap gap-x-3 gap-y-1">
             <form action={adminLogoutFormAction}>
               <input type="hidden" name="locale" value={locale} />

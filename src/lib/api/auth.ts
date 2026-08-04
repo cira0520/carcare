@@ -100,7 +100,7 @@ export function publicUser(user: SessionUser) {
     email: user.email,
     name: user.name,
     locale: user.locale,
-    theme: user.theme,
+    theme: "dark",
     plan: user.plan,
   };
 }

@@ -1,23 +1,16 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { Link } from "@/i18n/navigation";
-import { getTheme } from "@/lib/theme/get-theme";
 
 type SiteHeaderProps = {
   variant?: "overlay" | "solid";
 };
 
 export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
-  const [t, theme, locale] = await Promise.all([
-    getTranslations("nav"),
-    getTheme(),
-    getLocale(),
-  ]);
+  const [t, locale] = await Promise.all([getTranslations("nav"), getLocale()]);
 
   const solid = variant === "solid";
-  const chromeOnDark = !solid && theme === "dark";
   const home = (hash: string) => `/${locale}${hash}`;
 
   const navItems = [
@@ -40,7 +33,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
         <div className="min-w-0 shrink-0 justify-self-start">
           <BrandLogo
             variant="header"
-            tone={chromeOnDark ? "onDark" : "onLight"}
+            tone="onDark"
             className="max-w-[11.5rem] sm:max-w-none"
           />
         </div>
@@ -70,12 +63,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
 
         <div className="flex shrink-0 items-center justify-self-end gap-1.5 sm:gap-2">
           <div className="header-tools">
-            <ThemeToggle
-              theme={theme}
-              tone={chromeOnDark ? "onDark" : "default"}
-              compact
-            />
-            <LanguageSwitcher tone={chromeOnDark ? "onDark" : "default"} />
+            <LanguageSwitcher tone="onDark" />
           </div>
 
           <Link

@@ -4,7 +4,6 @@ import { BrandLogo } from "@/components/landing/BrandLogo";
 import { AdminLoginForm } from "@/features/admin/AdminLoginForm";
 import { ensureBootstrapAdmin } from "@/features/admin/auth/bootstrap";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
-import { getTheme } from "@/lib/theme/get-theme";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -15,10 +14,7 @@ export default async function AdminLoginPage({ params }: Props) {
   const admin = await getAdminSessionUser();
   if (admin) redirect(`/${locale}/admin`);
 
-  const [t, theme] = await Promise.all([
-    getTranslations("admin"),
-    getTheme(),
-  ]);
+  const t = await getTranslations("admin");
 
   return (
     <div className="relative flex min-h-screen items-center justify-center app-shell-bg px-4">
@@ -27,10 +23,7 @@ export default async function AdminLoginPage({ params }: Props) {
         aria-hidden
       />
       <div className="glass relative w-full max-w-md rounded-2xl p-8 shadow-[var(--shadow-soft)]">
-        <BrandLogo
-          variant="header"
-          tone={theme === "dark" ? "onDark" : "onLight"}
-        />
+        <BrandLogo variant="header" tone="onDark" />
         <p className="mt-2 text-[10px] font-semibold tracking-[0.16em] text-accent uppercase">
           {t("badge")}
         </p>

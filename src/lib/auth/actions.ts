@@ -17,16 +17,15 @@ import {
 } from "./validators";
 import {
   THEME_COOKIE,
-  isTheme,
   themeCookieOptions,
 } from "@/lib/theme/cookies";
 import { cookies, headers } from "next/headers";
 import { rateLimit, clientIpFromHeaders } from "@/lib/security/rate-limit";
 
-async function applyThemeCookie(theme: string | null | undefined) {
-  const value = isTheme(theme) ? theme : "light";
+/** Site is dark-only — keep cookie in sync so old light values cannot resurface. */
+async function applyDarkThemeCookie() {
   const cookieStore = await cookies();
-  cookieStore.set(THEME_COOKIE, value, themeCookieOptions());
+  cookieStore.set(THEME_COOKIE, "dark", themeCookieOptions());
 }
 
 export type AuthActionState = {
@@ -107,6 +106,7 @@ export async function registerAction(
         passwordHash,
         locale,
         name: name || null,
+        theme: "dark",
       })
       .returning({ id: users.id, locale: users.locale });
 
@@ -116,7 +116,7 @@ export async function registerAction(
     }
 
     await createSession(user.id);
-    await applyThemeCookie("light");
+    await applyDarkThemeCookie();
   } catch (error) {
     if (
       error &&
@@ -186,7 +186,7 @@ export async function loginAction(
     }
 
     await createSession(user.id);
-    await applyThemeCookie(user.theme);
+    await applyDarkThemeCookie();
     redirect(safeNextPath(formData.get("next"), user.locale));
   } catch (error) {
     if (
@@ -225,7 +225,6 @@ export async function updateProfileAction(
   const parsed = profileSchema.safeParse({
     name: formData.get("name"),
     locale: formData.get("locale"),
-    theme: formData.get("theme"),
     phone: formData.get("phone") || "",
     preferredReminderChannel:
       formData.get("preferredReminderChannel") || "email",
@@ -240,7 +239,6 @@ export async function updateProfileAction(
 
   const name = parsed.data.name?.trim() ? parsed.data.name.trim() : null;
   const locale = parsed.data.locale;
-  const theme = parsed.data.theme;
   const phone = parsed.data.phone?.trim() ? parsed.data.phone.trim() : null;
 
   try {
@@ -251,7 +249,7 @@ export async function updateProfileAction(
         .set({
           name,
           locale,
-          theme,
+          theme: "dark",
           phone,
           preferredReminderChannel: parsed.data.preferredReminderChannel,
           notifyEmail: parsed.data.notifyEmail,
@@ -267,12 +265,12 @@ export async function updateProfileAction(
         .set({
           name,
           locale,
-          theme,
+          theme: "dark",
           updatedAt: new Date(),
         })
         .where(eq(users.id, sessionUser.id));
     }
-    await applyThemeCookie(theme);
+    await applyDarkThemeCookie();
   } catch {
     return { ok: false, error: "server" };
   }

@@ -15,7 +15,6 @@ type ProfileFormProps = {
   email: string;
   name: string | null;
   locale: string;
-  theme: string;
   plan: string;
   phone: string | null;
   preferredReminderChannel: string;
@@ -28,7 +27,6 @@ export function ProfileForm({
   email,
   name,
   locale,
-  theme,
   plan,
   phone,
   preferredReminderChannel,
@@ -38,7 +36,6 @@ export function ProfileForm({
 }: ProfileFormProps) {
   const t = useTranslations("profile");
   const ta = useTranslations("auth");
-  const tt = useTranslations("theme");
   const tb = useTranslations("billing");
   const router = useRouter();
   const [state, action, pending] = useActionState(
@@ -48,9 +45,6 @@ export function ProfileForm({
 
   useEffect(() => {
     if (!state.ok) return;
-    const select = document.getElementById("theme") as HTMLSelectElement | null;
-    const next = select?.value === "dark" ? "dark" : "light";
-    document.documentElement.classList.toggle("dark", next === "dark");
     router.refresh();
   }, [state.ok, router]);
 
@@ -112,21 +106,6 @@ export function ProfileForm({
           <option value="en">{ta("langEn")}</option>
           <option value="sr">{ta("langSr")}</option>
           <option value="de">{ta("langDe")}</option>
-        </select>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="theme" className="text-sm font-medium text-foreground">
-          {tt("label")}
-        </label>
-        <select
-          id="theme"
-          name="theme"
-          defaultValue={theme === "dark" ? "dark" : "light"}
-          className="rounded border border-border bg-surface px-3 py-2.5 text-sm outline-none focus:border-accent"
-        >
-          <option value="light">{tt("light")}</option>
-          <option value="dark">{tt("dark")}</option>
         </select>
       </div>
 

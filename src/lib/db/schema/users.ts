@@ -22,7 +22,7 @@ export const users = pgTable(
     passwordHash: text("password_hash").notNull(),
     name: varchar("name", { length: 120 }),
     locale: varchar("locale", { length: 5 }).notNull().default("en"),
-    theme: varchar("theme", { length: 10 }).notNull().default("light"),
+    theme: varchar("theme", { length: 10 }).notNull().default("dark"),
     plan: varchar("plan", { length: 20 }).notNull().default("free"),
     /** When set (manual/crypto), paid plan ends and reverts to free. */
     planExpiresAt: timestamp("plan_expires_at", { withTimezone: true }),

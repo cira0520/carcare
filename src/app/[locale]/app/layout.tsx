@@ -1,14 +1,12 @@
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { BrandLogo } from "@/components/landing/BrandLogo";
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   AppChromeNav,
   type AppNavIconKey,
 } from "@/components/ui/AppChromeNav";
 import { logoutAction } from "@/lib/auth/actions";
 import { getSessionUser } from "@/lib/auth/session";
-import { getTheme } from "@/lib/theme/get-theme";
 import { LogOut } from "lucide-react";
 
 type AppLayoutProps = {
@@ -24,10 +22,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     redirect(`/${locale}/login`);
   }
 
-  const [t, theme] = await Promise.all([
-    getTranslations("app"),
-    getTheme(),
-  ]);
+  const t = await getTranslations("app");
 
   const links: { href: string; label: string; iconKey: AppNavIconKey }[] = [
     { href: "/app", label: t("dashboard"), iconKey: "dashboard" },
@@ -50,12 +45,8 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
       <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <div className="flex items-center justify-between gap-4 py-3.5">
-            <BrandLogo
-              variant="header"
-              tone={theme === "dark" ? "onDark" : "onLight"}
-            />
+            <BrandLogo variant="header" tone="onDark" />
             <div className="flex items-center gap-2">
-              <ThemeToggle theme={theme} compact />
               <form action={logoutAction}>
                 <button
                   type="submit"

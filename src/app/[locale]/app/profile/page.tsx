@@ -78,7 +78,6 @@ export default async function ProfilePage({ params }: PageProps) {
           email={profile.email}
           name={profile.name}
           locale={profile.locale}
-          theme={"theme" in profile ? String(profile.theme) : sessionUser.theme}
           plan={"plan" in profile ? String(profile.plan) : sessionUser.plan}
           phone={"phone" in profile ? profile.phone : null}
           preferredReminderChannel={
