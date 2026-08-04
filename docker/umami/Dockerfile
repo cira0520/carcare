@@ -23,6 +23,8 @@ COPY --from=source /src/ .
 ARG BASE_PATH=/umami
 ENV BASE_PATH=${BASE_PATH}
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV DATABASE_TYPE=postgresql
+ENV DATABASE_URL=postgresql://umami:umami@postgres:5432/umami
 RUN npm run build-docker
 
 FROM node:22-alpine AS runner
