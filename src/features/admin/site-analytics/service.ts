@@ -4,6 +4,7 @@ import {
   isUmamiApiAuthConfigured,
   isUmamiConfigured,
   publicUmamiDashboardUrl,
+  publicUmamiVisitorsUrl,
   type UmamiMetricRow,
   type UmamiPeriodStats,
 } from "./umami-client";
@@ -21,6 +22,7 @@ export type SiteAnalyticsSnapshot = {
   authConfigured: boolean;
   websiteId: string | null;
   dashboardUrl: string | null;
+  visitorsUrl: string | null;
   error: string | null;
   thisMonth: MonthWindow;
   lastMonth: MonthWindow;
@@ -29,10 +31,18 @@ export type SiteAnalyticsSnapshot = {
     endAt: number;
     stats: UmamiPeriodStats | null;
   };
+  /** Overview + Visitors shared */
   countries: UmamiMetricRow[];
   regions: UmamiMetricRow[];
   topPages: UmamiMetricRow[];
   referrers: UmamiMetricRow[];
+  /** Visitors tab (Umami-style breakdowns) */
+  cities: UmamiMetricRow[];
+  browsers: UmamiMetricRow[];
+  operatingSystems: UmamiMetricRow[];
+  devices: UmamiMetricRow[];
+  languages: UmamiMetricRow[];
+  screens: UmamiMetricRow[];
 };
 
 function monthBounds(d: Date): { start: Date; end: Date; key: string; label: string } {
@@ -49,11 +59,25 @@ function monthBounds(d: Date): { start: Date; end: Date; key: string; label: str
   return { start, end, key, label };
 }
 
+const emptyMetrics = {
+  countries: [] as UmamiMetricRow[],
+  regions: [] as UmamiMetricRow[],
+  topPages: [] as UmamiMetricRow[],
+  referrers: [] as UmamiMetricRow[],
+  cities: [] as UmamiMetricRow[],
+  browsers: [] as UmamiMetricRow[],
+  operatingSystems: [] as UmamiMetricRow[],
+  devices: [] as UmamiMetricRow[],
+  languages: [] as UmamiMetricRow[],
+  screens: [] as UmamiMetricRow[],
+};
+
 export async function getSiteAnalyticsSnapshot(): Promise<SiteAnalyticsSnapshot> {
   const configured = isUmamiConfigured();
   const authConfigured = isUmamiApiAuthConfigured();
   const websiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim() || null;
   const dashboardUrl = publicUmamiDashboardUrl();
+  const visitorsUrl = publicUmamiVisitorsUrl();
 
   const now = new Date();
   const thisM = monthBounds(now);
@@ -69,6 +93,7 @@ export async function getSiteAnalyticsSnapshot(): Promise<SiteAnalyticsSnapshot>
     authConfigured,
     websiteId,
     dashboardUrl,
+    visitorsUrl,
     error: null,
     thisMonth: {
       key: thisM.key,
@@ -85,10 +110,7 @@ export async function getSiteAnalyticsSnapshot(): Promise<SiteAnalyticsSnapshot>
       stats: emptyStats,
     },
     last30Days: { startAt: start30, endAt, stats: emptyStats },
-    countries: [],
-    regions: [],
-    topPages: [],
-    referrers: [],
+    ...emptyMetrics,
   };
 
   if (!configured) {
@@ -100,6 +122,8 @@ export async function getSiteAnalyticsSnapshot(): Promise<SiteAnalyticsSnapshot>
 
   try {
     const thisEnd = Math.min(thisM.end.getTime(), endAt);
+    const rangeStart = thisM.start.getTime();
+
     const [
       thisStats,
       lastStats,
@@ -108,14 +132,26 @@ export async function getSiteAnalyticsSnapshot(): Promise<SiteAnalyticsSnapshot>
       regions,
       topPages,
       referrers,
+      cities,
+      browsers,
+      operatingSystems,
+      devices,
+      languages,
+      screens,
     ] = await Promise.all([
-      fetchUmamiStats(thisM.start.getTime(), thisEnd),
+      fetchUmamiStats(rangeStart, thisEnd),
       fetchUmamiStats(lastM.start.getTime(), lastM.end.getTime()),
       fetchUmamiStats(start30, endAt),
-      fetchUmamiMetrics(thisM.start.getTime(), thisEnd, "country", 25),
-      fetchUmamiMetrics(thisM.start.getTime(), thisEnd, "region", 25),
-      fetchUmamiMetrics(thisM.start.getTime(), thisEnd, "url", 15),
-      fetchUmamiMetrics(thisM.start.getTime(), thisEnd, "referrer", 15),
+      fetchUmamiMetrics(rangeStart, thisEnd, "country", 25),
+      fetchUmamiMetrics(rangeStart, thisEnd, "region", 25),
+      fetchUmamiMetrics(rangeStart, thisEnd, "url", 20),
+      fetchUmamiMetrics(rangeStart, thisEnd, "referrer", 20),
+      fetchUmamiMetrics(rangeStart, thisEnd, "city", 25),
+      fetchUmamiMetrics(rangeStart, thisEnd, "browser", 15),
+      fetchUmamiMetrics(rangeStart, thisEnd, "os", 15),
+      fetchUmamiMetrics(rangeStart, thisEnd, "device", 10),
+      fetchUmamiMetrics(rangeStart, thisEnd, "language", 15),
+      fetchUmamiMetrics(rangeStart, thisEnd, "screen", 10),
     ]);
 
     if (!thisStats && !lastStats && !days30) {
@@ -132,6 +168,12 @@ export async function getSiteAnalyticsSnapshot(): Promise<SiteAnalyticsSnapshot>
       regions,
       topPages,
       referrers,
+      cities,
+      browsers,
+      operatingSystems,
+      devices,
+      languages,
+      screens,
     };
   } catch {
     return { ...base, error: "api_failed" };

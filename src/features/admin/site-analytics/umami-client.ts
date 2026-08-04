@@ -16,6 +16,18 @@ export type UmamiMetricRow = {
   y: number;
 };
 
+export type UmamiMetricType =
+  | "country"
+  | "region"
+  | "city"
+  | "url"
+  | "referrer"
+  | "device"
+  | "browser"
+  | "os"
+  | "language"
+  | "screen";
+
 function apiBase(): string | null {
   const raw =
     process.env.UMAMI_API_URL?.trim() ||
@@ -86,9 +98,7 @@ async function umamiGet<T>(
   return (await res.json()) as T;
 }
 
-function readStatValue(
-  raw: unknown,
-): number {
+function readStatValue(raw: unknown): number {
   if (typeof raw === "number") return raw;
   if (raw && typeof raw === "object" && "value" in raw) {
     const v = (raw as { value: unknown }).value;
@@ -118,7 +128,7 @@ export async function fetchUmamiStats(
 export async function fetchUmamiMetrics(
   startAt: number,
   endAt: number,
-  type: "country" | "region" | "city" | "url" | "referrer" | "device" | "browser",
+  type: UmamiMetricType,
   limit = 20,
 ): Promise<UmamiMetricRow[]> {
   const data = await umamiGet<UmamiMetricRow[]>("/metrics", {
@@ -140,4 +150,12 @@ export function publicUmamiDashboardUrl(): string | null {
   const base =
     process.env.NEXT_PUBLIC_UMAMI_URL?.trim()?.replace(/\/$/, "") || null;
   return base;
+}
+
+/** Deep-link into Umami website visitors view when website ID is known. */
+export function publicUmamiVisitorsUrl(): string | null {
+  const dash = publicUmamiDashboardUrl();
+  const id = websiteId();
+  if (!dash || !id) return dash;
+  return `${dash}/websites/${id}`;
 }
