@@ -35,6 +35,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Keep PGlite outside the Next bundle — bundling breaks NodeFS paths
+  // ("Received an instance of URL") and kills local auth/DB.
+  serverExternalPackages: ["@electric-sql/pglite"],
   experimental: {
     serverActions: {
       bodySizeLimit: "8mb",
