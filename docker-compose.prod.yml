@@ -189,7 +189,10 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/umami
       DATABASE_TYPE: postgresql
       APP_SECRET: ${UMAMI_APP_SECRET}
+      BASE_PATH: /umami
       DISABLE_TELEMETRY: "1"
+      # Behind Caddy + Cloudflare — use first X-Forwarded-For hop only
+      CLIENT_IP_HEADER: cf-connecting-ip
     depends_on:
       postgres:
         condition: service_healthy
