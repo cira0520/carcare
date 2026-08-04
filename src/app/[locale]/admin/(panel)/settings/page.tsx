@@ -10,7 +10,9 @@ export default async function AdminSettingsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const admin = await getAdminSessionUser();
-  if (!admin) redirect(`/${locale}/admin/login`);
+  if (!admin) {
+    redirect(`/api/admin/session/clear?locale=${encodeURIComponent(locale)}`);
+  }
   const t = await getTranslations("admin");
 
   return (
