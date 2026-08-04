@@ -1942,7 +1942,8 @@
       "support": "Support",
       "audit": "Audit",
       "system": "System",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "analytics": "Website-Analytik"
     },
     "col": {
       "name": "Name",
@@ -1974,6 +1975,32 @@
       "aiMonth": "AI-Aufrufe (Monat)",
       "aiAvg": "Ø / Nutzer",
       "aiCost": "Geschätzte AI-Kosten"
+    },
+    "siteAnalytics": {
+      "title": "Website-Analytik",
+      "subtitle": "Monatliche Besucher, Seitenaufrufe und Herkunft (Land & Region).",
+      "openUmami": "Vollständiges Umami-Dashboard öffnen",
+      "setupTitle": "Umami ist noch nicht konfiguriert",
+      "setup1": "Öffnen Sie https://IHRE_DOMAIN/umami (Standard admin / umami — Passwort sofort ändern).",
+      "setup2": "Website für carcaredigital.com anlegen und Website-ID kopieren.",
+      "setup3": "NEXT_PUBLIC_UMAMI_WEBSITE_ID in .env.production setzen und Web-Container neu bauen.",
+      "setup4": "UMAMI_USERNAME + UMAMI_PASSWORD (oder UMAMI_API_TOKEN) setzen, damit Admin Monatsberichte laden kann.",
+      "authTitle": "Tracking aktiv — Admin-API-Login fehlt",
+      "authHint": "UMAMI_USERNAME und UMAMI_PASSWORD (Umami-Admin) oder UMAMI_API_TOKEN in .env.production setzen und Web neu starten. Das volle Umami-UI ist weiterhin unten erreichbar.",
+      "apiFailed": "Umami-Statistiken konnten nicht geladen werden. Zugangsdaten und Container prüfen.",
+      "thisMonthVisitors": "Besucher diesen Monat",
+      "thisMonthPageviews": "Seitenaufrufe diesen Monat",
+      "lastMonthVisitors": "Besucher letzten Monat",
+      "last30Visitors": "Besucher (30 Tage)",
+      "last30Hint": "Letzte 30 Tage",
+      "vsLastMonth": "{delta} ggü. Vormonat",
+      "byCountry": "Nach Land",
+      "byCountryHint": "Unique Visitors im laufenden Monat",
+      "byRegion": "Nach Region",
+      "byRegionHint": "Regionen / Bundesländer diesen Monat",
+      "topPages": "Top-Seiten",
+      "referrers": "Referrer",
+      "emptyMetrics": "Noch keine Daten für diesen Zeitraum."
     }
   },
   "whyItMatters": {

@@ -4,6 +4,7 @@ import {
   AdminPageHeader,
   AdminStatCard,
 } from "@/features/admin/ui";
+import { Link } from "@/i18n/navigation";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -42,6 +43,15 @@ export default async function AdminDashboardPage({ params }: Props) {
           href="/admin/ai"
         />
       </section>
+
+      <p className="mt-6 text-sm text-muted">
+        <Link
+          href="/admin/analytics"
+          className="font-medium text-accent hover:underline"
+        >
+          {t("nav.analytics")} →
+        </Link>
+      </p>
     </div>
   );
 }
