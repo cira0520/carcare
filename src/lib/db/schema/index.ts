@@ -3,6 +3,7 @@ export * from "./sessions";
 export * from "./vehicles";
 export * from "./service-records";
 export * from "./expenses";
+export * from "./fuel-logs";
 export * from "./vehicle-documents";
 export * from "./maintenance-reminders";
 export * from "./ai-advisor";

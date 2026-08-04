@@ -10,6 +10,7 @@ import {
   Wrench,
   User,
   BadgeCheck,
+  Fuel,
   type LucideIcon,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -18,6 +19,7 @@ export type AppNavIconKey =
   | "dashboard"
   | "vehicles"
   | "expenses"
+  | "fuel"
   | "reminders"
   | "assistant"
   | "billing"
@@ -29,6 +31,7 @@ const ICONS: Record<AppNavIconKey, LucideIcon> = {
   dashboard: LayoutDashboard,
   vehicles: Car,
   expenses: Wallet,
+  fuel: Fuel,
   reminders: Bell,
   assistant: Sparkles,
   billing: CreditCard,
