@@ -1,196 +1,168 @@
 # CarCare Digital
 
-Digitalni pasoš automobila — SaaS za servisnu istoriju, račune, troškove, kilometražu, dokumente i održavanje.
+Digital vehicle passport — service history, costs, fuel consumption, documents, reminders, and a verified history a buyer can check.
 
-> **Status:** početni scaffold (struktura + konfiguracija). Poslovne funkcije još nisu implementirane.
+Live: [carcaredigital.com](https://carcaredigital.com)
+
+The platform has three surfaces:
+
+- **Drivers (B2C)** — `/{locale}/app` — garage, service book, expenses, fuel log, reminders, AI assistant, QR passport, marketplace
+- **Workshops (B2B)** — `/{locale}/workshop` — customers, vehicles, work orders, service records, team, communications, stats
+- **Platform admin** — `/{locale}/admin` — users, workshops, billing, AI config, analytics, audit
+
+Locales: `en`, `sr`, `de`.
 
 ## Stack
 
-| Sloj | Tehnologija |
-|------|-------------|
-| Frontend | Next.js 15 (App Router), TypeScript, Tailwind CSS |
-| Backend | Next.js Route Handlers (`/api/*`) |
-| Database | PostgreSQL 16 + Drizzle ORM (šema kasnije) |
-| Auth | Supabase Auth (JWT util kao opcija za kasnije) |
-| Storage | S3-kompatibilan (lokalno MinIO; produkcija R2/S3) |
-| Infra | Docker Compose |
+| Layer | Technology |
+|-------|------------|
+| Frontend | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4 |
+| Backend | Next.js server actions + route handlers (`/api/*`) |
+| Database | PostgreSQL 16 + Drizzle ORM (PGlite for local dev) |
+| Auth | Built-in sessions (bcrypt + Postgres), TOTP 2FA for admins |
+| Storage | S3-compatible (MinIO locally, S3/R2 in production) |
+| Payments | Stripe (subscriptions) + manual/crypto activation |
+| AI | OpenAI-compatible provider, or the local RAG service in `services/ai-assistant` |
+| Analytics | Umami (self-hosted at `/umami`) |
+| Errors | Sentry |
+| Mobile | React Native / Expo (`mobile/`) |
 
-## Zahtevi
+## Requirements
 
-- **Node.js** ≥ 20
-- **npm** (ili pnpm/yarn)
-- **Docker Desktop** (za Postgres + MinIO)
+- Node.js ≥ 20
+- Docker (only for Postgres + MinIO; local dev works without it)
 
-## Brzi start
-
-### 1. Zavisnosti
+## Quick start
 
 ```bash
 npm install
+cp .env.example .env.local
+npm run dev
 ```
 
-### 2. Environment
+Local development defaults to **PGlite** (Postgres in a file), so no Docker is needed:
 
-```bash
-copy .env.example .env.local
+```
+DATABASE_URL=pglite:./data/carcare
 ```
 
-### 3. Baza (bez Dockera)
-
-Lokalno se koristi **PGlite** (Postgres u fajlu) — Docker nije potreban:
-
-```bash
-# već podešeno u .env.local:
-# DATABASE_URL=pglite:./data/carcare
-```
-
-Ako kasnije instaliraš Docker Desktop, možeš preći na pravi Postgres:
+To use real Postgres instead:
 
 ```bash
 docker compose up -d postgres
-# u .env.local:
+# .env.local
 # DATABASE_URL=postgresql://carcare:carcare@localhost:5432/carcare_digital
 npm run db:push
 ```
 
-### 4. Dev server
+Then open http://localhost:3000. Health check: `/api/health` (`?ready=1` also probes the database).
 
-```bash
-npm run dev
-```
+### Admin panel
 
-Aplikacija: http://localhost:3000  
-English: http://localhost:3000/en  
-Srpski: http://localhost:3000/sr  
-Registracija: http://localhost:3000/en/register  
-Login: http://localhost:3000/en/login  
-App (zaštićeno): http://localhost:3000/en/app  
-Profil: http://localhost:3000/en/app/profile  
-Health check: http://localhost:3000/api/health  
-API scaffold: http://localhost:3000/api/v1
-
-## Mobilna aplikacija (React Native / Expo)
-
-Android + iOS klijent u folderu `mobile/` (vozila, servisi, sken računa, QR pasoš, AI asistent).
-
-```bash
-# terminal 1 — API
-npm run dev
-
-# terminal 2 — Expo
-cd mobile
-npm install
-npm start
-```
-
-Detalji: [mobile/README.md](mobile/README.md). Auth: `POST /api/v1/auth/login` vraća Bearer token.
-
-## Struktura projekta
+Set these before first boot to create the initial super admin:
 
 ```
-carcare-digital/
-├── docker/                  # Postgres init skripte
-├── drizzle/                 # Migracije (generiše drizzle-kit)
-├── public/                  # Statički asseti
-├── src/
-│   ├── app/                 # Next.js App Router
-│   │   ├── api/
-│   │   │   ├── health/      # Liveness probe
-│   │   │   └── v1/          # Versionirani API (scaffold)
-│   │   ├── globals.css
-│   │   ├── layout.tsx
-│   │   └── page.tsx         # Placeholder landing
-│   ├── components/ui/       # Deljene UI komponente
-│   ├── features/            # Feature moduli (prazni stubovi)
-│   │   ├── vehicles/
-│   │   ├── service-book/
-│   │   ├── expenses/
-│   │   ├── documents/
-│   │   ├── maintenance/
-│   │   ├── advisor/
-│   │   └── billing/
-│   ├── lib/
-│   │   ├── auth/            # Supabase Auth + JWT stubovi
-│   │   ├── db/              # Drizzle client + schema
-│   │   ├── storage/         # S3/R2/MinIO stub
-│   │   ├── constants.ts
-│   │   └── env.ts           # Zod env schema
-│   ├── messages/            # i18n stubovi (sr / en)
-│   └── types/
-├── .env.example
-├── .env.local.example
-├── docker-compose.yml
-├── Dockerfile
-├── drizzle.config.ts
-├── next.config.ts
-├── package.json
-└── tsconfig.json
-```
-
-## Super Admin Panel
-
-Odvojeni panel na `/{locale}/admin` (nije povezan sa B2C `/app` ni B2B `/workshop`).
-
-```bash
-# u .env.local — kreira prvog super admina ako tabela nije prazna
-ADMIN_BOOTSTRAP_EMAIL=admin@carcare.digital
+ADMIN_BOOTSTRAP_EMAIL=admin@example.com
 ADMIN_BOOTSTRAP_PASSWORD=change-me-min-10-chars
 ```
 
-Zatim: http://localhost:3000/sr/admin/login
+Then sign in at `/en/admin/login`. Enable TOTP under admin settings.
 
-Funkcije: dashboard, korisnici (plan/status/impersonate/reset/delete), servisi, vozila, billing/MRR, AI, komunikacije, CMS, podrška, audit log, sistem, 2FA.
+## Scripts
 
-Produkcijski Docker stack: vidi plan / `.env.production.example` (produkcija kasnije).
-
-## NPM skripte
-
-| Komanda | Opis |
-|---------|------|
-| `npm run dev` | Next.js development (Turbopack) |
-| `npm run build` | Produkcijski build |
-| `npm run start` | Pokreni produkcijski build |
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server (Turbopack) |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run typecheck` | TypeScript, no emit |
 | `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript provera |
-| `npm run db:generate` | Generiši Drizzle migracije |
-| `npm run db:migrate` | Primeni migracije |
+| `npm test` | Unit tests (vitest) |
+| `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run test:smoke` | HTTP smoke checks + auth e2e |
+| `npm run db:generate` | Generate Drizzle migrations |
+| `npm run db:migrate` | Apply migrations |
 | `npm run db:studio` | Drizzle Studio |
-| `npm run docker:up` | Podigni Postgres + MinIO |
-| `npm run docker:down` | Ugasi kontejnere |
+| `npm run docker:up` | Start Postgres + MinIO |
 
-### Opciono: app u Dockeru
+CI runs typecheck, lint, unit tests, and build on every pull request.
 
-```bash
-docker compose --profile app up --build
+## Project layout
+
+```
+src/
+├── app/                    # App Router: [locale] pages, /api routes, /media, /api/files
+├── components/             # Shared UI (skeletons, error states, chrome)
+├── features/               # Domain modules
+│   ├── vehicles/           #   garage + owner-side vehicle linking
+│   ├── service-book/       #   service records, parts, verification
+│   ├── fuel/               #   fill-ups + full-to-full consumption
+│   ├── expenses/           #   costs, currency conversion, analytics
+│   ├── documents/          #   uploads + owner-only access checks
+│   ├── maintenance/        #   reminders + cron notifications
+│   ├── advisor/            #   AI assistant, DTC knowledge, quotas
+│   ├── passport/           #   public QR vehicle passport
+│   ├── marketplace/        #   listings, scoring, trust tiers, messaging
+│   ├── workshop/           #   B2B portal, RBAC, vehicle links
+│   ├── communications/     #   channels (email real; others env-gated)
+│   ├── billing/            #   plans, entitlements, Stripe, PDF reports
+│   └── admin/              #   platform admin, RBAC, analytics
+├── lib/
+│   ├── auth/               # sessions, cookies, passwords, validators
+│   ├── db/                 # Drizzle client, schema, constants
+│   ├── storage/            # S3 client, media visibility, file signatures
+│   ├── security/           # rate limiting
+│   └── env.ts              # env schema (fails fast in production)
+└── messages/               # en / sr / de translations
 ```
 
-## Environment promenljive
+Other top-level directories: `drizzle/` (SQL migrations), `e2e/` (Playwright), `mobile/` (Expo app), `services/ai-assistant/` (optional local AI service), `scripts/` (ops helpers), `docs/`.
 
-Vidi [`.env.example`](.env.example) za kompletan spisak.
+## File access
 
-Ključne grupe:
+Uploads are proxied by the app; the bucket is never public.
 
-- **App** — `NEXT_PUBLIC_APP_URL`, locale
-- **Database** — `DATABASE_URL`
-- **Supabase Auth** — `NEXT_PUBLIC_SUPABASE_URL`, anon + service role keys
-- **Storage** — `STORAGE_*` (endpoint, bucket, keys)
+- `/media/<key>` — public assets only (vehicle photos, used by the public passport and marketplace)
+- `/api/files/<key>` — documents and service attachments; requires a session and verifies the file belongs to a vehicle the caller owns
 
-## Razvojni plan (kratko)
+## Environment
 
-1. **Faza 0** — ovaj scaffold + auth wiring  
-2. **Faza 1** — vozila, km, servisna istorija, dokumenti  
-3. **Faza 2** — troškovi, reminderi, PDF export  
-4. **Faza 3** — AI advisor  
-5. **Faza 4** — Stripe pretplate  
-6. **Faza 5** — scale / B2B
+See [`.env.example`](.env.example) for the full list. Required in production:
 
-## Napomene
+- `DATABASE_URL`
+- `CRON_SECRET` (protects `/api/cron/*`)
+- `ADMIN_2FA_TICKET_SECRET` or `AUTH_SECRET`
 
-- Backend je **Next.js API** (ne FastAPI) radi jednog deployable monolita; FastAPI se može dodati kasnije ako zatreba odvojeni AI/ML servis.
-- Auth stubovi su u `src/lib/auth/` — implementacija sledi posle Supabase projekta.
-- Storage stub je S3-kompatibilan da lokalni MinIO i produkcijski R2/S3 dele isti interfejs.
-- Ne commit-uj `.env.local` ni secret ključeve.
+Optional integrations degrade gracefully when unset: Stripe, OpenAI / local AI service, Resend email, Umami analytics, S3 storage, crypto payments.
 
-## Licenca
+## Documentation
 
-Privatni projekat — TBD.
+| Topic | File |
+|-------|------|
+| Production checklist | [docs/PRODUCTION_CHECKLIST.md](docs/PRODUCTION_CHECKLIST.md) |
+| Plans and entitlements | [docs/PLANS.md](docs/PLANS.md) |
+| Analytics (Umami) | [docs/ANALYTICS.md](docs/ANALYTICS.md) |
+| AI assistant | [docs/AI_ASSISTANT.md](docs/AI_ASSISTANT.md) |
+| Local AI (Ollama) | [docs/LOCAL_AI.md](docs/LOCAL_AI.md) |
+| Marketplace | [docs/MARKETPLACE.md](docs/MARKETPLACE.md) |
+| Manual memberships | [docs/MANUAL_MEMBERSHIP.md](docs/MANUAL_MEMBERSHIP.md) |
+| QA smoke suite | [docs/QA_SMOKE.md](docs/QA_SMOKE.md) |
+| Mobile app | [mobile/README.md](mobile/README.md) |
+
+## Deployment
+
+Production runs on Docker Compose behind Caddy:
+
+```bash
+cd /opt/carcare
+git pull origin main
+./scripts/migrate-with-psql.sh
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+curl -sS 'https://carcaredigital.com/api/health?ready=1'
+```
+
+Daily cron jobs (`expire-plans`, `maintenance-reminders`, `communications`) authenticate with `CRON_SECRET`. See the production checklist for details.
+
+## License
+
+Private project.

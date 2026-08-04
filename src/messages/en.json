@@ -829,6 +829,7 @@
     "phoneHint": "Required for WhatsApp and Viber reminders. Use international format.",
     "notifications": "Reminder notifications",
     "notificationsHint": "Defaults for new reminders. You can still change channels per reminder.",
+    "channelsEmailOnly": "Reminders are sent by email. WhatsApp and Viber appear here once enabled for your account.",
     "preferredChannel": "Preferred channel",
     "channels": {
       "email": "Email",

@@ -37,7 +37,7 @@ export async function getUserPlanRow(userId: string): Promise<{
     stripeSubscriptionStatus: null,
   };
 
-  let plan = effectiveUserPlan(stored);
+  const plan = effectiveUserPlan(stored);
   if (
     plan === "free" &&
     stored.plan &&
