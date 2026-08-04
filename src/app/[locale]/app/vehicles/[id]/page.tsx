@@ -14,6 +14,11 @@ import type { VerificationStatus } from "@/lib/db/schema/service-records";
 import { VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
 import { listDocumentsForVehicle } from "@/features/documents/service";
 import { DocumentsPanel } from "@/features/documents/DocumentsPanel";
+import { VehicleLinkPanel } from "@/features/vehicles/VehicleLinkPanel";
+import {
+  listApprovedLinksForVehicle,
+  listPendingLinkRequestsForUser,
+} from "@/features/workshop/service/vehicle-links";
 import { listExpensesForVehicle } from "@/features/expenses/service";
 import { ExpensesPanel } from "@/features/expenses/ExpensesPanel";
 import { AdvisorPanel } from "@/features/advisor/AdvisorPanel";
@@ -39,6 +44,8 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     listDocumentsForVehicle(user.id, id),
     listExpensesForVehicle(user.id, id),
     listRemindersForVehicle(user.id, id),
+    listPendingLinkRequestsForUser(user.id, id),
+    listApprovedLinksForVehicle(user.id, id),
   ]);
   const services =
     settled[0].status === "fulfilled" ? settled[0].value : [];
@@ -48,6 +55,10 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     settled[2].status === "fulfilled" ? settled[2].value : [];
   const reminders =
     settled[3].status === "fulfilled" ? settled[3].value : [];
+  const pendingLinks =
+    settled[4].status === "fulfilled" ? settled[4].value : [];
+  const approvedLinks =
+    settled[5].status === "fulfilled" ? settled[5].value : [];
   for (const result of settled) {
     if (result.status === "rejected") {
       console.error("vehicle detail panel failed", result.reason);
@@ -215,6 +226,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
         userId={user.id}
         vehicleId={vehicle.id}
         locale={locale}
+      />
+
+      <VehicleLinkPanel
+        locale={locale}
+        pending={pendingLinks}
+        approved={approvedLinks}
       />
 
       <ServiceTimeline

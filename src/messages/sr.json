@@ -909,6 +909,16 @@
       "plan_limit_vehicles": "Dostigli ste limit vozila za vaš plan. Nadogradite u Pretplati."
     }
   },
+  "vehicleLinks": {
+    "title": "Istorija iz radionice",
+    "subtitle": "Odobrite radionicu i njihovi servisni zapisi se pojavljuju ovde kao verifikovana istorija.",
+    "pendingTitle": "{workshop} želi da priloži servisnu istoriju",
+    "pendingBody": "Pronašli su vaš VIN. Odobrenjem njihovi zapisi ulaze u istoriju ovog vozila kao potvrđeni od radionice.",
+    "approve": "Odobri",
+    "reject": "Odbij",
+    "linkedTo": "Povezano sa {workshop}",
+    "revoke": "Prekini vezu"
+  },
   "services": {
     "eyebrow": "Servisna istorija",
     "timelineTitle": "Servisna hronologija",
@@ -1601,7 +1611,22 @@
       "km": "Kilometraža",
       "engine": "Motor",
       "color": "Boja",
-      "linkedStub": "Povezivanje sa pasošem vozača preko VIN stiže u kasnijoj fazi (linkedVehicleId)."
+      "link": {
+        "title": "Poveži sa pasošem vlasnika",
+        "body": "Zamolite vlasnika da priloži servisnu istoriju ovog vozila svom CarCare pasošu. Vaši zapisi tada važe kao potvrđeni od radionice.",
+        "vinRequired": "Prvo dodajte VIN ovom vozilu — vlasnik se pronalazi preko VIN-a.",
+        "request": "Pošalji zahtev",
+        "requesting": "Šaljem…",
+        "awaiting": "Čeka se odobrenje vlasnika.",
+        "linked": "Povezano. Novi servisni zapisi se automatski objavljuju u istoriji vlasnika.",
+        "errors": {
+          "vin_required": "Prvo unesite ispravan VIN.",
+          "no_match": "Za ovaj VIN nije pronađen pasoš vlasnika.",
+          "not_found": "Vozilo nije pronađeno.",
+          "unauthorized": "Prijavite se ponovo.",
+          "server": "Došlo je do greške. Probajte ponovo."
+        }
+      }
     },
     "workOrders": {
       "title": "Radni nalozi",
@@ -1646,7 +1671,9 @@
       "revenue": "Prihod ovog meseca",
       "byStatus": "Nalozi po statusu",
       "empty": "Još nema podataka.",
-      "upgradeHint": "Napredni grafikoni otključavaju se na Professional planu."
+      "upgradeHint": "Napredni grafikoni otključavaju se na Professional planu.",
+      "lockedTitle": "Napredna statistika",
+      "upgradeCta": "Pogledaj planove"
     },
     "team": {
       "title": "Tim",

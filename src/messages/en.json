@@ -910,6 +910,16 @@
       "plan_limit_vehicles": "Vehicle limit reached for your plan. Upgrade in Billing."
     }
   },
+  "vehicleLinks": {
+    "title": "Workshop history",
+    "subtitle": "Approve a workshop and their service records appear here as verified history.",
+    "pendingTitle": "{workshop} wants to attach service history",
+    "pendingBody": "They matched your VIN. Approving lets their records appear on this vehicle as workshop-confirmed.",
+    "approve": "Approve",
+    "reject": "Decline",
+    "linkedTo": "Linked to {workshop}",
+    "revoke": "Unlink"
+  },
   "services": {
     "eyebrow": "Service history",
     "timelineTitle": "Service timeline",
@@ -1602,7 +1612,22 @@
       "km": "Odometer (km)",
       "engine": "Engine",
       "color": "Color",
-      "linkedStub": "Linking to a driver passport by VIN will arrive in a later phase (linkedVehicleId)."
+      "link": {
+        "title": "Link to owner passport",
+        "body": "Ask the owner to attach this vehicle's service history to their CarCare passport. Your records then count as workshop-confirmed.",
+        "vinRequired": "Add the VIN to this vehicle first — the owner is matched by VIN.",
+        "request": "Request link",
+        "requesting": "Sending…",
+        "awaiting": "Waiting for the owner to approve.",
+        "linked": "Linked. New service records are published to the owner's timeline automatically.",
+        "errors": {
+          "vin_required": "Add a valid VIN first.",
+          "no_match": "No owner passport could be matched for this VIN.",
+          "not_found": "Vehicle not found.",
+          "unauthorized": "Please sign in again.",
+          "server": "Something went wrong. Try again."
+        }
+      }
     },
     "workOrders": {
       "title": "Work orders",
@@ -1647,7 +1672,9 @@
       "revenue": "Revenue this month",
       "byStatus": "Work orders by status",
       "empty": "No data yet.",
-      "upgradeHint": "Advanced charts unlock on Professional and higher."
+      "upgradeHint": "Advanced charts unlock on Professional and higher.",
+      "lockedTitle": "Advanced statistics",
+      "upgradeCta": "See plans"
     },
     "team": {
       "title": "Team",

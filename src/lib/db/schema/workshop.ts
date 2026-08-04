@@ -314,6 +314,8 @@ export const workshopServiceRecords = pgTable(
     ),
     notes: text("notes"),
     shareToken: varchar("share_token", { length: 40 }),
+    /** Owner-timeline record created when the vehicle is linked and approved. */
+    publishedServiceRecordId: uuid("published_service_record_id"),
     archivedAt: timestamp("archived_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
