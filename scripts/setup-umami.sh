@@ -53,15 +53,8 @@ echo "==> Start Umami + Caddy"
 $COMPOSE up -d umami caddy
 
 echo "==> Wait for Umami (up to 5 min)"
-i=0
-while [ "$i" -lt 60 ]; do
-  if $COMPOSE exec -T umami curl -fsS http://127.0.0.1:3000/umami 2>/dev/null | grep -qi umami; then
-    echo "Umami is responding on /umami"
-    break
-  fi
-  i=$((i + 1))
-  sleep 5
-done
+chmod +x "$ROOT/scripts/umami-wait.sh"
+"$ROOT/scripts/umami-wait.sh" "$ENV_FILE"
 
 $COMPOSE ps umami caddy
 echo ""

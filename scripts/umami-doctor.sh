@@ -45,6 +45,11 @@ $COMPOSE exec -T postgres psql -U "$(env_get "$ENV_FILE" POSTGRES_USER)" -d umam
   || true
 
 echo ""
+echo "=== Wait for Umami ==="
+chmod +x "$ROOT/scripts/umami-wait.sh"
+"$ROOT/scripts/umami-wait.sh" "$ENV_FILE" 12 || true
+
+echo ""
 echo "=== API heartbeat (internal) ==="
 $COMPOSE exec -T umami curl -fsS http://127.0.0.1:3000/umami/api/heartbeat || echo FAIL
 

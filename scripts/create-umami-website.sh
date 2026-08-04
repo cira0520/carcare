@@ -70,8 +70,8 @@ split_body_status() {
 echo "==> Ensure Umami is running"
 $COMPOSE up -d umami >/dev/null
 
-echo "==> Run migrations (safe to repeat)"
-$COMPOSE exec -T umami sh -c 'cd /app && npx prisma migrate deploy' || true
+echo "==> Wait for Umami to accept connections"
+"$ROOT/scripts/umami-wait.sh" "$ENV_FILE"
 
 echo "==> Login as ${UMAMI_USER}"
 login_payload="$(printf '{"username":"%s","password":"%s"}' "$UMAMI_USER" "$UMAMI_PASS")"
