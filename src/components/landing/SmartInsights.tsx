@@ -41,7 +41,7 @@ export async function SmartInsights() {
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
-          <p className="mt-5 inline-flex rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-sky-200 uppercase">
+          <p className="mt-5 inline-flex rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-accent uppercase dark:text-sky-200">
             {t("premiumBadge")}
           </p>
           <Link href="/register" className="btn-primary mt-6">
@@ -87,7 +87,7 @@ export async function SmartInsights() {
               key={key}
               as="li"
               delay={100 + i * 70}
-              className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+              className="landing-card flex gap-3 rounded-2xl p-4"
             >
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
                 <Icon className="h-4 w-4" strokeWidth={1.75} />

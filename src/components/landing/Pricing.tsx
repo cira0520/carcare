@@ -53,10 +53,10 @@ export async function Pricing() {
                 key={key}
                 as="article"
                 delay={index * 80}
-                className={`hover-glow relative flex flex-col rounded-2xl border p-6 md:p-7 ${
+                className={`hover-glow relative flex flex-col rounded-2xl p-6 md:p-7 ${
                   featured
-                    ? "border-accent bg-gradient-to-b from-accent/20 to-white/[0.03] shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)]"
-                    : "border-white/10 bg-white/[0.03]"
+                    ? "border border-accent bg-gradient-to-b from-accent/10 to-surface shadow-[0_20px_50px_-24px_rgba(37,99,235,0.35)] dark:from-accent/20 dark:to-white/[0.03] dark:shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)]"
+                    : "landing-card"
                 }`}
               >
                 {featured ? (
@@ -79,12 +79,12 @@ export async function Pricing() {
                   <span className="text-sm text-muted dark:text-white/45">{t("perMonth")}</span>
                 </p>
                 {key === "premium" || key === "pro" ? (
-                  <p className="mt-2 text-sm font-medium text-sky-200/90">
+                  <p className="mt-2 text-sm font-medium text-accent dark:text-sky-200/90">
                     {t(`plans.${key}.yearly`)}
                   </p>
                 ) : null}
 
-                <ul className="mt-8 flex flex-1 flex-col gap-3 text-sm text-white/70">
+                <ul className="mt-8 flex flex-1 flex-col gap-3 text-sm text-foreground/80 dark:text-white/70">
                   {features.map((feature) => (
                     <li key={feature} className="flex gap-2">
                       <Check
@@ -101,7 +101,7 @@ export async function Pricing() {
                   className={`mt-10 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition ${
                     featured
                       ? "btn-primary w-full"
-                      : "w-full border border-white/15 bg-white/[0.04] text-white hover:border-accent/40 hover:bg-white/[0.07]"
+                      : "w-full border border-border bg-surface text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
                   }`}
                 >
                   {key === "business"
@@ -117,7 +117,7 @@ export async function Pricing() {
           })}
         </div>
 
-        <Reveal delay={100} className="mt-10 rounded-2xl border border-white/10 bg-white/[0.025] p-6">
+        <Reveal delay={100} className="landing-card mt-10 rounded-2xl p-6">
           <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold">
             {t("addOns.title")}
           </h3>
@@ -126,7 +126,7 @@ export async function Pricing() {
             {(t.raw("addOns.items") as string[]).map((item) => (
               <div
                 key={item}
-                className="rounded-xl border border-dashed border-white/15 bg-black/10 px-4 py-3 text-sm text-white/70"
+                className="rounded-xl border border-dashed border-border bg-surface px-4 py-3 text-sm text-foreground/80 dark:border-white/15 dark:bg-black/10 dark:text-white/70"
               >
                 {item}
               </div>
