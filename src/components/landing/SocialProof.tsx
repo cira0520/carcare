@@ -42,9 +42,9 @@ export async function SocialProof() {
             <Reveal
               key={m.label}
               delay={i * 70}
-              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+              className="hover-glow landing-card rounded-2xl p-5"
             >
-              <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-white">
+              <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground dark:text-white">
                 <CountUp
                   value={m.value}
                   prefix={m.prefix ?? ""}
@@ -65,7 +65,7 @@ export async function SocialProof() {
               key={q.name}
               as="article"
               delay={i * 80}
-              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              className="hover-glow landing-card rounded-2xl p-6"
             >
               <blockquote>
                 <p className="text-base leading-relaxed text-foreground">

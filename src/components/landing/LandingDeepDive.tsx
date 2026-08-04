@@ -36,7 +36,7 @@ export async function LandingDeepDive() {
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
         </Reveal>
@@ -149,13 +149,13 @@ export async function LandingDeepDive() {
           </Link>
           <Link
             href="/demo"
-            className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
+            className="btn-ghost border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
           >
             {t("ctaDemo")}
           </Link>
           <Link
             href="/register"
-            className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
+            className="btn-ghost border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
           >
             {t("ctaRegister")}
           </Link>

@@ -48,12 +48,12 @@ export async function Features() {
               key={key}
               as="li"
               delay={index * 60}
-              className={`hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5 ${
+              className={`hover-glow landing-card rounded-2xl p-5 ${
                 index < 2 ? "lg:col-span-3" : "lg:col-span-2"
               }`}
             >
               <span
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-black/20 ${tone}`}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-accent/10 dark:bg-black/20 ${tone}`}
               >
                 <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </span>

@@ -49,7 +49,7 @@ export async function WhyItMatters() {
               key={key}
               as="li"
               delay={index * 70}
-              className="hover-glow rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+              className="hover-glow landing-card rounded-2xl p-5"
             >
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
                 <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
