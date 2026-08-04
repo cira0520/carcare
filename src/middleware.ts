@@ -44,7 +44,6 @@ export default function middleware(request: NextRequest) {
     pathWithoutLocale === "/admin" ||
     (pathWithoutLocale.startsWith("/admin/") &&
       !pathWithoutLocale.startsWith("/admin/login"));
-  const isAdminLoginRoute = pathWithoutLocale === "/admin/login";
   const isAuthRoute =
     pathWithoutLocale === "/login" ||
     pathWithoutLocale === "/register" ||
@@ -55,9 +54,9 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL(`/${locale}/admin/login`, request.url));
   }
 
-  if (isAdminLoginRoute && hasAdminSession) {
-    return NextResponse.redirect(new URL(`/${locale}/admin`, request.url));
-  }
+  // Do NOT bounce /admin/login → /admin based on cookie alone.
+  // A stale/revoked cookie would redirect-loop with AdminPanelShell
+  // (cookie present → panel → null session → login → cookie present → …).
 
   if ((isAppRoute || isWorkshopRoute) && !hasSession) {
     const loginUrl = new URL(`/${locale}/login`, request.url);

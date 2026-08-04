@@ -18,7 +18,10 @@ export async function AdminPanelShell({
   locale: string;
 }) {
   const admin = await getAdminSessionUser();
-  if (!admin) redirect(`/${locale}/admin/login`);
+  if (!admin) {
+    // Cookie may still be present but invalid — clear it to avoid a redirect loop.
+    redirect(`/api/admin/session/clear?locale=${encodeURIComponent(locale)}`);
+  }
 
   const t = await getTranslations("admin");
 
