@@ -49,23 +49,20 @@ export default async function MarketplaceBrowsePage({
   });
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[radial-gradient(ellipse_at_top,_#0c1a2e_0%,_#060b14_55%,_#04070c_100%)] text-zinc-100">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-        }}
-        aria-hidden
-      />
-
+    <div className="marketplace-shell">
       <header className="relative z-10 border-b border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-          <Link href="/" className="font-[family-name:var(--font-display)] text-xl tracking-tight text-white">
+          <Link
+            href="/"
+            className="font-[family-name:var(--font-display)] text-xl tracking-tight text-white"
+          >
             CarCare <span className="text-sky-400">Market</span>
           </Link>
           <div className="flex gap-3 text-sm">
-            <Link href="/app/marketplace" className="text-zinc-300 hover:text-white">
+            <Link
+              href="/app/marketplace"
+              className="text-zinc-300 hover:text-white"
+            >
               {t("sellCta")}
             </Link>
             <Link href="/login" className="text-sky-400 hover:text-sky-300">
@@ -106,31 +103,31 @@ export default async function MarketplaceBrowsePage({
             name="q"
             defaultValue={one(sp.q) || ""}
             placeholder={t("filters.search")}
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white md:col-span-2"
+            className="marketplace-field md:col-span-2"
           />
           <input
             name="make"
             defaultValue={one(sp.make) || ""}
             placeholder={t("filters.make")}
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
+            className="marketplace-field"
           />
           <input
             name="model"
             defaultValue={one(sp.model) || ""}
             placeholder={t("filters.model")}
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
+            className="marketplace-field"
           />
           <input
             name="scoreMin"
             type="number"
             defaultValue={one(sp.scoreMin) || ""}
             placeholder={t("filters.scoreMin")}
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
+            className="marketplace-field"
           />
           <select
             name="tier"
             defaultValue={trustTier || ""}
-            className="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
+            className="marketplace-field"
           >
             <option value="">{t("filters.anyTier")}</option>
             <option value="basic">{t("filters.tierBasic")}</option>
@@ -148,7 +145,7 @@ export default async function MarketplaceBrowsePage({
           </label>
           <button
             type="submit"
-            className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-sky-400 md:col-span-6 md:w-fit"
+            className="btn-primary md:col-span-6 md:w-fit"
           >
             {t("filters.apply")}
           </button>
@@ -169,7 +166,7 @@ export default async function MarketplaceBrowsePage({
                   href={`/marketplace/${listing.slug}`}
                   className="group block"
                 >
-                  <div className="aspect-[16/10] overflow-hidden bg-zinc-900">
+                  <div className="aspect-[16/10] overflow-hidden rounded-xl bg-zinc-900/80 ring-1 ring-white/10">
                     {cover ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img

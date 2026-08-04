@@ -47,7 +47,7 @@ export default async function MarketplaceListingPage({ params }: Props) {
   const tierMeta = TIER_META[tier];
 
   return (
-    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_#0c1a2e_0%,_#060b14_55%,_#04070c_100%)] text-zinc-100">
+    <div className="marketplace-shell">
       <header className="border-b border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
           <Link href="/marketplace" className="text-sky-400 hover:text-sky-300">
