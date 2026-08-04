@@ -1,25 +1,14 @@
 # Site analytics (Umami)
 
-CarCare uses **self-hosted Umami** (privacy-friendly) for:
-
-- Pageviews & unique visitors
-- Monthly totals (this month vs last month)
-- **Country and region** breakdown
-- Top pages & referrers
-
-## Where to look
+CarCare uses **self-hosted Umami** on the **main domain** (no extra DNS):
 
 | Surface | URL |
 |---------|-----|
-| Admin summary | `/[locale]/admin/analytics` |
-| Full Umami UI | **`https://umami.$DOMAIN`** (required) |
-| Tracker script | `https://$DOMAIN/umami/script.js` (same-origin proxy) |
+| Umami dashboard | **`https://carcaredigital.com/umami`** |
+| Admin summary | `/admin/analytics` |
+| Tracker script | `https://carcaredigital.com/umami/script.js` |
 
-> The official Umami Docker image serves at `/` only. Runtime `BASE_PATH` does **not** work and shows “Page not found”. Use the **subdomain**.
-
-## DNS
-
-Create an **A/AAAA** record: `umami` → same IP as `$DOMAIN`.
+The Umami image is **built with `BASE_PATH=/umami`** (`docker/umami/Dockerfile`) because the official image does not support runtime subpaths.
 
 ## One-time setup on VPS
 
@@ -27,26 +16,26 @@ Create an **A/AAAA** record: `umami` → same IP as `$DOMAIN`.
 cd /opt/carcare
 git fetch origin && git reset --hard origin/main
 
-# Ensure umami + caddy pick up the new Caddyfile
-docker compose -f docker-compose.prod.yml --env-file .env.production up -d umami caddy
+# First build takes ~10–15 min (clones Umami + npm build)
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build umami caddy
 
-# Open https://umami.carcaredigital.com
-# First login: admin / umami  → change password immediately
+# Open https://carcaredigital.com/umami
+# Login: admin / umami  → change password immediately
 # Settings → Websites → Add → copy Website ID
 
 # .env.production:
 # NEXT_PUBLIC_UMAMI_WEBSITE_ID=<id>
 # NEXT_PUBLIC_UMAMI_URL=https://carcaredigital.com/umami
-# UMAMI_DASHBOARD_URL=https://umami.carcaredigital.com
-# UMAMI_API_URL=http://umami:3000
+# UMAMI_DASHBOARD_URL=https://carcaredigital.com/umami
+# UMAMI_API_URL=http://umami:3000/umami
 # UMAMI_USERNAME=admin
 # UMAMI_PASSWORD=<new-password>
 
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
 ```
 
-## Notes
+## Troubleshooting
 
-- Tracker: `src/components/analytics/UmamiAnalytics.tsx`
-- Admin API: `src/features/admin/site-analytics/` (talks to `http://umami:3000`)
-- Geolocation needs client IP via Caddy (`X-Forwarded-For`)
+- **Page not found** — rebuild umami: `docker compose … up -d --build umami caddy`
+- **Admin stats empty** — set `UMAMI_USERNAME` / `UMAMI_PASSWORD` in `.env.production`, restart `web`
+- Subdomain `umami.$DOMAIN` is **not required** (optional; was causing Cloudflare 525)
