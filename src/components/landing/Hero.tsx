@@ -43,7 +43,10 @@ export async function Hero() {
           </p>
 
           <div className="animate-rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/register" className="btn-primary px-6 py-3.5">
+            <Link
+              href="/register?intent=workshop"
+              className="btn-primary px-6 py-3.5"
+            >
               {t("primaryCta")}
             </Link>
             <Link

@@ -4,16 +4,25 @@ import { LoginForm } from "@/components/auth/LoginForm";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ next?: string }>;
 };
 
-export default async function LoginPage({ params }: PageProps) {
+export default async function LoginPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
+  const { next } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations("auth");
+  const workshopNext = Boolean(next?.includes("workshop"));
 
   return (
-    <AuthShell title={t("loginTitle")} subtitle={t("loginSubtitle")}>
-      <LoginForm />
+    <AuthShell
+      eyebrow={t("loginEyebrow")}
+      title={t("loginTitle")}
+      subtitle={
+        workshopNext ? t("loginWorkshopSubtitle") : t("loginSubtitle")
+      }
+    >
+      <LoginForm next={next} />
     </AuthShell>
   );
 }

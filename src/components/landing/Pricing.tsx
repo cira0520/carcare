@@ -37,14 +37,16 @@ export async function Pricing() {
             const features = t.raw(`plans.${key}.features`) as string[];
             const href =
               key === "business"
-                ? "/workshop/onboarding"
+                ? user
+                  ? "/workshop/onboarding"
+                  : "/register?intent=workshop"
                 : key === "free"
                 ? user
                   ? "/app/vehicles"
-                  : "/register"
+                  : "/register?intent=driver"
                 : user
                   ? "/app/billing"
-                  : "/register";
+                  : "/register?intent=driver";
 
             return (
               <Reveal
