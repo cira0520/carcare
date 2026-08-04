@@ -1,115 +1,81 @@
-# CarCare Digital — Instagram & Twitter/X posts
+# CarCare Digital — Instagram & Twitter/X posts (English)
 
-Spremni tekstovi + slike. Link: **https://carcaredigital.com**
+Ready-to-post captions + images. Link: **https://carcaredigital.com**
 
-## Fajlovi (slike)
+## Image files
 
-| Platforma | Format | Fajl |
-|-----------|--------|------|
-| Instagram feed | 1:1 | `ig-post-launch-sr.png` |
-| Instagram feed (vrednosti) | 1:1 | `ig-post-value-sr.png` |
-| Instagram Story | 9:16 | `ig-story-features-sr.png` |
-| Twitter/X (SR) | 16:9 | `twitter-post-launch-sr.png` |
-| Twitter/X (EN) | 16:9 | `twitter-post-launch-en.png` |
+| Platform | Format | File |
+|----------|--------|------|
+| Instagram feed (launch) | 1:1 | `ig-post-launch-en.png` |
+| Instagram feed (value) | 1:1 | `ig-post-value-en.png` |
+| Instagram Story | 9:16 | `ig-story-features-en.png` |
+| Twitter/X | 16:9 | `twitter-post-launch-en.png` |
 
 ---
 
-## Instagram — Post 1 (lansiranje)
+## Instagram — Post 1 (launch)
 
-**Slika:** `ig-post-launch-sr.png`
-
-```
-CarCare Digital — kao zdravstveni karton, ali za auto.
-
-Kompletna digitalna istorija vozila na jednom mestu:
-✓ Digitalna servisna knjižica
-✓ QR pasoš vozila (za prodaju i servis)
-✓ Praćenje troškova
-✓ AI asistent (Plus)
-
-Bez papira. Bez zaboravljenih servisa. Sa dokazom za kupca.
-
-Počni besplatno → carcaredigital.com
-
-#CarCareDigital #AutoServis #DigitalniAuto #Vozila #ServisnaKnjizica #AutoProdaja #AI
-```
-
-**EN verzija (ako hoćeš ENG publiku):**
+**Image:** `ig-post-launch-en.png`
 
 ```
 CarCare Digital — like a health record, for your car.
 
 Your vehicle’s complete digital history in one place:
 ✓ Digital service book
-✓ QR vehicle passport
+✓ QR vehicle passport (for selling & workshops)
 ✓ Cost tracking
 ✓ AI assistant (Plus)
 
+No more paper. No missed services. Proof buyers can trust.
+
 Start free → carcaredigital.com
 
-#CarCareDigital #CarMaintenance #VehicleHistory #DigitalGarage
+#CarCareDigital #CarMaintenance #VehicleHistory #DigitalGarage #CarResale #AutoTech #AI
 ```
 
 ---
 
-## Instagram — Post 2 (šta nudi)
+## Instagram — Post 2 (what we offer)
 
-**Slika:** `ig-post-value-sr.png`
+**Image:** `ig-post-value-en.png`
 
 ```
-Za vozače i servise.
+Built for drivers and workshops.
 
-1️⃣ Istorija servisa — datumi, km, radionica, beleške
-2️⃣ Dokaz za prodaju — QR pasoš koji kupac može da skenira
-3️⃣ Portal za radionice — CRM, nalozi, komunikacija sa klijentima
+1️⃣ Service history — dates, mileage, shops, notes
+2️⃣ Proof for resale — a QR passport buyers can scan
+3️⃣ Workshop portal — CRM, work orders, customer communication
 
-Jedna platforma. Jasnija istorija. Veća poverenja pri prodaji.
+One platform. Clearer history. More trust when you sell.
 
 carcaredigital.com
 
-#AutoBiznis #Radionica #CarCareDigital #ServisAuta
+#AutoBusiness #WorkshopTools #CarCareDigital #VehicleService
 ```
 
 ---
 
 ## Instagram — Story
 
-**Slika:** `ig-story-features-sr.png`
+**Image:** `ig-story-features-en.png`
 
-**Tekst na Stickers / caption (opciono):**
+**Optional sticker / caption:**
 
 ```
-Kao zdravstveni karton — za auto 🚗
-Link u bio → carcaredigital.com
+Like a health record — for your car
+Link in bio → carcaredigital.com
 ```
 
-**Predlog sticker-a:**
+**Sticker ideas:**
 - Link sticker: `https://carcaredigital.com`
-- Poll: „Čuvaš li servisne papire?“ → Da / Ne, gubim ih
-- CTA: „Počni besplatno“
+- Poll: “Do you still keep paper service records?” → Yes / I lose them
+- CTA: “Start free”
 
 ---
 
-## Twitter / X — Post (SR)
+## Twitter / X — Post
 
-**Slika:** `twitter-post-launch-sr.png`
-
-```
-CarCare Digital
-
-Kompletna digitalna istorija auta. Zauvek.
-
-Servisi, troškovi, QR pasoš i AI saveti — na jednom mestu.
-Za vozače i radionice.
-
-Počni besplatno → https://carcaredigital.com
-```
-
----
-
-## Twitter / X — Post (EN)
-
-**Slika:** `twitter-post-launch-en.png`
+**Image:** `twitter-post-launch-en.png`
 
 ```
 CarCare Digital
@@ -124,45 +90,45 @@ Start free → https://carcaredigital.com
 
 ---
 
-## Twitter / X — Thread (opciono, 4 tweet-a)
+## Twitter / X — Thread (4 tweets)
 
 **1/4**
 ```
-Auto nema zdravstveni karton.
-Mi smo ga napravili.
+Cars don’t have a health record.
+We built one.
 
-CarCare Digital = digitalna istorija vozila.
+CarCare Digital = your vehicle’s digital history.
 ```
 
 **2/4**
 ```
-Šta dobijaš:
-• digitalnu servisnu knjižicu
-• QR pasoš za kupca / servis
-• praćenje troškova
-• AI savete na Plus planu
+What you get:
+• digital service book
+• QR passport for buyers / shops
+• cost tracking
+• AI tips on the Plus plan
 ```
 
 **3/4**
 ```
-Za radionice: portal sa klijentima, nalozima i istorijom vozila — manje papira, više poverenja.
+For workshops: a portal with customers, work orders, and vehicle history — less paperwork, more trust.
 ```
 
 **4/4**
 ```
-Besplatan start.
+Start free.
 → https://carcaredigital.com
 ```
 
 ---
 
-## Kratki bio (za profile)
+## Profile bios
 
 **Instagram bio:**
 ```
-Digitalna istorija auta 🔧
-Servisi · QR pasoš · Troškovi · AI
-Počni besplatno 👇
+Your car’s digital history
+Service book · QR passport · Costs · AI
+Start free 👇
 carcaredigital.com
 ```
 
