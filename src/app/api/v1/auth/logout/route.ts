@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { destroySessionToken } from "@/lib/auth/session";
+import { destroySession, destroySessionToken } from "@/lib/auth/session";
 import { jsonError, requireApiUser } from "@/lib/api/auth";
 
 export async function POST(request: Request) {
@@ -10,6 +10,9 @@ export async function POST(request: Request) {
   const match = header ? /^Bearer\s+(.+)$/i.exec(header.trim()) : null;
   if (match?.[1]) {
     await destroySessionToken(match[1].trim());
+  } else {
+    // Cookie-authenticated caller: revoke the session row and clear the cookie.
+    await destroySession();
   }
 
   return NextResponse.json({ data: { ok: true } });

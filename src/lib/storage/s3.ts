@@ -7,7 +7,6 @@
 import {
   DeleteObjectCommand,
   GetObjectCommand,
-  PutBucketPolicyCommand,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
@@ -31,7 +30,6 @@ type StorageConfig = {
 };
 
 let client: S3Client | null = null;
-let publicReadEnsured = false;
 
 function readConfig(): StorageConfig | null {
   const endpoint = process.env.STORAGE_ENDPOINT?.trim();
@@ -113,6 +111,9 @@ export function keyFromStoredUrl(url: string): string | null {
   if (url.startsWith("/media/")) {
     return url.slice("/media/".length);
   }
+  if (url.startsWith("/api/files/")) {
+    return url.slice("/api/files/".length);
+  }
   if (url.startsWith("/uploads/")) {
     return url.slice("/uploads/".length);
   }
@@ -128,6 +129,9 @@ export function keyFromStoredUrl(url: string): string | null {
     if (parsed.pathname.startsWith("/media/")) {
       return parsed.pathname.slice("/media/".length);
     }
+    if (parsed.pathname.startsWith("/api/files/")) {
+      return parsed.pathname.slice("/api/files/".length);
+    }
     if (parsed.pathname.startsWith("/uploads/")) {
       return parsed.pathname.slice("/uploads/".length);
     }
@@ -142,36 +146,10 @@ export function keyFromStoredUrl(url: string): string | null {
   return null;
 }
 
-async function ensurePublicRead(config: StorageConfig) {
-  if (publicReadEnsured) return;
-  publicReadEnsured = true;
-  const policy = JSON.stringify({
-    Version: "2012-10-17",
-    Statement: [
-      {
-        Sid: "PublicReadGetObject",
-        Effect: "Allow",
-        Principal: { AWS: ["*"] },
-        Action: ["s3:GetObject"],
-        Resource: [`arn:aws:s3:::${config.bucket}/*`],
-      },
-    ],
-  });
-  try {
-    await getClient(config).send(
-      new PutBucketPolicyCommand({
-        Bucket: config.bucket,
-        Policy: policy,
-      }),
-    );
-  } catch (error) {
-    // Non-fatal: app still serves via /media with credentials.
-    console.warn("[storage] could not set public-read bucket policy", error);
-  }
-}
-
 /**
- * Upload a public object. Returns a browser-reachable same-origin `/media/...` URL.
+ * Upload an object. Returns a same-origin `/media/...` URL; delivery is always
+ * proxied by the app (public assets via /media, private via /api/files) so the
+ * bucket itself stays private.
  * `key` example: `vehicles/uuid.jpg`
  */
 export async function uploadPublicObject(opts: {
@@ -181,7 +159,6 @@ export async function uploadPublicObject(opts: {
 }): Promise<string> {
   const config = readConfig();
   if (config) {
-    await ensurePublicRead(config);
     await getClient(config).send(
       new PutObjectCommand({
         Bucket: config.bucket,
@@ -210,7 +187,6 @@ export async function getPublicObject(key: string): Promise<StoredObject | null>
 
   const config = readConfig();
   if (config) {
-    await ensurePublicRead(config);
     try {
       const result = await getClient(config).send(
         new GetObjectCommand({ Bucket: config.bucket, Key: safeKey }),

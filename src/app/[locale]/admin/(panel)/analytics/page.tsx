@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AnalyticsPageChrome } from "@/features/admin/site-analytics/AnalyticsPageChrome";
 import { getCachedSiteAnalytics } from "@/features/admin/site-analytics/cached";
@@ -16,6 +17,7 @@ function pctChange(current: number, previous: number): string | null {
 export default async function AdminSiteAnalyticsOverviewPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "dashboard:read");
   const t = await getTranslations("admin.siteAnalytics");
   const data = await getCachedSiteAnalytics();
 

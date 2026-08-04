@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { desc } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
@@ -14,6 +15,7 @@ type Props = { params: Promise<{ locale: string }> };
 export default async function AdminSupportPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "support:read");
   const t = await getTranslations("admin");
   const db = await getDb();
   const rows = await db

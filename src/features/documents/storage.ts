@@ -4,6 +4,7 @@ import {
   deletePublicObject,
   uploadPublicObject,
 } from "@/lib/storage/s3";
+import { assertFileMatchesMime } from "@/lib/storage/file-signature";
 import { allowedMimesForType, PDF_TYPE } from "./mime";
 
 const MAX_IMAGE = 5 * 1024 * 1024;
@@ -34,9 +35,11 @@ export async function saveVehicleDocumentFile(
 
   const filename = `${randomUUID()}.${extForMime(file.type)}`;
   const key = `documents/${filename}`;
+  const body = Buffer.from(await file.arrayBuffer());
+  assertFileMatchesMime(body, file.type);
   const url = await uploadPublicObject({
     key,
-    body: Buffer.from(await file.arrayBuffer()),
+    body,
     contentType: file.type,
   });
 

@@ -110,10 +110,10 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         permission: "system:read",
       },
       {
+        // Own-account 2FA — every admin must be able to reach it.
         href: "/admin/settings",
         labelKey: "settings",
         iconKey: "settings",
-        permission: "system:write",
       },
     ],
   },

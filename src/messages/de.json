@@ -1269,6 +1269,7 @@
       "vehicle_not_found": "Fahrzeug nicht gefunden.",
       "validation": "Geben Sie eine Frage ein (max. 2000 Zeichen).",
       "limit": "Monatliches AI-Limit erreicht.",
+      "rate_limited": "Zu viele Fragen in kurzer Zeit. Warten Sie einen Moment und versuchen Sie es erneut.",
       "no_api_key": "AI ist nicht konfiguriert (fehlender OPENAI_API_KEY).",
       "openai": "Der AI-Dienst ist fehlgeschlagen. Bitte gleich erneut versuchen.",
       "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen."

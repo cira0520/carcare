@@ -22,12 +22,14 @@ export async function sendEmail(
     "CarCare Digital <onboarding@resend.dev>";
 
   if (!apiKey) {
+    // Recipients and bodies carry PII — log only non-identifying metadata.
+    const recipients = Array.isArray(input.to) ? input.to.length : 1;
     console.info(
       "[email:dev]",
       JSON.stringify({
-        to: input.to,
+        recipients,
         subject: input.subject,
-        text: input.text,
+        bodyChars: input.text.length,
       }),
     );
     return { ok: true, skipped: true };

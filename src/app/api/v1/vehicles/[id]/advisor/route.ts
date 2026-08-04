@@ -34,7 +34,7 @@ export async function POST(request: Request, context: RouteContext) {
     );
     if (!result.ok) {
       const status =
-        result.error === "limit"
+        result.error === "limit" || result.error === "rate_limited"
           ? 429
           : result.error === "vehicle_not_found"
             ? 404

@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getAdminDashboardMetrics } from "@/features/admin/metrics";
 import {
@@ -29,6 +30,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   const { locale } = await params;
   const sp = await searchParams;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "billing:read");
   const t = await getTranslations("admin");
   const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, stripe] =
     await Promise.all([

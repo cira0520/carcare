@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { adminUpdateWorkshopAction } from "@/features/admin/actions";
@@ -13,6 +14,7 @@ type Props = { params: Promise<{ locale: string; id: string }> };
 export default async function AdminWorkshopDetailPage({ params }: Props) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "workshops:read");
   const t = await getTranslations("admin");
   const data = await getWorkshopAdminDetail(id);
   if (!data) notFound();

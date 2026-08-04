@@ -3,6 +3,7 @@ import {
   deletePublicObject,
   uploadPublicObject,
 } from "@/lib/storage/s3";
+import { assertFileMatchesMime } from "@/lib/storage/file-signature";
 
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -19,6 +20,7 @@ export async function saveVehiclePhoto(file: File): Promise<string> {
     file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
   const key = `vehicles/${randomUUID()}.${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+  assertFileMatchesMime(buffer, file.type);
   return uploadPublicObject({
     key,
     body: buffer,

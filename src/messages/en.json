@@ -1271,6 +1271,7 @@
       "vehicle_not_found": "Vehicle not found.",
       "validation": "Enter a question (max 2000 characters).",
       "limit": "Monthly AI limit reached.",
+      "rate_limited": "Too many questions in a short time. Wait a moment and try again.",
       "no_api_key": "AI is not configured (missing OPENAI_API_KEY).",
       "openai": "The AI service failed. Try again shortly.",
       "server": "Something went wrong. Try again."
