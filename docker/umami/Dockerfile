@@ -11,7 +11,10 @@ FROM node:22-alpine AS deps
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 COPY --from=source /src/package.json /src/pnpm-lock.yaml ./
-RUN npm install -g pnpm && pnpm install --frozen-lockfile
+# pnpm 10+ blocks postinstall scripts unless strictDepBuilds is disabled (Prisma, esbuild, sharp).
+RUN npm install -g pnpm@10.15.1 \
+  && printf 'strictDepBuilds: false\n' > pnpm-workspace.yaml \
+  && pnpm install --frozen-lockfile
 
 FROM node:22-alpine AS builder
 WORKDIR /app
@@ -32,10 +35,11 @@ ENV BASE_PATH=/umami
 
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs \
-  && npm install -g pnpm \
+  && npm install -g pnpm@10.15.1 \
   && apk add --no-cache curl
 
-RUN pnpm add npm-run-all dotenv prisma@6.7.0 \
+RUN printf 'strictDepBuilds: false\n' > pnpm-workspace.yaml \
+  && pnpm add npm-run-all dotenv prisma@6.7.0 \
   && chown -R nextjs:nodejs node_modules/.pnpm/ 2>/dev/null || true
 
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
