@@ -31,24 +31,26 @@ Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optio
 
 ### Site analytics (Umami)
 
-Self-hosted at `https://$DOMAIN/umami` (also `umami.$DOMAIN`).
+Dashboard: **`https://umami.$DOMAIN`** (DNS A/AAAA for `umami` required).  
+`https://$DOMAIN/umami` redirects there. Tracker stays at `/$DOMAIN/umami/script.js`.
 
-1. Open `/umami`, log in (`admin` / `umami` on first boot — **change password**).
-2. Settings → Websites → Add → copy **Website ID**.
-3. In `.env.production`:
+1. `docker compose … up -d umami caddy`
+2. Open `https://umami.carcaredigital.com` (first login `admin` / `umami` — **change password**).
+3. Settings → Websites → Add → copy **Website ID**.
+4. In `.env.production`:
    ```bash
    NEXT_PUBLIC_UMAMI_WEBSITE_ID=<paste-id>
-   UMAMI_API_URL=http://umami:3000/umami
+   NEXT_PUBLIC_UMAMI_URL=https://carcaredigital.com/umami
+   UMAMI_DASHBOARD_URL=https://umami.carcaredigital.com
+   UMAMI_API_URL=http://umami:3000
    UMAMI_USERNAME=admin
    UMAMI_PASSWORD=<your-umami-password>
    ```
-4. Rebuild web so the tracker script embeds the ID:
+5. Rebuild web:
    ```bash
    docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
    ```
-5. Admin → **Site analytics** shows monthly visitors, pageviews, countries & regions. Full charts remain in Umami UI.
-
-Country/region comes from visitor IP (Caddy forwards `X-Forwarded-For`).
+6. Admin → **Site analytics** for monthly visitors / countries.
 
 ### Host crontab (daily)
 

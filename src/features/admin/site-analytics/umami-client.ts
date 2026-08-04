@@ -134,7 +134,32 @@ export async function fetchUmamiMetrics(
 }
 
 export function publicUmamiDashboardUrl(): string | null {
+  const explicit = process.env.UMAMI_DASHBOARD_URL?.trim()?.replace(/\/$/, "");
+  if (explicit) return explicit;
+
+  const domain = process.env.DOMAIN?.trim() || process.env.NEXT_PUBLIC_APP_URL?.trim();
+  if (domain) {
+    try {
+      if (domain.startsWith("http")) {
+        const host = new URL(domain).hostname;
+        return `https://umami.${host}`;
+      }
+      return `https://umami.${domain.replace(/^umami\./, "")}`;
+    } catch {
+      /* fall through */
+    }
+  }
+
   const base =
     process.env.NEXT_PUBLIC_UMAMI_URL?.trim()?.replace(/\/$/, "") || null;
+  // Path-based /umami redirects to subdomain; prefer subdomain when possible.
+  if (base?.endsWith("/umami")) {
+    try {
+      const u = new URL(base);
+      return `${u.protocol}//umami.${u.hostname}`;
+    } catch {
+      return base;
+    }
+  }
   return base;
 }
