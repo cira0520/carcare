@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AdminSecuritySettings } from "@/features/admin/AdminSecuritySettings";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
@@ -9,6 +10,7 @@ type Props = { params: Promise<{ locale: string }> };
 export default async function AdminSettingsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdminPage(locale);
   const admin = await getAdminSessionUser();
   if (!admin) {
     redirect(`/api/admin/session/clear?locale=${encodeURIComponent(locale)}`);

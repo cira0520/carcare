@@ -14,6 +14,10 @@ import { can } from "../rbac";
 import { ensureBootstrapAdmin } from "./bootstrap";
 import { isAdminLoginLocked, recordLoginAttempt } from "./brute-force";
 import {
+  createPending2faTicket,
+  readPending2faTicket,
+} from "./pending-2fa";
+import {
   ADMIN_IMPERSONATE_COOKIE,
   ADMIN_PENDING_2FA_COOKIE,
   adminSessionCookieOptions,
@@ -73,10 +77,10 @@ export async function adminLoginAction(
     const store = await cookies();
     store.set(
       ADMIN_PENDING_2FA_COOKIE,
-      admin.id,
+      createPending2faTicket(admin.id),
       adminSessionCookieOptions(10 * 60),
     );
-    await recordLoginAttempt({ email, ip: meta.ip, success: true });
+    // Login is not complete until TOTP passes — do not clear failure counters.
     return { ok: false, needs2fa: true };
   }
 
@@ -102,9 +106,12 @@ export async function adminVerify2faAction(
   const code = String(formData.get("code") || "");
   const locale = String(formData.get("locale") || "en");
   const store = await cookies();
-  const adminId = store.get(ADMIN_PENDING_2FA_COOKIE)?.value;
+  const adminId = readPending2faTicket(
+    store.get(ADMIN_PENDING_2FA_COOKIE)?.value,
+  );
   if (!adminId) return { ok: false, error: "session_expired" };
 
+  const meta = await requestMeta();
   const db = await getDb();
   const rows = await db
     .select()
@@ -112,12 +119,26 @@ export async function adminVerify2faAction(
     .where(eq(platformAdmins.id, adminId))
     .limit(1);
   const admin = rows[0];
-  if (!admin?.totpSecret || !verifyTotp(admin.totpSecret, code)) {
+  if (!admin) return { ok: false, error: "session_expired" };
+
+  // Without this, a stolen pending ticket allows unlimited 6-digit guesses.
+  const lock = await isAdminLoginLocked(admin.email, meta.ip);
+  if (lock.locked) {
+    store.delete(ADMIN_PENDING_2FA_COOKIE);
+    return { ok: false, error: "rate_limited" };
+  }
+
+  if (!admin.totpSecret || !verifyTotp(admin.totpSecret, code)) {
+    await recordLoginAttempt({
+      email: admin.email,
+      ip: meta.ip,
+      success: false,
+    });
     return { ok: false, error: "invalid_2fa" };
   }
 
   store.delete(ADMIN_PENDING_2FA_COOKIE);
-  const meta = await requestMeta();
+  await recordLoginAttempt({ email: admin.email, ip: meta.ip, success: true });
   await createAdminSession(admin.id, meta);
   await db
     .update(platformAdmins)

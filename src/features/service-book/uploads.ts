@@ -3,6 +3,7 @@ import {
   deletePublicObject,
   uploadPublicObject,
 } from "@/lib/storage/s3";
+import { assertFileMatchesMime } from "@/lib/storage/file-signature";
 
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const PDF_TYPE = "application/pdf";
@@ -15,9 +16,11 @@ async function saveFile(
 ): Promise<{ url: string; fileName: string; mime: string; sizeBytes: number }> {
   const filename = `${randomUUID()}.${ext}`;
   const key = `services/${filename}`;
+  const body = Buffer.from(await file.arrayBuffer());
+  assertFileMatchesMime(body, file.type);
   const url = await uploadPublicObject({
     key,
-    body: Buffer.from(await file.arrayBuffer()),
+    body,
     contentType: file.type,
   });
   return {

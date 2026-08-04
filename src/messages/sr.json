@@ -1270,6 +1270,7 @@
       "vehicle_not_found": "Vozilo nije pronađeno.",
       "validation": "Unesite pitanje (max 2000 karaktera).",
       "limit": "Mesečni AI limit je dostignut.",
+      "rate_limited": "Previše pitanja u kratkom vremenu. Sačekajte trenutak i probajte ponovo.",
       "no_api_key": "AI nije konfigurisan (nedostaje OPENAI_API_KEY).",
       "openai": "AI servis nije uspeo. Pokušajte uskoro.",
       "server": "Nešto nije u redu. Pokušajte ponovo."

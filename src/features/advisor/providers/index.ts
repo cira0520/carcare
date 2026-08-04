@@ -5,6 +5,7 @@ import { listExpensesForVehicle } from "@/features/expenses/service";
 import { listDocumentsForVehicle } from "@/features/documents/service";
 import { listFaultsForVehicle } from "@/features/faults/service";
 import { computeHistoryTrust } from "@/features/service-book/verification";
+import { maskVin } from "@/features/passport/token";
 import type { ContextProvider } from "./types";
 import { futureProviders } from "./future";
 
@@ -55,7 +56,8 @@ export const vehicleBasicsProvider: ContextProvider = {
         `- fuel: ${vehicle.fuel}`,
         `- transmission: ${vehicle.transmission}`,
         `- powerHp: ${vehicle.powerHp ?? "unknown"}`,
-        `- vin: ${vehicle.vin || "unknown"}`,
+        // Masked: the full VIN identifies the car and may leave our infrastructure.
+        `- vin: ${maskVin(vehicle.vin) || "unknown"}`,
         `- currentKm: ${vehicle.currentKm}`,
       ].join("\n"),
     };

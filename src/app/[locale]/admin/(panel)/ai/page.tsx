@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
@@ -23,6 +24,7 @@ export default async function AdminAiPage({ params, searchParams }: Props) {
   const { locale } = await params;
   const { saved } = await searchParams;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "ai:read");
   const t = await getTranslations("admin");
   const admin = await getAdminSessionUser();
   const canEdit = Boolean(admin && can(admin.role, "ai:write"));

@@ -7,6 +7,7 @@ import {
   getDocumentForUser,
 } from "@/features/documents/service";
 import { deleteDocumentAction } from "@/features/documents/actions";
+import { toPrivateFileUrl } from "@/lib/storage/media-visibility";
 import { toBcp47 } from "@/lib/i18n/locale";
 
 type PageProps = {
@@ -26,6 +27,7 @@ export default async function DocumentPreviewPage({ params }: PageProps) {
   if (!doc || doc.vehicleId !== vehicle.id) notFound();
 
   const t = await getTranslations("documents");
+  const fileUrl = toPrivateFileUrl(doc.url) ?? doc.url;
   const isImage = doc.mime.startsWith("image/");
   const isPdf = doc.mime === "application/pdf";
   const created = new Intl.DateTimeFormat(
@@ -57,7 +59,7 @@ export default async function DocumentPreviewPage({ params }: PageProps) {
         </div>
         <div className="flex flex-wrap gap-2">
           <a
-            href={doc.url}
+            href={fileUrl}
             target="_blank"
             rel="noreferrer"
             className="rounded bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink hover:brightness-125"
@@ -82,20 +84,20 @@ export default async function DocumentPreviewPage({ params }: PageProps) {
         {isImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={doc.url}
+            src={fileUrl}
             alt={doc.title || doc.fileName || ""}
             className="mx-auto max-h-[75vh] w-auto object-contain p-4"
           />
         ) : isPdf ? (
           <iframe
             title={doc.title || doc.fileName || "PDF"}
-            src={doc.url}
+            src={fileUrl}
             className="h-[75vh] w-full bg-background"
           />
         ) : (
           <div className="px-6 py-16 text-center text-muted">
             {t("previewUnavailable")}{" "}
-            <a href={doc.url} className="font-medium text-accent underline">
+            <a href={fileUrl} className="font-medium text-accent underline">
               {t("openOriginal")}
             </a>
           </div>

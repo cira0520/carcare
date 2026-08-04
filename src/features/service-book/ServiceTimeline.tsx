@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import type { ServiceWithDetails } from "./service";
 import { VerificationBadge } from "./VerificationBadge";
 import { isVerificationStatus } from "./verification";
+import { toPrivateFileUrl } from "@/lib/storage/media-visibility";
 import { toBcp47 } from "@/lib/i18n/locale";
 
 type ServiceTimelineProps = {
@@ -129,7 +130,7 @@ export async function ServiceTimeline({
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
                           key={image.id}
-                          src={image.url}
+                          src={toPrivateFileUrl(image.url) ?? image.url}
                           alt=""
                           className="h-14 w-14 rounded object-cover"
                         />

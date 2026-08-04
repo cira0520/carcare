@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
@@ -23,6 +24,7 @@ export default async function AdminUserDetailPage({
   const { locale, id } = await params;
   const sp = await searchParams;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "users:read");
   const t = await getTranslations("admin");
   const user = await getUserAdminDetail(id);
   if (!user || user.deletedAt) notFound();

@@ -22,6 +22,9 @@ import {
 import { currentYearMonth } from "./limits";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import { effectiveUserPlan } from "@/features/billing/plan-membership";
+import { rateLimit } from "@/lib/security/rate-limit";
+
+const ADVISOR_BURST_PER_MINUTE = 8;
 import {
   chatCompletion,
   OpenAiConfigError,
@@ -224,6 +227,7 @@ export type AskAdvisorResult =
         | "vehicle_not_found"
         | "validation"
         | "limit"
+        | "rate_limited"
         | "no_api_key"
         | "openai"
         | "server";
@@ -240,6 +244,11 @@ export async function askAdvisor(
   const trimmed = question.trim();
   if (!trimmed || trimmed.length > 2000) {
     return { ok: false, error: "validation" };
+  }
+
+  // Monthly quota alone still allows a burst that runs up provider cost.
+  if (!rateLimit(`advisor:${userId}`, ADVISOR_BURST_PER_MINUTE, 60_000).ok) {
+    return { ok: false, error: "rate_limited" };
   }
 
   const vehicle = await getVehicleForUser(userId, vehicleId);

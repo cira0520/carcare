@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { listWorkshopsAdmin } from "@/features/admin/workshops";
@@ -20,6 +21,7 @@ export default async function AdminWorkshopsPage({
   const { locale } = await params;
   const sp = await searchParams;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "workshops:read");
   const t = await getTranslations("admin");
   const data = await listWorkshopsAdmin({
     q: sp.q,

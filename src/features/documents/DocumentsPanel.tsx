@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { VehicleDocument } from "@/lib/db/schema";
+import { toPrivateFileUrl } from "@/lib/storage/media-visibility";
 import { deleteDocumentAction } from "./actions";
 import { toBcp47 } from "@/lib/i18n/locale";
 
@@ -69,7 +70,7 @@ export async function DocumentsPanel({
                   {isImage ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={doc.url}
+                      src={toPrivateFileUrl(doc.url) ?? doc.url}
                       alt=""
                       className="h-full w-full object-cover"
                     />

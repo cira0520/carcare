@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/features/admin/auth/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { listUsers } from "@/features/admin/users";
@@ -17,6 +18,7 @@ export default async function AdminUsersPage({ params, searchParams }: Props) {
   const { locale } = await params;
   const sp = await searchParams;
   setRequestLocale(locale);
+  await requireAdminPage(locale, "users:read");
   const t = await getTranslations("admin");
   const data = await listUsers({
     q: sp.q,

@@ -13,6 +13,7 @@ import {
 import { VerificationBadge } from "@/features/service-book/VerificationBadge";
 import { isVerificationStatus } from "@/features/service-book/verification";
 import { VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
+import { toPrivateFileUrl } from "@/lib/storage/media-visibility";
 import { toBcp47 } from "@/lib/i18n/locale";
 
 type PageProps = {
@@ -196,14 +197,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             {images.map((image) => (
               <a
                 key={image.id}
-                href={image.url}
+                href={toPrivateFileUrl(image.url) ?? image.url}
                 target="_blank"
                 rel="noreferrer"
                 className="overflow-hidden rounded-lg border border-border"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={image.url}
+                  src={toPrivateFileUrl(image.url) ?? image.url}
                   alt={image.fileName ?? ""}
                   className="aspect-square w-full object-cover"
                 />
@@ -222,7 +223,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             {pdfs.map((pdf) => (
               <li key={pdf.id}>
                 <a
-                  href={pdf.url}
+                  href={toPrivateFileUrl(pdf.url) ?? pdf.url}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex rounded border border-border bg-surface px-4 py-2.5 text-sm font-medium text-accent hover:border-accent"
