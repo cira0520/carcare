@@ -1,12 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useActionState, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type {
   CryptoWalletConfig,
   CryptoWalletOptionId,
 } from "@/features/billing/crypto-wallet-options";
 import type { PaidPlan } from "@/features/billing/plans";
+import {
+  notifyCryptoPaymentAction,
+  type CryptoNotifyState,
+} from "@/features/billing/actions";
 
 type PlanPrice = { plan: PaidPlan; priceEur: number };
 
@@ -16,6 +20,8 @@ type CryptoPayPanelProps = {
   prices: PlanPrice[];
   currentPlan: string;
 };
+
+const initialNotify: CryptoNotifyState = { ok: false };
 
 export function CryptoPayPanel({
   config,
@@ -32,6 +38,10 @@ export function CryptoPayPanel({
     config.wallets[0]?.id ?? "",
   );
   const [copied, setCopied] = useState(false);
+  const [notifyState, notifyAction, notifyPending] = useActionState(
+    notifyCryptoPaymentAction,
+    initialNotify,
+  );
 
   const selectedPlan = useMemo(
     () => prices.find((p) => p.plan === plan) ?? prices[0],
@@ -64,24 +74,6 @@ export function CryptoPayPanel({
           price: amountEur,
           asset: selectedWallet?.asset ?? "",
         });
-
-  const mailto = (() => {
-    const subject = encodeURIComponent(
-      `Crypto payment — ${plan} — ${userEmail}`,
-    );
-    const body = encodeURIComponent(
-      [
-        `Account: ${userEmail}`,
-        `Plan: ${plan}`,
-        `Amount: ${amountLabel}`,
-        `Asset: ${selectedWallet?.asset ?? ""}`,
-        `Network: ${selectedWallet?.network ?? ""}`,
-        `Address: ${selectedWallet?.address ?? ""}`,
-        `Tx hash / screenshot: `,
-      ].join("\n"),
-    );
-    return `mailto:${config.contactEmail}?subject=${subject}&body=${body}`;
-  })();
 
   return (
     <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-[var(--shadow-soft)]">
@@ -169,7 +161,7 @@ export function CryptoPayPanel({
               </code>
               <button
                 type="button"
-                onClick={copyAddress}
+                onClick={() => void copyAddress()}
                 className="rounded border border-border px-3 py-2 text-sm font-medium text-foreground hover:border-steel/40"
               >
                 {copied ? t("copied") : t("copy")}
@@ -182,12 +174,51 @@ export function CryptoPayPanel({
           </p>
           <p className="text-sm text-muted">{t("manualNote")}</p>
 
-          <a
-            href={mailto}
-            className="btn-primary"
-          >
-            {t("notify")}
-          </a>
+          <form action={notifyAction} className="space-y-3">
+            <input type="hidden" name="plan" value={plan} />
+            <input type="hidden" name="asset" value={selectedWallet.asset} />
+            <input type="hidden" name="network" value={selectedWallet.network} />
+            <input type="hidden" name="address" value={selectedWallet.address} />
+            <input type="hidden" name="amount" value={amountLabel} />
+
+            <label className="block text-sm">
+              <span className="text-xs font-medium text-muted">
+                {t("txHashLabel")}
+              </span>
+              <input
+                name="txHash"
+                type="text"
+                maxLength={200}
+                placeholder={t("txHashPlaceholder")}
+                className="mt-1 w-full rounded border border-border bg-background px-3 py-2 text-sm text-foreground"
+              />
+            </label>
+
+            <button
+              type="submit"
+              disabled={notifyPending || notifyState.ok}
+              className="btn-primary w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {notifyPending
+                ? t("notifySending")
+                : notifyState.ok
+                  ? t("notifySent")
+                  : t("notify")}
+            </button>
+
+            {notifyState.ok ? (
+              <p className="text-sm text-emerald-600" role="status">
+                {t("notifySuccess", {
+                  email: "office@carcaredigital.com",
+                })}
+              </p>
+            ) : null}
+            {notifyState.error ? (
+              <p className="text-sm text-rose-600" role="alert">
+                {t(`notifyErrors.${notifyState.error}`)}
+              </p>
+            ) : null}
+          </form>
         </div>
       )}
     </div>
