@@ -2,13 +2,15 @@
   "name": "carcare-digital",
   "version": "0.1.0",
   "private": true,
-  "description": "CarCare Digital — digital vehicle passport SaaS",
+  "description": "CarCare Digital \u2014 digital vehicle passport SaaS",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "catalog:fetch": "node scripts/fetch-mobile-de-catalog.mjs && node scripts/merge-legacy-engines.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -57,7 +59,8 @@
     "eslint": "^9.28.0",
     "eslint-config-next": "^15.3.3",
     "tailwindcss": "^4.1.8",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.10"
   },
   "engines": {
     "node": ">=20.0.0"
