@@ -62,6 +62,11 @@ services:
       STORAGE_FORCE_PATH_STYLE: "true"
       STORAGE_PUBLIC_URL: https://${DOMAIN}/files/${STORAGE_BUCKET:-carcare-digital}
       NEXT_PUBLIC_UMAMI_URL: https://${DOMAIN}/umami
+      NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
+      UMAMI_API_URL: ${UMAMI_API_URL:-http://umami:3000/umami}
+      UMAMI_USERNAME: ${UMAMI_USERNAME:-}
+      UMAMI_PASSWORD: ${UMAMI_PASSWORD:-}
+      UMAMI_API_TOKEN: ${UMAMI_API_TOKEN:-}
     volumes:
       # Drop Android APK here → https://$DOMAIN/apk/carcare.apk
       - ./data/apk:/app/public/apk:ro

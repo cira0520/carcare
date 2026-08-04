@@ -29,6 +29,27 @@ curl -sI 'https://carcaredigital.com/apk/carcare.apk' | head -5
 Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optional Stripe / Ollama.  
 `NEXT_PUBLIC_APK_DOWNLOAD_URL=/apk/carcare.apk` (default) — dashboard and landing show **Download APK**.
 
+### Site analytics (Umami)
+
+Self-hosted at `https://$DOMAIN/umami` (also `umami.$DOMAIN`).
+
+1. Open `/umami`, log in (`admin` / `umami` on first boot — **change password**).
+2. Settings → Websites → Add → copy **Website ID**.
+3. In `.env.production`:
+   ```bash
+   NEXT_PUBLIC_UMAMI_WEBSITE_ID=<paste-id>
+   UMAMI_API_URL=http://umami:3000/umami
+   UMAMI_USERNAME=admin
+   UMAMI_PASSWORD=<your-umami-password>
+   ```
+4. Rebuild web so the tracker script embeds the ID:
+   ```bash
+   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
+   ```
+5. Admin → **Site analytics** shows monthly visitors, pageviews, countries & regions. Full charts remain in Umami UI.
+
+Country/region comes from visitor IP (Caddy forwards `X-Forwarded-For`).
+
 ### Host crontab (daily)
 
 ```bash

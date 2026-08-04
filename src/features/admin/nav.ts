@@ -3,6 +3,7 @@ export type AdminNavItem = {
   labelKey: string;
   iconKey:
     | "dashboard"
+    | "analytics"
     | "users"
     | "workshops"
     | "vehicles"
@@ -30,6 +31,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         href: "/admin",
         labelKey: "dashboard",
         iconKey: "dashboard",
+        permission: "dashboard:read",
+      },
+      {
+        href: "/admin/analytics",
+        labelKey: "analytics",
+        iconKey: "analytics",
         permission: "dashboard:read",
       },
     ],

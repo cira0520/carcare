@@ -1961,7 +1961,8 @@
       "support": "Podrška",
       "audit": "Audit",
       "system": "Sistem",
-      "settings": "Podešavanja"
+      "settings": "Podešavanja",
+      "analytics": "Analitika sajta"
     },
     "col": {
       "name": "Ime",
@@ -1993,6 +1994,32 @@
       "aiMonth": "AI pozivi (mesec)",
       "aiAvg": "Prosek / korisnik",
       "aiCost": "Proc. AI trošak"
+    },
+    "siteAnalytics": {
+      "title": "Analitika sajta",
+      "subtitle": "Mesečne posete, pregledi stranica i odakle dolazi saobraćaj (država i region).",
+      "openUmami": "Otvori pun Umami panel",
+      "setupTitle": "Umami još nije podešen",
+      "setup1": "Otvori https://VAS_DOMEN/umami (podrazumevano admin / umami — odmah promeni lozinku).",
+      "setup2": "Napravi website za carcaredigital.com i kopiraj Website ID.",
+      "setup3": "Ubaci NEXT_PUBLIC_UMAMI_WEBSITE_ID u .env.production i rebuild-uj web kontejner.",
+      "setup4": "Ubaci UMAMI_USERNAME + UMAMI_PASSWORD (ili UMAMI_API_TOKEN) da Admin učita mesečne izveštaje.",
+      "authTitle": "Praćenje radi — nedostaje API prijava za Admin",
+      "authHint": "Dodaj UMAMI_USERNAME i UMAMI_PASSWORD (Umami admin nalog) ili UMAMI_API_TOKEN u .env.production, pa restartuj web. Pun Umami UI i dalje možeš otvoriti ispod.",
+      "apiFailed": "Ne mogu da učitam Umami statistiku. Proveri kredencijale i da li je umami kontejner zdrav.",
+      "thisMonthVisitors": "Posetioci ovog meseca",
+      "thisMonthPageviews": "Pregledi ovog meseca",
+      "lastMonthVisitors": "Posetioci prošlog meseca",
+      "last30Visitors": "Posetioci (30 dana)",
+      "last30Hint": "Poslednjih 30 dana",
+      "vsLastMonth": "{delta} u odnosu na prošli mesec",
+      "byCountry": "Po državama",
+      "byCountryHint": "Jedinstveni posetioci u tekućem mesecu",
+      "byRegion": "Po regionima",
+      "byRegionHint": "Regioni / pokrajine ovog meseca",
+      "topPages": "Najposećenije stranice",
+      "referrers": "Izvori saobraćaja",
+      "emptyMetrics": "Još nema podataka za ovaj period."
     }
   },
   "whyItMatters": {

@@ -2,6 +2,7 @@
 
 import {
   LayoutDashboard,
+  ChartNoAxesCombined,
   Users,
   Wrench,
   Car,
@@ -20,6 +21,7 @@ import type { AdminNavGroup, AdminNavItem } from "@/features/admin/nav";
 
 const ICONS: Record<AdminNavItem["iconKey"], LucideIcon> = {
   dashboard: LayoutDashboard,
+  analytics: ChartNoAxesCombined,
   users: Users,
   workshops: Wrench,
   vehicles: Car,
