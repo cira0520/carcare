@@ -37,15 +37,15 @@ export function ThemeToggle({
   if (compact) {
     const compactClass =
       tone === "onDark"
-        ? "border-white/20 bg-white/10 text-white hover:bg-white/18"
-        : "border-border bg-surface text-foreground hover:border-accent/40 hover:bg-background";
+        ? "border-transparent bg-transparent text-white/80 hover:bg-white/12 hover:text-white"
+        : "border-transparent bg-transparent text-foreground hover:bg-foreground/8";
 
     return (
       <button
         type="button"
         onClick={onToggle}
         disabled={pending}
-        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors disabled:opacity-60 ${compactClass}`}
+        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-200 disabled:opacity-60 ${compactClass}`}
         aria-label={label}
         title={label}
       >

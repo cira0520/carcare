@@ -17,19 +17,22 @@ export function LanguageSwitcher({ tone = "default" }: LanguageSwitcherProps) {
 
   const track =
     tone === "onDark"
-      ? "border-white/20 bg-black/35 text-muted dark:text-white/55"
-      : "border-border bg-surface text-muted";
+      ? "border-transparent bg-transparent text-white/50"
+      : "border-transparent bg-transparent text-muted";
 
   const activePill =
     tone === "onDark"
-      ? "bg-white text-slate-900 shadow-sm"
+      ? "bg-white/95 text-slate-900 shadow-[0_2px_12px_-4px_rgba(255,255,255,0.5)]"
       : "bg-foreground text-background shadow-sm";
 
-  const idle = tone === "onDark" ? "hover:text-white" : "hover:text-foreground";
+  const idle =
+    tone === "onDark"
+      ? "text-white/55 hover:bg-white/10 hover:text-white"
+      : "hover:bg-foreground/8 hover:text-foreground";
 
   return (
     <div
-      className={`inline-flex items-center gap-0.5 rounded-full border p-0.5 text-xs font-semibold tracking-wide backdrop-blur-sm ${track}`}
+      className={`inline-flex items-center gap-0.5 rounded-full p-0.5 text-[11px] font-bold tracking-wider uppercase ${track}`}
       role="group"
       aria-label="Language"
     >
@@ -40,7 +43,7 @@ export function LanguageSwitcher({ tone = "default" }: LanguageSwitcherProps) {
             key={code}
             type="button"
             onClick={() => router.replace(pathname, { locale: code })}
-            className={`min-w-9 rounded-full px-2.5 py-1.5 transition-colors ${
+            className={`min-w-[2.125rem] rounded-full px-2 py-1.5 transition-all duration-200 ${
               active ? activePill : idle
             }`}
             aria-pressed={active}

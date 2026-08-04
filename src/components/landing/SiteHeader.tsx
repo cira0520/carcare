@@ -21,18 +21,13 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
   const chromeOnDark = overlayOnDark;
   const home = (hash: string) => `/${locale}${hash}`;
 
-  const navTone = chromeOnDark
-    ? "text-white/70"
-    : "text-muted";
-  const navHover = chromeOnDark
-    ? "hover:text-white"
-    : "hover:text-foreground";
-  const linkMuted = chromeOnDark
-    ? "text-white/70 hover:text-white"
-    : "text-muted hover:text-foreground";
-  const signInClass = chromeOnDark
-    ? "text-white/85 hover:text-white"
-    : "text-foreground hover:text-accent";
+  const navItems = [
+    ["#features", "features"],
+    ["#pricing", "pricing"],
+    ["#for-workshops", "forWorkshops"],
+    ["#get-app", "getApp"],
+    ["/about", "about"],
+  ] as const;
 
   return (
     <header
@@ -49,23 +44,15 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
         />
 
         <nav
-          className={`hidden min-w-0 flex-1 items-center justify-center gap-3 whitespace-nowrap text-sm font-medium lg:flex lg:gap-4 xl:gap-5 ${navTone}`}
+          className="header-nav-cluster hidden min-w-0 flex-1 justify-center lg:flex"
           aria-label="Primary"
         >
-          {(
-            [
-              ["#features", "features"],
-              ["#pricing", "pricing"],
-              ["#for-workshops", "forWorkshops"],
-              ["#get-app", "getApp"],
-              ["/about", "about"],
-            ] as const
-          ).map(([href, key]) =>
+          {navItems.map(([href, key]) =>
             href.startsWith("#") ? (
               <a
                 key={href}
                 href={solid ? home(href) : href}
-                className={`shrink-0 transition-colors ${navHover}`}
+                className="header-nav-link shrink-0"
               >
                 {t(key)}
               </a>
@@ -73,7 +60,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
               <Link
                 key={href}
                 href={href}
-                className={`shrink-0 transition-colors ${navHover}`}
+                className="header-nav-link shrink-0"
               >
                 {t(key)}
               </Link>
@@ -81,35 +68,26 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           )}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
-          <ThemeToggle
-            theme={theme}
-            tone={chromeOnDark ? "onDark" : "default"}
-            compact
-          />
-          <LanguageSwitcher tone={chromeOnDark ? "onDark" : "default"} />
-          <Link
-            href="/sample"
-            className={`hidden text-sm font-medium xl:inline ${linkMuted}`}
-          >
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap sm:gap-2.5">
+          <div className="header-tools">
+            <ThemeToggle
+              theme={theme}
+              tone={chromeOnDark ? "onDark" : "default"}
+              compact
+            />
+            <LanguageSwitcher tone={chromeOnDark ? "onDark" : "default"} />
+          </div>
+
+          <Link href="/sample" className="header-ghost-link hidden xl:inline-flex">
             {t("sample")}
           </Link>
-          <Link
-            href="/demo"
-            className={`hidden text-sm font-medium xl:inline ${linkMuted}`}
-          >
+          <Link href="/demo" className="header-ghost-link hidden xl:inline-flex">
             {t("demo")}
           </Link>
-          <Link
-            href="/login"
-            className={`hidden text-sm font-medium sm:inline ${signInClass}`}
-          >
+          <Link href="/login" className="header-sign-in hidden sm:inline-flex">
             {t("signIn")}
           </Link>
-          <Link
-            href="/register"
-            className="btn-primary hidden !whitespace-nowrap !px-3 !py-1.5 sm:inline-flex"
-          >
+          <Link href="/register" className="header-cta hidden sm:inline-flex">
             {t("getStarted")}
           </Link>
         </div>
