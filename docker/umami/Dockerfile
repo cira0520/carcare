@@ -1,9 +1,8 @@
 # Umami built with BASE_PATH=/umami so it runs on https://$DOMAIN/umami
 # (official image ignores runtime BASE_PATH and breaks on subpaths).
-ARG UMAMI_REF=v2.18.1
-ARG BASE_PATH=/umami
 
 FROM node:22-alpine AS source
+ARG UMAMI_REF=v2.18.1
 RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone --depth 1 --branch "${UMAMI_REF}" https://github.com/umami-software/umami.git .
