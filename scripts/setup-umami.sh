@@ -1,33 +1,50 @@
 #!/bin/sh
 # Build + start Umami analytics (run on VPS after git pull).
+# Usage: ./scripts/setup-umami.sh [.env.production]
 set -eu
-cd "$(dirname "$0")/.."
-ENV_FILE="${1:-.env.production}"
-COMPOSE="docker compose -f docker-compose.prod.yml --env-file ${ENV_FILE}"
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+ENV_ARG="${1:-.env.production}"
+
+case "$ENV_ARG" in
+  /*) ENV_FILE="$ENV_ARG" ;;
+  *) ENV_FILE="$ROOT/$ENV_ARG" ;;
+esac
 
 if [ ! -f "$ENV_FILE" ]; then
-  echo "Copy .env.production.example → .env.production first." >&2
+  echo "Missing env file: $ENV_FILE" >&2
+  echo "" >&2
+  echo "On VPS, create production env:" >&2
+  echo "  cd $ROOT" >&2
+  echo "  cp .env.production.example .env.production" >&2
+  echo "  nano .env.production   # set DOMAIN, POSTGRES_*, UMAMI_APP_SECRET" >&2
   exit 1
 fi
 
-# shellcheck disable=SC1090
-. "$ENV_FILE"
+# shellcheck source=scripts/env-read.sh
+. "$ROOT/scripts/env-read.sh"
 
-for var in UMAMI_APP_SECRET POSTGRES_USER POSTGRES_PASSWORD DOMAIN; do
-  eval "val=\${$var:-}"
-  if [ -z "$val" ]; then
-    echo "Missing $var in $ENV_FILE" >&2
-    exit 1
-  fi
-done
+COMPOSE="docker compose -f $ROOT/docker-compose.prod.yml --env-file $ENV_FILE"
+
+UMAMI_APP_SECRET="$(env_require "$ENV_FILE" UMAMI_APP_SECRET)"
+POSTGRES_USER="$(env_require "$ENV_FILE" POSTGRES_USER)"
+POSTGRES_PASSWORD="$(env_require "$ENV_FILE" POSTGRES_PASSWORD)"
+DOMAIN="$(env_require "$ENV_FILE" DOMAIN)"
+POSTGRES_DB="$(env_get "$ENV_FILE" POSTGRES_DB)"
+POSTGRES_DB="${POSTGRES_DB:-carcare}"
+
+# silence unused-var if shellcheck
+: "$UMAMI_APP_SECRET" "$POSTGRES_PASSWORD"
+
+cd "$ROOT"
 
 echo "==> Postgres up"
 $COMPOSE up -d postgres
-$COMPOSE exec -T postgres pg_isready -U "$POSTGRES_USER" -d "${POSTGRES_DB:-carcare}"
+$COMPOSE exec -T postgres pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
 
 echo "==> Ensure umami database"
-chmod +x scripts/ensure-umami-db.sh
-./scripts/ensure-umami-db.sh "$ENV_FILE"
+chmod +x "$ROOT/scripts/ensure-umami-db.sh"
+"$ROOT/scripts/ensure-umami-db.sh" "$ENV_FILE"
 
 echo "==> Build Umami image (first run ~10–15 min)"
 $COMPOSE build umami
@@ -35,7 +52,7 @@ $COMPOSE build umami
 echo "==> Start Umami + Caddy"
 $COMPOSE up -d umami caddy
 
-echo "==> Wait for Umami"
+echo "==> Wait for Umami (up to 5 min)"
 i=0
 while [ "$i" -lt 60 ]; do
   if $COMPOSE exec -T umami curl -fsS http://127.0.0.1:3000/umami 2>/dev/null | grep -qi umami; then
