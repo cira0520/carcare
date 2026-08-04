@@ -7,6 +7,11 @@ import { getUserPlanRow } from "@/features/billing/entitlements";
 import type { MarketplaceListing } from "@/lib/db/schema";
 import { TrustTierBadge } from "@/features/marketplace/TrustTierBadge";
 import { tierLabel } from "@/features/marketplace/tiers";
+import { ListingStatusActions } from "@/features/marketplace/ListingStatusActions";
+import {
+  countUnreadMessages,
+  listInboxForUser,
+} from "@/features/marketplace/messages";
 
 export default async function SellerMarketplacePage({
   params,
@@ -18,10 +23,12 @@ export default async function SellerMarketplacePage({
   const user = await getSessionUser();
   if (!user) return null;
 
-  const [listings, dealer, planRow] = await Promise.all([
+  const [listings, dealer, planRow, inbox, unread] = await Promise.all([
     listSellerListings(user.id),
     getDealerForUser(user.id),
     getUserPlanRow(user.id),
+    listInboxForUser(user.id),
+    countUnreadMessages(user.id),
   ]);
 
   return (
@@ -84,6 +91,49 @@ export default async function SellerMarketplacePage({
       </div>
 
       <div className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-lg font-semibold">{t("seller.inbox")}</h2>
+          {unread > 0 ? (
+            <span className="text-sm text-accent">
+              {t("seller.unread", { count: unread })}
+            </span>
+          ) : null}
+        </div>
+        {inbox.length === 0 ? (
+          <p className="text-muted">{t("seller.inboxEmpty")}</p>
+        ) : (
+          <ul className="divide-y divide-border rounded-xl border border-border">
+            {inbox.slice(0, 12).map(
+              (m: {
+                id: string;
+                body: string;
+                createdAt: Date;
+                readAt: Date | null;
+                toUserId: string;
+                listingSlug: string;
+                listingTitle: string;
+              }) => (
+              <li key={m.id} className="px-4 py-3 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Link
+                    href={`/marketplace/${m.listingSlug}`}
+                    className="font-medium text-foreground hover:text-accent"
+                  >
+                    {m.listingTitle}
+                  </Link>
+                  <span className="text-xs text-muted">
+                    {String(m.createdAt).slice(0, 16)}
+                    {!m.readAt && m.toUserId === user.id ? " · ●" : ""}
+                  </span>
+                </div>
+                <p className="mt-1 text-muted line-clamp-2">{m.body}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="space-y-3">
         <h2 className="text-lg font-semibold">{t("seller.myListings")}</h2>
         {listings.length === 0 ? (
           <p className="text-muted">{t("seller.empty")}</p>
@@ -107,8 +157,15 @@ export default async function SellerMarketplacePage({
                         : ""}
                     </span>
                   </p>
+                  <div className="mt-2">
+                    <ListingStatusActions
+                      listingId={l.id}
+                      locale={locale}
+                      status={l.status}
+                    />
+                  </div>
                 </div>
-                {l.status !== "draft" ? (
+                {l.status !== "draft" && l.status !== "archived" ? (
                   <Link
                     href={`/marketplace/${l.slug}`}
                     className="text-sm text-accent"

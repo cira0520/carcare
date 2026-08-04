@@ -38,10 +38,12 @@ export function BuyerAskPanel({
       });
       const json = (await res.json()) as {
         data?: { answer?: string };
+        message?: string;
         title?: string;
+        error?: string;
       };
       if (!res.ok) {
-        setError(json.title || errorLabel);
+        setError(json.message || json.title || errorLabel);
         return;
       }
       setAnswer(json.data?.answer || "");

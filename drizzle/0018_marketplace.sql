@@ -127,7 +127,9 @@ CREATE TABLE IF NOT EXISTS marketplace_listings (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS marketplace_listings_slug_uidx ON marketplace_listings(slug);
-CREATE UNIQUE INDEX IF NOT EXISTS marketplace_listings_vehicle_active_uidx ON marketplace_listings(vehicle_id);
+CREATE UNIQUE INDEX IF NOT EXISTS marketplace_listings_vehicle_active_uidx
+  ON marketplace_listings(vehicle_id)
+  WHERE status IN ('draft', 'published', 'reserved');
 CREATE INDEX IF NOT EXISTS marketplace_listings_status_idx ON marketplace_listings(status);
 CREATE INDEX IF NOT EXISTS marketplace_listings_trust_tier_idx ON marketplace_listings(trust_tier);
 CREATE INDEX IF NOT EXISTS marketplace_listings_seller_idx ON marketplace_listings(seller_user_id);

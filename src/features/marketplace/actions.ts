@@ -6,9 +6,12 @@ import { getSessionUser } from "@/lib/auth/session";
 import {
   createListingFromVehicle,
   TierRequirementsError,
+  updateListingStatus,
 } from "@/features/marketplace/service";
 import { createDealerAccount } from "@/features/marketplace/dealer";
 import { normalizeListingTrustTier } from "@/features/marketplace/tiers";
+import type { ListingStatus } from "@/lib/db/schema/marketplace";
+import { LISTING_STATUSES } from "@/lib/db/schema/marketplace";
 
 export type MarketplaceActionState = {
   ok: boolean;
@@ -83,6 +86,32 @@ export async function createListingAction(
     if (msg === "TIER_REQUIREMENTS") {
       return { ok: false, error: "tier" };
     }
+    console.error(err);
+    return { ok: false, error: "server" };
+  }
+}
+
+export async function updateListingStatusAction(
+  _prev: MarketplaceActionState,
+  formData: FormData,
+): Promise<MarketplaceActionState> {
+  const user = await getSessionUser();
+  if (!user) return { ok: false, error: "unauthorized" };
+  const locale = String(formData.get("locale") || "en");
+  const listingId = String(formData.get("listingId") || "");
+  const statusRaw = String(formData.get("status") || "");
+  if (!listingId || !(LISTING_STATUSES as readonly string[]).includes(statusRaw)) {
+    return { ok: false, error: "validation" };
+  }
+  try {
+    await updateListingStatus(user.id, listingId, statusRaw as ListingStatus);
+    revalidatePath(`/${locale}/app/marketplace`);
+    revalidatePath(`/${locale}/marketplace`);
+    return { ok: true };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "server";
+    if (msg === "LISTING_NOT_FOUND") return { ok: false, error: "listing" };
+    if (msg === "STATUS_INVALID") return { ok: false, error: "validation" };
     console.error(err);
     return { ok: false, error: "server" };
   }

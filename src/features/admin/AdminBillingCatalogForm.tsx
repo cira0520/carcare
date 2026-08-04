@@ -6,6 +6,8 @@ import { adminUpdatePlanCatalogAction } from "@/features/admin/actions";
 
 const inputClass =
   "w-full max-w-[7.5rem] rounded-md border border-border bg-background px-2 py-1.5 text-sm text-foreground tabular-nums";
+const selectClass =
+  "w-full max-w-[8.5rem] rounded-md border border-border bg-background px-2 py-1.5 text-sm text-foreground";
 
 function bytesToGb(bytes: number) {
   return Math.round((bytes / (1024 * 1024 * 1024)) * 1000) / 1000;
@@ -18,10 +20,16 @@ type Props = {
     save: string;
     b2cTitle: string;
     b2bTitle: string;
+    marketplaceTitle: string;
     price: string;
     maxVehicles: string;
     maxUsers: string;
     aiMonthly: string;
+    maxListings: string;
+    maxTrustTier: string;
+    verifiedBadge: string;
+    certifiedBadge: string;
+    marketplaceAi: string;
   };
   b2c: Record<UserPlan, PlanEntitlements>;
   b2b: Record<WorkshopPlan, WorkshopEntitlements>;
@@ -68,8 +76,16 @@ export function AdminBillingCatalogForm({
                         defaultValue={e.priceEur ?? ""}
                         readOnly={!canEdit}
                       />
-                      <input type="hidden" name={`${p}_aiHistory`} value={e.aiHistory ?? ""} />
-                      <input type="hidden" name={`${p}_storageGb`} value={bytesToGb(e.storageBytes)} />
+                      <input
+                        type="hidden"
+                        name={`${p}_aiHistory`}
+                        value={e.aiHistory ?? ""}
+                      />
+                      <input
+                        type="hidden"
+                        name={`${p}_storageGb`}
+                        value={bytesToGb(e.storageBytes)}
+                      />
                       {e.aiAdvanced ? (
                         <input type="hidden" name={`${p}_aiAdvanced`} value="on" />
                       ) : null}
@@ -93,6 +109,82 @@ export function AdminBillingCatalogForm({
                         type="number"
                         defaultValue={e.aiMonthly}
                         readOnly={!canEdit}
+                      />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-sm font-semibold text-foreground">
+          {labels.marketplaceTitle}
+        </h2>
+        <div className="overflow-x-auto rounded-lg border border-border">
+          <table className="w-full text-left text-sm">
+            <thead className="border-b border-border bg-surface text-xs text-muted">
+              <tr>
+                <th className="px-3 py-2 font-medium">Plan</th>
+                <th className="px-3 py-2 font-medium">{labels.maxListings}</th>
+                <th className="px-3 py-2 font-medium">{labels.maxTrustTier}</th>
+                <th className="px-3 py-2 font-medium">{labels.verifiedBadge}</th>
+                <th className="px-3 py-2 font-medium">{labels.certifiedBadge}</th>
+                <th className="px-3 py-2 font-medium">{labels.marketplaceAi}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border bg-background">
+              {(Object.keys(b2c) as UserPlan[]).map((plan) => {
+                const e = b2c[plan];
+                const p = `b2c_${plan}`;
+                return (
+                  <tr key={`mkt-${plan}`}>
+                    <td className="px-3 py-2.5 font-medium capitalize">{plan}</td>
+                    <td className="px-3 py-2.5">
+                      <input
+                        className={inputClass}
+                        name={`${p}_maxListings`}
+                        type="number"
+                        defaultValue={e.maxListings}
+                        readOnly={!canEdit}
+                      />
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <select
+                        className={selectClass}
+                        name={`${p}_marketplaceMaxTrustTier`}
+                        defaultValue={e.marketplaceMaxTrustTier}
+                        disabled={!canEdit}
+                      >
+                        <option value="basic">basic</option>
+                        <option value="verified">verified</option>
+                        <option value="certified">certified</option>
+                      </select>
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <input
+                        type="checkbox"
+                        name={`${p}_marketplaceVerifiedBadge`}
+                        defaultChecked={e.marketplaceVerifiedBadge}
+                        disabled={!canEdit}
+                      />
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <input
+                        type="checkbox"
+                        name={`${p}_marketplaceCertifiedBadge`}
+                        defaultChecked={e.marketplaceCertifiedBadge}
+                        disabled={!canEdit}
+                      />
+                    </td>
+                    <td className="px-3 py-2.5">
+                      <input
+                        type="checkbox"
+                        name={`${p}_marketplaceAi`}
+                        defaultChecked={e.marketplaceAi}
+                        disabled={!canEdit}
                       />
                     </td>
                   </tr>
@@ -140,7 +232,11 @@ export function AdminBillingCatalogForm({
                         <input type="hidden" name={`${p}_photos`} value="on" />
                       ) : null}
                       {e.advancedStats ? (
-                        <input type="hidden" name={`${p}_advancedStats`} value="on" />
+                        <input
+                          type="hidden"
+                          name={`${p}_advancedStats`}
+                          value="on"
+                        />
                       ) : null}
                       {e.multiBranch ? (
                         <input type="hidden" name={`${p}_multiBranch`} value="on" />
@@ -177,10 +273,7 @@ export function AdminBillingCatalogForm({
       </section>
 
       {canEdit ? (
-        <button
-          type="submit"
-          className="btn-primary"
-        >
+        <button type="submit" className="btn-primary">
           {labels.save}
         </button>
       ) : null}

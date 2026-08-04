@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { jsonError } from "@/lib/api/auth";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { can } from "@/features/admin/rbac";
 import { exportUsersCsv } from "@/features/admin/users";
@@ -20,7 +21,7 @@ export async function GET(
 
   if (type === "users") {
     if (!(await guard("users:read"))) {
-      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+      return jsonError("unauthorized", 401, "Unauthorized");
     }
     const csv = await exportUsersCsv();
     return new NextResponse(csv, {
@@ -33,7 +34,7 @@ export async function GET(
 
   if (type === "workshops") {
     if (!(await guard("workshops:read"))) {
-      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+      return jsonError("unauthorized", 401, "Unauthorized");
     }
     const csv = await exportWorkshopsCsv();
     return new NextResponse(csv, {
@@ -44,5 +45,5 @@ export async function GET(
     });
   }
 
-  return NextResponse.json({ error: "not_found" }, { status: 404 });
+  return jsonError("not_found", 404, "Export type not found");
 }

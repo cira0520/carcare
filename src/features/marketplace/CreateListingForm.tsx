@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   createListingAction,
@@ -8,6 +8,7 @@ import {
 } from "@/features/marketplace/actions";
 import type { ListingTrustTier } from "@/features/marketplace/tiers";
 import { TIER_META } from "@/features/marketplace/tiers";
+import { TierChecklist } from "@/features/marketplace/TierChecklist";
 
 type VehicleOption = {
   id: string;
@@ -34,6 +35,9 @@ export function CreateListingForm({
   const defaultTier = tiers.includes("verified")
     ? "verified"
     : tiers[tiers.length - 1]!;
+  const [vehicleId, setVehicleId] = useState("");
+  const [trustTier, setTrustTier] = useState<ListingTrustTier>(defaultTier);
+  const [diagnosticsCaptured, setDiagnosticsCaptured] = useState(false);
 
   return (
     <form action={action} className="mx-auto max-w-xl space-y-5">
@@ -63,8 +67,9 @@ export function CreateListingForm({
                     type="radio"
                     name="trustTier"
                     value={tier}
-                    defaultChecked={tier === defaultTier}
+                    checked={trustTier === tier}
                     disabled={locked}
+                    onChange={() => setTrustTier(tier)}
                     className="mt-1"
                   />
                   <span>
@@ -89,6 +94,8 @@ export function CreateListingForm({
         <select
           name="vehicleId"
           required
+          value={vehicleId}
+          onChange={(e) => setVehicleId(e.target.value)}
           className="mt-1 w-full rounded-md border border-border bg-background px-3 py-2"
         >
           <option value="">{t("form.pickVehicle")}</option>
@@ -99,6 +106,13 @@ export function CreateListingForm({
           ))}
         </select>
       </label>
+
+      <TierChecklist
+        locale={locale}
+        vehicleId={vehicleId}
+        trustTier={trustTier}
+        diagnosticsCaptured={diagnosticsCaptured}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
@@ -156,7 +170,13 @@ export function CreateListingForm({
       </label>
 
       <label className="flex items-start gap-2 text-sm">
-        <input type="checkbox" name="diagnosticsCaptured" className="mt-1" />
+        <input
+          type="checkbox"
+          name="diagnosticsCaptured"
+          className="mt-1"
+          checked={diagnosticsCaptured}
+          onChange={(e) => setDiagnosticsCaptured(e.target.checked)}
+        />
         <span>
           {t("form.diagnostics")}
           <span className="mt-0.5 block text-muted">

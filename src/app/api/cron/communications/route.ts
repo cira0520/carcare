@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { jsonError } from "@/lib/api/auth";
 import { processDueScheduledMessages } from "@/features/communications/hub";
 
 function authorized(request: Request) {
@@ -10,7 +11,7 @@ function authorized(request: Request) {
 
 async function handle(request: Request) {
   if (!authorized(request)) {
-    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+    return jsonError("unauthorized", 401, "Unauthorized");
   }
 
   const processed = await processDueScheduledMessages(undefined, 100);

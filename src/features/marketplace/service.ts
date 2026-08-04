@@ -6,6 +6,7 @@ import {
   eq,
   gte,
   ilike,
+  inArray,
   lte,
   sql,
   type SQL,
@@ -40,8 +41,11 @@ import {
   evaluateTierRequirements,
   normalizeListingTrustTier,
   type ListingTrustTier,
+  type TierRequirementResult,
 } from "./tiers";
 import { assertDealerAccess } from "./dealer";
+import { syncMarketplaceSubscription } from "./subscriptions";
+import type { ListingStatus } from "@/lib/db/schema/marketplace";
 
 function slugify(input: string): string {
   return input
@@ -285,6 +289,136 @@ export class TierRequirementsError extends Error {
   }
 }
 
+/** Preview checklist for a vehicle + trust tier (no AI generation). */
+export async function getTierEligibilityPreview(
+  userId: string,
+  vehicleId: string,
+  tierInput: ListingTrustTier | string,
+  opts?: { locale?: string; diagnosticsCaptured?: boolean },
+): Promise<{
+  tier: ListingTrustTier;
+  check: TierRequirementResult;
+  stats: {
+    hasVin: boolean;
+    serviceCount: number;
+    verifiedServiceCount: number;
+    documentsCount: number;
+    scoreTotal: number | null;
+    diagnosticsCaptured: boolean;
+    hasReport: boolean;
+  };
+}> {
+  const locale = opts?.locale || "en";
+  const tier = normalizeListingTrustTier(tierInput);
+  const vehicle = await getVehicleForUser(userId, vehicleId);
+  if (!vehicle) throw new Error("VEHICLE_NOT_FOUND");
+
+  const [services, faults, documents] = await Promise.all([
+    listServicesForVehicle(userId, vehicleId),
+    listFaultsForVehicle(userId, vehicleId),
+    listDocumentsForVehicle(userId, vehicleId),
+  ]);
+
+  const db = await getDb();
+  const score = (
+    await db
+      .select()
+      .from(vehicleScores)
+      .where(eq(vehicleScores.vehicleId, vehicleId))
+      .limit(1)
+  )[0];
+  const report = (
+    await db
+      .select({ id: verificationReports.id })
+      .from(verificationReports)
+      .where(eq(verificationReports.vehicleId, vehicleId))
+      .limit(1)
+  )[0];
+
+  const verifiedServiceCount = services.filter(
+    (s) => s.verificationStatus === "workshop_confirmed",
+  ).length;
+  const diagnosticsCaptured =
+    Boolean(opts?.diagnosticsCaptured) || faults.length > 0;
+  const hasVin = Boolean(vehicle.vin && String(vehicle.vin).trim().length >= 8);
+
+  const check = evaluateTierRequirements(tier, {
+    locale,
+    hasVin,
+    serviceCount: services.length,
+    verifiedServiceCount,
+    documentsCount: documents.length,
+    hasScore: Boolean(score),
+    scoreTotal: score?.totalScore ?? null,
+    hasAiAnalysis: tier === "basic" ? true : false,
+    hasVerificationReport: Boolean(report) || Boolean(score),
+    activeDtcCount: faults.filter((f) => f.status === "active").length,
+    diagnosticsCaptured,
+  });
+
+  // Preview: AI is generated on publish for verified+ — don't block checklist on it.
+  if (tier === "verified" || tier === "certified") {
+    check.hints = [
+      ...check.hints,
+      locale === "sr"
+        ? "AI analiza se generiše pri objavi (ako plan dozvoljava)."
+        : "AI analysis is generated on publish (when your plan allows).",
+    ];
+  }
+
+  return {
+    tier,
+    check,
+    stats: {
+      hasVin,
+      serviceCount: services.length,
+      verifiedServiceCount,
+      documentsCount: documents.length,
+      scoreTotal: score?.totalScore ?? null,
+      diagnosticsCaptured,
+      hasReport: Boolean(report) || Boolean(score),
+    },
+  };
+}
+
+export async function updateListingStatus(
+  userId: string,
+  listingId: string,
+  status: ListingStatus,
+) {
+  if (!["published", "reserved", "sold", "archived", "draft"].includes(status)) {
+    throw new Error("STATUS_INVALID");
+  }
+  const db = await getDb();
+  const listing = (
+    await db
+      .select()
+      .from(marketplaceListings)
+      .where(
+        and(
+          eq(marketplaceListings.id, listingId),
+          eq(marketplaceListings.sellerUserId, userId),
+        ),
+      )
+      .limit(1)
+  )[0];
+  if (!listing) throw new Error("LISTING_NOT_FOUND");
+
+  const rows = await db
+    .update(marketplaceListings)
+    .set({
+      status,
+      updatedAt: new Date(),
+      publishedAt:
+        status === "published" && !listing.publishedAt
+          ? new Date()
+          : listing.publishedAt,
+    })
+    .where(eq(marketplaceListings.id, listing.id))
+    .returning();
+  return rows[0]!;
+}
+
 export async function createListingFromVehicle(
   userId: string,
   displayName: string,
@@ -411,11 +545,19 @@ export async function createListingFromVehicle(
     trustTier === "verified" || trustTier === "certified";
   const certifiedBadge = trustTier === "certified";
 
+  // Only upsert against an active listing; sold/archived frees the vehicle for a new ad.
   const existing = await db
     .select()
     .from(marketplaceListings)
-    .where(eq(marketplaceListings.vehicleId, vehicle.id))
+    .where(
+      and(
+        eq(marketplaceListings.vehicleId, vehicle.id),
+        inArray(marketplaceListings.status, ["draft", "published", "reserved"]),
+      ),
+    )
     .limit(1);
+
+  await syncMarketplaceSubscription(userId).catch(() => null);
 
   const payload = {
     title,
@@ -605,15 +747,22 @@ export async function searchListings(filters: ListingSearchFilters) {
   return withPhotos;
 }
 
+export async function findListingBySlug(slug: string) {
+  const db = await getDb();
+  return (
+    (
+      await db
+        .select()
+        .from(marketplaceListings)
+        .where(eq(marketplaceListings.slug, slug))
+        .limit(1)
+    )[0] ?? null
+  );
+}
+
 export async function getListingBySlug(slug: string) {
   const db = await getDb();
-  const listing = (
-    await db
-      .select()
-      .from(marketplaceListings)
-      .where(eq(marketplaceListings.slug, slug))
-      .limit(1)
-  )[0];
+  const listing = await findListingBySlug(slug);
   if (!listing) return null;
 
   const isPublic =

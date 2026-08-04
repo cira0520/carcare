@@ -106,8 +106,13 @@ export async function POST(request: Request) {
           : [];
       return NextResponse.json(
         {
-          error: "Listing does not meet trust tier requirements",
+          error: "tier_requirements",
+          status: 422,
+          message: "Listing does not meet trust tier requirements",
+          detail: missing.join("; "),
           missing,
+          title: "Listing does not meet trust tier requirements",
+          code: "tier_requirements",
         },
         { status: 422 },
       );
