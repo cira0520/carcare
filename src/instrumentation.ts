@@ -1,12 +1,14 @@
-import * as Sentry from "@sentry/nextjs";
+import { assertServerEnv } from "@/lib/env";
 
-export async function register() {
-  if (process.env.NEXT_RUNTIME === "nodejs") {
-    await import("../sentry.server.config");
-  }
-  if (process.env.NEXT_RUNTIME === "edge") {
-    await import("../sentry.edge.config");
-  }
+/**
+ * Runs once when the server process starts. Validating here means a
+ * misconfigured production deploy fails immediately and visibly, instead of
+ * throwing on whichever request first touches the missing value.
+ *
+ * Skipped during `next build`: the build has no database or secrets and must
+ * not depend on them.
+ */
+export async function register(): Promise<void> {
+  if (process.env.NEXT_PHASE === "phase-production-build") return;
+  assertServerEnv();
 }
-
-export const onRequestError = Sentry.captureRequestError;
