@@ -46,100 +46,135 @@ export async function getAdminDashboardMetrics() {
   const activeDay = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const growthSince = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
 
-  const [userTotals] = await db
-    .select({
-      total: sql<number>`count(*)::int`,
-      active: sql<number>`count(*) filter (where ${users.status} = 'active' and ${users.deletedAt} is null)::int`,
-      today: sql<number>`count(*) filter (where ${users.createdAt} >= ${todayIso}::timestamptz)::int`,
-      week: sql<number>`count(*) filter (where ${users.createdAt} >= ${weekIso}::timestamptz)::int`,
-      month: sql<number>`count(*) filter (where ${users.createdAt} >= ${monthIso}::timestamptz)::int`,
-      free: sql<number>`count(*) filter (where ${users.plan} = 'free')::int`,
-      premium: sql<number>`count(*) filter (where ${users.plan} = 'premium')::int`,
-      pro: sql<number>`count(*) filter (where ${users.plan} = 'pro')::int`,
-      canceled: sql<number>`count(*) filter (where ${users.stripeSubscriptionStatus} in ('canceled','unpaid'))::int`,
-    })
-    .from(users)
-    .where(isNull(users.deletedAt));
+  const ym = yearMonth();
 
-  const byCountry = await db
-    .select({
-      country: users.country,
-      count: sql<number>`count(*)::int`,
-    })
-    .from(users)
-    .where(isNull(users.deletedAt))
-    .groupBy(users.country)
-    .orderBy(desc(sql`count(*)`))
-    .limit(10);
-
-  const [vehicleTotals] = await db
-    .select({
-      total: sql<number>`count(*)::int`,
-      avgKm: sql<number>`coalesce(avg(${vehicles.currentKm}), 0)::int`,
-    })
-    .from(vehicles)
-    .where(isNull(vehicles.archivedAt));
-
-  const topMakes = await db
-    .select({
-      make: vehicles.make,
-      count: sql<number>`count(*)::int`,
-    })
-    .from(vehicles)
-    .where(isNull(vehicles.archivedAt))
-    .groupBy(vehicles.make)
-    .orderBy(desc(sql`count(*)`))
-    .limit(8);
-
-  const topModels = await db
-    .select({
-      make: vehicles.make,
-      model: vehicles.model,
-      count: sql<number>`count(*)::int`,
-    })
-    .from(vehicles)
-    .where(isNull(vehicles.archivedAt))
-    .groupBy(vehicles.make, vehicles.model)
-    .orderBy(desc(sql`count(*)`))
-    .limit(8);
-
-  const [b2b] = await db
-    .select({
-      total: sql<number>`count(*)::int`,
-      active: sql<number>`count(*) filter (where ${workshops.archivedAt} is null)::int`,
-    })
-    .from(workshops);
-
-  const [employees] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(workshopMembers);
-
-  const [records] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(workshopServiceRecords);
-
-  const [completedOrders] = await db
-    .select({ count: sql<number>`count(*)::int` })
-    .from(workshopWorkOrders)
-    .where(eq(workshopWorkOrders.status, "completed"));
-
-  const [b2cPlans, b2bPlans] = await Promise.all([
+  // These reads are independent; running them sequentially made the admin
+  // dashboard wait on ~13 round trips before the first byte.
+  const [
+    userTotalsRows,
+    byCountry,
+    vehicleTotalRows,
+    topMakes,
+    topModels,
+    b2bRows,
+    employeeRows,
+    recordRows,
+    completedOrderRows,
+    b2cPlans,
+    b2bPlans,
+    workshopPlanCounts,
+    aiMonthRows,
+    activeUsers30d,
+    growthUsersRaw,
+    growthWorkshopsRaw,
+  ] = await Promise.all([
+    db
+      .select({
+        total: sql<number>`count(*)::int`,
+        active: sql<number>`count(*) filter (where ${users.status} = 'active' and ${users.deletedAt} is null)::int`,
+        today: sql<number>`count(*) filter (where ${users.createdAt} >= ${todayIso}::timestamptz)::int`,
+        week: sql<number>`count(*) filter (where ${users.createdAt} >= ${weekIso}::timestamptz)::int`,
+        month: sql<number>`count(*) filter (where ${users.createdAt} >= ${monthIso}::timestamptz)::int`,
+        free: sql<number>`count(*) filter (where ${users.plan} = 'free')::int`,
+        premium: sql<number>`count(*) filter (where ${users.plan} = 'premium')::int`,
+        pro: sql<number>`count(*) filter (where ${users.plan} = 'pro')::int`,
+        canceled: sql<number>`count(*) filter (where ${users.stripeSubscriptionStatus} in ('canceled','unpaid'))::int`,
+      })
+      .from(users)
+      .where(isNull(users.deletedAt)),
+    db
+      .select({
+        country: users.country,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(users)
+      .where(isNull(users.deletedAt))
+      .groupBy(users.country)
+      .orderBy(desc(sql`count(*)`))
+      .limit(10),
+    db
+      .select({
+        total: sql<number>`count(*)::int`,
+        avgKm: sql<number>`coalesce(avg(${vehicles.currentKm}), 0)::int`,
+      })
+      .from(vehicles)
+      .where(isNull(vehicles.archivedAt)),
+    db
+      .select({
+        make: vehicles.make,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(vehicles)
+      .where(isNull(vehicles.archivedAt))
+      .groupBy(vehicles.make)
+      .orderBy(desc(sql`count(*)`))
+      .limit(8),
+    db
+      .select({
+        make: vehicles.make,
+        model: vehicles.model,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(vehicles)
+      .where(isNull(vehicles.archivedAt))
+      .groupBy(vehicles.make, vehicles.model)
+      .orderBy(desc(sql`count(*)`))
+      .limit(8),
+    db
+      .select({
+        total: sql<number>`count(*)::int`,
+        active: sql<number>`count(*) filter (where ${workshops.archivedAt} is null)::int`,
+      })
+      .from(workshops),
+    db.select({ count: sql<number>`count(*)::int` }).from(workshopMembers),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(workshopServiceRecords),
+    db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(workshopWorkOrders)
+      .where(eq(workshopWorkOrders.status, "completed")),
     resolveAllUserPlans(),
     resolveAllWorkshopPlans(),
+    db
+      .select({
+        plan: workshops.plan,
+        count: sql<number>`count(*)::int`,
+      })
+      .from(workshops)
+      .where(isNull(workshops.archivedAt))
+      .groupBy(workshops.plan),
+    db
+      .select({
+        calls: sql<number>`coalesce(sum(${aiUsageMonths.usedCount}), 0)::int`,
+      })
+      .from(aiUsageMonths)
+      .where(eq(aiUsageMonths.yearMonth, ym)),
+    db
+      .select({ count: count() })
+      .from(users)
+      .where(and(isNull(users.deletedAt), gte(users.lastActiveAt, activeDay))),
+    db
+      .select({ createdAt: users.createdAt })
+      .from(users)
+      .where(gte(users.createdAt, growthSince)),
+    db
+      .select({ createdAt: workshops.createdAt })
+      .from(workshops)
+      .where(gte(workshops.createdAt, growthSince)),
   ]);
+
+  const userTotals = userTotalsRows[0];
+  const vehicleTotals = vehicleTotalRows[0];
+  const b2b = b2bRows[0];
+  const employees = employeeRows[0];
+  const records = recordRows[0];
+  const completedOrders = completedOrderRows[0];
+  const aiMonth = aiMonthRows[0];
 
   const mrr =
     (userTotals?.premium ?? 0) * (b2cPlans.premium.priceEur ?? 0) +
     (userTotals?.pro ?? 0) * (b2cPlans.pro.priceEur ?? 0);
-
-  const workshopPlanCounts = await db
-    .select({
-      plan: workshops.plan,
-      count: sql<number>`count(*)::int`,
-    })
-    .from(workshops)
-    .where(isNull(workshops.archivedAt))
-    .groupBy(workshops.plan);
 
   let b2bMrr = 0;
   for (const row of workshopPlanCounts) {
@@ -148,28 +183,6 @@ export async function getAdminDashboardMetrics() {
   }
 
   const totalMrr = mrr + b2bMrr;
-  const ym = yearMonth();
-  const [aiMonth] = await db
-    .select({
-      calls: sql<number>`coalesce(sum(${aiUsageMonths.usedCount}), 0)::int`,
-    })
-    .from(aiUsageMonths)
-    .where(eq(aiUsageMonths.yearMonth, ym));
-
-  const activeUsers30d = await db
-    .select({ count: count() })
-    .from(users)
-    .where(and(isNull(users.deletedAt), gte(users.lastActiveAt, activeDay)));
-
-  const growthUsersRaw = await db
-    .select({ createdAt: users.createdAt })
-    .from(users)
-    .where(gte(users.createdAt, growthSince));
-
-  const growthWorkshopsRaw = await db
-    .select({ createdAt: workshops.createdAt })
-    .from(workshops)
-    .where(gte(workshops.createdAt, growthSince));
 
   function bucketByDay(
     rows: { createdAt: Date | null }[],
