@@ -53,6 +53,26 @@ function mergePlan(
         : base.pdfReports,
     priceEur:
       override.priceEur !== undefined ? override.priceEur : base.priceEur,
+    maxListings:
+      override.maxListings !== undefined
+        ? Number(override.maxListings)
+        : base.maxListings,
+    marketplaceMaxTrustTier:
+      override.marketplaceMaxTrustTier !== undefined
+        ? override.marketplaceMaxTrustTier
+        : base.marketplaceMaxTrustTier,
+    marketplaceVerifiedBadge:
+      override.marketplaceVerifiedBadge !== undefined
+        ? Boolean(override.marketplaceVerifiedBadge)
+        : base.marketplaceVerifiedBadge,
+    marketplaceCertifiedBadge:
+      override.marketplaceCertifiedBadge !== undefined
+        ? Boolean(override.marketplaceCertifiedBadge)
+        : base.marketplaceCertifiedBadge,
+    marketplaceAi:
+      override.marketplaceAi !== undefined
+        ? Boolean(override.marketplaceAi)
+        : base.marketplaceAi,
   };
 }
 

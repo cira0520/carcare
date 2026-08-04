@@ -56,6 +56,8 @@ function loadSchemaSql() {
     "0015_super_admin.sql",
     "0016_reminder_channels.sql",
     "0017_manual_plan_expiry.sql",
+    "0018_marketplace.sql",
+    "0019_marketplace_trust_tiers.sql",
   ];
   return files
     .map((file) =>

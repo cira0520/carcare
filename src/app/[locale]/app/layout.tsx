@@ -35,6 +35,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     { href: "/app/expenses", label: t("expenses"), iconKey: "expenses" },
     { href: "/app/reminders", label: t("reminders"), iconKey: "reminders" },
     { href: "/app/assistant", label: t("assistant"), iconKey: "assistant" },
+    { href: "/app/marketplace", label: t("marketplace"), iconKey: "marketplace" },
     { href: "/app/billing", label: t("billing"), iconKey: "billing" },
     { href: "/workshop", label: t("workshop"), iconKey: "workshop" },
     { href: "/app/profile", label: t("profile"), iconKey: "profile" },

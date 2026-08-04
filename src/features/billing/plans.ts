@@ -18,6 +18,8 @@ export function normalizeUserPlan(value: unknown): UserPlan {
   return isUserPlan(value) ? value : "free";
 }
 
+export type MarketplaceTrustTierCap = "basic" | "verified" | "certified";
+
 export type PlanEntitlements = {
   maxVehicles: number;
   aiMonthly: number;
@@ -26,6 +28,16 @@ export type PlanEntitlements = {
   storageBytes: number;
   pdfReports: boolean;
   priceEur: number | null;
+  /** Active marketplace listings allowed (published). */
+  maxListings: number;
+  /** Highest trust tier the plan may publish. */
+  marketplaceMaxTrustTier: MarketplaceTrustTierCap;
+  /** CarCare Verified badge on listings (Verified+). */
+  marketplaceVerifiedBadge: boolean;
+  /** CarCare Certified badge path (inspection-grade). */
+  marketplaceCertifiedBadge: boolean;
+  /** AI listing copy + buyer assistant. */
+  marketplaceAi: boolean;
 };
 
 /**
@@ -54,6 +66,11 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     storageBytes: 100 * 1024 * 1024,
     pdfReports: false,
     priceEur: 0,
+    maxListings: 1,
+    marketplaceMaxTrustTier: "basic",
+    marketplaceVerifiedBadge: false,
+    marketplaceCertifiedBadge: false,
+    marketplaceAi: false,
   },
   premium: {
     // Plus: the mainstream private-driver plan.
@@ -64,7 +81,13 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     storageBytes: 5 * 1024 * 1024 * 1024,
     pdfReports: true,
     priceEur: 4.99,
+    maxListings: 999,
+    marketplaceMaxTrustTier: "verified",
+    marketplaceVerifiedBadge: true,
+    marketplaceCertifiedBadge: false,
+    marketplaceAi: true,
   },
+  // Pro unlocks Certified marketplace path.
   pro: {
     // Marketing: unlimited — practical ceiling for abuse protection.
     maxVehicles: 999,
@@ -74,6 +97,11 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     storageBytes: 20 * 1024 * 1024 * 1024,
     pdfReports: true,
     priceEur: 9.99,
+    maxListings: 999,
+    marketplaceMaxTrustTier: "certified",
+    marketplaceVerifiedBadge: true,
+    marketplaceCertifiedBadge: true,
+    marketplaceAi: true,
   },
 };
 

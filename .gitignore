@@ -22,7 +22,7 @@
 
 # production
 /build
-/dist
+**/dist/
 
 # misc
 .DS_Store
@@ -52,6 +52,11 @@ CarCare Digital.zip
 /mobile/node_modules
 /mobile/.expo
 /mobile/dist
+
+# AI microservice
+/services/**/node_modules
+/services/**/dist
+/services/**/.env
 
 # vercel
 .vercel
