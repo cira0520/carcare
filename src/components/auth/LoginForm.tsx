@@ -4,11 +4,12 @@ import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { loginAction, type AuthActionState } from "@/lib/auth/actions";
+import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 
 const initialState: AuthActionState = { ok: false };
 
 const fieldClass =
-  "rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none focus:border-accent";
+  "auth-field rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none";
 
 type LoginFormProps = {
   next?: string;
@@ -55,16 +56,19 @@ export function LoginForm({ next }: LoginFormProps) {
 
       {state.error ? (
         <p
-          className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
+          className="auth-alert rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
           role="alert"
         >
           {t(`errors.${state.error}`)}
         </p>
       ) : null}
 
-      <button type="submit" disabled={pending} className="btn-primary mt-2">
-        {pending ? t("submitting") : t("loginSubmit")}
-      </button>
+      <AuthSubmitButton
+        pending={pending}
+        pendingLabel={t("submitting")}
+        label={t("loginSubmit")}
+        className="mt-2"
+      />
 
       <p className="text-center text-sm text-muted">
         {t("noAccount")}{" "}
@@ -74,7 +78,7 @@ export function LoginForm({ next }: LoginFormProps) {
               ? "/register?intent=workshop"
               : "/register?intent=driver"
           }
-          className="font-medium text-accent hover:underline"
+          className="auth-link"
         >
           {t("registerLink")}
         </Link>
@@ -84,10 +88,7 @@ export function LoginForm({ next }: LoginFormProps) {
         <span className="bg-transparent px-2 text-xs text-muted">{t("or")}</span>
       </div>
 
-      <Link
-        href="/demo"
-        className="inline-flex items-center justify-center rounded-xl border border-accent/35 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent transition-colors hover:border-accent/55 hover:bg-accent/15"
-      >
+      <Link href="/demo" className="auth-demo-link">
         {t("tryDemo")}
       </Link>
     </form>

@@ -32,11 +32,11 @@ export async function AuthShell({
           wide ? "max-w-2xl" : "max-w-md"
         }`}
       >
-        <div className="mb-7 flex justify-center">
+        <div className="auth-enter mb-7 flex justify-center">
           <BrandLogo variant="header" tone="onDark" />
         </div>
 
-        <div className="glass rounded-2xl p-6 shadow-[var(--shadow-soft)] md:p-8">
+        <div className="auth-enter-delay-1 glass rounded-2xl p-6 shadow-[var(--shadow-soft)] md:p-8">
           {eyebrow ? (
             <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
               {eyebrow}
@@ -50,7 +50,7 @@ export async function AuthShell({
             {title}
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">{subtitle}</p>
-          <div className="mt-6">{children}</div>
+          <div className="auth-enter-delay-2 mt-6">{children}</div>
         </div>
       </div>
     </div>
