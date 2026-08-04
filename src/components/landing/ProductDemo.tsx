@@ -126,9 +126,9 @@ export async function ProductDemo() {
   return (
     <section
       id="product-demo"
-      className="relative scroll-mt-20 overflow-hidden border-t border-border/70 bg-steel text-hero-ink"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section"
     >
-      <div className="pointer-events-none absolute inset-0 mesh-bg-dark opacity-95" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 mesh-bg-dark landing-mesh opacity-95" aria-hidden />
       <div className="pointer-events-none absolute inset-0 grid-overlay opacity-[0.045]" aria-hidden />
 
       <div className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">

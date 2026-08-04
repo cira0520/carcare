@@ -17,7 +17,22 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
   ]);
 
   const solid = variant === "solid";
+  const overlayOnDark = !solid && theme === "dark";
+  const chromeOnDark = overlayOnDark;
   const home = (hash: string) => `/${locale}${hash}`;
+
+  const navTone = chromeOnDark
+    ? "text-white/70"
+    : "text-muted";
+  const navHover = chromeOnDark
+    ? "hover:text-white"
+    : "hover:text-foreground";
+  const linkMuted = chromeOnDark
+    ? "text-white/70 hover:text-white"
+    : "text-muted hover:text-foreground";
+  const signInClass = chromeOnDark
+    ? "text-white/85 hover:text-white"
+    : "text-foreground hover:text-accent";
 
   return (
     <header
@@ -30,13 +45,11 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3 md:gap-4 md:px-8 md:py-3.5">
         <BrandLogo
           variant="header"
-          tone={solid ? (theme === "dark" ? "onDark" : "onLight") : "onDark"}
+          tone={chromeOnDark ? "onDark" : "onLight"}
         />
 
         <nav
-          className={`hidden min-w-0 flex-1 items-center justify-center gap-3 whitespace-nowrap text-sm font-medium lg:flex lg:gap-4 xl:gap-5 ${
-            solid ? "text-muted" : "text-white/70"
-          }`}
+          className={`hidden min-w-0 flex-1 items-center justify-center gap-3 whitespace-nowrap text-sm font-medium lg:flex lg:gap-4 xl:gap-5 ${navTone}`}
           aria-label="Primary"
         >
           {(
@@ -52,11 +65,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
               <a
                 key={href}
                 href={solid ? home(href) : href}
-                className={
-                  solid
-                    ? "shrink-0 transition-colors hover:text-foreground"
-                    : "shrink-0 transition-colors hover:text-white"
-                }
+                className={`shrink-0 transition-colors ${navHover}`}
               >
                 {t(key)}
               </a>
@@ -64,11 +73,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
               <Link
                 key={href}
                 href={href}
-                className={
-                  solid
-                    ? "shrink-0 transition-colors hover:text-foreground"
-                    : "shrink-0 transition-colors hover:text-white"
-                }
+                className={`shrink-0 transition-colors ${navHover}`}
               >
                 {t(key)}
               </Link>
@@ -79,31 +84,25 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
         <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
           <ThemeToggle
             theme={theme}
-            tone={solid ? "default" : "onDark"}
+            tone={chromeOnDark ? "onDark" : "default"}
             compact
           />
-          <LanguageSwitcher tone={solid ? "default" : "onDark"} />
+          <LanguageSwitcher tone={chromeOnDark ? "onDark" : "default"} />
           <Link
             href="/sample"
-            className={`hidden text-sm font-medium xl:inline ${
-              solid ? "text-muted hover:text-foreground" : "text-white/70 hover:text-white"
-            }`}
+            className={`hidden text-sm font-medium xl:inline ${linkMuted}`}
           >
             {t("sample")}
           </Link>
           <Link
             href="/demo"
-            className={`hidden text-sm font-medium xl:inline ${
-              solid ? "text-muted hover:text-foreground" : "text-white/70 hover:text-white"
-            }`}
+            className={`hidden text-sm font-medium xl:inline ${linkMuted}`}
           >
             {t("demo")}
           </Link>
           <Link
             href="/login"
-            className={`hidden text-sm font-medium sm:inline ${
-              solid ? "text-foreground" : "text-white/85 hover:text-white"
-            }`}
+            className={`hidden text-sm font-medium sm:inline ${signInClass}`}
           >
             {t("signIn")}
           </Link>

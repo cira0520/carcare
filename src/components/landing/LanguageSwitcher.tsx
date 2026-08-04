@@ -17,7 +17,7 @@ export function LanguageSwitcher({ tone = "default" }: LanguageSwitcherProps) {
 
   const track =
     tone === "onDark"
-      ? "border-white/20 bg-black/35 text-white/55"
+      ? "border-white/20 bg-black/35 text-muted dark:text-white/55"
       : "border-border bg-surface text-muted";
 
   const activePill =

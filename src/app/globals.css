@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef2f8;
+  --background: #ffffff;
   --foreground: #0b1220;
-  --muted: #5b6b84;
+  --muted: #64748b;
   --accent: #2563eb;
   --accent-strong: #1d4ed8;
-  --surface: #f7f9fc;
-  --border: #c9d4e5;
-  --steel: #1e293b;
-  --hero-ink: #f4f6f8;
-  --panel-from: #f8fafc;
-  --panel-to: #e8eef8;
+  --surface: #f8fafc;
+  --border: #e2e8f0;
+  --steel: #f1f5f9;
+  --hero-ink: #0b1220;
+  --panel-from: #ffffff;
+  --panel-to: #f8fafc;
   --ring: color-mix(in oklab, var(--accent) 45%, transparent);
-  --shadow-soft: 0 18px 50px -28px rgba(15, 23, 42, 0.28);
+  --shadow-soft: 0 18px 50px -28px rgba(15, 23, 42, 0.12);
+  --landing-card: #ffffff;
+  --landing-card-border: #e2e8f0;
   color-scheme: light;
 }
 
@@ -234,6 +236,21 @@ textarea::placeholder {
   background:
     radial-gradient(
       ellipse 60% 40% at 90% 0%,
+      color-mix(in oklab, var(--accent) 10%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 10% 100%,
+      color-mix(in oklab, var(--accent) 5%, transparent),
+      transparent 50%
+    ),
+    var(--background);
+}
+
+.dark .app-shell-bg {
+  background:
+    radial-gradient(
+      ellipse 60% 40% at 90% 0%,
       color-mix(in oklab, var(--accent) 14%, transparent),
       transparent 55%
     ),
@@ -414,24 +431,63 @@ textarea::placeholder {
   }
 }
 
-/* Home landing stays cinematic dark blue even if cookie theme is light */
+/* Landing inherits theme from html.dark — no forced dark in light mode */
 .landing-v2 {
-  --background: #070a10;
-  --foreground: #eef2f8;
-  --muted: #93a0b4;
-  --accent: #3b82f6;
-  --accent-strong: #2563eb;
-  --surface: #0e1420;
-  --border: #243044;
-  --steel: #0b1018;
-  --hero-ink: #f4f7fc;
-  --panel-from: #121a28;
-  --panel-to: #070a10;
-  --ring: color-mix(in oklab, var(--accent) 55%, transparent);
-  --shadow-soft: 0 28px 70px -30px rgba(0, 0, 0, 0.75);
-  color-scheme: dark;
   background: var(--background);
   color: var(--foreground);
+}
+
+.landing-section {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: color-mix(in oklab, var(--border) 90%, transparent);
+}
+
+.landing-card {
+  background: var(--landing-card);
+  border: 1px solid var(--landing-card-border);
+  color: var(--foreground);
+}
+
+.dark .landing-card {
+  background: color-mix(in oklab, #0a1017 95%, transparent);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 36px 80px -30px rgba(0, 0, 0, 0.75);
+}
+
+.landing-hero-fx {
+  opacity: 0;
+}
+
+.dark .landing-hero-fx {
+  opacity: 1;
+}
+
+.landing-hero-light {
+  opacity: 1;
+}
+
+.dark .landing-hero-light {
+  opacity: 0;
+}
+
+.dark .landing-mesh {
+  opacity: 1;
+}
+
+.landing-mesh {
+  opacity: 0;
+}
+
+.dark .landing-footer {
+  background: var(--steel);
+  color: var(--hero-ink);
+}
+
+.landing-footer {
+  background: var(--background);
+  color: var(--foreground);
+  border-color: var(--border);
 }
 
 .text-gradient {

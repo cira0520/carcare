@@ -9,50 +9,55 @@ export async function SiteFooter() {
   ]);
   const year = new Date().getFullYear();
   const home = (hash: string) => `/${locale}${hash}`;
+  const linkClass =
+    "transition-colors hover:text-accent dark:hover:text-white";
 
   return (
-    <footer className="relative overflow-hidden border-t border-border/80 bg-steel text-hero-ink">
-      <div className="pointer-events-none absolute inset-0 mesh-bg-dark opacity-80" aria-hidden />
+    <footer className="landing-footer relative overflow-hidden border-t">
+      <div
+        className="pointer-events-none absolute inset-0 mesh-bg-dark landing-mesh opacity-80"
+        aria-hidden
+      />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8">
         <div>
           <BrandLogo variant="footer" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-hero-ink/70">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted dark:text-hero-ink/70">
             {t("tagline")}
           </p>
         </div>
 
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-hero-ink/55 uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-muted uppercase dark:text-hero-ink/55">
             {t("product")}
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
+          <ul className="mt-4 space-y-2 text-sm text-foreground/85 dark:text-hero-ink/85">
             <li>
-              <a href={home("#how-it-works")} className="hover:text-white">
+              <a href={home("#how-it-works")} className={linkClass}>
                 {t("howItWorks")}
               </a>
             </li>
             <li>
-              <a href={home("#features")} className="hover:text-white">
+              <a href={home("#features")} className={linkClass}>
                 {t("features")}
               </a>
             </li>
             <li>
-              <a href={home("#for-workshops")} className="hover:text-white">
+              <a href={home("#for-workshops")} className={linkClass}>
                 {t("forWorkshops")}
               </a>
             </li>
             <li>
-              <a href={home("#pricing")} className="hover:text-white">
+              <a href={home("#pricing")} className={linkClass}>
                 {t("pricing")}
               </a>
             </li>
             <li>
-              <a href={home("#get-app")} className="hover:text-white">
+              <a href={home("#get-app")} className={linkClass}>
                 {t("getApp")}
               </a>
             </li>
             <li>
-              <a href={home("#faq")} className="hover:text-white">
+              <a href={home("#faq")} className={linkClass}>
                 {t("faq")}
               </a>
             </li>
@@ -60,17 +65,17 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-hero-ink/55 uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-muted uppercase dark:text-hero-ink/55">
             {t("company")}
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
+          <ul className="mt-4 space-y-2 text-sm text-foreground/85 dark:text-hero-ink/85">
             <li>
-              <Link href="/about" className="hover:text-white">
+              <Link href="/about" className={linkClass}>
                 {t("about")}
               </Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-white">
+              <Link href="/contact" className={linkClass}>
                 {t("contact")}
               </Link>
             </li>
@@ -78,22 +83,22 @@ export async function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-xs font-semibold tracking-[0.16em] text-hero-ink/55 uppercase">
+          <p className="text-xs font-semibold tracking-[0.16em] text-muted uppercase dark:text-hero-ink/55">
             {t("legal")}
           </p>
-          <ul className="mt-4 space-y-2 text-sm text-hero-ink/85">
+          <ul className="mt-4 space-y-2 text-sm text-foreground/85 dark:text-hero-ink/85">
             <li>
-              <Link href="/privacy" className="hover:text-white">
+              <Link href="/privacy" className={linkClass}>
                 {t("privacy")}
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="hover:text-white">
+              <Link href="/terms" className={linkClass}>
                 {t("terms")}
               </Link>
             </li>
             <li>
-              <Link href="/refund" className="hover:text-white">
+              <Link href="/refund" className={linkClass}>
                 {t("refund")}
               </Link>
             </li>
@@ -101,8 +106,8 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="relative border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-hero-ink/55 md:px-8">
+      <div className="relative border-t border-border dark:border-white/10">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted dark:text-hero-ink/55 md:px-8">
           © {year} CarCare Digital. {t("rights")}
         </p>
       </div>

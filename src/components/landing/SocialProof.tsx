@@ -20,7 +20,7 @@ export async function SocialProof() {
   }[];
 
   return (
-    <section className="relative scroll-mt-20 overflow-hidden border-t border-white/8 bg-[#0b1018] text-foreground">
+    <section className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section">
       <div className="pointer-events-none absolute inset-0 landing-radial opacity-70" aria-hidden />
       <div className="pointer-events-none absolute inset-0 landing-noise opacity-[0.03]" aria-hidden />
 
@@ -51,7 +51,7 @@ export async function SocialProof() {
                   suffix={m.suffix ?? ""}
                 />
               </p>
-              <p className="mt-2 text-sm text-white/55">{m.label}</p>
+              <p className="mt-2 text-sm text-muted dark:text-white/55">{m.label}</p>
               {i === 0 ? (
                 <DrawChart className="mt-3 h-7 w-full text-accent" />
               ) : null}

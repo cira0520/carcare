@@ -4,6 +4,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Outfit, Source_Sans_3 } from "next/font/google";
 import { UmamiAnalytics } from "@/components/analytics/UmamiAnalytics";
+import { ThemeInitScript } from "@/components/theme/ThemeInitScript";
 import { routing } from "@/i18n/routing";
 import { getTheme } from "@/lib/theme/get-theme";
 
@@ -64,7 +65,8 @@ export default async function LocaleLayout({
       className={`${outfit.variable} ${sourceSans.variable}${theme === "dark" ? " dark" : ""}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen font-sans antialiased leading-relaxed">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased leading-relaxed">
+        <ThemeInitScript />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>

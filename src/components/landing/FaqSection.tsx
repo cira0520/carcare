@@ -8,7 +8,7 @@ export async function FaqSection() {
   return (
     <section
       id="faq"
-      className="section-band scroll-mt-20 border-t border-white/8 bg-[#070a10] text-foreground"
+      className="section-band scroll-mt-20 border-t border-border/80 landing-section"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <Reveal className="max-w-2xl">

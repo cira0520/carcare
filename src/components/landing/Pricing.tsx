@@ -15,7 +15,7 @@ export async function Pricing() {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 border-t border-white/8 bg-[#070a10] text-white"
+      className="scroll-mt-20 border-t border-border/80 landing-section"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
         <Reveal className="mx-auto max-w-2xl text-center">
@@ -25,10 +25,10 @@ export async function Pricing() {
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
-          <p className="mt-5 text-sm text-white/50">{t("annualNote")}</p>
+          <p className="mt-5 text-sm text-muted dark:text-white/50">{t("annualNote")}</p>
         </Reveal>
 
         <div className="mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-2 xl:grid-cols-4">
@@ -68,7 +68,7 @@ export async function Pricing() {
                 <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
                   {t(`plans.${key}.name`)}
                 </h3>
-                <p className="mt-2 text-sm text-white/55">
+                <p className="mt-2 text-sm text-muted dark:text-white/55">
                   {t(`plans.${key}.description`)}
                 </p>
 
@@ -76,7 +76,7 @@ export async function Pricing() {
                   <span className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
                     €{t(`plans.${key}.price`)}
                   </span>
-                  <span className="text-sm text-white/45">{t("perMonth")}</span>
+                  <span className="text-sm text-muted dark:text-white/45">{t("perMonth")}</span>
                 </p>
                 {key === "premium" || key === "pro" ? (
                   <p className="mt-2 text-sm font-medium text-sky-200/90">
@@ -121,7 +121,7 @@ export async function Pricing() {
           <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold">
             {t("addOns.title")}
           </h3>
-          <p className="mt-2 text-sm text-white/55">{t("addOns.subtitle")}</p>
+          <p className="mt-2 text-sm text-muted dark:text-white/55">{t("addOns.subtitle")}</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {(t.raw("addOns.items") as string[]).map((item) => (
               <div
@@ -132,7 +132,7 @@ export async function Pricing() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-relaxed text-white/40">
+          <p className="mt-4 text-xs leading-relaxed text-muted dark:text-white/40">
             {t("addOns.note")}
           </p>
         </Reveal>
@@ -144,7 +144,7 @@ export async function Pricing() {
             methods={t.raw("paymentMethods") as string[]}
             badge={t("paymentMethodsSoon")}
           />
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/45">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted dark:text-white/45">
             {t("paymentMethodsHint")}
           </p>
         </Reveal>

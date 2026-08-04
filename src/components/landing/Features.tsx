@@ -27,7 +27,7 @@ export async function Features() {
   return (
     <section
       id="features"
-      className="relative scroll-mt-20 border-t border-white/8 bg-[#070a10] text-white"
+      className="relative scroll-mt-20 border-t border-border/80 landing-section"
     >
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
         <Reveal className="mx-auto max-w-2xl text-center">
@@ -37,7 +37,7 @@ export async function Features() {
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
         </Reveal>
@@ -60,7 +60,7 @@ export async function Features() {
               <h3 className="mt-4 font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight">
                 {t(`items.${key}.title`)}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">
+              <p className="mt-2 text-sm leading-relaxed text-muted dark:text-white/55">
                 {t(`items.${key}.description`)}
               </p>
             </Reveal>

@@ -36,7 +36,7 @@ export function ProductPreview({
           <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
           <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
-          <span className="ml-3 text-[11px] tracking-[0.14em] text-white/45 uppercase">
+          <span className="ml-3 text-[11px] tracking-[0.14em] text-muted dark:text-white/45 uppercase">
             {labels.eyebrow}
           </span>
         </div>
@@ -64,7 +64,7 @@ export function ProductPreview({
                 {labels.vehicle}
               </p>
             </div>
-            <p className="rounded-md border border-white/12 bg-black/30 px-2 py-1 text-[10px] tracking-wide text-white/55 backdrop-blur-sm">
+            <p className="rounded-md border border-white/12 bg-black/30 px-2 py-1 text-[10px] tracking-wide text-muted dark:text-white/55 backdrop-blur-sm">
               {labels.meta}
             </p>
           </div>
@@ -73,13 +73,13 @@ export function ProductPreview({
         <div className="space-y-3 p-4 sm:space-y-3.5 sm:p-5">
           <div className="grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-sm">
-              <p className="text-[11px] text-white/45">{labels.lastService}</p>
+              <p className="text-[11px] text-muted dark:text-white/45">{labels.lastService}</p>
               <p className="mt-1.5 text-sm font-medium text-white">
                 {labels.lastServiceValue}
               </p>
             </div>
             <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-sm">
-              <p className="text-[11px] text-white/45">{labels.costs}</p>
+              <p className="text-[11px] text-muted dark:text-white/45">{labels.costs}</p>
               <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
                 {labels.costsValue}
               </p>
@@ -110,7 +110,7 @@ export function ProductPreview({
             </div>
             <div>
               <p className="text-sm font-medium text-white">{labels.passport}</p>
-              <p className="mt-0.5 text-xs text-white/50">{labels.passportHint}</p>
+              <p className="mt-0.5 text-xs text-muted dark:text-white/50">{labels.passportHint}</p>
             </div>
           </div>
         </div>

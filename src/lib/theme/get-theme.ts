@@ -8,5 +8,5 @@ import {
 export async function getTheme(): Promise<Theme> {
   const cookieStore = await cookies();
   const value = cookieStore.get(THEME_COOKIE)?.value;
-  return isTheme(value) ? value : "light";
+  return isTheme(value) ? value : "dark";
 }

@@ -9,8 +9,15 @@ export async function Hero() {
   const t = await getTranslations("hero");
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#070a10] text-hero-ink">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+    <section className="landing-section relative isolate overflow-hidden bg-background text-foreground">
+      {/* Light theme — clean white hero */}
+      <div
+        className="landing-hero-light pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white via-slate-50/80 to-white"
+        aria-hidden
+      />
+
+      {/* Dark theme — cinematic hero */}
+      <div className="landing-hero-fx pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070c_0%,#0a1220_45%,#070a10_100%)]" />
         <div className="absolute inset-0 landing-radial" />
         <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-accent/25 blur-[100px]" />
@@ -25,20 +32,20 @@ export async function Hero() {
             <BrandLogo variant="hero" />
           </div>
 
-          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-sky-200">
+          <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-medium text-accent dark:text-sky-200">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
             {t("badge")}
           </p>
 
-          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-white sm:text-5xl md:text-[3.2rem]">
+          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-foreground dark:text-white sm:text-5xl md:text-[3.2rem]">
             {t("headlineBefore")}{" "}
             <span className="text-gradient">{t("headlineHighlight")}</span>
           </h1>
 
-          <p className="animate-rise-delay-2 mt-5 max-w-md text-base leading-relaxed text-white/65 sm:text-lg">
+          <p className="animate-rise-delay-2 mt-5 max-w-md text-base leading-relaxed text-muted dark:text-white/65 sm:text-lg">
             {t("subhead")}
           </p>
-          <p className="animate-rise-delay-2 mt-3 max-w-md text-sm font-medium text-sky-200/90">
+          <p className="animate-rise-delay-2 mt-3 max-w-md text-sm font-medium text-accent/90 dark:text-sky-200/90">
             {t("analogy")}
           </p>
 
@@ -51,13 +58,13 @@ export async function Hero() {
             </Link>
             <Link
               href="/sample"
-              className="btn-ghost border-white/20 px-6 py-3.5 text-white hover:border-white/50 hover:bg-white/5"
+              className="btn-ghost border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
             >
               {t("secondaryCta")}
             </Link>
           </div>
 
-          <ul className="animate-rise-delay-3 mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/55">
+          <ul className="animate-rise-delay-3 mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted dark:text-muted dark:text-white/55">
             <li className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={1.75} />
               {t("trust.passport")}

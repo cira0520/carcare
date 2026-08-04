@@ -71,9 +71,9 @@ export async function ForWorkshops() {
   return (
     <section
       id="for-workshops"
-      className="relative scroll-mt-20 overflow-hidden border-t border-border/70 bg-steel text-hero-ink"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section"
     >
-      <div className="pointer-events-none absolute inset-0 mesh-bg-dark opacity-90" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 mesh-bg-dark landing-mesh opacity-90" aria-hidden />
       <div className="pointer-events-none absolute inset-0 grid-overlay opacity-[0.04]" aria-hidden />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-[1.05fr_0.95fr] md:items-center md:gap-14 md:px-8 md:py-28">

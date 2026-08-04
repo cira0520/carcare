@@ -24,7 +24,7 @@ export async function WhyItMatters() {
   return (
     <section
       id="why"
-      className="relative scroll-mt-20 overflow-hidden border-t border-white/8 bg-[#070a10] text-white"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_0%,rgba(37,99,235,0.18),transparent_60%)]"
@@ -38,7 +38,7 @@ export async function WhyItMatters() {
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-white/60 md:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
         </Reveal>
@@ -57,7 +57,7 @@ export async function WhyItMatters() {
               <h3 className="mt-4 font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight">
                 {t(`items.${key}.title`)}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/55">
+              <p className="mt-2 text-sm leading-relaxed text-muted dark:text-white/55">
                 {t(`items.${key}.description`)}
               </p>
             </Reveal>

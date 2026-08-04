@@ -70,7 +70,7 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
               className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] ${
                 i === 0
                   ? "bg-accent/20 text-white"
-                  : "text-white/40"
+                  : "text-muted dark:text-white/40"
               }`}
             >
               <Icon className="h-3 w-3" strokeWidth={1.75} />
@@ -90,7 +90,7 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
           <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-white sm:text-2xl">
             {labels.greeting}
           </p>
-          <p className="mt-1 text-sm text-white/50">{labels.subtitle}</p>
+          <p className="mt-1 text-sm text-muted dark:text-white/50">{labels.subtitle}</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -129,7 +129,7 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
               <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">
                 {labels.carName}
               </p>
-              <p className="mt-0.5 text-xs text-white/45">{labels.carMeta}</p>
+              <p className="mt-0.5 text-xs text-muted dark:text-white/45">{labels.carMeta}</p>
             </div>
             <span className="rounded-md bg-emerald-400/15 px-2 py-1 text-[10px] font-semibold tracking-wide text-emerald-300 uppercase">
               {labels.status}
@@ -137,13 +137,13 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div className="rounded-lg border border-white/8 bg-black/20 px-2.5 py-2">
-              <p className="text-[10px] text-white/40">{labels.lastService}</p>
+              <p className="text-[10px] text-muted dark:text-white/40">{labels.lastService}</p>
               <p className="mt-1 text-xs font-medium text-white">
                 {labels.lastServiceValue}
               </p>
             </div>
             <div className="rounded-lg border border-white/8 bg-black/20 px-2.5 py-2">
-              <p className="text-[10px] text-white/40">{labels.costsTrend}</p>
+              <p className="text-[10px] text-muted dark:text-white/40">{labels.costsTrend}</p>
               <DrawChart className="mt-1 h-6 w-full text-accent" />
             </div>
           </div>
@@ -178,7 +178,7 @@ function Metric({
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.035] p-2.5 transition hover:border-accent/30 hover:bg-accent/5">
       <Icon className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
-      <p className="mt-2 text-[10px] text-white/40">{label}</p>
+      <p className="mt-2 text-[10px] text-muted dark:text-white/40">{label}</p>
       <p className="mt-0.5 font-[family-name:var(--font-display)] text-lg font-semibold text-white">
         {value}
       </p>

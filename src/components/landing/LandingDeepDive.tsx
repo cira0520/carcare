@@ -17,14 +17,14 @@ export async function LandingDeepDive() {
   return (
     <section
       id="product-deep"
-      className="relative scroll-mt-20 overflow-hidden border-t border-white/8 bg-[#070a10] text-white"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section"
     >
       <div
         className="pointer-events-none absolute inset-0 landing-radial opacity-80"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#070a10] to-transparent"
+        className="landing-hero-fx pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#070a10] to-transparent"
         aria-hidden
       />
 

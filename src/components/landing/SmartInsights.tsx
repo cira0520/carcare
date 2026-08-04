@@ -23,7 +23,7 @@ export async function SmartInsights() {
   return (
     <section
       id="smart-insights"
-      className="relative scroll-mt-20 overflow-hidden border-t border-white/8 bg-[#070a10] text-white"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(59,130,246,0.16),transparent_65%)]"
@@ -38,7 +38,7 @@ export async function SmartInsights() {
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
             {t("title")}
           </h2>
-          <p className="mt-4 max-w-md text-base leading-relaxed text-white/60 md:text-lg">
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
           <p className="mt-5 inline-flex rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-sky-200 uppercase">
@@ -62,7 +62,7 @@ export async function SmartInsights() {
                 <div className="mx-auto mt-5 flex h-24 w-24 items-center justify-center rounded-full border-2 border-accent/50 bg-accent/10">
                   <div className="h-16 w-16 rounded-full border border-dashed border-accent/60" />
                 </div>
-                <p className="mt-4 text-center text-xs text-white/55">
+                <p className="mt-4 text-center text-xs text-muted dark:text-white/55">
                   {t("phone.status")}
                 </p>
                 <ul className="mt-5 space-y-2">
@@ -96,7 +96,7 @@ export async function SmartInsights() {
                 <h3 className="font-[family-name:var(--font-display)] text-base font-semibold">
                   {t(`checks.${key}.title`)}
                 </h3>
-                <p className="mt-1 text-sm text-white/55">
+                <p className="mt-1 text-sm text-muted dark:text-white/55">
                   {t(`checks.${key}.description`)}
                 </p>
               </div>
