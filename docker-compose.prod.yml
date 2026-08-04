@@ -20,6 +20,7 @@ services:
       ACME_EMAIL: ${ACME_EMAIL}
     volumes:
       - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/apk:/srv/apk:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

@@ -21,6 +21,14 @@
 		reverse_proxy minio:9000
 	}
 
+	# Android APK direct download (host: ./data/apk → /srv/apk)
+	handle /apk/* {
+		root * /srv
+		header Content-Type "application/vnd.android.package-archive"
+		header Content-Disposition "attachment"
+		file_server
+	}
+
 	handle {
 		reverse_proxy web:3000
 	}
