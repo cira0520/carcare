@@ -83,10 +83,7 @@ next-env.d.ts
 !/public/uploads/services/.gitkeep
 !/public/uploads/documents/
 !/public/uploads/documents/.gitkeep
-<<<<<<< HEAD
 
 /test-results/
 /playwright-report/
-=======
->>>>>>> origin/cursor/crypto-paid-notify-0591
 **/node_modules/
