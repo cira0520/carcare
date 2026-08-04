@@ -21,6 +21,8 @@ type ProfileFormProps = {
   notifyEmail: boolean;
   notifyWhatsapp: boolean;
   notifyViber: boolean;
+  /** Channels with a configured provider — the rest would silently do nothing. */
+  availableChannels: { whatsapp: boolean; viber: boolean };
 };
 
 export function ProfileForm({
@@ -33,6 +35,7 @@ export function ProfileForm({
   notifyEmail,
   notifyWhatsapp,
   notifyViber,
+  availableChannels,
 }: ProfileFormProps) {
   const t = useTranslations("profile");
   const ta = useTranslations("auth");
@@ -126,17 +129,25 @@ export function ProfileForm({
             id="preferredReminderChannel"
             name="preferredReminderChannel"
             defaultValue={
-              preferredReminderChannel === "whatsapp" ||
-              preferredReminderChannel === "viber"
+              (preferredReminderChannel === "whatsapp" &&
+                availableChannels.whatsapp) ||
+              (preferredReminderChannel === "viber" && availableChannels.viber)
                 ? preferredReminderChannel
                 : "email"
             }
             className="rounded border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
           >
             <option value="email">{t("channels.email")}</option>
-            <option value="whatsapp">{t("channels.whatsapp")}</option>
-            <option value="viber">{t("channels.viber")}</option>
+            {availableChannels.whatsapp ? (
+              <option value="whatsapp">{t("channels.whatsapp")}</option>
+            ) : null}
+            {availableChannels.viber ? (
+              <option value="viber">{t("channels.viber")}</option>
+            ) : null}
           </select>
+          {!availableChannels.whatsapp && !availableChannels.viber ? (
+            <p className="text-xs text-muted">{t("channelsEmailOnly")}</p>
+          ) : null}
         </div>
 
         <div className="mt-3 flex flex-col gap-2">
@@ -150,26 +161,30 @@ export function ProfileForm({
             />
             {t("channels.email")}
           </label>
-          <label className="flex items-center gap-2 text-sm text-foreground">
-            <input
-              type="checkbox"
-              name="notifyWhatsapp"
-              value="true"
-              defaultChecked={notifyWhatsapp}
-              className="size-4 rounded border-border"
-            />
-            {t("channels.whatsapp")}
-          </label>
-          <label className="flex items-center gap-2 text-sm text-foreground">
-            <input
-              type="checkbox"
-              name="notifyViber"
-              value="true"
-              defaultChecked={notifyViber}
-              className="size-4 rounded border-border"
-            />
-            {t("channels.viber")}
-          </label>
+          {availableChannels.whatsapp ? (
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input
+                type="checkbox"
+                name="notifyWhatsapp"
+                value="true"
+                defaultChecked={notifyWhatsapp}
+                className="size-4 rounded border-border"
+              />
+              {t("channels.whatsapp")}
+            </label>
+          ) : null}
+          {availableChannels.viber ? (
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input
+                type="checkbox"
+                name="notifyViber"
+                value="true"
+                defaultChecked={notifyViber}
+                className="size-4 rounded border-border"
+              />
+              {t("channels.viber")}
+            </label>
+          ) : null}
         </div>
       </fieldset>
 

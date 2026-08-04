@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/favicon.svg" }],
   },
+  manifest: "/manifest.webmanifest",
   robots: {
     index: true,
     follow: true,

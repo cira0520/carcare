@@ -827,6 +827,7 @@
     "phoneHint": "Erforderlich für WhatsApp- und Viber-Erinnerungen. Internationales Format verwenden.",
     "notifications": "Erinnerungsbenachrichtigungen",
     "notificationsHint": "Standard für neue Erinnerungen. Sie können Kanäle pro Erinnerung ändern.",
+    "channelsEmailOnly": "Erinnerungen werden per E-Mail gesendet. WhatsApp und Viber erscheinen, sobald sie für Ihr Konto aktiviert sind.",
     "preferredChannel": "Bevorzugter Kanal",
     "channels": {
       "email": "E-Mail",

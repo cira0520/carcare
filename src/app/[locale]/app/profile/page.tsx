@@ -5,6 +5,7 @@ import { ProfileForm } from "@/components/auth/ProfileForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Surface } from "@/components/ui/Surface";
 import { getSessionUser } from "@/lib/auth/session";
+import { getChannelProvider } from "@/features/communications/channels/registry";
 import { getDb } from "@/lib/db/client";
 import { users } from "@/lib/db/schema";
 
@@ -96,6 +97,12 @@ export default async function ProfilePage({ params }: PageProps) {
           notifyViber={
             "notifyViber" in profile ? Boolean(profile.notifyViber) : false
           }
+          availableChannels={{
+            whatsapp: Boolean(
+              getChannelProvider("whatsapp")?.isConfigured(),
+            ),
+            viber: Boolean(getChannelProvider("viber")?.isConfigured()),
+          }}
         />
       </Surface>
     </div>

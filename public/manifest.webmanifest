@@ -1,0 +1,19 @@
+{
+  "name": "CarCare Digital",
+  "short_name": "CarCare",
+  "description": "Your car's complete digital history — service book, costs, QR passport and AI assistant.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a10",
+  "theme_color": "#070a10",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
