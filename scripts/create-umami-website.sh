@@ -85,6 +85,9 @@ if [ "$status" != "200" ] || [ -z "$body" ]; then
   echo "Login failed (HTTP ${status}). Body:" >&2
   echo "$body" >&2
   echo "" >&2
+  if [ "$status" = "000" ]; then
+    echo "Could not reach Umami on port 3000. Check: docker compose logs umami --tail 50" >&2
+  fi
   echo "Set UMAMI_USERNAME and UMAMI_PASSWORD in ${ENV_FILE}" >&2
   exit 1
 fi
