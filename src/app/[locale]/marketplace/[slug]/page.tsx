@@ -109,6 +109,7 @@ export default async function MarketplaceListingPage({ params }: Props) {
                   ]}
                   askLabel={t("ask.submit")}
                   thinkingLabel={t("ask.thinking")}
+                  errorLabel={t("errors.askFailed")}
                 />
               </div>
             </section>

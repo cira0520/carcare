@@ -8,6 +8,7 @@ type Props = {
   placeholders: string[];
   askLabel: string;
   thinkingLabel: string;
+  errorLabel?: string;
 };
 
 export function BuyerAskPanel({
@@ -16,6 +17,7 @@ export function BuyerAskPanel({
   placeholders,
   askLabel,
   thinkingLabel,
+  errorLabel = "Error",
 }: Props) {
   const [question, setQuestion] = useState(placeholders[0] || "");
   const [answer, setAnswer] = useState<string | null>(null);
@@ -39,12 +41,12 @@ export function BuyerAskPanel({
         title?: string;
       };
       if (!res.ok) {
-        setError(json.title || "Error");
+        setError(json.title || errorLabel);
         return;
       }
       setAnswer(json.data?.answer || "");
     } catch {
-      setError("Error");
+      setError(errorLabel);
     } finally {
       setPending(false);
     }

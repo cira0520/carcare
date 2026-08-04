@@ -2,7 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { isUserPlan } from "@/features/billing/plans";
-import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
+import {
+  getPlanCatalogOverrides,
+  savePlanCatalogOverrides,
+} from "@/features/billing/plan-catalog";
 import { saveAiConfig } from "@/features/advisor/ai-config";
 import {
   CRYPTO_WALLET_OPTIONS,
@@ -127,10 +130,11 @@ export async function adminUpdateWorkshopAction(formData: FormData) {
 
 export async function adminUpdatePlanCatalogAction(formData: FormData) {
   const admin = await getAdminSessionUser();
-  if (!admin) {
+  if (!admin || !can(admin.role, "billing:write")) {
     throw new Error("forbidden");
   }
   const locale = String(formData.get("locale") || "en");
+  const previous = await getPlanCatalogOverrides();
 
   function readNum(name: string, fallback: number) {
     const raw = String(formData.get(name) ?? "").trim();
@@ -159,6 +163,22 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
 
   const gb = (n: number) => Math.round(n * 1024 * 1024 * 1024);
 
+  // Preserve marketplace entitlement overrides not edited by this form.
+  const keepMarketplace = (plan: "free" | "premium" | "pro") => {
+    const prev = previous.b2c?.[plan] ?? {};
+    const out: Record<string, unknown> = {};
+    for (const key of [
+      "maxListings",
+      "marketplaceMaxTrustTier",
+      "marketplaceVerifiedBadge",
+      "marketplaceCertifiedBadge",
+      "marketplaceAi",
+    ] as const) {
+      if (prev[key] !== undefined) out[key] = prev[key];
+    }
+    return out;
+  };
+
   const b2c = {
     free: {
       priceEur: readPrice("b2c_free_priceEur") ?? 0,
@@ -168,6 +188,7 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
       aiAdvanced: readBool("b2c_free_aiAdvanced"),
       storageBytes: gb(Math.max(0, readNum("b2c_free_storageGb", 0.5))),
       pdfReports: readBool("b2c_free_pdfReports"),
+      ...keepMarketplace("free"),
     },
     premium: {
       priceEur: readPrice("b2c_premium_priceEur"),
@@ -177,6 +198,7 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
       aiAdvanced: readBool("b2c_premium_aiAdvanced"),
       storageBytes: gb(Math.max(0, readNum("b2c_premium_storageGb", 5))),
       pdfReports: readBool("b2c_premium_pdfReports"),
+      ...keepMarketplace("premium"),
     },
     pro: {
       priceEur: readPrice("b2c_pro_priceEur"),
@@ -186,6 +208,7 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
       aiAdvanced: readBool("b2c_pro_aiAdvanced"),
       storageBytes: gb(Math.max(0, readNum("b2c_pro_storageGb", 20))),
       pdfReports: readBool("b2c_pro_pdfReports"),
+      ...keepMarketplace("pro"),
     },
   };
 

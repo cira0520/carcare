@@ -164,6 +164,8 @@ export async function loginAction(
         passwordHash: users.passwordHash,
         locale: users.locale,
         theme: users.theme,
+        status: users.status,
+        deletedAt: users.deletedAt,
       })
       .from(users)
       .where(eq(users.email, normalizedEmail))
@@ -176,6 +178,10 @@ export async function loginAction(
 
     const valid = await verifyPassword(parsed.data.password, user.passwordHash);
     if (!valid) {
+      return { ok: false, error: "invalid_credentials" };
+    }
+
+    if (user.deletedAt || user.status !== "active") {
       return { ok: false, error: "invalid_credentials" };
     }
 

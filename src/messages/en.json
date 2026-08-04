@@ -2157,6 +2157,8 @@
       "country": "Country",
       "owners": "Number of owners",
       "accident": "Accident / damage reported",
+      "diagnostics": "Diagnostic scan completed",
+      "diagnosticsHint": "Required for Certified — even if the scan is clean.",
       "description": "Your description (optional)",
       "descriptionHint": "Leave blank to use AI copy on Verified+.",
       "publish": "Publish now",
@@ -2180,8 +2182,10 @@
       "limit": "Listing limit reached — upgrade to Premium.",
       "tier": "This vehicle does not meet the selected trust tier yet.",
       "tierLocked": "That trust tier is not on your plan.",
+      "dealerForbidden": "You do not have access to that dealer account.",
       "vehicle": "Vehicle not found.",
-      "server": "Something went wrong."
+      "server": "Something went wrong.",
+      "askFailed": "Could not get an answer. Try again."
     }
   }
 }

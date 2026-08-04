@@ -2156,6 +2156,8 @@
       "country": "Država",
       "owners": "Broj vlasnika",
       "accident": "Prijavljen udes / šteta",
+      "diagnostics": "Dijagnostički pregled urađen",
+      "diagnosticsHint": "Obavezno za Certified — čak i ako je sken čist.",
       "description": "Vaš opis (opciono)",
       "descriptionHint": "Ostavi prazno za AI tekst na Verified+.",
       "publish": "Objavi odmah",
@@ -2179,8 +2181,10 @@
       "limit": "Dostignut limit oglasa — pređite na Premium.",
       "tier": "Vozilo još ne ispunjava uslove izabranog nivoa poverenja.",
       "tierLocked": "Taj nivo poverenja nije na vašem planu.",
+      "dealerForbidden": "Nemate pristup tom diler nalogu.",
       "vehicle": "Vozilo nije pronađeno.",
-      "server": "Nešto nije u redu."
+      "server": "Nešto nije u redu.",
+      "askFailed": "Nije moguće dobiti odgovor. Pokušajte ponovo."
     }
   }
 }

@@ -44,7 +44,7 @@ Drafts may be saved even when requirements are incomplete; publish fails with `T
 ## Deploy
 
 ```bash
-psql "$DATABASE_URL" -f drizzle/0017_marketplace.sql
-psql "$DATABASE_URL" -f drizzle/0018_marketplace_trust_tiers.sql
+psql "$DATABASE_URL" -f drizzle/0018_marketplace.sql
+psql "$DATABASE_URL" -f drizzle/0019_marketplace_trust_tiers.sql
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build web
 ```

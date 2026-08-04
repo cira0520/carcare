@@ -150,7 +150,9 @@ export function evaluateTierRequirements(
   }
   if (!input.hasVerificationReport) {
     missing.push(
-      sr ? "Kompletan verification izveštaj" : "Complete verification report",
+      sr
+        ? "CarCare izveštaj / ocena mora biti izračunata"
+        : "CarCare score report must be computed",
     );
   }
   if (!input.diagnosticsCaptured) {

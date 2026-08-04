@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "crypto";
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, isNull } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { getDb } from "@/lib/db/client";
 import { sessions, users, type User } from "@/lib/db/schema";
@@ -116,13 +116,22 @@ export async function getUserFromToken(
       plan: users.plan,
       planExpiresAt: users.planExpiresAt,
       planSource: users.planSource,
+      status: users.status,
+      deletedAt: users.deletedAt,
       createdAt: users.createdAt,
       updatedAt: users.updatedAt,
       expiresAt: sessions.expiresAt,
     })
     .from(sessions)
     .innerJoin(users, eq(sessions.userId, users.id))
-    .where(and(eq(sessions.tokenHash, tokenHash), gt(sessions.expiresAt, now)))
+    .where(
+      and(
+        eq(sessions.tokenHash, tokenHash),
+        gt(sessions.expiresAt, now),
+        isNull(users.deletedAt),
+        eq(users.status, "active"),
+      ),
+    )
     .limit(1);
 
   const row = rows[0];
