@@ -11,8 +11,13 @@
 		-Server
 	}
 
-	# First-party analytics — keep /umami prefix (Umami BASE_PATH=/umami)
-	handle /umami* {
+	# Umami UI lives on umami.$DOMAIN (official image has no runtime BASE_PATH).
+	# Keep /umami as a convenience redirect + script proxy strip for same-origin embeds.
+	@umamiExact path /umami /umami/
+	redir @umamiExact https://umami.{$DOMAIN:localhost} permanent
+
+	# Same-origin tracker: /umami/script.js → umami:/script.js (root app, no BASE_PATH)
+	handle_path /umami/* {
 		reverse_proxy umami:3000
 	}
 
@@ -39,8 +44,14 @@
 	}
 }
 
+# Primary Umami dashboard (requires DNS A/AAAA for umami.$DOMAIN)
 umami.{$DOMAIN:localhost} {
 	encode gzip zstd
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
 	reverse_proxy umami:3000
 }
 

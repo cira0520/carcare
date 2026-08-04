@@ -63,10 +63,11 @@ services:
       STORAGE_PUBLIC_URL: https://${DOMAIN}/files/${STORAGE_BUCKET:-carcare-digital}
       NEXT_PUBLIC_UMAMI_URL: https://${DOMAIN}/umami
       NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
-      UMAMI_API_URL: ${UMAMI_API_URL:-http://umami:3000/umami}
+      UMAMI_API_URL: ${UMAMI_API_URL:-http://umami:3000}
       UMAMI_USERNAME: ${UMAMI_USERNAME:-}
       UMAMI_PASSWORD: ${UMAMI_PASSWORD:-}
       UMAMI_API_TOKEN: ${UMAMI_API_TOKEN:-}
+      UMAMI_DASHBOARD_URL: ${UMAMI_DASHBOARD_URL:-https://umami.${DOMAIN}}
     volumes:
       # Drop Android APK here → https://$DOMAIN/apk/carcare.apk
       - ./data/apk:/app/public/apk:ro
@@ -181,7 +182,7 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/umami
       APP_SECRET: ${UMAMI_APP_SECRET}
-      BASE_PATH: /umami
+      # Official image serves at / — use https://umami.$DOMAIN (BASE_PATH needs a custom build).
       DISABLE_TELEMETRY: "1"
     depends_on:
       postgres:
