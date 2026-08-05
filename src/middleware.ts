@@ -44,6 +44,8 @@ export default function middleware(request: NextRequest) {
     pathWithoutLocale === "/admin" ||
     (pathWithoutLocale.startsWith("/admin/") &&
       !pathWithoutLocale.startsWith("/admin/login"));
+  const isLoginRoute =
+    pathWithoutLocale === "/login" || pathWithoutLocale.startsWith("/login/");
   const isRegisterRoute =
     pathWithoutLocale === "/register" ||
     pathWithoutLocale.startsWith("/register/");
@@ -62,13 +64,26 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Login always shows the credentials form (never auto-open the account).
   // Register still redirects signed-in users into the app.
   if (isRegisterRoute && hasSession) {
     return NextResponse.redirect(new URL(`/${locale}/app`, request.url));
   }
 
-  return intlMiddleware(request);
+  const response = intlMiddleware(request);
+
+  // Visiting /login while a session cookie exists: drop the cookie so the
+  // credentials form cannot silently resume an open account. (DB revoke is
+  // handled by /api/auth/prepare-login used by the Sign in CTA.)
+  if (isLoginRoute && hasSession) {
+    response.cookies.set(SESSION_COOKIE, "", {
+      httpOnly: true,
+      path: "/",
+      maxAge: 0,
+      sameSite: "lax",
+    });
+  }
+
+  return response;
 }
 
 export const config = {

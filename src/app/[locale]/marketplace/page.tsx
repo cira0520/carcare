@@ -65,9 +65,12 @@ export default async function MarketplaceBrowsePage({
             >
               {t("sellCta")}
             </Link>
-            <Link href="/login?reauth=1" className="text-sky-400 hover:text-sky-300">
+            <a
+              href="/api/auth/prepare-login"
+              className="text-sky-400 hover:text-sky-300"
+            >
               {t("signIn")}
-            </Link>
+            </a>
           </div>
         </div>
       </header>

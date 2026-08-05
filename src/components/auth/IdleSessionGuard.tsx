@@ -45,7 +45,7 @@ export function IdleSessionGuard() {
       } catch {
         /* still send user to login */
       }
-      router.replace("/login?reauth=1");
+      router.replace("/login");
     }, 30_000);
 
     return () => {
