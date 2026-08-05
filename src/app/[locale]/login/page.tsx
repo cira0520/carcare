@@ -10,14 +10,12 @@ type PageProps = {
 
 export default async function LoginPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
-  const { next, reauth } = await searchParams;
+  const { next } = await searchParams;
   setRequestLocale(locale);
 
-  // Explicit re-auth from header "Sign in": clear any leftover session first
-  // so the form never silently resumes an open account.
-  if (reauth === "1" || reauth === "true") {
-    await destroySession();
-  }
+  // Always clear any existing web session before showing the login form.
+  // Prevents "Sign in" from silently reopening an already-authenticated account.
+  await destroySession();
 
   const t = await getTranslations("auth");
   const workshopNext = Boolean(next?.includes("workshop"));
