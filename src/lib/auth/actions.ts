@@ -208,6 +208,12 @@ export async function logoutAction(): Promise<void> {
   redirect("/");
 }
 
+/** Clear web session without redirect — safe to call from the login page. */
+export async function clearWebSessionAction(): Promise<{ ok: true }> {
+  await destroySession();
+  return { ok: true };
+}
+
 export async function updateProfileAction(
   _prev: AuthActionState,
   formData: FormData,

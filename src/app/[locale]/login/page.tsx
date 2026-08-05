@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { LoginForm } from "@/components/auth/LoginForm";
+import { ClearSessionOnLogin } from "@/components/auth/ClearSessionOnLogin";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -22,6 +23,7 @@ export default async function LoginPage({ params, searchParams }: PageProps) {
         workshopNext ? t("loginWorkshopSubtitle") : t("loginSubtitle")
       }
     >
+      <ClearSessionOnLogin />
       <LoginForm next={next} />
     </AuthShell>
   );

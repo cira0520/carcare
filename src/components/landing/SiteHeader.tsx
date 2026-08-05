@@ -78,12 +78,9 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           >
             {t("demo")}
           </Link>
-          <a
-            href={`/api/auth/prepare-login?locale=${locale}`}
-            className="header-sign-in hidden md:inline-flex"
-          >
+          <Link href="/login" className="header-sign-in hidden md:inline-flex">
             {t("signIn")}
-          </a>
+          </Link>
           <Link href="/register" className="header-cta hidden md:inline-flex">
             {t("getStarted")}
           </Link>
