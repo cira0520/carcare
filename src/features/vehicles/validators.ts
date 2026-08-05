@@ -25,7 +25,18 @@ export const vehicleInputSchema = z.object({
   make: z.string().trim().min(1).max(80),
   model: z.string().trim().min(1).max(80),
   year: z.coerce.number().int().min(1950).max(currentYear + 1),
+  manufacturer: z
+    .string()
+    .trim()
+    .max(120)
+    .optional()
+    .or(z.literal(""))
+    .transform((v) => (v ? v : null)),
   engine: z.string().trim().min(1).max(120),
+  cylinders: z
+    .union([z.coerce.number().int().min(1).max(16), z.literal(""), z.null()])
+    .optional()
+    .transform((v) => (v === "" || v == null || v === undefined ? null : v)),
   bodyType: z
     .string()
     .optional()
@@ -35,6 +46,13 @@ export const vehicleInputSchema = z.object({
     }),
   fuel: z.enum(FUEL_TYPES),
   transmission: z.enum(TRANSMISSION_TYPES),
+  driveType: z
+    .string()
+    .trim()
+    .max(40)
+    .optional()
+    .or(z.literal(""))
+    .transform((v) => (v ? v : null)),
   powerHp: z.coerce.number().int().min(1).max(3000).optional().nullable(),
   vin: z
     .string()

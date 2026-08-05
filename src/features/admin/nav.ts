@@ -7,6 +7,7 @@ export type AdminNavItem = {
     | "users"
     | "workshops"
     | "vehicles"
+    | "vin"
     | "billing"
     | "ai"
     | "communications"
@@ -60,6 +61,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         href: "/admin/vehicles",
         labelKey: "vehicles",
         iconKey: "vehicles",
+        permission: "vehicles:read",
+      },
+      {
+        href: "/admin/vin-lookups",
+        labelKey: "vinLookups",
+        iconKey: "vin",
         permission: "vehicles:read",
       },
       {

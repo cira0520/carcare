@@ -1,6 +1,7 @@
 export * from "./users";
 export * from "./sessions";
 export * from "./vehicles";
+export * from "./vin-decode-logs";
 export * from "./service-records";
 export * from "./expenses";
 export * from "./fuel-logs";

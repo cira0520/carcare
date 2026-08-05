@@ -24,12 +24,15 @@ export const vehicles = pgTable(
     make: varchar("make", { length: 80 }).notNull(),
     model: varchar("model", { length: 80 }).notNull(),
     year: integer("year").notNull(),
+    manufacturer: varchar("manufacturer", { length: 120 }),
     engine: varchar("engine", { length: 120 }),
+    cylinders: integer("cylinders"),
     bodyType: varchar("body_type", { length: 40 }),
     fuel: varchar("fuel", { length: 32 }).notNull().default("petrol"),
     transmission: varchar("transmission", { length: 32 })
       .notNull()
       .default("manual"),
+    driveType: varchar("drive_type", { length: 40 }),
     powerHp: integer("power_hp"),
     vin: varchar("vin", { length: 32 }),
     currentKm: integer("current_km").notNull().default(0),

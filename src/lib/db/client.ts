@@ -61,6 +61,7 @@ function loadSchemaSql() {
     "0020_marketplace_active_vehicle_uidx.sql",
     "0021_fuel_logs.sql",
     "0022_vehicle_links.sql",
+    "0023_vin_decoder.sql",
   ];
   return files
     .map((file) =>
