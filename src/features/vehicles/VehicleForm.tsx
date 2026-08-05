@@ -149,7 +149,12 @@ export function VehicleForm({ mode, vehicle }: VehicleFormProps) {
         }
 
         applyDecoded(json.data.vehicle);
-        setDecodeMessage({ type: "success", text: t("vin.success") });
+        const v = json.data.vehicle;
+        const partial = !v.model || !v.year;
+        setDecodeMessage({
+          type: "success",
+          text: partial ? t("vin.successPartial") : t("vin.success"),
+        });
       } catch {
         setDecodeMessage({ type: "error", text: t("vin.errors.provider_error") });
       }

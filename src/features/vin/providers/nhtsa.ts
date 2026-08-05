@@ -127,17 +127,22 @@ export function createNhtsaProvider(
 
         const errorCode = blankToNull(row.ErrorCode ?? null) || "";
         const errorText = blankToNull(row.ErrorText ?? null) || "";
-        // ErrorCode "0" = success; "1" often means incomplete but usable;
-        // "8" / "11" etc. indicate invalid VIN / no data.
-        const fatal =
-          errorCode.includes("8") ||
-          errorCode === "11" ||
-          /invalid vin|does not exist|no data/i.test(errorText);
-
         const data = mapNhtsaRow(vin, row);
-        const hasCore = Boolean(data.make || data.model || data.year);
 
-        if (fatal || !hasCore) {
+        // NHTSA often returns WMI-level Make/Year for EU VINs while flagging
+        // ErrorCode 1 (check digit), 8 (no detailed US data), or 400.
+        // Accept any usable core field instead of treating "8" as hard failure.
+        const hasCore = Boolean(
+          data.make || data.model || data.year || data.manufacturer,
+        );
+
+        const hardInvalid =
+          !hasCore &&
+          (errorCode === "11" ||
+            /(^|,\s*)11(,|$)/.test(errorCode) ||
+            /does not exist|invalid vin length/i.test(errorText));
+
+        if (!hasCore || hardInvalid) {
           return {
             ok: false,
             provider: "nhtsa",

@@ -1020,6 +1020,7 @@
       "decode": "Decode VIN",
       "decoding": "Decoding…",
       "success": "Vehicle details loaded from VIN. Review and save when ready.",
+      "successPartial": "Partial data loaded (EU VINs often lack a full model in the free US database). Please fill in the model manually.",
       "errors": {
         "empty": "Enter a VIN to decode.",
         "length": "VIN must be exactly 17 characters.",

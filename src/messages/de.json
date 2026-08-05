@@ -1018,6 +1018,7 @@
       "decode": "VIN dekodieren",
       "decoding": "Wird dekodiert…",
       "success": "Fahrzeugdaten aus der VIN geladen. Prüfen und speichern.",
+      "successPartial": "Teilweise Daten geladen (EU-VINs haben in der kostenlosen US-Datenbank oft kein volles Modell). Bitte Modell manuell ergänzen.",
       "errors": {
         "empty": "VIN zum Dekodieren eingeben.",
         "length": "VIN muss genau 17 Zeichen haben.",

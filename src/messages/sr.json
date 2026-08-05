@@ -1019,6 +1019,7 @@
       "decode": "Dekodiraj VIN",
       "decoding": "Dekodiranje…",
       "success": "Podaci vozila su učitani iz VIN-a. Proverite i sačuvajte.",
+      "successPartial": "Delimični podaci učitani (evropski VIN često nema pun model u besplatnoj bazi). Dopunite model ručno.",
       "errors": {
         "empty": "Unesite VIN za dekodiranje.",
         "length": "VIN mora imati tačno 17 karaktera.",
