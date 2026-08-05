@@ -456,57 +456,132 @@
     "about": {
       "eyebrow": "Unternehmen",
       "title": "Über CarCare Digital",
-      "metaDescription": "Erfahren Sie mehr über CarCare Digital — digitale Fahrzeughistorie, QR-Pässe und AI-Unterstützung für Fahrer und Werkstätten.",
+      "metaDescription": "CarCare Digital entwickelt das verifizierte digitale Serviceheft und den Fahrzeugpass — eine Wartungshistorie, die beim Fahrzeug bleibt und beim Verkauf belegbar ist.",
       "paragraphs": [
-        "CarCare Digital ist eine Plattform für ein vertrauenswürdiges digitales Serviceheft und einen Fahrzeugpass — damit die Wartungshistorie mit dem Auto wandert, nicht mit einem Papierstapel.",
-        "Wir bauen für Fahrer, die Klarheit wollen, und für Werkstätten, die eine saubere Übergabe an Kunden brauchen. Per QR teilbare Historie hilft beim Verkauf, bei der Versicherung und in der Werkstatt.",
-        "Das Produkt entwickelt sich aktiv weiter: Web-App heute, native Mobile-Apps als Nächstes, und Werkstatt-Tools bereits im Onboarding."
+        "CarCare Digital gibt es, damit die Fahrzeughistorie belegbar wird. Ein Auto ist für die meisten Menschen eine der größten Anschaffungen — trotzdem liegt der Wartungsnachweis meist in einer Mappe im Handschuhfach, in der lokalen Software einer Werkstatt oder gar nirgends.",
+        "Wir überführen diese verstreuten Belege in ein strukturiertes digitales Serviceheft und einen teilbaren Fahrzeugpass, damit der Wert guter Wartung für Versicherer, Werkstätten und den nächsten Eigentümer sichtbar wird."
       ],
-      "sections": []
+      "sections": [
+        {
+          "title": "Das Problem, an dem wir arbeiten",
+          "body": "Gestempelte Servicehefte gehen verloren, werden gefälscht oder Jahre später aus dem Gedächtnis ausgefüllt. Käufer können ein wirklich gepflegtes Fahrzeug nicht von einem vernachlässigten unterscheiden und kalkulieren deshalb den schlechtesten Fall ein. Wer alles rechtzeitig gemacht hat, kann es nicht belegen.\n\nDas Ergebnis ist ein Gebrauchtwagenmarkt, auf dem ehrliche Verkäufer Geld verlieren und verdeckte Mängel von Eigentümer zu Eigentümer weiterwandern."
+        },
+        {
+          "title": "So funktioniert die Vertrauenskette",
+          "body": "Einträge in CarCare Digital tragen ihre Herkunft.\n\n• Selbst erfasst — der Eigentümer dokumentiert die Arbeit, mit Belegen und Fotos.\n• Werkstattbestätigt — eine registrierte Werkstatt veröffentlicht den Eintrag auf dem Fahrzeug des Eigentümers, sodass der Betrieb dafür einsteht, der die Arbeit ausgeführt hat.\n• Fahrzeugpass — der Eigentümer entscheidet, was teilbar wird, und erzeugt einen QR-Link, den jeder ohne Konto öffnen kann.\n\nDiese Trennung ist Absicht. Ein Käufer soll nicht nur sehen, was gemacht wurde, sondern auch, wer dafür einsteht."
+        },
+        {
+          "title": "Für Fahrer",
+          "body": "Jedes Fahrzeug erhält eine vollständige Akte: Servicehistorie mit Anhängen, Kosten und Verbrauch, Dokumente wie Versicherung und Zulassung sowie Wartungserinnerungen per E-Mail, WhatsApp oder Viber.\n\nDer AI-Assistent antwortet auf Basis Ihrer eigenen Einträge und Laufleistung — inklusive Fehlercode-Abfragen — statt mit allgemeinen Ratschlägen. Plus und Pro exportieren einen PDF-Bericht für Käufer oder Versicherer."
+        },
+        {
+          "title": "Für Werkstätten, Händler und Flotten",
+          "body": "Business-Konten erhalten Kunden- und Fahrzeugakten, Aufträge, einen Kalender, Kommunikationsvorlagen für E-Mail und Messaging-Kanäle, Team-Plätze und eine öffentliche Werkstattseite.\n\nBestätigt eine Werkstatt einen Serviceeintrag am Kundenfahrzeug, profitieren beide Seiten: der Kunde erhält eine überprüfbare Historie, und die Arbeit der Werkstatt bleibt nach der Übergabe am Fahrzeug dokumentiert."
+        },
+        {
+          "title": "Ein Marktplatz auf Basis von Nachweisen",
+          "body": "Unser Marktplatz sortiert Anzeigen nach Nachweisen, nicht nach Werbebudget. Basic-Anzeigen funktionieren wie klassische Kleinanzeigen. Verified ergänzt VIN-Prüfungen, Servicehistorie und einen Fahrzeug-Score. Certified ergänzt eine vollständige Diagnose- und Serviceprüfung.\n\nDas Ziel ist einfach: Käufer sollen wissen, was sie kaufen, und ein gut dokumentiertes Fahrzeug soll seinen realen Wert erzielen."
+        },
+        {
+          "title": "Wie wir arbeiten",
+          "body": "• Ihre Daten gehören Ihnen. Sie können sie exportieren und löschen.\n• Wir verkaufen keine personenbezogenen Daten und setzen keine Werbetracker ein.\n• Öffentliche Fahrzeugpässe zeigen nur, was Sie ausdrücklich veröffentlichen, und lassen sich jederzeit zurückziehen.\n• Private Dokumente werden über authentifizierte Links ausgeliefert, nicht über öffentliche Speicher-URLs.\n• Wir nutzen datenschutzfreundliche, selbst gehostete Analytics statt Werbenetzwerke."
+        },
+        {
+          "title": "Wo wir heute stehen",
+          "body": "Wir beschreiben das Produkt lieber genau als optimistisch.\n\nHeute verfügbar: Web-Anwendung, digitales Serviceheft, Fahrzeugpass mit QR-Freigabe, Kosten, Tankbuch, Erinnerungen, AI-Assistent, PDF-Berichte, Werkstatt-Tools und Marktplatz.\n\nIn Arbeit: native Mobile-Apps, tiefere VIN- und Bewertungsdaten sowie Belegerkennung. Funktionen in Entwicklung sind im Produkt und in unserer Tarifdokumentation entsprechend gekennzeichnet."
+        },
+        {
+          "title": "Kontakt",
+          "body": "Produktfragen, Werkstatt-Onboarding, Partnerschaften und Presse: office@carcaredigital.com.\n\nWir lesen jede Nachricht und antworten in der Regel innerhalb von einem bis zwei Werktagen."
+        }
+      ]
     },
     "contact": {
       "eyebrow": "Support",
       "title": "Kontakt",
-      "metaDescription": "Kontaktieren Sie CarCare Digital für Produktsupport, Partnerschaften und Datenschutzanfragen.",
+      "metaDescription": "Kontaktieren Sie CarCare Digital für Support, Werkstatt-Onboarding, Abrechnungsfragen, Partnerschaften und Datenschutzanfragen.",
       "paragraphs": [
-        "Fragen zu Ihrem Konto, Werkstätten oder Partnerschaften — erreichen Sie uns per E-Mail. Wir antworten in der Regel innerhalb von ein bis zwei Werktagen."
+        "Wir bearbeiten Support per E-Mail, damit jede Anfrage schriftlich nachvollziehbar bleibt. Die meisten Fragen beantworten wir innerhalb von einem bis zwei Werktagen.",
+        "Damit wir gleich im ersten Antwortschreiben helfen können, nennen Sie bitte die E-Mail-Adresse Ihres Kontos und, falls relevant, das betroffene Fahrzeug oder die Rechnung."
       ],
-      "sections": [],
+      "sections": [
+        {
+          "title": "Worum es gehen kann",
+          "body": "• Konto- und Anmeldeprobleme\n• Fahrzeuge, Serviceeinträge, Dokumente und Pass-Freigaben\n• Abrechnung, Rechnungen, Tarifwechsel und Rückerstattungsanfragen\n• Onboarding für Werkstätten, Händler und Flotten\n• Marktplatz-Anzeigen und Verifizierung\n• Sicherheitsmeldungen, Partnerschaften und Presse"
+        },
+        {
+          "title": "Betreffzeilen für schnellere Bearbeitung",
+          "body": "• „Billing“ — Rechnungen, Tarifwechsel, Zahlungsprobleme\n• „Refund request“ — siehe Rückerstattungs- und Kündigungsrichtlinie\n• „Privacy“ — Auskunft, Korrektur, Löschung oder Export Ihrer Daten\n• „Security“ — Verdacht auf Sicherheitslücke oder kompromittiertes Konto\n• „Business“ — Werkstatt, Händler, Mietwagen oder Flotte"
+        },
+        {
+          "title": "Meldung von Sicherheitslücken",
+          "body": "Wenn Sie eine Schwachstelle gefunden haben, schreiben Sie uns mit dem Betreff „Security“, einer Beschreibung und Schritten zur Reproduktion. Bitte testen Sie nicht an Konten oder Daten anderer Personen. Wir bestätigen den Eingang und halten Sie während der Prüfung informiert."
+        }
+      ],
       "emailLabel": "E-Mail",
       "email": "office@carcaredigital.com",
-      "note": "Für Datenschutz- oder Datenanfragen bitte „Privacy“ in die Betreffzeile schreiben."
+      "note": "Bitte ergänzen Sie bei Datenschutzanfragen „Privacy“ im Betreff, damit wir die gesetzlichen Fristen einhalten können."
     },
     "privacy": {
       "eyebrow": "Rechtliches",
       "title": "Datenschutzerklärung",
-      "metaDescription": "Datenschutzerklärung für CarCare Digital — wie wir Ihre Daten erheben, nutzen und schützen.",
-      "updated": "Zuletzt aktualisiert: 2. August 2026",
+      "metaDescription": "Wie CarCare Digital personenbezogene Daten erhebt, nutzt, weitergibt und schützt — einschließlich Ihrer Rechte nach der DSGVO.",
+      "updated": "Zuletzt aktualisiert: 5. August 2026",
       "paragraphs": [
-        "Diese Datenschutzerklärung erläutert, wie CarCare Digital („wir“, „uns“) personenbezogene Daten verarbeitet, wenn Sie carcaredigital.com und zugehörige Apps nutzen."
+        "Diese Datenschutzerklärung erläutert, welche personenbezogenen Daten CarCare Digital bei der Nutzung von carcaredigital.com und unserer Anwendungen verarbeitet, zu welchen Zwecken, an wen wir sie weitergeben und welche Rechte Sie ausüben können.",
+        "Wir bemühen uns um Verständlichkeit. Wo wir eine rechtliche Aussage treffen, erklären wir möglichst auch, was sie praktisch bedeutet."
       ],
       "sections": [
         {
-          "title": "Was wir erheben",
-          "body": "Kontodaten (E-Mail, Name, Sprache, Theme), Fahrzeug- und Serviceeinträge, die Sie eingeben, hochgeladene Dokumente/Fotos, Nutzungs- und AI-Gesprächsinhalte, die für den Assistenten nötig sind, Abrechnungskennungen von Stripe bei Abonnement sowie grundlegende technische Logs (IP, Gerät, Sicherheitsereignisse)."
+          "title": "1. Verantwortlichkeit",
+          "body": "CarCare Digital betreibt die Plattform carcaredigital.com und ist Verantwortlicher für die dort verarbeiteten personenbezogenen Daten.\n\nFür alle Datenschutzanliegen, einschließlich der Ausübung Ihrer Rechte, wenden Sie sich an office@carcaredigital.com mit „Privacy“ im Betreff.\n\nNutzt eine Werkstatt, ein Händler oder ein Flottenbetrieb die Plattform zur Verwaltung eigener Kunden, ist dieses Unternehmen Verantwortlicher für seine Kundendaten und wir handeln als Auftragsverarbeiter nach unseren Geschäftsbedingungen."
         },
         {
-          "title": "Warum wir Daten verarbeiten",
-          "body": "Zur Bereitstellung des Dienstes (Garage, Pass, Erinnerungen, AI), zur Zahlungsabwicklung, Absicherung von Konten, Verbesserung der Zuverlässigkeit und Einhaltung von Gesetzen. Rechtsgrundlagen umfassen Vertragserfüllung, berechtigte Interessen (Sicherheit, Produktverbesserung) und Einwilligung, wo erforderlich."
+          "title": "2. Welche Daten wir erheben",
+          "body": "Kontodaten — E-Mail-Adresse, Passwort-Hash, Name, Sprache, Land, Telefonnummer bei Angabe, Benachrichtigungseinstellungen und Tarifstatus.\n\nFahrzeug- und Wartungsdaten — Fahrzeuge, Laufleistung, VIN bei Eingabe, Serviceeinträge, Teile, Werkstätten, Kosten, Tankeinträge, Erinnerungen, Fehlercodes sowie hochgeladene Dokumente und Fotos.\n\nDaten des AI-Assistenten — Ihre Fragen und die erhaltenen Antworten samt Fahrzeugkontext, damit der Assistent Verlauf führen und Tarifkontingente durchsetzen kann.\n\nAbrechnungsdaten — Tarif, Abrechnungszeitraum, Abo-Status und Zahlungskennungen unseres Zahlungsdienstleisters. Vollständige Kartennummern speichern wir nicht; Kartendaten verarbeitet der Dienstleister.\n\nMarktplatzdaten — veröffentlichte Anzeigen, Fotos, Eingaben zum Fahrzeug-Score und Nachrichten mit Käufern oder Verkäufern.\n\nTechnische und Sicherheitsdaten — IP-Adresse, Geräte- und Browserinformationen, Zeitstempel, Authentifizierungs- und Administrationsereignisse, Zähler für Ratenbegrenzung und Fehlerdiagnosen.\n\nAnalysedaten — aggregierte, datenschutzfreundliche Nutzungsstatistiken über unsere selbst gehostete Analytics-Instanz. Wir verwenden keine Werbetracker Dritter und kein seitenübergreifendes Profiling."
         },
         {
-          "title": "Weitergabe",
-          "body": "Wir nutzen Auftragsverarbeiter wie Hosting, E-Mail und Stripe für Zahlungen. Wir verkaufen Ihre personenbezogenen Daten nicht. Öffentliche Fahrzeugpass-Links zeigen nur Informationen, die Sie für das Teilen freigeben."
+          "title": "3. Zwecke und Rechtsgrundlagen",
+          "body": "Vertragserfüllung — Einrichtung und Betrieb Ihres Kontos, Speicherung Ihrer Fahrzeugdaten, Erzeugung von Pässen und Berichten, Versand der von Ihnen konfigurierten Erinnerungen, Betrieb des Assistenten und der bezahlten Tarife.\n\nBerechtigte Interessen — Sicherheit und Verfügbarkeit des Dienstes, Missbrauchs- und Betrugsprävention, Ratenbegrenzung, Fehlerdiagnose und Produktverbesserung anhand aggregierter Nutzungsdaten.\n\nEinwilligung — optionale Benachrichtigungskanäle wie WhatsApp oder Viber, optionale Marketingnachrichten und jede Verarbeitung, für die wir ausdrücklich um Erlaubnis bitten. Sie können die Einwilligung jederzeit widerrufen.\n\nRechtliche Verpflichtung — Buchhaltungs- und Steuerunterlagen sowie die Beantwortung rechtmäßiger Behördenanfragen."
         },
         {
-          "title": "Aufbewahrung & Löschung",
-          "body": "Wir speichern Daten, solange Ihr Konto aktiv ist. Sie können Fahrzeuge/Dokumente im Produkt löschen oder die Kontolöschung über den Kontakt anfordern. Einige Datensätze können gesetzlich vorgeschrieben aufbewahrt werden (z. B. Rechnungen)."
+          "title": "4. Öffentliche Freigabe des Fahrzeugpasses",
+          "body": "Ein Fahrzeugpass ist standardmäßig privat. Beim Veröffentlichen entsteht ein Link, den jeder Inhaber ohne Konto öffnen kann und der nur die von Ihnen aktivierten Kategorien anzeigt.\n\nSie können die Veröffentlichung jederzeit zurückziehen; der öffentliche Link wird dadurch ungültig. Behandeln Sie einen veröffentlichten Link als öffentliche Information: Wer ihn erhält, kann ihn weitergeben."
         },
         {
-          "title": "Ihre Rechte",
-          "body": "Je nach Ihrem Standort (einschließlich DSGVO, soweit anwendbar) können Sie Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit oder Widerspruch gegen bestimmte Verarbeitungen verlangen. Kontakt: office@carcaredigital.com."
+          "title": "5. Eingesetzte Dienstleister",
+          "body": "Wir geben Daten an eine begrenzte Zahl von Auftragsverarbeitern weiter, nur im erforderlichen Umfang und unter vertraglichen Vertraulichkeits- und Sicherheitspflichten:\n\n• Hosting und Infrastruktur — Server, Datenbank und Objektspeicher.\n• Zahlungsabwicklung — Stripe, für Abonnements, Rechnungen und Kartenzahlungen.\n• Transaktions-E-Mail — unser E-Mail-Dienstleister für Konto-, Erinnerungs- und Abrechnungsnachrichten.\n• Messaging-Kanäle — WhatsApp Business und Viber Business, nur bei Aktivierung dieser Kanäle.\n• AI-Verarbeitung — der konfigurierte Assistenz-Anbieter, der Frage und erforderlichen Fahrzeugkontext erhält.\n• Fehlerüberwachung und Analytics — für Stabilitätsdiagnosen und aggregierte Statistiken.\n\nWir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung Dritter weiter."
         },
         {
-          "title": "Kontakt",
+          "title": "6. Internationale Übermittlungen",
+          "body": "Unsere Produktionsinfrastruktur wird in Europa betrieben. Einzelne Dienstleister können Daten außerhalb des Europäischen Wirtschaftsraums verarbeiten. In diesen Fällen stützen wir uns auf einen Angemessenheitsbeschluss oder auf Standardvertragsklauseln mit geeigneten Garantien.\n\nSie können erfragen, welche Dienstleister an einer bestimmten Funktion beteiligt sind und welcher Übermittlungsmechanismus gilt."
+        },
+        {
+          "title": "7. Speicherdauer",
+          "body": "Konto- und Fahrzeugdaten — solange Ihr Konto besteht. Das Löschen eines Fahrzeugs, Dokuments oder Eintrags entfernt es aus dem Produkt; Backups laufen im regulären Zyklus aus.\n\nKontolöschung — auf Anfrage löschen oder unwiderruflich anonymisieren wir Ihre personenbezogenen Daten, außer bei gesetzlicher Aufbewahrungspflicht.\n\nAbrechnungsunterlagen — Aufbewahrung für die gesetzliche handels- und steuerrechtliche Frist, typischerweise mehrere Jahre, auch nach Kontoschließung.\n\nSicherheitsprotokolle — Aufbewahrung für einen begrenzten, der Missbrauchserkennung angemessenen Zeitraum."
+        },
+        {
+          "title": "8. Sicherheit",
+          "body": "Wir treffen dem Risiko angemessene technische und organisatorische Maßnahmen: verschlüsselte Übertragung (HTTPS), gehashte Passwörter, auf die Website beschränkte Sitzungscookies, optionale Zwei-Faktor-Authentifizierung für Administratoren, rollenbasierten Zugriff auf Administrationsfunktionen, authentifizierten Zugriff auf private Dokumente anstelle öffentlicher Datei-URLs, Upload-Prüfung, Ratenbegrenzung sensibler Endpunkte und Audit-Protokolle administrativer Handlungen.\n\nKein System ist absolut sicher. Betrifft eine Datenschutzverletzung Ihre Rechte, informieren wir Sie und die zuständige Aufsichtsbehörde entsprechend den gesetzlichen Vorgaben."
+        },
+        {
+          "title": "9. Ihre Rechte",
+          "body": "Nach geltendem Recht, insbesondere nach der DSGVO, können Sie verlangen:\n\n• Auskunft über Ihre personenbezogenen Daten\n• Berichtigung unrichtiger Daten\n• Löschung Ihrer Daten\n• Einschränkung der Verarbeitung\n• Datenübertragbarkeit der von Ihnen bereitgestellten Daten\n• Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen\n• Widerruf einer Einwilligung, ohne Auswirkung auf bereits erfolgte Verarbeitung\n\nSchreiben Sie an office@carcaredigital.com mit „Privacy“ im Betreff. Wir antworten innerhalb eines Monats und können zuvor eine Identitätsbestätigung anfordern.\n\nSind Sie mit der Bearbeitung nicht einverstanden, können Sie sich bei der Datenschutzbehörde Ihres Wohnsitzlandes beschweren."
+        },
+        {
+          "title": "10. Cookies und ähnliche Technologien",
+          "body": "Wir verwenden unbedingt erforderliche Cookies für Authentifizierung, Sitzungsverwaltung, Sicherheit und das Speichern von Einstellungen wie der Sprache. Sie sind für den Betrieb notwendig und werden nicht für Werbung genutzt.\n\nUnsere Analytics läuft auf eigener Infrastruktur und ist so konfiguriert, dass seitenübergreifendes Tracking und Werbeprofile vermieden werden."
+        },
+        {
+          "title": "11. Kinder",
+          "body": "Der Dienst richtet sich an Erwachsene, die einen verbindlichen Vertrag schließen können. Wir erheben nicht bewusst Daten von Kindern. Sollte ein Kind uns Daten übermittelt haben, kontaktieren Sie uns — wir löschen sie."
+        },
+        {
+          "title": "12. Änderungen dieser Erklärung",
+          "body": "Wir aktualisieren diese Erklärung entsprechend der Produkt- und Rechtsentwicklung. Das Datum oben nennt die aktuelle Fassung. Wesentliche Änderungen der Datennutzung teilen wir vorab im Produkt oder per E-Mail mit."
+        },
+        {
+          "title": "13. Kontakt",
           "body": "Datenschutzanfragen: office@carcaredigital.com"
         }
       ]
@@ -514,38 +589,75 @@
     "terms": {
       "eyebrow": "Rechtliches",
       "title": "Nutzungsbedingungen",
-      "metaDescription": "Nutzungsbedingungen für die Nutzung von CarCare Digital.",
-      "updated": "Zuletzt aktualisiert: 2. August 2026",
+      "metaDescription": "Die Bedingungen für die Nutzung von CarCare Digital — Konten, Abonnements, zulässige Nutzung, Inhalte und Haftung.",
+      "updated": "Zuletzt aktualisiert: 5. August 2026",
       "paragraphs": [
-        "Mit der Erstellung eines Kontos oder der Nutzung von CarCare Digital stimmen Sie diesen Bedingungen zu."
+        "Diese Nutzungsbedingungen bilden den Vertrag zwischen Ihnen und CarCare Digital über die Nutzung von carcaredigital.com und unserer Anwendungen. Mit der Kontoerstellung oder Nutzung des Dienstes akzeptieren Sie sie.",
+        "Nutzen Sie den Dienst für eine Werkstatt, einen Händler, ein Mietwagenunternehmen oder eine Flotte, bestätigen Sie, dass Sie zur Annahme dieser Bedingungen für diese Organisation befugt sind."
       ],
       "sections": [
         {
-          "title": "Der Dienst",
-          "body": "CarCare Digital bietet digitale Fahrzeughistorie-Tools, optionale AI-Unterstützung, Teilen-Funktionen und Werkstatt-Tools. Funktionen können sich ändern, während wir das Produkt verbessern."
+          "title": "1. Der Dienst",
+          "body": "CarCare Digital bietet ein digitales Serviceheft und einen Fahrzeugpass, Kosten- und Verbrauchserfassung, Wartungserinnerungen, einen AI-Assistenten, PDF-Berichte, Geschäftswerkzeuge für Werkstätten und Flotten sowie einen Fahrzeugmarktplatz.\n\nWir entwickeln das Produkt laufend weiter. Funktionen können ergänzt, geändert oder eingestellt werden. Experimentelle oder unfertige Funktionen kennzeichnen wir im Produkt, anstatt sie als abgeschlossen darzustellen."
         },
         {
-          "title": "Konten",
-          "body": "Sie sind für korrekte Registrierungsdaten und die sichere Aufbewahrung Ihrer Zugangsdaten verantwortlich. Sie müssen in Ihrer Rechtsordnung einen bindenden Vertrag eingehen können."
+          "title": "2. Voraussetzungen und Ihr Konto",
+          "body": "Sie müssen in Ihrer Rechtsordnung einen verbindlichen Vertrag schließen können. Sie verpflichten sich zu zutreffenden und aktuellen Registrierungsangaben.\n\nSie sind für Ihre Zugangsdaten und für Aktivitäten in Ihrem Konto verantwortlich. Administratoren empfehlen wir ausdrücklich die Zwei-Faktor-Authentifizierung. Melden Sie unbefugten Zugriff unverzüglich.\n\nWir können Konten sperren oder schließen, die längere Zeit inaktiv sind, mit falschen Angaben erstellt wurden oder gegen diese Bedingungen verstoßen."
         },
         {
-          "title": "Abonnements",
-          "body": "Kostenpflichtige Pläne werden über Stripe gemäß dem gewählten Plan abgerechnet. Gebühren sind in der Regel nicht erstattungsfähig, außer wo gesetzlich vorgeschrieben oder in unserer Rückerstattungs- und Kündigungsrichtlinie (/refund) beschrieben. Sie können die Verlängerung in den Abrechnungseinstellungen kündigen; der Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen."
+          "title": "3. Tarife, Preise und Abrechnung",
+          "body": "Wir bieten einen Free-Tarif sowie bezahlte Tarife: Plus und Pro für private Fahrer und Business für Werkstätten, Händler, Mietwagenunternehmen und Flotten. Tarifgrenzen — etwa Fahrzeuganzahl, AI-Nutzung, Speicher und PDF-Export — sind auf der Preisseite ausgewiesen und im Produkt durchgesetzt.\n\nBezahlte Tarife werden je Abrechnungszeitraum im Voraus über unseren Zahlungsdienstleister abgerechnet. Preise sind in Euro angegeben und können je nach Standort und Vorgaben des Dienstleisters mit oder ohne Steuern dargestellt werden.\n\nAbonnements verlängern sich automatisch um denselben Zeitraum bis zur Kündigung. Bei manueller oder Krypto-Aktivierung gilt eine feste Laufzeit ohne automatische Verlängerung; nach Ablauf wechselt das Konto zu Free.\n\nWir können Preise für künftige Abrechnungszeiträume ändern. Wir informieren angemessen vorab, und Sie können vor Wirksamwerden kündigen."
         },
         {
-          "title": "Zulässige Nutzung",
-          "body": "Missbrauchen Sie den Dienst nicht, versuchen Sie keinen unbefugten Zugriff, laden Sie keine rechtswidrigen Inhalte hoch und missbrauchen Sie keine AI-Kontingente. Wir können Konten sperren, die der Plattform oder anderen Nutzern schaden."
+          "title": "4. Kündigung und Widerruf",
+          "body": "Sie können die Verlängerung jederzeit im Bereich Abrechnung Ihres Kontos kündigen, auch über das Kundenportal des Zahlungsdienstleisters. Die Kündigung beendet künftige Abbuchungen; bezahlte Funktionen bleiben bis zum Ende des bereits bezahlten Zeitraums verfügbar.\n\nVerbraucher in der EU und im EWR haben ein gesetzliches Widerrufsrecht bei Fernabsatzverträgen. Da bezahlte Funktionen sofort bereitgestellt werden, kann dieses Recht eingeschränkt sein, sobald die Ausführung mit Ihrer ausdrücklichen Zustimmung begonnen hat.\n\nRückerstattungen, anteilige Beträge und das genaue Widerrufsverfahren beschreibt unsere Rückerstattungs- und Kündigungsrichtlinie, die Teil dieser Bedingungen ist."
         },
         {
-          "title": "Ihre Inhalte",
-          "body": "Sie behalten die Rechte an Daten, die Sie hochladen. Sie gewähren uns eine eingeschränkte Lizenz, diese zu hosten und zu verarbeiten, um den Dienst zu betreiben. Öffentliche Pass-Inhalte werden unter Ihrer Kontrolle geteilt."
+          "title": "5. Zulässige Nutzung",
+          "body": "Sie verpflichten sich, nicht:\n\n• rechtswidrige, rechteverletzende oder bewusst falsche Inhalte hochzuladen\n• Serviceeinträge oder Anzeigen zu erfassen, die Sie als unzutreffend kennen, oder eine Fahrzeughistorie falsch darzustellen\n• unbefugten Zugriff zu versuchen, die Plattform zu untersuchen oder zu stören, oder Kontingente, Ratenbegrenzungen und Tarifgrenzen zu umgehen\n• Daten ohne schriftliche Erlaubnis zu scrapen, weiterzuverkaufen oder systematisch zu extrahieren\n• Kommunikationsfunktionen für unerwünschte Massennachrichten zu nutzen\n• sich als andere Person, Werkstatt oder Firma auszugeben\n\nWir können den Zugang bei Verhalten sperren oder beenden, das der Plattform, anderen Nutzern oder der Integrität der Fahrzeugdaten schadet."
         },
         {
-          "title": "Haftungsausschluss",
-          "body": "Der Dienst und AI-Tipps sind informativ — kein Ersatz für professionelle mechanische Beratung. Wir stellen die Plattform „wie besehen“ im Rahmen des anwendbaren Rechts bereit."
+          "title": "6. Ihre Inhalte und die eingeräumte Lizenz",
+          "body": "Sie behalten alle Rechte an Daten, Dokumenten und Bildern, die Sie hochladen. Sie räumen uns ein nicht ausschließliches, weltweites, unentgeltliches Recht ein, diese Inhalte zu hosten, zu speichern, zu vervielfältigen und zu verarbeiten, ausschließlich um den Dienst für Sie zu betreiben und zu verbessern — etwa zur Erzeugung von Pässen, Berichten, Erinnerungen und Assistenzantworten.\n\nSie bestätigen, die erforderlichen Rechte für das Hochladen und Teilen über die von Ihnen aktivierten Funktionen zu besitzen. Die Veröffentlichung eines Fahrzeugpasses steuern Sie selbst und können sie jederzeit zurückziehen."
         },
         {
-          "title": "Kontakt",
+          "title": "7. Werkstattbestätigte Einträge und Marktplatz",
+          "body": "Werkstätten, die Einträge am Kundenfahrzeug veröffentlichen, sichern zu, dass die beschriebenen Arbeiten tatsächlich ausgeführt wurden und die Angaben zutreffen. Die Verknüpfung eines Werkstatteintrags mit dem Fahrzeug eines Eigentümers erfordert dessen Zustimmung.\n\nVertrauensstufen im Marktplatz beschreiben die einer Anzeige beigefügten Nachweise, nicht eine Zustandsgarantie. „Verified“ oder „Certified“ bedeutet, dass bestimmte Prüfungen dokumentiert wurden, nicht dass das Fahrzeug mängelfrei ist.\n\nGeschäfte zwischen Käufer und Verkäufer werden unmittelbar zwischen diesen geschlossen. Wir sind nicht Vertragspartei, handeln nicht als Vermittler oder Treuhänder und gewährleisten nicht die Richtigkeit nutzergenerierter Anzeigeninhalte."
+        },
+        {
+          "title": "8. AI-Assistent",
+          "body": "Der Assistent liefert informative Hinweise auf Basis Ihrer Einträge und allgemeinen Fahrzeugwissens. Diese können unvollständig oder falsch sein.\n\nEr ersetzt keine Untersuchung oder Beratung durch eine qualifizierte Fachkraft und darf nicht für sicherheitsrelevante Entscheidungen zugrunde gelegt werden. Lassen Sie vermutete Mängel stets fachlich prüfen. Die AI-Nutzung unterliegt den Kontingenten Ihres Tarifs."
+        },
+        {
+          "title": "9. Verfügbarkeit und Support",
+          "body": "Wir arbeiten daran, den Dienst verfügbar und Ihre Daten sicher zu halten, und führen regelmäßige Backups durch. Einen unterbrechungs- und fehlerfreien Betrieb garantieren wir jedoch nicht im Free-Tarif und nicht ohne gesonderte Service-Level-Vereinbarung.\n\nWartung, Ausfälle Dritter und Umstände außerhalb unserer Kontrolle können zu Unterbrechungen führen. Support erfolgt per E-Mail, üblicherweise mit Antwort innerhalb von einem bis zwei Werktagen."
+        },
+        {
+          "title": "10. Dienste Dritter",
+          "body": "Der Dienst integriert Dritte, darunter Zahlungsabwicklung, E-Mail-Versand, Messaging-Kanäle, AI-Anbieter und Infrastruktur. Für die Nutzung dieser Funktionen gelten zusätzlich die Bedingungen des jeweiligen Anbieters.\n\nFür Handlungen, Unterlassungen oder Ausfälle Dritter außerhalb unserer zumutbaren Kontrolle haften wir nicht."
+        },
+        {
+          "title": "11. Geistiges Eigentum",
+          "body": "Die Plattform einschließlich Software, Design, Marke und Dokumentation steht CarCare Digital und seinen Lizenzgebern zu. Diese Bedingungen gewähren ein beschränktes, widerrufliches und nicht übertragbares Nutzungsrecht und darüber hinaus keine Rechte an Quellcode, Marken oder Design."
+        },
+        {
+          "title": "12. Haftungsausschluss und Haftungsbeschränkung",
+          "body": "Soweit gesetzlich zulässig wird der Dienst „wie besehen“ und „wie verfügbar“ bereitgestellt, ohne stillschweigende Gewährleistung der Marktgängigkeit oder Eignung für einen bestimmten Zweck.\n\nFür mittelbare Schäden, Folgeschäden, entgangenen Gewinn, entgangenen Verkaufswert oder Datenverlust haften wir nur im Rahmen der gesetzlichen Vorgaben. Soweit die Haftung nicht ausgeschlossen werden kann, ist sie auf den Betrag begrenzt, den Sie in den zwölf Monaten vor dem schadensauslösenden Ereignis an uns gezahlt haben.\n\nUnberührt bleibt die Haftung für Vorsatz, grobe Fahrlässigkeit, Personenschäden und jede gesetzlich nicht beschränkbare Haftung. Zwingende Verbraucherrechte bleiben unberührt."
+        },
+        {
+          "title": "13. Sperrung und Beendigung",
+          "body": "Sie können die Nutzung jederzeit beenden und die Löschung Ihres Kontos verlangen. Wir können den Zugang sperren oder beenden, wenn Sie erheblich gegen diese Bedingungen verstoßen, wenn es gesetzlich erforderlich ist oder wenn Ihre Nutzung die Sicherheit und Integrität der Plattform gefährdet.\n\nMit Beendigung endet der bezahlte Zugang; Ihre Daten behandeln wir wie in der Datenschutzerklärung beschrieben. Exportieren Sie Ihre Daten vor einem Löschantrag."
+        },
+        {
+          "title": "14. Änderungen dieser Bedingungen",
+          "body": "Wir können diese Bedingungen an Produkt- und Rechtsentwicklungen anpassen. Das Datum oben nennt die aktuelle Fassung. Über wesentliche Änderungen informieren wir angemessen vorab im Produkt oder per E-Mail. Die weitere Nutzung nach Wirksamwerden gilt als Zustimmung."
+        },
+        {
+          "title": "15. Anwendbares Recht und Streitigkeiten",
+          "body": "Es gilt das Recht unseres Sitzes, unbeschadet der zwingenden Verbraucherschutzvorschriften Ihres Wohnsitzlandes, die für Sie als Verbraucher weiterhin gelten.\n\nBitte kontaktieren Sie uns vor Einleitung eines formellen Verfahrens, damit wir eine direkte Lösung versuchen können. Die meisten Streitfälle betreffen Abrechnung oder Konto und lassen sich per E-Mail klären."
+        },
+        {
+          "title": "16. Kontakt",
           "body": "Fragen zu diesen Bedingungen: office@carcaredigital.com"
         }
       ]
@@ -553,48 +665,60 @@
     "refund": {
       "eyebrow": "Rechtliches",
       "title": "Rückerstattungs- und Kündigungsrichtlinie",
-      "metaDescription": "Rückerstattungs- und Kündigungsrichtlinie für CarCare Digital Abonnements.",
-      "updated": "Zuletzt aktualisiert: 2. August 2026",
+      "metaDescription": "Wie Kündigung, Widerruf und Rückerstattung bei CarCare Digital Abonnements funktionieren, einschließlich EU-Verbraucherrechten.",
+      "updated": "Zuletzt aktualisiert: 5. August 2026",
       "paragraphs": [
-        "Diese Rückerstattungs- und Kündigungsrichtlinie erläutert, wie Kündigungen und Rückerstattungen für kostenpflichtige CarCare Digital Pläne (Fahrer- und Werkstattabonnements) funktionieren.",
-        "Sie gilt zusammen mit unseren Nutzungsbedingungen. Wo Verbraucherschutzrecht in Ihrem Land stärkere Rechte gewährt, haben diese Vorrang."
+        "Diese Richtlinie erläutert, wie Sie ein CarCare Digital Abonnement kündigen, wann wir Beträge zurückerstatten und wie gesetzliche Verbraucherrechte gelten. Sie ist Teil unserer Nutzungsbedingungen.",
+        "Gewährt das Verbraucherrecht Ihres Landes weitergehende Rechte als diese Richtlinie, gelten diese Rechte vorrangig."
       ],
       "sections": [
         {
-          "title": "Free-Plan",
-          "body": "Der Free-Plan hat keine Abonnementgebühr. Für die Free-Nutzung selbst gibt es nichts zu erstatten. Optionale kostenpflichtige Upgrades werden unten behandelt."
+          "title": "1. Anwendungsbereich",
+          "body": "Diese Richtlinie gilt für bezahlte CarCare Digital Tarife: Plus und Pro für private Fahrer sowie Business für Werkstätten, Händler, Mietwagenunternehmen und Flotten. Sie gilt für Kartenzahlungen über unseren Zahlungsdienstleister und, sofern angeboten, für manuelle oder Krypto-Aktivierungen.\n\nDer Free-Tarif ist kostenfrei; für die Free-Nutzung selbst besteht daher kein Erstattungsanspruch."
         },
         {
-          "title": "So funktioniert die Abrechnung",
-          "body": "Kostenpflichtige Pläne werden im Voraus für jeden Abrechnungszeitraum (typischerweise monatlich) über unseren Zahlungsdienstleister (derzeit Stripe) abgerechnet. Die auf der Website gezeigten Preise gelten für den gewählten Plan und Zeitraum. Steuern können je nach Standort und Regeln des Zahlungsanbieters anfallen."
+          "title": "2. So funktioniert die Abrechnung",
+          "body": "Bezahlte Tarife werden je Abrechnungszeitraum im Voraus abgerechnet — monatlich oder jährlich, wie beim Kauf gewählt. Kartenzahlungen verarbeitet Stripe. Je nach Standort und Vorgaben des Dienstleisters können Steuern hinzukommen.\n\nAbonnements verlängern sich am Ende jedes Zeitraums automatisch, bis Sie kündigen. Manuelle oder Krypto-Aktivierungen laufen über eine feste Laufzeit und enden mit Ablauf; das Konto wechselt dann zu Free."
         },
         {
-          "title": "Kündigung",
-          "body": "Sie können die automatische Verlängerung jederzeit unter Abrechnung / Abonnementeinstellungen in Ihrem Konto kündigen (oder im Stripe-Kundenportal, wenn verfügbar).\n\nNach Kündigung der Verlängerung behalten Sie den Zugang zu kostenpflichtigen Funktionen bis zum Ende des bereits bezahlten Zeitraums. Danach kehrt Ihr Plan zu Free (oder der entsprechenden unentgeltlichen Stufe) zurück, sofern Sie nicht erneut abonnieren.\n\nEine Kündigung löscht Ihr Konto oder Fahrzeugdaten nicht automatisch."
+          "title": "3. So kündigen Sie",
+          "body": "Sie können die Verlängerung jederzeit selbst kündigen:\n\n1. Öffnen Sie Abrechnung in Ihrem Konto.\n2. Öffnen Sie das Kundenportal und kündigen Sie das Abonnement.\n\nDie Online-Kündigung ist so einfach wie der Abschluss — Sie müssen sich nicht zuerst an den Support wenden. Erreichen Sie das Portal nicht, schreiben Sie uns; wir kündigen die Verlängerung und bestätigen dies schriftlich.\n\nNach der Kündigung behalten Sie bezahlte Funktionen bis zum Ende des bereits bezahlten Zeitraums, danach wechselt der Tarif zu Free. Die Kündigung löscht weder Konto noch Fahrzeuge oder Dokumente."
         },
         {
-          "title": "Rückerstattungen — allgemeine Regel",
-          "body": "Da CarCare Digital ein digitales Abonnement ist, das unmittelbar nach dem Kauf bereitgestellt wird, sind Gebühren in der Regel nicht erstattungsfähig, sobald der bezahlte Zeitraum begonnen hat — außer wo gesetzlich vorgeschrieben oder unten beschrieben."
+          "title": "4. Widerrufsrecht für Verbraucher in EU und EWR",
+          "body": "Als Verbraucher in der EU oder im EWR können Sie den Vertrag innerhalb von 14 Tagen nach Abschluss ohne Angabe von Gründen widerrufen.\n\nDa bezahlte Funktionen sofort freigeschaltet werden, bitten wir um Ihre ausdrückliche Zustimmung zum sofortigen Beginn der Ausführung und um Ihre Kenntnisnahme, dass das Widerrufsrecht mit vollständiger Erbringung erlischt. Bei nur teilweiser Erbringung kann ein anteiliger Betrag für den genutzten Zeitraum geschuldet sein.\n\nFür den Widerruf nutzen Sie die Kündigungsfunktion im Bereich Abrechnung oder senden eine eindeutige Erklärung an office@carcaredigital.com mit dem Betreff „Withdrawal“. Nennen Sie die Konto-E-Mail-Adresse und das Kaufdatum. Wir bestätigen den Eingang mit Zeitstempel und erstatten geschuldete Beträge innerhalb von 14 Tagen nach dieser Bestätigung über das ursprüngliche Zahlungsmittel."
         },
         {
-          "title": "Wann wir erstatten können",
-          "body": "Wir können nach unserem Ermessen oder wenn anwendbares Recht es verlangt eine volle oder teilweise Rückerstattung gewähren, zum Beispiel:\n\n• Doppelte oder versehentliche Belastungen, die klar durch einen Abrechnungsfehler unsererseits verursacht wurden.\n• Sie wurden nach einer bestätigten Kündigungs der Verlängerung belastet, die die Belastung hätte stoppen sollen.\n• Der Dienst war aufgrund eines Plattformausfalls unter unserer Kontrolle längere Zeit nicht verfügbar und eine Kulanzgutschrift/-erstattung ist angemessen.\n• Zwingende Verbraucher-Widerrufsrechte gelten in Ihrer Rechtsordnung für Fernabsatzverträge (siehe „EU-/EWR-Verbraucher“)."
+          "title": "5. Rückerstattung — Grundregel",
+          "body": "CarCare Digital ist ein digitales Abonnement, das unmittelbar nach dem Kauf bereitgestellt wird. Außerhalb der gesetzlichen Widerrufsfrist und der unten genannten Fälle sind Gebühren für einen bereits begonnenen Zeitraum grundsätzlich nicht erstattungsfähig; nicht genutzte Zeit innerhalb eines Monatszeitraums erstatten wir nicht."
         },
         {
-          "title": "EU-/EWR-Verbraucher",
-          "body": "Wenn Sie Verbraucher in der EU/im EWR sind, können Sie ein 14-tägiges Widerrufsrecht für Fernabsatzverträge haben. Bei digitalen Inhalten/Diensten, die sofort mit Ihrer ausdrücklichen Zustimmung und dem Hinweis geliefert werden, dass Sie das Widerrufsrecht mit Beginn der Leistung verlieren, gilt dieses Recht nach Freischaltung möglicherweise nicht mehr.\n\nWenn Sie der Meinung sind, dass Ihnen weiterhin ein gesetzliches Widerrufs- oder Erstattungsrecht zusteht, kontaktieren Sie uns umgehend mit Ihrer Konto-E-Mail und Rechnungs-/Belegdaten. Wir prüfen Anfragen nach anwendbarem Verbraucherschutzrecht."
+          "title": "6. Wann wir erstatten",
+          "body": "Wir erstatten ganz oder teilweise, nach eigenem Ermessen oder wenn gesetzlich geboten, zum Beispiel:\n\n• Doppelabbuchungen oder ein Abrechnungsfehler auf unserer Seite.\n• Eine Abbuchung nach einer Kündigung, die sie hätte verhindern müssen.\n• Ein längerer, uns zurechenbarer Ausfall, bei dem eine Gutschrift oder Teilerstattung angemessen ist.\n• Jahrestarife, die innerhalb von 14 Tagen nach der ersten Zahlung gekündigt werden, sofern das gesetzliche Widerrufsrecht gilt.\n• Eine bezahlte Funktion, die nicht wie beschrieben funktioniert hat und die wir nicht in angemessener Zeit beheben konnten.\n\nBei Jahrestarifen, die nach der Widerrufsfrist gekündigt werden, können wir aus Kulanz eine anteilige Gutschrift für vollständig ungenutzte Monate anbieten. Ein Anspruch besteht darauf nicht."
         },
         {
-          "title": "So beantragen Sie eine Rückerstattung",
-          "body": "Schreiben Sie an office@carcaredigital.com mit Betreff „Refund request“ und geben Sie an:\n\n• Konto-E-Mail\n• Ungefähres Zahlungsdatum und Betrag\n• Planname (z. B. Plus, Pro, Business)\n• Grund der Anfrage\n\nWir antworten in der Regel innerhalb von 5 Werktagen. Genehmigte Rückerstattungen gehen über den Zahlungsdienstleister an die ursprüngliche Zahlungsmethode; die Banklaufzeit kann mehrere Werktage dauern."
+          "title": "7. Was wir nicht erstatten",
+          "body": "• Bereits abgelaufene Zeiträume und Teilmonate in Monatstarifen.\n• Zahlungen, bei denen das Konto wegen Verstoßes gegen unsere Bedingungen gesperrt oder beendet wurde.\n• Krypto- oder manuelle Aktivierungen nach Beginn der Laufzeit, außer bei gesetzlicher Pflicht — Kurs- und Netzwerkgebühren sind nie erstattungsfähig.\n• Separat entstandene Kosten Dritter, etwa Bankgebühren.\n• Unzufriedenheit mit Ergebnissen des AI-Assistenten, der seiner Natur nach informativ ist."
         },
         {
-          "title": "Rückbuchungen",
-          "body": "Bitte kontaktieren Sie uns, bevor Sie eine Rückbuchung einleiten — wir können Abrechnungsprobleme meist schneller lösen. Unbegründete Rückbuchungen können zur Kontosperrung führen, während wir prüfen."
+          "title": "8. So beantragen Sie eine Rückerstattung",
+          "body": "Schreiben Sie an office@carcaredigital.com mit dem Betreff „Refund request“ und nennen Sie:\n\n• die E-Mail-Adresse Ihres Kontos\n• Zahlungsdatum und Betrag\n• den Tarifnamen (Plus, Pro oder Business)\n• die Rechnungsreferenz, falls vorhanden\n• eine kurze Begründung\n\nWir bestätigen den Eingang innerhalb von 2 Werktagen und entscheiden innerhalb von 5 Werktagen; Rückfragen stellen wir nur, wenn nötig. Genehmigte Erstattungen gehen über den Zahlungsdienstleister auf das ursprüngliche Zahlungsmittel zurück; Ihre Bank benötigt gegebenenfalls einige weitere Werktage für die Gutschrift."
         },
         {
-          "title": "Kontakt",
-          "body": "Abrechnung und Rückerstattungen: office@carcaredigital.com"
+          "title": "9. Business-, Werkstatt- und Flottenabonnements",
+          "body": "Business-Tarife sind gewerbliche Verträge. Das gesetzliche Widerrufsrecht für Verbraucher gilt nicht für Käufe in gewerblicher Eigenschaft.\n\nEine Kündigung beendet die Verlängerung zum Ende der laufenden Laufzeit; die Gebühr für die laufende Laufzeit bleibt geschuldet. Vereinbaren wir schriftlich individuelle Bedingungen, längere Laufzeiten oder Rechnungsstellung, gehen diese diesem Abschnitt vor."
+        },
+        {
+          "title": "10. Chargebacks",
+          "body": "Bitte kontaktieren Sie uns, bevor Sie eine Zahlung bei Ihrer Bank anfechten. Abrechnungsprobleme lösen wir meist schneller als ein Chargeback-Verfahren, das die Zahlung während der Prüfung blockiert.\n\nUnbegründete Chargebacks können zur Sperrung bezahlter Funktionen während der Prüfung führen. Die für die Klärung eines berechtigten Falls erforderlichen Transaktionsnachweise stellen wir stets bereit."
+        },
+        {
+          "title": "11. Ihre gesetzlichen Rechte",
+          "body": "Diese Richtlinie beschränkt keine zwingenden Verbraucherrechte nach geltendem Recht, einschließlich Rechten bei nicht vertragsgemäß erbrachten Leistungen. Steht eine Regelung dieser Richtlinie solchen Rechten entgegen, gilt das Gesetz."
+        },
+        {
+          "title": "12. Kontakt",
+          "body": "Abrechnung, Kündigung und Rückerstattung: office@carcaredigital.com"
         }
       ]
     }

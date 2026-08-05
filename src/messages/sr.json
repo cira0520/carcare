@@ -456,145 +456,269 @@
     "about": {
       "eyebrow": "Kompanija",
       "title": "O CarCare Digital",
-      "metaDescription": "Saznajte više o CarCare Digital — digitalna istorija vozila, QR pasoš i AI za vozače i servise.",
+      "metaDescription": "CarCare Digital gradi verifikovanu digitalnu servisnu knjižicu i pasoš vozila — istoriju održavanja koja ostaje sa vozilom i može se dokazati pri prodaji.",
       "paragraphs": [
-        "CarCare Digital je platforma za pouzdanu digitalnu servisnu knjižicu i pasoš vozila — da istorija održavanja putuje sa autom, a ne sa gomilom papira.",
-        "Gradimo za vozače kojima treba preglednost i za servise kojima treba čistiji kontakt sa klijentom. QR istorija pomaže pri prodaji, osiguranju i u radionici.",
-        "Proizvod se aktivno razvija: web app danas, native mobilne aplikacije uskoro, a alati za radionice su već u onboardingu."
+        "CarCare Digital postoji da bi istorija vozila bila dokaziva. Automobil je jedna od najvećih kupovina u životu, a evidencija održavanja obično stoji u fascikli u pretincu, u lokalnom programu servisa ili nigde.",
+        "Taj rasuti papirni trag prevodimo u strukturiranu digitalnu servisnu knjižicu i pasoš vozila koji se može podeliti — da vrednost redovnog održavanja bude vidljiva osiguravaču, servisu i sledećem vlasniku."
       ],
-      "sections": []
+      "sections": [
+        {
+          "title": "Problem koji rešavamo",
+          "body": "Pečatirane servisne knjižice se gube, falsifikuju ili se popunjavaju godinama kasnije po sećanju. Kupac ne može da razlikuje istinski održavan automobil od zapuštenog, pa cenu formira po najgorem scenariju. Vlasnik koji je sve radio na vreme nema čime to da dokaže.\n\nRezultat je tržište polovnih vozila na kojem pošteni prodavci gube novac, a skriveni problemi nastavljaju da putuju od vlasnika do vlasnika."
+        },
+        {
+          "title": "Kako funkcioniše lanac poverenja",
+          "body": "Zapisi u CarCare Digital nose svoje poreklo.\n\n• Uneto od vlasnika — vlasnik evidentira radove, uz račune i fotografije.\n• Potvrđeno od servisa — registrovani servis objavljuje zapis na vozilo vlasnika, pa za unos stoji firma koja je posao izvela.\n• Pasoš — vlasnik odlučuje šta postaje javno i generiše QR link koji svako može otvoriti bez naloga.\n\nTa razlika je namerna. Kupac treba da vidi ne samo šta je urađeno, nego i ko za to garantuje."
+        },
+        {
+          "title": "Za vozače",
+          "body": "Svako vozilo dobija kompletan dosije: servisnu istoriju sa prilozima, troškove i potrošnju goriva, dokumente kao što su osiguranje i registracija, i podsetnike za održavanje putem email-a, WhatsApp-a ili Viber-a.\n\nAI asistent odgovara na osnovu vaših zapisa i kilometraže — uključujući tumačenje kodova greške — a ne opštim savetima. Plus i Pro paketi izvoze PDF izveštaj koji možete dati kupcu ili osiguravaču."
+        },
+        {
+          "title": "Za servise, prodavce i flote",
+          "body": "Business nalozi dobijaju dosijee klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, koriste oba: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
+        },
+        {
+          "title": "Marketplace zasnovan na dokazima",
+          "body": "Naš marketplace rangira oglase po dokazima, ne po budžetu za reklamu. Basic oglasi funkcionišu kao svaki mali oglas. Verified dodaje VIN proveru, servisnu istoriju i ocenu vozila. Certified dodaje kompletnu dijagnostiku i pregled servisne istorije.\n\nCilj je jednostavan: kupac treba da zna šta kupuje, a dobro dokumentovan automobil treba da se prodaje po svojoj realnoj vrednosti."
+        },
+        {
+          "title": "Kako radimo",
+          "body": "• Vaši zapisi su vaši. Možete ih izvesti i obrisati.\n• Ne prodajemo lične podatke i ne koristimo reklamne trackere.\n• Javna stranica pasoša prikazuje samo ono što izričito objavite i može se ukinuti u svakom trenutku.\n• Privatni dokumenti se serviraju kroz autentifikovane linkove, ne preko javnih URL-ova skladišta.\n• Koristimo analitiku koja čuva privatnost i radi na našoj infrastrukturi, umesto reklamnih mreža."
+        },
+        {
+          "title": "Gde smo danas",
+          "body": "Radije opisujemo proizvod precizno nego optimistično.\n\nDostupno danas: web aplikacija, digitalna servisna knjižica, pasoš vozila sa QR deljenjem, troškovi, dnevnik goriva, podsetnici, AI asistent, PDF izveštaji, alati za servise i marketplace.\n\nU izradi: native mobilne aplikacije, dublji VIN podaci i procena vrednosti, i skeniranje računa. Funkcije koje su još u razvoju označene su kao takve u proizvodu i u našoj dokumentaciji paketa."
+        },
+        {
+          "title": "Kontaktirajte nas",
+          "body": "Pitanja o proizvodu, onboarding servisa, partnerstva i mediji: office@carcaredigital.com.\n\nČitamo svaku poruku i obično odgovaramo u roku od jednog do dva radna dana."
+        }
+      ]
     },
     "contact": {
       "eyebrow": "Podrška",
       "title": "Kontakt",
-      "metaDescription": "Kontaktirajte CarCare Digital za podršku, partnerstva i zahteve oko privatnosti.",
+      "metaDescription": "Kontaktirajte CarCare Digital za podršku, onboarding servisa, pitanja o naplati, partnerstva i zahteve u vezi sa privatnošću.",
       "paragraphs": [
-        "Pitanja o nalogu, radionicama ili partnerstvima — pišite nam na email. Ciljamo odgovor u roku od jednog do dva radna dana."
+        "Podršku vodimo preko email-a kako bi svaki zahtev imao pisani trag na koji možete da se vratite. Većina pitanja se rešava u roku od jednog do dva radna dana.",
+        "Da bismo rešili stvar u prvom odgovoru, navedite email adresu naloga i, kada je relevantno, vozilo ili račun na koji se zahtev odnosi."
       ],
-      "sections": [],
+      "sections": [
+        {
+          "title": "O čemu možete pisati",
+          "body": "• Problemi sa nalogom i prijavom\n• Vozila, servisni zapisi, dokumenti i deljenje pasoša\n• Naplata, računi, promena paketa i zahtevi za refundaciju\n• Onboarding servisa, prodavaca i flota\n• Marketplace oglasi i verifikacija\n• Bezbednosne prijave, partnerstva i mediji"
+        },
+        {
+          "title": "Naslovi koji ubrzavaju obradu",
+          "body": "• „Billing“ — računi, promena paketa, problemi sa plaćanjem\n• „Refund request“ — vidite Politiku refundacije i otkazivanja\n• „Privacy“ — pristup, ispravka, brisanje ili izvoz podataka\n• „Security“ — sumnja na ranjivost ili kompromitovan nalog\n• „Business“ — servisi, prodavci, rent-a-car i flote"
+        },
+        {
+          "title": "Prijava bezbednosnih problema",
+          "body": "Ako mislite da ste pronašli ranjivost, pišite nam sa naslovom „Security“, opisom problema i koracima za reprodukciju. Molimo vas da ne testirate na tuđim nalozima i podacima. Potvrdićemo prijem i obaveštavati vas tokom analize."
+        }
+      ],
       "emailLabel": "Email",
       "email": "office@carcaredigital.com",
-      "note": "Za zahteve o privatnosti / podacima stavite „Privacy“ u subject."
+      "note": "Za zahteve u vezi sa privatnošću i podacima, dodajte „Privacy“ u naslov da bismo ih obradili u zakonskim rokovima."
     },
     "privacy": {
       "eyebrow": "Pravno",
       "title": "Politika privatnosti",
-      "metaDescription": "Politika privatnosti CarCare Digital — kako prikupljamo, koristimo i štitimo podatke.",
-      "updated": "Poslednje ažuriranje: 2. avgust 2026.",
+      "metaDescription": "Kako CarCare Digital prikuplja, koristi, deli i štiti lične podatke — uključujući vaša prava po GDPR-u.",
+      "updated": "Poslednja izmena: 5. avgust 2026.",
       "paragraphs": [
-        "Ova Politika privatnosti objašnjava kako CarCare Digital („mi“) obrađuje lične podatke kada koristite carcaredigital.com i povezane aplikacije."
+        "Ova Politika privatnosti objašnjava koje lične podatke CarCare Digital obrađuje kada koristite carcaredigital.com i naše aplikacije, zašto ih obrađujemo, sa kim ih delimo i koja prava možete da ostvarite.",
+        "Trudimo se da dokument bude čitljiv. Gde navodimo pravnu tvrdnju, pokušavamo da objasnimo i šta ona znači u praksi."
       ],
       "sections": [
         {
-          "title": "Šta prikupljamo",
-          "body": "Podaci naloga (email, ime, jezik, tema), vozila i servisni zapisi koje unesete, otpremljeni dokumenti/fotografije, sadržaj AI razgovora potreban za asistenta, identifikatori naplate preko Stripe-a, i osnovni tehnički logovi (IP, uređaj, bezbednosni događaji)."
+          "title": "1. Ko je odgovoran",
+          "body": "CarCare Digital upravlja platformom carcaredigital.com i nastupa kao rukovalac podacima za lične podatke koji se kroz nju obrađuju.\n\nZa svako pitanje privatnosti, uključujući ostvarivanje prava, pišite na office@carcaredigital.com sa „Privacy“ u naslovu.\n\nKada servis, prodavac ili flota koristi platformu za vođenje svojih klijenata, ta firma je rukovalac svojih podataka o klijentima, a mi nastupamo kao obrađivač u njeno ime po našim poslovnim uslovima."
         },
         {
-          "title": "Zašto obrađujemo podatke",
-          "body": "Da pružimo uslugu (garaža, pasoš, podsetnici, AI), obradimo plaćanja, obezbedimo naloge, poboljšamo pouzdanost i poštujemo zakon. Pravni osnovi uključuju izvršenje ugovora, legitimne interese (bezbednost, poboljšanje proizvoda) i pristanak gde je potreban."
+          "title": "2. Podaci koje prikupljamo",
+          "body": "Podaci o nalogu — email adresa, heš lozinke, ime, jezik interfejsa, država, broj telefona kada ga unesete, podešavanja obaveštenja i status paketa.\n\nPodaci o vozilu i održavanju — vozila, kilometraža, VIN kada ga unesete, servisni zapisi, delovi, servisi, troškovi, unosi goriva, podsetnici, kodovi greške, kao i otpremljeni dokumenti i fotografije.\n\nPodaci AI asistenta — pitanja koja postavite i odgovori koje dobijete, sa kontekstom vozila korišćenim za odgovor, da bi asistent mogao da vodi istoriju razgovora i primenjuje ograničenja paketa.\n\nPodaci o naplati — paket, period naplate, status pretplate i identifikatori plaćanja dobijeni od procesora plaćanja. Ne čuvamo kompletne brojeve kartica; podatke o kartici obrađuje procesor.\n\nMarketplace podaci — oglasi koje objavite, fotografije, ulazni podaci za ocenu vozila i poruke sa kupcima ili prodavcima.\n\nTehnički i bezbednosni podaci — IP adresa, informacije o uređaju i pregledaču, vremenske oznake, događaji autentifikacije i administracije, brojači ograničenja zahteva i dijagnostika grešaka.\n\nAnalitički podaci — agregirana statistika korišćenja prikupljena kroz našu instancu analitike koja čuva privatnost. Ne koristimo reklamne trackere trećih strana niti profilisanje između sajtova."
         },
         {
-          "title": "Deljenje",
-          "body": "Koristimo obrađivače kao što su hosting, email i Stripe. Ne prodajemo lične podatke. Javni pasoš vozila prikazuje samo ono što vi omogućite za deljenje."
+          "title": "3. Zašto obrađujemo podatke i na kom pravnom osnovu",
+          "body": "Izvršenje ugovora — kreiranje i vođenje naloga, čuvanje zapisa o vozilima, generisanje pasoša i izveštaja, slanje podsetnika koje ste podesili, rad asistenta i naplata paketa.\n\nLegitimni interes — održavanje bezbednosti i dostupnosti servisa, sprečavanje zloupotreba i prevara, ograničavanje zahteva, dijagnostika grešaka i unapređenje proizvoda na osnovu agregiranih podataka.\n\nSaglasnost — opcioni kanali obaveštenja kao WhatsApp ili Viber, opcione marketinške poruke i svaka obrada za koju izričito tražimo dozvolu. Saglasnost možete povući u svakom trenutku.\n\nZakonska obaveza — računovodstvena i poreska evidencija i odgovaranje na zakonite zahteve nadležnih organa."
         },
         {
-          "title": "Čuvanje i brisanje",
-          "body": "Podatke čuvamo dok je nalog aktivan. Možete brisati vozila/dokumente u aplikaciji ili zatražiti brisanje naloga putem kontakta. Neki zapisi mogu ostati gde zakon nalaže (npr. fakture)."
+          "title": "4. Javno deljenje pasoša",
+          "body": "Pasoš vozila je podrazumevano privatan. Objavljivanje kreira link koji svako sa njim može otvoriti bez naloga, i prikazuje samo kategorije podataka koje ste omogućili.\n\nPasoš možete ukinuti u svakom trenutku, čime javni link prestaje da radi. Objavljen link tretirajte kao javnu informaciju: svako sa kim ga podelite može ga preneti dalje."
         },
         {
-          "title": "Vaša prava",
-          "body": "U zavisnosti od lokacije (uključujući GDPR gde važi), možete zatražiti uvid, ispravku, brisanje, ograničenje, prenosivost ili prigovor na određenu obradu. Kontakt: office@carcaredigital.com."
+          "title": "5. Pružaoci usluga koje koristimo",
+          "body": "Podatke delimo sa ograničenim brojem obrađivača, samo u meri potrebnoj za rad servisa i uz ugovorne obaveze poverljivosti i bezbednosti:\n\n• Hosting i infrastruktura — serveri, baza podataka i skladište datoteka.\n• Obrada plaćanja — Stripe, za pretplate, račune i rad sa karticama.\n• Transakcioni email — naš email provajder, za poruke o nalogu, podsetnicima i naplati.\n• Messaging kanali — WhatsApp Business i Viber Business, samo kada uključite te kanale.\n• AI obrada — konfigurisani provajder asistenta, koji prima pitanje i kontekst vozila potreban za odgovor.\n• Nadzor grešaka i analitika — za dijagnostiku stabilnosti i agregiranu statistiku.\n\nNe prodajemo lične podatke i ne delimo ih za reklamiranje trećih strana."
         },
         {
-          "title": "Kontakt",
-          "body": "Zahtevi oko privatnosti: office@carcaredigital.com"
+          "title": "6. Međunarodni prenosi",
+          "body": "Naša produkciona infrastruktura je u Evropi. Pojedini obrađivači mogu obrađivati podatke izvan Evropskog ekonomskog prostora. U tim slučajevima se oslanjamo na odluku o adekvatnosti ili na Standardne ugovorne klauzule sa odgovarajućim zaštitnim merama.\n\nMožete nas pitati koji obrađivači učestvuju u određenoj funkciji i koji mehanizam prenosa se primenjuje."
+        },
+        {
+          "title": "7. Koliko dugo čuvamo podatke",
+          "body": "Podaci o nalogu i vozilima — dok postoji vaš nalog. Brisanje vozila, dokumenta ili zapisa ga uklanja iz proizvoda, a rezervne kopije ističu po našem redovnom ciklusu.\n\nBrisanje naloga — na zahtev brišemo ili nepovratno anonimizujemo vaše lične podatke, osim gde je čuvanje zakonski obavezno.\n\nEvidencija naplate — čuva se zakonski propisani računovodstveni rok, obično nekoliko godina, i posle zatvaranja naloga.\n\nBezbednosni logovi — čuvaju se ograničeno vreme, proporcionalno otkrivanju zloupotreba i istrazi incidenata."
+        },
+        {
+          "title": "8. Bezbednost",
+          "body": "Primenjujemo tehničke i organizacione mere primerene riziku: šifrovani prenos (HTTPS), heširane lozinke, kolačiće sesije ograničene na sajt, opcionu dvofaktorsku autentifikaciju za administratore, pristup administrativnim funkcijama po ulogama, autentifikovan pristup privatnim dokumentima umesto javnih URL-ova, validaciju otpremanja, ograničavanje zahteva na osetljivim rutama i audit evidenciju administrativnih radnji.\n\nNijedan sistem nije apsolutno bezbedan. Ako povreda podataka utiče na vaša prava, obavestićemo vas i nadležni nadzorni organ u skladu sa zakonom."
+        },
+        {
+          "title": "9. Vaša prava",
+          "body": "U skladu sa važećim pravom, a posebno po GDPR-u, možete zahtevati:\n\n• pristup svojim ličnim podacima\n• ispravku netačnih podataka\n• brisanje podataka\n• ograničenje obrade\n• prenosivost podataka koje ste dali\n• prigovor na obradu zasnovanu na legitimnom interesu\n• povlačenje saglasnosti, bez uticaja na obradu koja je već izvršena\n\nPišite na office@carcaredigital.com sa „Privacy“ u naslovu. Odgovaramo u roku od jednog meseca i možemo zatražiti potvrdu identiteta pre postupanja.\n\nAko smatrate da vaš zahtev nije obrađen ispravno, možete podneti pritužbu organu za zaštitu podataka u zemlji svog prebivališta."
+        },
+        {
+          "title": "10. Kolačići i slične tehnologije",
+          "body": "Koristimo strogo neophodne kolačiće za autentifikaciju, upravljanje sesijom, bezbednost i pamćenje podešavanja interfejsa kao što je jezik. Oni su potrebni za rad servisa i ne koriste se za reklamiranje.\n\nNaša analitika radi na sopstvenoj infrastrukturi i konfigurisana je tako da izbegava praćenje između sajtova i reklamne profile."
+        },
+        {
+          "title": "11. Deca",
+          "body": "Servis je namenjen odraslim osobama sposobnim da zaključe obavezujući ugovor. Ne prikupljamo svesno lične podatke dece. Ako mislite da nam je dete dostavilo lične podatke, kontaktirajte nas i obrisaćemo ih."
+        },
+        {
+          "title": "12. Izmene ove politike",
+          "body": "Politiku možemo ažurirati u skladu sa razvojem proizvoda i pravnim zahtevima. Datum na vrhu uvek označava aktuelnu verziju. O bitnim izmenama načina korišćenja vaših podataka obavestićemo vas u proizvodu ili email-om pre nego što izmena stupi na snagu."
+        },
+        {
+          "title": "13. Kontakt",
+          "body": "Zahtevi u vezi sa privatnošću i zaštitom podataka: office@carcaredigital.com"
         }
       ]
     },
     "terms": {
       "eyebrow": "Pravno",
       "title": "Uslovi korišćenja",
-      "metaDescription": "Uslovi korišćenja platforme CarCare Digital.",
-      "updated": "Poslednje ažuriranje: 2. avgust 2026.",
+      "metaDescription": "Uslovi korišćenja CarCare Digital — nalozi, pretplate, dozvoljena upotreba, vlasništvo nad sadržajem i odgovornost.",
+      "updated": "Poslednja izmena: 5. avgust 2026.",
       "paragraphs": [
-        "Kreiranjem naloga ili korišćenjem CarCare Digital prihvatate ove Uslove."
+        "Ovi Uslovi korišćenja predstavljaju ugovor između vas i CarCare Digital za korišćenje carcaredigital.com i naših aplikacija. Kreiranjem naloga ili korišćenjem servisa prihvatate ih.",
+        "Ako servis koristite u ime servisa, prodavca, rent-a-car firme ili flote, potvrđujete da ste ovlašćeni da prihvatite ove Uslove za tu organizaciju."
       ],
       "sections": [
         {
-          "title": "Usluga",
-          "body": "CarCare Digital pruža digitalnu istoriju vozila, opcioni AI, deljenje i alate za radionice. Funkcije mogu da se menjaju kako proizvod napreduje."
+          "title": "1. Servis",
+          "body": "CarCare Digital pruža digitalnu servisnu knjižicu i pasoš vozila, evidenciju troškova i goriva, podsetnike za održavanje, AI asistenta, PDF izveštaje, poslovne alate za servise i flote i marketplace vozila.\n\nProizvod razvijamo kontinuirano. Funkcije se mogu dodavati, menjati ili ukidati. Kada je funkcija eksperimentalna ili nedovršena, označavamo je u proizvodu, umesto da je predstavljamo kao završenu."
         },
         {
-          "title": "Nalozi",
-          "body": "Odgovorni ste za tačne podatke registracije i bezbednost pristupa. Morate biti sposobni da sklopite ugovor u svojoj jurisdikciji."
+          "title": "2. Uslovi za korišćenje i vaš nalog",
+          "body": "Morate biti sposobni da zaključite obavezujući ugovor u svojoj jurisdikciji. Obavezujete se da date tačne podatke pri registraciji i da ih održavate ažurnim.\n\nOdgovorni ste za svoje pristupne podatke i za aktivnosti na svom nalogu. Administratorima izričito preporučujemo dvofaktorsku autentifikaciju. Obavestite nas bez odlaganja ako sumnjate na neovlašćen pristup.\n\nMožemo suspendovati ili zatvoriti naloge koji su duže vreme neaktivni, koji su otvoreni sa netačnim podacima ili koji krše ove Uslove."
         },
         {
-          "title": "Pretplate",
-          "body": "Plaćeni planovi idu preko Stripe-a prema izabranom paketu. Naknade su generalno nepovratne osim gde zakon nalaže ili kako je opisano u Politici povraćaja i otkazivanja (/refund). Obnovu možete otkazati u billing podešavanjima; pristup traje do kraja plaćenog perioda."
+          "title": "3. Paketi, cene i naplata",
+          "body": "Nudimo Free paket i plaćene pakete: Plus i Pro za privatne vozače, i Business za servise, prodavce, rent-a-car firme i flote. Ograničenja paketa — broj vozila, AI upotreba, prostor za dokumente i PDF izvoz — prikazana su na stranici cena i primenjuju se u proizvodu.\n\nPlaćeni paketi se naplaćuju unapred za svaki period preko procesora plaćanja. Cene su izražene u evrima i mogu biti prikazane sa ili bez poreza, u zavisnosti od vaše lokacije i pravila procesora.\n\nPretplate se automatski obnavljaju za isti period do otkazivanja. Kada nudimo ručnu ili crypto aktivaciju, pristup se dodeljuje za određeni rok i ne obnavlja se automatski; po isteku nalog se vraća na Free.\n\nCene možemo menjati za buduće periode naplate. Obavestićemo vas razumno unapred, a možete otkazati pre stupanja izmene na snagu."
         },
         {
-          "title": "Prihvatljiva upotreba",
-          "body": "Ne zloupotrebljavajte uslugu, ne pokušavajte neovlašćen pristup, ne otpremajte nezakonit sadržaj i ne zloupotrebljavajte AI kvote. Možemo suspendovati naloge koji štete platformi ili drugim korisnicima."
+          "title": "4. Otkazivanje i odustajanje",
+          "body": "Obnavljanje možete otkazati u svakom trenutku iz sekcije Naplata u nalogu, uključujući i korisnički portal procesora plaćanja. Otkazivanje zaustavlja buduće naplate; pristup plaćenim funkcijama traje do kraja perioda koji je već plaćen.\n\nPotrošači u EU i EEA imaju zakonsko pravo na odustajanje od ugovora na daljinu. Pošto se plaćene funkcije stavljaju na raspolaganje odmah, to pravo može biti ograničeno kada izvršenje počne uz vašu izričitu saglasnost.\n\nRefundacije, proporcionalni obračun i tačan postupak odustajanja opisani su u našoj Politici refundacije i otkazivanja, koja je deo ovih Uslova."
         },
         {
-          "title": "Vaš sadržaj",
-          "body": "Zadržavate prava na podatke koje otpremite. Dajete nam ograničenu licencu da ih hostujemo i obrađujemo radi rada usluge. Javni pasoš je pod vašom kontrolom."
+          "title": "5. Dozvoljena upotreba",
+          "body": "Obavezujete se da nećete:\n\n• otpremati nezakonit sadržaj, sadržaj koji krši prava ili namerno netačne podatke\n• unositi servisne zapise ili oglase za koje znate da su netačni, niti lažno predstavljati istoriju vozila\n• pokušavati neovlašćen pristup, ispitivati ili narušavati rad platforme, niti izbegavati kvote, ograničenja zahteva i ograničenja paketa\n• skrejpovati, preprodavati ili sistematski izvlačiti podatke bez pisane dozvole\n• koristiti funkcije komunikacije za neželjene masovne poruke\n• lažno se predstavljati kao druga osoba, servis ili firma\n\nMožemo suspendovati ili ukinuti pristup zbog postupanja koje šteti platformi, drugim korisnicima ili integritetu zapisa o vozilima."
         },
         {
-          "title": "Odricanje",
-          "body": "Usluga i AI saveti su informativni — nisu zamena za stručni mehaničarski savet. Platformu pružamo „kakva jeste“ u granicama važećeg prava."
+          "title": "6. Vaš sadržaj i licenca koju nam dajete",
+          "body": "Zadržavate sva prava na podatke, dokumente i slike koje otpremate. Dajete nam neekskluzivnu, svetsku licencu bez naknade da taj sadržaj hostujemo, čuvamo, umnožavamo i obrađujemo isključivo radi pružanja i unapređenja servisa za vas — na primer za generisanje pasoša, izveštaja, podsetnika i odgovora asistenta.\n\nPotvrđujete da imate prava potrebna za otpremanje sadržaja i za njegovo deljenje kroz funkcije koje uključite. Vi kontrolišete objavljivanje pasoša vozila i možete ga ukinuti u svakom trenutku."
         },
         {
-          "title": "Kontakt",
-          "body": "Pitanja o Uslovima: office@carcaredigital.com"
+          "title": "7. Zapisi potvrđeni od servisa i marketplace",
+          "body": "Servisi koji objavljuju zapise na vozilo klijenta garantuju da su opisani radovi zaista izvedeni i da su podaci tačni. Povezivanje zapisa servisa sa vozilom vlasnika zahteva saglasnost vlasnika.\n\nNivoi poverenja na marketplace-u opisuju dokaze priložene oglasu, a ne garanciju stanja vozila. Oznaka Verified ili Certified znači da su određene provere evidentirane, ne da je vozilo bez nedostataka.\n\nTransakcije između kupca i prodavca zaključuju se direktno između njih. Nismo strana u prodaji, ne nastupamo kao agent ni escrow i ne garantujemo tačnost sadržaja oglasa koji su korisnici uneli."
+        },
+        {
+          "title": "8. AI asistent",
+          "body": "Asistent daje informativne savete na osnovu vaših zapisa i opšteg znanja o vozilima. Može biti nepotpun ili pogrešan.\n\nNije zamena za pregled ili savet kvalifikovanog automehaničara i ne sme se koristiti za odluke koje utiču na bezbednost. Sumnju na neispravnost uvek dajte na stručnu proveru. Upotreba AI podleže kvotama vašeg paketa."
+        },
+        {
+          "title": "9. Dostupnost i podrška",
+          "body": "Radimo na tome da servis bude dostupan i da vaši podaci budu bezbedni, i redovno pravimo rezervne kopije. Međutim, ne garantujemo neprekidan rad bez grešaka na Free paketu ni bez posebnog ugovora o nivou usluge.\n\nOdržavanje, prekidi kod trećih strana i faktori van naše kontrole mogu izazvati prekide. Podršku pružamo email-om, obično sa odgovorom u roku od jednog do dva radna dana."
+        },
+        {
+          "title": "10. Usluge trećih strana",
+          "body": "Servis integriše treće strane, uključujući obradu plaćanja, dostavu email-a, messaging kanale, AI provajdere i infrastrukturu. Korišćenje tih funkcija podleže i uslovima odgovarajućeg provajdera.\n\nNe odgovaramo za postupke, propuste ili prekide trećih strana koji su van naše razumne kontrole."
+        },
+        {
+          "title": "11. Intelektualna svojina",
+          "body": "Platforma, uključujući softver, dizajn, brend i dokumentaciju, pripada CarCare Digital i njegovim licencodavcima. Ovi Uslovi vam daju ograničeno, opozivo i neprenosivo pravo korišćenja servisa, i nikakva prava na naš izvorni kod, zaštitne znake ili dizajn izvan te upotrebe."
+        },
+        {
+          "title": "12. Ograničenje odgovornosti",
+          "body": "U najvećoj meri dozvoljenoj zakonom, servis se pruža „takav kakav je“ i „prema dostupnosti“, bez podrazumevanih garancija podobnosti za određenu namenu.\n\nNe odgovaramo za indirektnu ili poslednu štetu, izgubljenu zaradu, izgubljenu prodajnu vrednost ili gubitak podataka izvan naše zakonske odgovornosti. Gde se odgovornost ne može isključiti, ograničena je na iznos koji ste nam platili za servis u dvanaest meseci pre nastanka događaja.\n\nNijedna odredba ne ograničava odgovornost za nameru, grubu nepažnju, telesnu povredu ili odgovornost koja se po zakonu ne može ograničiti. Obavezna prava potrošača ostaju nedirnuta."
+        },
+        {
+          "title": "13. Suspenzija i prekid",
+          "body": "Možete prestati da koristite servis i zahtevati brisanje naloga u svakom trenutku. Možemo suspendovati ili ukinuti pristup ako bitno prekršite ove Uslove, ako to zakon zahteva ili ako vaše korišćenje ugrožava bezbednost i integritet platforme.\n\nPrekidom se plaćeni pristup završava, a sa vašim podacima postupamo kako je opisano u Politici privatnosti. Preporučujemo da izvezete zapise pre zahteva za brisanje."
+        },
+        {
+          "title": "14. Izmene Uslova",
+          "body": "Uslove možemo ažurirati u skladu sa razvojem proizvoda i pravnim zahtevima. Datum na vrhu označava aktuelnu verziju. O bitnim izmenama obaveštavamo razumno unapred u proizvodu ili email-om. Nastavak korišćenja posle stupanja na snagu znači prihvatanje."
+        },
+        {
+          "title": "15. Merodavno pravo i sporovi",
+          "body": "Na ove Uslove primenjuje se pravo mesta našeg poslovanja, bez uticaja na obavezne odredbe o zaštiti potrošača zemlje vašeg prebivališta, koje se na vas kao potrošača i dalje primenjuju.\n\nPre pokretanja formalnog postupka kontaktirajte nas da probamo da rešimo stvar direktno. Većina sporova su pitanja naplate ili naloga koja rešavamo email-om."
+        },
+        {
+          "title": "16. Kontakt",
+          "body": "Pitanja o ovim Uslovima: office@carcaredigital.com"
         }
       ]
     },
     "refund": {
       "eyebrow": "Pravno",
-      "title": "Politika povraćaja i otkazivanja",
-      "metaDescription": "Politika povraćaja novca i otkazivanja pretplata za CarCare Digital.",
-      "updated": "Poslednje ažuriranje: 2. avgust 2026.",
+      "title": "Politika refundacije i otkazivanja",
+      "metaDescription": "Kako funkcionišu otkazivanje, odustajanje i refundacija za CarCare Digital pretplate, uključujući prava potrošača u EU.",
+      "updated": "Poslednja izmena: 5. avgust 2026.",
       "paragraphs": [
-        "Ova Politika povraćaja i otkazivanja objašnjava kako funkcionišu otkazivanje i refundacije za plaćene planove CarCare Digital (vlasnici vozila i radionice).",
-        "Primenjuje se zajedno sa Uslovima korišćenja. Gde lokalni potrošački propisi daju jača prava, ta prava imaju prednost."
+        "Ova politika objašnjava kako da otkažete CarCare Digital pretplatu, kada vraćamo novac i kako se primenjuju zakonska prava potrošača. Deo je naših Uslova korišćenja.",
+        "Ako vam potrošačko pravo vaše zemlje daje jača prava od ove politike, primenjuju se ta prava."
       ],
       "sections": [
         {
-          "title": "Besplatni plan",
-          "body": "Free plan nema pretplatu. Za samo Free korišćenje nema šta da se refundira. Opcione plaćene nadogradnje su opisane ispod."
+          "title": "1. Obim primene",
+          "body": "Politika pokriva plaćene CarCare Digital pakete: Plus i Pro za privatne vozače, i Business za servise, prodavce, rent-a-car firme i flote. Primenjuje se na plaćanja karticom kroz našeg procesora plaćanja i, gde je dostupno, na ručne ili crypto aktivacije.\n\nFree paket se ne naplaćuje, pa za samu Free upotrebu nema šta da se refundira."
         },
         {
-          "title": "Kako ide naplata",
-          "body": "Plaćeni planovi se naplaćuju unapred za svaki period (obično mesečno) preko procesora plaćanja (trenutno Stripe). Cene na sajtu važe za izabrani plan i period. Porezi mogu zavisiti od lokacije i pravila provajdera."
+          "title": "2. Kako funkcioniše naplata",
+          "body": "Plaćeni paketi se naplaćuju unapred za svaki period — mesečno ili godišnje, prema izboru na plaćanju. Plaćanja karticom obrađuje Stripe. Porez se može dodati u zavisnosti od vaše lokacije i pravila procesora.\n\nPretplate se automatski obnavljaju na kraju svakog perioda dok ne otkažete obnavljanje. Ručne ili crypto aktivacije važe određeni rok i jednostavno isteknu, a nalog se vraća na Free."
         },
         {
-          "title": "Otkazivanje",
-          "body": "Automatsku obnovu možete otkazati u bilo kom trenutku u Billing / pretplati (ili Stripe customer portalu kada je dostupan).\n\nNakon otkazivanja obnove zadržavate pristup plaćenim funkcijama do kraja perioda koji ste već platili. Zatim se plan vraća na Free (ili odgovarajući neplaćeni nivo), osim ako se ponovo pretplatite.\n\nOtkazivanje automatski ne briše nalog ni podatke o vozilima."
+          "title": "3. Kako da otkažete",
+          "body": "Obnavljanje možete otkazati sami u svakom trenutku:\n\n1. Otvorite Naplatu u svom nalogu.\n2. Otvorite korisnički portal i otkažite pretplatu.\n\nOtkazivanje onlajn je jednostavno kao i pretplata — ne morate prvo da kontaktirate podršku. Ako ne možete da otvorite portal, pišite nam i mi ćemo otkazati obnavljanje i potvrditi pisanim putem.\n\nPosle otkazivanja zadržavate plaćene funkcije do kraja već plaćenog perioda, a zatim se paket vraća na Free. Otkazivanje pretplate ne briše nalog, vozila ni dokumente."
         },
         {
-          "title": "Povraćaj — opšte pravilo",
-          "body": "Pošto je CarCare Digital digitalna pretplata koja se isporučuje odmah nakon kupovine, naknade su generalno nepovratne nakon početka plaćenog perioda — osim gde zakon nalaže ili kako je opisano ispod."
+          "title": "4. Pravo na odustajanje za potrošače u EU i EEA",
+          "body": "Ako ste potrošač u EU ili EEA, imate 14 dana od zaključenja ugovora da odustanete bez navođenja razloga.\n\nPošto se plaćene funkcije otključavaju odmah, tražimo vašu izričitu saglasnost da izvršenje počne bez odlaganja i vašu potvrdu da gubite pravo na odustajanje kada usluga bude u potpunosti izvršena. Kada je izvršenje samo delimično, možete dugovati proporcionalan iznos za period koji ste koristili.\n\nZa odustajanje koristite funkciju otkazivanja u sekciji Naplata ili pošaljite nedvosmislenu izjavu na office@carcaredigital.com sa naslovom „Withdrawal“. Navedite email naloga i datum kupovine. Potvrđujemo prijem sa vremenskom oznakom i vraćamo dugovani iznos u roku od 14 dana od te potvrde, na originalno sredstvo plaćanja."
         },
         {
-          "title": "Kada možemo refundirati",
-          "body": "Možemo odobriti pun ili delimičan povraćaj po proceni ili kada to zahteva zakon, npr.:\n\n• Dupla ili greškom naplaćena sredstva jasno uzrokovana greškom na našoj strani.\n• Naplata nakon potvrđenog otkazivanja obnove koje je trebalo da zaustavi naplatu.\n• Duži prekid usluge zbog ispada platforme pod našom kontrolom, gde je goodwill kredit/refund opravdan.\n• Obavezna potrošačka prava (npr. odustanak) u vašoj jurisdikciji (vidi „EU / EEA potrošači“)."
+          "title": "5. Refundacija — opšte pravilo",
+          "body": "CarCare Digital je digitalna pretplata koja se isporučuje odmah posle kupovine. Izvan zakonskog roka za odustajanje i slučajeva navedenih ispod, naknada za period koji je već počeo se u pravilu ne refundira, i ne vraćamo novac za neiskorišćeno vreme u okviru mesečnog perioda."
         },
         {
-          "title": "EU / EEA potrošači",
-          "body": "Ako ste potrošač u EU/EEA, možete imati pravo odustanka od 14 dana za ugovore na daljinu. Za digitalni sadržaj/usluge isporučene odmah uz izričitu saglasnost i potvrdu da gubite pravo odustanka kada počne izvršenje, to pravo možda ne važi nakon što je pristup omogućen.\n\nAko smatrate da i dalje imate zakonsko pravo na odustanak ili povraćaj, kontaktirajte nas što pre sa email-om naloga i podacima o računu/potvrdi. Zahteve ćemo proceniti prema važećem potrošačkom pravu."
+          "title": "6. Kada refundiramo",
+          "body": "Refundiramo u celini ili delimično, po svojoj oceni ili kada zakon to zahteva, na primer:\n\n• Dupla naplata ili greška u naplati na našoj strani.\n• Naplata izvršena posle otkazivanja koje je trebalo da je spreči.\n• Duži prekid rada koji nam se može pripisati, gde je kredit ili delimična refundacija pravično rešenje.\n• Godišnji paketi otkazani u roku od 14 dana od prve naplate, kada se primenjuje zakonsko pravo na odustajanje.\n• Plaćena funkcija koja nije radila kako je opisano i koju nismo mogli da ispravimo u razumnom roku.\n\nZa godišnje pakete otkazane posle roka za odustajanje možemo, kao meru dobre volje, ponuditi proporcionalni kredit za cele neiskorišćene mesece. To nije pravo na koje se možete pozvati."
         },
         {
-          "title": "Kako zatražiti povraćaj",
-          "body": "Pošaljite email na office@carcaredigital.com sa subject-om „Refund request“ i navedite:\n\n• Email naloga\n• Približan datum i iznos uplate\n• Naziv plana (npr. Plus, Pro, Business)\n• Razlog zahteva\n\nCiljamo odgovor u roku od 5 radnih dana. Odobreni povraćaji idu na originalni način plaćanja preko procesora; bankovni rok može trajati više radnih dana."
+          "title": "7. Šta ne refundiramo",
+          "body": "• Periode koji su već protekli i delimične mesece na mesečnim paketima.\n• Naplate gde je nalog suspendovan ili ukinut zbog kršenja Uslova.\n• Crypto ili ručne aktivacije posle početka roka, osim kada zakon nalaže — kursne razlike i mrežne provizije se nikada ne vraćaju.\n• Troškove trećih strana koje ste imali odvojeno, kao bankarske provizije.\n• Nezadovoljstvo rezultatima AI asistenta, koji je po prirodi informativan."
         },
         {
-          "title": "Chargeback",
-          "body": "Molimo kontaktirajte nas pre chargeback-a — naplatne probleme obično rešavamo brže. Neosnovani chargeback-ovi mogu dovesti do privremene suspenzije naloga dok traje provera."
+          "title": "8. Kako da zatražite refundaciju",
+          "body": "Pišite na office@carcaredigital.com sa naslovom „Refund request“ i navedite:\n\n• email adresu naloga\n• datum i iznos plaćanja\n• naziv paketa (Plus, Pro ili Business)\n• referencu računa, ako je imate\n• kratak opis razloga\n\nPrijem zahteva potvrđujemo u roku od 2 radna dana, a odluku donosimo u roku od 5 radnih dana, tražeći dodatna pojašnjenja samo kada je potrebno. Odobrene refundacije vraćamo na originalno sredstvo plaćanja preko procesora; vašoj banci može biti potrebno još nekoliko radnih dana za knjiženje."
         },
         {
-          "title": "Kontakt",
-          "body": "Naplata i povraćaji: office@carcaredigital.com"
+          "title": "9. Business, servisne i flotne pretplate",
+          "body": "Business paketi su poslovni ugovori. Zakonsko pravo potrošača na odustajanje ne primenjuje se na kupovine u poslovne svrhe.\n\nOtkazivanje zaustavlja obnavljanje na kraju tekućeg roka, a naknada za tekući rok ostaje dospela. Kada pisanim putem dogovorimo posebne uslove, duže trajanje ili naplatu po fakturi, ti uslovi imaju prednost nad ovim odeljkom."
+        },
+        {
+          "title": "10. Chargeback",
+          "body": "Kontaktirajte nas pre nego što uputite spor banci. Problem naplate obično rešavamo brže od chargeback postupka, a spor zamrzava plaćanje dok se ne ispita.\n\nNeosnovani chargeback može dovesti do suspenzije plaćenih funkcija dok predmet ne razmotrimo. Uvek ćemo dostaviti evidenciju transakcije potrebnu za rešavanje opravdanog spora."
+        },
+        {
+          "title": "11. Vaša zakonska prava",
+          "body": "Ništa u ovoj politici ne ograničava obavezna prava potrošača po važećem pravu, uključujući prava u vezi sa uslugama koje nisu pružene kako je opisano. Ako je odredba ove politike u sukobu sa tim pravima, primenjuje se zakon."
+        },
+        {
+          "title": "12. Kontakt",
+          "body": "Naplata, otkazivanje i refundacije: office@carcaredigital.com"
         }
       ]
     }
