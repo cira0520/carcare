@@ -457,96 +457,208 @@
     "about": {
       "eyebrow": "Company",
       "title": "About CarCare Digital",
-      "metaDescription": "Learn about CarCare Digital — digital vehicle history, QR passports, and AI assistance for drivers and workshops.",
+      "metaDescription": "CarCare Digital builds the verified digital service book and vehicle passport — maintenance history that stays with the car and can be proven at resale.",
       "paragraphs": [
-        "CarCare Digital is a platform for keeping a trustworthy digital service book and vehicle passport — so maintenance history travels with the car, not a stack of paper.",
-        "We build for drivers who want clarity, and for workshops that want a cleaner handoff with customers. QR-shareable history helps at sale, insurance, and the service bay.",
-        "The product is actively evolving: web app today, native mobile apps next, and workshop tools already in onboarding."
+        "CarCare Digital exists to make vehicle history provable. A car is one of the largest purchases most people make, yet its maintenance record usually lives in a glovebox folder, a workshop's local software, or nowhere at all.",
+        "We turn that scattered paper trail into a structured digital service book and a shareable vehicle passport — so the value of good maintenance is visible to insurers, workshops, and the next owner."
       ],
-      "sections": []
+      "sections": [
+        {
+          "title": "The problem we work on",
+          "body": "Stamped service books get lost, forged, or filled in years later from memory. Buyers cannot tell a genuinely maintained car from a neglected one, so they price for the worst case. Owners who serviced everything on time have no way to prove it.\n\nThe result is a used-car market where honest sellers lose money and hidden problems keep moving between owners."
+        },
+        {
+          "title": "How the trust chain works",
+          "body": "Records in CarCare Digital carry their origin.\n\n• Self-entered — the owner logs the work, with receipts and photos attached.\n• Workshop-confirmed — a registered workshop publishes the record to the owner's vehicle, so the entry is backed by the business that performed the work.\n• Passport — the owner decides what becomes shareable, and generates a QR link that anyone can open without an account.\n\nThat separation is deliberate. A buyer should be able to see not just what was done, but who stands behind the claim."
+        },
+        {
+          "title": "For drivers",
+          "body": "Every vehicle gets a complete file: service history with attachments, expenses and fuel consumption, documents such as insurance and registration, and maintenance reminders by email, WhatsApp, or Viber.\n\nThe AI assistant answers questions using your own records and mileage — including fault-code lookups — instead of generic advice. Plus and Pro plans export a PDF report you can hand to a buyer or an insurer."
+        },
+        {
+          "title": "For workshops, dealers, and fleets",
+          "body": "Business accounts get customer and vehicle files, work orders, a calendar, communication templates across email and messaging channels, team seats, and a public workshop page.\n\nWhen a workshop confirms a service record on a customer's vehicle, both sides benefit: the customer gains a verifiable history, and the workshop's craftsmanship stays attached to the car after handover."
+        },
+        {
+          "title": "A marketplace built on proof",
+          "body": "Our marketplace ranks listings by evidence, not by ad spend. Basic listings behave like any classified ad. Verified listings add VIN checks, service history, and a vehicle score. Certified listings add a full diagnostic and service review.\n\nThe aim is simple: a buyer should know what they are buying, and a well-documented car should sell for what it is worth."
+        },
+        {
+          "title": "How we operate",
+          "body": "• Your records are yours. You can export them and delete them.\n• We do not sell personal data, and we do not run advertising trackers.\n• Public passport pages show only what you explicitly publish, and can be unpublished at any time.\n• Private documents are served through authenticated links, not public storage URLs.\n• We use privacy-friendly, self-hosted analytics rather than third-party ad networks."
+        },
+        {
+          "title": "Where we are today",
+          "body": "We prefer to describe the product accurately rather than optimistically.\n\nLive today: web application, digital service book, vehicle passport with QR sharing, expenses, fuel log, reminders, AI assistant, PDF reports, workshop tools, and the marketplace.\n\nIn progress: native mobile applications, deeper VIN and valuation data, and receipt scanning. Features still in development are labelled as such in the product and in our plan documentation."
+        },
+        {
+          "title": "Talk to us",
+          "body": "Product questions, workshop onboarding, partnerships, and press: office@carcaredigital.com.\n\nWe read every message and usually reply within one to two business days."
+        }
+      ]
     },
     "contact": {
       "eyebrow": "Support",
       "title": "Contact",
-      "metaDescription": "Contact CarCare Digital for product support, partnerships, and privacy requests.",
+      "metaDescription": "Contact CarCare Digital for account support, workshop onboarding, billing questions, partnerships, and privacy requests.",
       "paragraphs": [
-        "Questions about your account, workshops, or partnerships — reach us by email. We aim to reply within one to two business days."
+        "We handle support by email so every request keeps a written trail you can refer back to. Most questions are answered within one to two business days.",
+        "To help us resolve things on the first reply, include the email address on your account and, where relevant, the vehicle or invoice the request concerns."
       ],
-      "sections": [],
+      "sections": [
+        {
+          "title": "What to write about",
+          "body": "• Account and login problems\n• Vehicles, service records, documents, and passport sharing\n• Billing, invoices, plan changes, and refund requests\n• Workshop, dealer, and fleet onboarding\n• Marketplace listings and verification\n• Security reports, partnerships, and press"
+        },
+        {
+          "title": "Subject lines that route faster",
+          "body": "• \"Billing\" — invoices, plan changes, payment problems\n• \"Refund request\" — see our Refund & Cancellation Policy\n• \"Privacy\" — access, correction, deletion, or export of your data\n• \"Security\" — suspected vulnerability or account compromise\n• \"Business\" — workshop, dealer, rental, or fleet enquiries"
+        },
+        {
+          "title": "Security disclosure",
+          "body": "If you believe you have found a vulnerability, email us with the subject \"Security\" and a description of the issue and how to reproduce it. Please do not test against other people's accounts or data. We will confirm receipt and keep you informed while we investigate."
+        }
+      ],
       "emailLabel": "Email",
       "email": "office@carcaredigital.com",
-      "note": "For privacy or data requests, include “Privacy” in the subject line."
+      "note": "For privacy or data requests, include “Privacy” in the subject line so we can process it within statutory deadlines."
     },
     "privacy": {
       "eyebrow": "Legal",
       "title": "Privacy Policy",
-      "metaDescription": "Privacy Policy for CarCare Digital — how we collect, use, and protect your data.",
-      "updated": "Last updated: 2 August 2026",
+      "metaDescription": "How CarCare Digital collects, uses, shares, and protects personal data — including your rights under the GDPR.",
+      "updated": "Last updated: 5 August 2026",
       "paragraphs": [
-        "This Privacy Policy explains how CarCare Digital (“we”, “us”) processes personal data when you use carcaredigital.com and related apps."
+        "This Privacy Policy explains what personal data CarCare Digital processes when you use carcaredigital.com and our applications, why we process it, who we share it with, and the rights you can exercise.",
+        "We aim to keep this document readable. Where we make a legal statement, we also try to explain what it means in practice."
       ],
       "sections": [
         {
-          "title": "What we collect",
-          "body": "Account data (email, name, language, theme), vehicle and service records you enter, uploaded documents/photos, usage and AI conversation content needed to provide the assistant, billing identifiers from Stripe when you subscribe, and basic technical logs (IP, device, security events)."
+          "title": "1. Who is responsible",
+          "body": "CarCare Digital operates the carcaredigital.com platform and acts as the data controller for personal data processed through it.\n\nFor any privacy matter, including requests to exercise your rights, contact office@carcaredigital.com with “Privacy” in the subject line.\n\nWhen a workshop, dealer, or fleet uses the platform to manage its own customers, that business is the controller of its customer records and we act as a processor on its behalf under our business terms."
         },
         {
-          "title": "Why we process data",
-          "body": "To provide the service (garage, passport, reminders, AI), process payments, secure accounts, improve reliability, and comply with law. Legal bases include contract performance, legitimate interests (security, product improvement), and consent where required."
+          "title": "2. Data we collect",
+          "body": "Account data — email address, password hash, name, interface language, country, phone number when you provide one, notification preferences, and plan status.\n\nVehicle and maintenance data — vehicles, mileage, VIN when you enter it, service records, parts, workshops, expenses, fuel entries, reminders, fault codes, and uploaded documents and photos.\n\nAI assistant data — the questions you submit and the answers returned, together with the vehicle context used to generate them, so the assistant can keep conversation history and enforce plan quotas.\n\nBilling data — plan, billing period, subscription status, and payment identifiers received from our payment processor. We do not store full card numbers; card data is handled by the processor.\n\nMarketplace data — listings you publish, photos, vehicle score inputs, and messages exchanged with buyers or sellers.\n\nTechnical and security data — IP address, device and browser information, timestamps, authentication and administrative events, rate-limit counters, and error diagnostics.\n\nAnalytics data — aggregated, privacy-friendly usage statistics collected through our self-hosted analytics instance. We do not use third-party advertising trackers or cross-site profiling."
         },
         {
-          "title": "Sharing",
-          "body": "We use processors such as hosting, email, and Stripe for payments. We do not sell your personal data. Public vehicle passport links only show information you enable for sharing."
+          "title": "3. Why we process it, and on what legal basis",
+          "body": "Performance of a contract — creating and maintaining your account, storing your vehicle records, generating passports and reports, sending the reminders you configured, providing the assistant, and operating paid plans.\n\nLegitimate interests — keeping the service secure and available, preventing abuse and fraud, rate-limiting, diagnosing faults, and improving the product using aggregated usage data.\n\nConsent — optional notification channels such as WhatsApp or Viber, optional marketing messages, and any processing where we explicitly ask for permission. You can withdraw consent at any time.\n\nLegal obligation — accounting and tax records, and responding to lawful requests from competent authorities."
         },
         {
-          "title": "Retention & deletion",
-          "body": "We keep data while your account is active. You may delete vehicles/documents in-product or request account deletion via contact. Some records may be retained where legally required (e.g. invoices)."
+          "title": "4. Public passport sharing",
+          "body": "A vehicle passport is private by default. Publishing one creates a link that anyone holding it can open without an account, showing only the categories of information you enabled.\n\nYou can unpublish a passport at any time, which invalidates the public link. Treat a published link as public information: anyone you share it with can pass it on."
         },
         {
-          "title": "Your rights",
-          "body": "Depending on your location (including GDPR where applicable), you may request access, correction, deletion, restriction, portability, or object to certain processing. Contact office@carcaredigital.com."
+          "title": "5. Service providers we use",
+          "body": "We share data with a limited number of processors, only to the extent needed to run the service, and under contractual confidentiality and security obligations:\n\n• Hosting and infrastructure — servers, database, and object storage for your account and files.\n• Payment processing — Stripe, for subscriptions, invoices, and card handling.\n• Transactional email — our email provider, for account, reminder, and billing messages.\n• Messaging channels — WhatsApp Business and Viber Business, only when you enable those reminder channels.\n• AI processing — the configured assistant provider, which receives the question and the vehicle context needed to answer it.\n• Error monitoring and analytics — for reliability diagnostics and aggregated usage statistics.\n\nWe do not sell personal data, and we do not share it for third-party advertising."
         },
         {
-          "title": "Contact",
-          "body": "Privacy requests: office@carcaredigital.com"
+          "title": "6. International transfers",
+          "body": "Our production infrastructure is operated in Europe. Some processors may process data outside the European Economic Area. Where that happens, we rely on an adequacy decision or on Standard Contractual Clauses together with appropriate safeguards.\n\nYou can ask us which processors are involved in a specific feature and what transfer mechanism applies."
+        },
+        {
+          "title": "7. How long we keep data",
+          "body": "Account and vehicle data — for as long as your account exists. Deleting a vehicle, document, or record removes it from the product, and backups age out on our normal retention cycle.\n\nAccount deletion — on request, we delete or irreversibly anonymise your personal data, except where retention is legally required.\n\nBilling records — retained for the statutory accounting period, typically several years, even after account closure.\n\nSecurity logs — retained for a limited period proportionate to abuse detection and incident investigation."
+        },
+        {
+          "title": "8. Security",
+          "body": "We apply technical and organisational measures appropriate to the risk, including encrypted transport (HTTPS), hashed passwords, session cookies restricted to the site, optional two-factor authentication for administrators, role-based access to administrative functions, authenticated access to private documents rather than public file URLs, upload validation, rate limiting on sensitive endpoints, and audit logging of administrative actions.\n\nNo system is absolutely secure. If a breach affects your rights, we will notify you and the competent supervisory authority as required by law."
+        },
+        {
+          "title": "9. Your rights",
+          "body": "Subject to applicable law, and in particular under the GDPR, you may request:\n\n• access to your personal data\n• correction of inaccurate data\n• deletion of your data\n• restriction of processing\n• portability of data you provided\n• objection to processing based on legitimate interests\n• withdrawal of consent, without affecting processing already carried out\n\nWrite to office@carcaredigital.com with “Privacy” in the subject line. We respond within one month and may ask you to confirm your identity before acting on a request.\n\nIf you believe we have not handled your request properly, you may lodge a complaint with the data protection authority in your country of residence."
+        },
+        {
+          "title": "10. Cookies and similar technologies",
+          "body": "We use strictly necessary cookies for authentication, session management, security, and remembering interface preferences such as language. These are required for the service to function and are not used for advertising.\n\nOur analytics are self-hosted and configured to avoid cross-site tracking and advertising profiles."
+        },
+        {
+          "title": "11. Children",
+          "body": "The service is intended for adults who can enter into a binding contract. We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, contact us and we will delete it."
+        },
+        {
+          "title": "12. Changes to this policy",
+          "body": "We may update this policy as the product and legal requirements evolve. The date at the top always reflects the current version. For material changes affecting how we use your data, we will notify you in the product or by email before the change takes effect."
+        },
+        {
+          "title": "13. Contact",
+          "body": "Privacy and data protection requests: office@carcaredigital.com"
         }
       ]
     },
     "terms": {
       "eyebrow": "Legal",
       "title": "Terms of Service",
-      "metaDescription": "Terms of Service for using CarCare Digital.",
-      "updated": "Last updated: 2 August 2026",
+      "metaDescription": "The terms governing use of CarCare Digital — accounts, subscriptions, acceptable use, content ownership, and liability.",
+      "updated": "Last updated: 5 August 2026",
       "paragraphs": [
-        "By creating an account or using CarCare Digital you agree to these Terms."
+        "These Terms of Service form the agreement between you and CarCare Digital for the use of carcaredigital.com and our applications. By creating an account or using the service, you accept them.",
+        "If you use the service on behalf of a workshop, dealer, rental company, or fleet, you confirm that you are authorised to accept these Terms for that organisation."
       ],
       "sections": [
         {
-          "title": "The service",
-          "body": "CarCare Digital provides digital vehicle history tools, optional AI assistance, sharing features, and workshop tools. Features may change as we improve the product."
+          "title": "1. The service",
+          "body": "CarCare Digital provides a digital vehicle service book and vehicle passport, expense and fuel tracking, maintenance reminders, an AI assistant, PDF reporting, business tools for workshops and fleets, and a vehicle marketplace.\n\nWe develop the product continuously. Features may be added, changed, or withdrawn. Where a feature is experimental or incomplete, we label it in the product rather than presenting it as finished."
         },
         {
-          "title": "Accounts",
-          "body": "You are responsible for accurate registration details and for keeping credentials secure. You must be able to enter a binding contract in your jurisdiction."
+          "title": "2. Eligibility and your account",
+          "body": "You must be able to enter into a binding contract in your jurisdiction. You agree to provide accurate registration details and to keep them current.\n\nYou are responsible for your credentials and for activity under your account. Administrators are strongly encouraged to enable two-factor authentication. Tell us promptly if you suspect unauthorised access.\n\nWe may suspend or close accounts that are inactive for an extended period, that were created with false details, or that breach these Terms."
         },
         {
-          "title": "Subscriptions",
-          "body": "Paid plans are billed via Stripe according to the selected plan. Fees are generally non-refundable except where required by law or as described in our Refund & Cancellation Policy (/refund). You can cancel renewal from billing settings; access continues until the end of the paid period."
+          "title": "3. Plans, pricing, and billing",
+          "body": "We offer a Free plan and paid plans: Plus and Pro for private drivers, and Business for workshops, dealers, rental companies, and fleets. Plan limits — such as vehicle count, AI usage, storage, and PDF export — are shown on the pricing page and enforced in the product.\n\nPaid plans are billed in advance for each billing period through our payment processor. Prices are stated in euro and may be shown excluding or including tax depending on your location and the processor's rules.\n\nSubscriptions renew automatically for the same period until cancelled. Where we offer manual or crypto activation, access is granted for a fixed term and does not renew automatically; when it expires the account returns to Free.\n\nWe may change prices for future billing periods. We will give you reasonable advance notice, and you may cancel before the change takes effect."
         },
         {
-          "title": "Acceptable use",
-          "body": "Do not misuse the service, attempt unauthorized access, upload unlawful content, or abuse AI quotas. We may suspend accounts that harm the platform or other users."
+          "title": "4. Cancellation and withdrawal",
+          "body": "You may cancel renewal at any time from Billing in your account, including through the payment processor's customer portal. Cancellation stops future charges; access to paid features continues until the end of the period you have already paid for.\n\nConsumers in the EU and EEA have a statutory right of withdrawal for distance contracts. Because paid features are made available immediately, that right may be limited once performance has begun with your express consent.\n\nRefunds, prorating, and the exact withdrawal process are described in our Refund & Cancellation Policy, which forms part of these Terms."
         },
         {
-          "title": "Your content",
-          "body": "You retain rights to data you upload. You grant us a limited license to host and process it to operate the service. Public passport content is shared under your control."
+          "title": "5. Acceptable use",
+          "body": "You agree not to:\n\n• upload unlawful, infringing, or deliberately false content\n• enter service records or listings you know to be inaccurate, or misrepresent a vehicle's history\n• attempt unauthorised access, probe or disrupt the platform, or circumvent quotas, rate limits, or plan restrictions\n• scrape, resell, or systematically extract data from the service without written permission\n• use messaging or communication features to send unsolicited bulk messages\n• impersonate another person, workshop, or business\n\nWe may suspend or terminate access for conduct that harms the platform, other users, or the integrity of vehicle records."
         },
         {
-          "title": "Disclaimer",
-          "body": "The service and AI tips are informational — not a substitute for professional mechanical advice. We provide the platform “as is” within the limits of applicable law."
+          "title": "6. Your content and the licence you grant us",
+          "body": "You keep all rights to the data, documents, and images you upload. You grant us a non-exclusive, worldwide, royalty-free licence to host, store, reproduce, and process that content solely to operate and improve the service for you — for example generating passports, reports, reminders, and assistant answers.\n\nYou confirm that you have the rights necessary to upload the content and to share it through the features you enable. You control publication of a vehicle passport and can unpublish it at any time."
         },
         {
-          "title": "Contact",
+          "title": "7. Workshop-confirmed records and the marketplace",
+          "body": "Workshops publishing records to a customer's vehicle warrant that the work described was actually performed and that the details are accurate. Linking a workshop record to an owner's vehicle requires the owner's consent.\n\nMarketplace trust tiers describe the evidence attached to a listing, not a guarantee of a vehicle's condition. A verified or certified label means specific checks were recorded, not that the vehicle is defect-free.\n\nTransactions between buyers and sellers are concluded directly between them. We are not a party to the sale, do not act as an agent or escrow, and do not warrant the accuracy of user-submitted listing content."
+        },
+        {
+          "title": "8. AI assistant",
+          "body": "The assistant produces informational guidance based on your records and general automotive knowledge. It can be incomplete or wrong.\n\nIt is not a substitute for inspection or advice by a qualified mechanic, and it must not be relied on for safety-critical decisions. Always have suspected faults examined professionally. AI usage is subject to the quotas of your plan."
+        },
+        {
+          "title": "9. Availability and support",
+          "body": "We work to keep the service available and to keep your data safe, and we operate regular backups. We do not, however, guarantee uninterrupted or error-free operation on the Free plan or in the absence of a separate service-level agreement.\n\nMaintenance, third-party outages, and factors outside our control may cause interruptions. Support is provided by email, normally with a response within one to two business days."
+        },
+        {
+          "title": "10. Third-party services",
+          "body": "The service integrates third-party providers, including payment processing, email delivery, messaging channels, AI providers, and infrastructure. Your use of those features is also subject to the relevant provider's terms.\n\nWe are not responsible for the acts, omissions, or outages of third-party providers beyond our reasonable control."
+        },
+        {
+          "title": "11. Intellectual property",
+          "body": "The platform, including its software, design, brand, and documentation, belongs to CarCare Digital and its licensors. These Terms grant you a limited, revocable, non-transferable right to use the service, and no rights to our source code, trade marks, or design beyond that use."
+        },
+        {
+          "title": "12. Disclaimers and limitation of liability",
+          "body": "To the maximum extent permitted by law, the service is provided “as is” and “as available”, without implied warranties of merchantability or fitness for a particular purpose.\n\nWe are not liable for indirect or consequential loss, lost profits, lost sale value, or loss of data beyond our statutory responsibility. Where liability cannot be excluded, it is limited to the amount you paid us for the service in the twelve months before the event giving rise to the claim.\n\nNothing in these Terms limits liability for intent, gross negligence, personal injury, or any liability that cannot be limited under applicable law. Mandatory consumer rights are unaffected."
+        },
+        {
+          "title": "13. Suspension and termination",
+          "body": "You may stop using the service and request account deletion at any time. We may suspend or terminate access if you materially breach these Terms, if required by law, or if your use threatens the security or integrity of the platform.\n\nOn termination, paid access ends and we handle your data as described in the Privacy Policy. We recommend exporting your records before requesting deletion."
+        },
+        {
+          "title": "14. Changes to these Terms",
+          "body": "We may update these Terms as the product and legal requirements change. The date at the top reflects the current version. For material changes we will provide reasonable notice in the product or by email. Continued use after the effective date constitutes acceptance."
+        },
+        {
+          "title": "15. Governing law and disputes",
+          "body": "These Terms are governed by the law of our place of establishment, without prejudice to mandatory consumer protection rules of your country of residence, which continue to apply to you as a consumer.\n\nBefore starting formal proceedings, please contact us so we can try to resolve the matter directly. Most disputes are billing or account issues that we can settle by email."
+        },
+        {
+          "title": "16. Contact",
           "body": "Questions about these Terms: office@carcaredigital.com"
         }
       ]
@@ -554,48 +666,60 @@
     "refund": {
       "eyebrow": "Legal",
       "title": "Refund & Cancellation Policy",
-      "metaDescription": "Refund and cancellation policy for CarCare Digital subscriptions.",
-      "updated": "Last updated: 2 August 2026",
+      "metaDescription": "How cancellation, withdrawal, and refunds work for CarCare Digital subscriptions, including EU consumer rights.",
+      "updated": "Last updated: 5 August 2026",
       "paragraphs": [
-        "This Refund & Cancellation Policy explains how cancellations and refunds work for CarCare Digital paid plans (driver and workshop subscriptions).",
-        "It applies together with our Terms of Service. Where consumer law in your country gives you stronger rights, those rights prevail."
+        "This policy explains how to cancel a CarCare Digital subscription, when we issue refunds, and how statutory consumer rights apply. It forms part of our Terms of Service.",
+        "Where the consumer law of your country gives you stronger rights than this policy, those rights prevail."
       ],
       "sections": [
         {
-          "title": "Free plan",
-          "body": "The Free plan has no subscription fee. There is nothing to refund for Free usage itself. Optional paid upgrades are covered below."
+          "title": "1. Scope",
+          "body": "This policy covers paid CarCare Digital plans: Plus and Pro for private drivers, and Business for workshops, dealers, rental companies, and fleets. It applies to card payments made through our payment processor and, where offered, to manual or crypto activations.\n\nThe Free plan carries no charge, so nothing is refundable for Free usage itself."
         },
         {
-          "title": "How billing works",
-          "body": "Paid plans are billed in advance for each billing period (typically monthly) through our payment processor (currently Stripe). Prices shown on the site are for the selected plan and period. Taxes may apply depending on your location and payment provider rules."
+          "title": "2. How billing works",
+          "body": "Paid plans are billed in advance for each billing period — monthly or annual, as selected at checkout. Card payments are processed by Stripe. Taxes may be added depending on your location and the processor's rules.\n\nSubscriptions renew automatically at the end of each period until you cancel renewal. Manual or crypto activations run for a fixed term and simply expire, returning the account to Free."
         },
         {
-          "title": "Cancellation",
-          "body": "You may cancel auto-renewal at any time from Billing / subscription settings in your account (or the Stripe customer portal when available).\n\nAfter you cancel renewal, you keep access to paid features until the end of the period you already paid for. Your plan then returns to Free (or the equivalent non-paid tier) unless you subscribe again.\n\nCanceling does not delete your account or vehicle data automatically."
+          "title": "3. How to cancel",
+          "body": "You can cancel renewal yourself at any time:\n\n1. Open Billing in your account.\n2. Open the customer portal and cancel the subscription.\n\nCancelling online is as simple as subscribing — you do not need to contact support first. If you cannot reach the portal, email us and we will cancel renewal for you and confirm in writing.\n\nAfter cancellation you keep paid features until the end of the period you already paid for, then the plan returns to Free. Cancelling a subscription does not delete your account, vehicles, or documents."
         },
         {
-          "title": "Refunds — general rule",
-          "body": "Because CarCare Digital is a digital subscription service delivered immediately after purchase, fees are generally non-refundable once the paid period has started — except where required by law or as described below."
+          "title": "4. Right of withdrawal for EU and EEA consumers",
+          "body": "If you are a consumer in the EU or EEA, you have 14 days from concluding the contract to withdraw without giving a reason.\n\nBecause paid features are unlocked immediately, we ask for your express consent to begin performance at once and for your acknowledgement that you lose the withdrawal right once the service has been fully performed. Where performance has only partly taken place, you may owe a proportionate amount for the period used.\n\nTo withdraw, use the cancellation function in Billing or send an unambiguous statement to office@carcaredigital.com with the subject “Withdrawal”. Include your account email and the date of purchase. We confirm receipt with a timestamp and reimburse any amount due within 14 days of that confirmation, using the original payment method."
         },
         {
-          "title": "When we may refund",
-          "body": "We may issue a full or partial refund at our discretion, or when required by applicable law, for example:\n\n• Duplicate or accidental charges clearly caused by a billing error on our side.\n• You were charged after a confirmed cancellation of renewal that should have stopped the charge.\n• The service was unavailable for a prolonged period due to a platform outage under our control, and a goodwill credit/refund is appropriate.\n• Mandatory consumer cooling-off / withdrawal rights apply in your jurisdiction for distance contracts (see “EU / EEA consumers”)."
+          "title": "5. Refunds — general rule",
+          "body": "CarCare Digital is a digital subscription delivered immediately after purchase. Outside the statutory withdrawal period and the cases listed below, fees for a period already started are generally non-refundable, and we do not refund unused time within a monthly period."
         },
         {
-          "title": "EU / EEA consumers",
-          "body": "If you are a consumer in the EU/EEA, you may have a 14-day right of withdrawal for distance contracts. For digital content/services supplied immediately with your express consent and acknowledgment that you lose the withdrawal right once performance begins, that right may not apply after access is provided.\n\nIf you believe you still have a statutory right to withdraw or refund, contact us promptly with your account email and invoice/receipt details. We will assess requests under applicable consumer law."
+          "title": "6. When we do refund",
+          "body": "We refund in full or in part, at our discretion or where the law requires it, for example:\n\n• Duplicate charges or a billing error on our side.\n• A charge taken after a cancellation that should have prevented it.\n• A prolonged outage attributable to us, where a credit or partial refund is the fair outcome.\n• Annual plans cancelled within 14 days of the first payment, where the statutory withdrawal right applies.\n• A paid feature that did not work as described and that we could not fix within a reasonable time.\n\nFor annual plans cancelled after the withdrawal period, we may offer a pro-rata credit for whole unused months as a goodwill measure. This is not an entitlement."
         },
         {
-          "title": "How to request a refund",
-          "body": "Email office@carcaredigital.com with subject “Refund request” and include:\n\n• Account email\n• Approximate payment date and amount\n• Plan name (e.g. Plus, Pro, Business)\n• Reason for the request\n\nWe aim to respond within 5 business days. Approved refunds are returned to the original payment method via the payment processor; bank timing can take several business days."
+          "title": "7. What we do not refund",
+          "body": "• Periods already elapsed, and partial months on monthly plans.\n• Charges where the account was suspended or terminated for breach of our Terms.\n• Crypto or manual activations after the term has started, except where required by law — exchange-rate and network fees are never recoverable.\n• Third-party costs you incurred separately, such as bank or provider fees.\n• Dissatisfaction with results of the AI assistant, which is informational by nature."
         },
         {
-          "title": "Chargebacks",
-          "body": "Please contact us before filing a chargeback — we can usually resolve billing issues faster. Unfounded chargebacks may lead to account suspension while we investigate."
+          "title": "8. How to request a refund",
+          "body": "Email office@carcaredigital.com with the subject “Refund request” and include:\n\n• the email address on your account\n• the payment date and amount\n• the plan name (Plus, Pro, or Business)\n• the invoice or receipt reference, if you have it\n• a short description of the reason\n\nWe acknowledge requests within 2 business days and decide within 5 business days, asking for clarification only when necessary. Approved refunds are returned to the original payment method through the payment processor; your bank may need several additional business days to post the funds."
         },
         {
-          "title": "Contact",
-          "body": "Billing and refunds: office@carcaredigital.com"
+          "title": "9. Business, workshop, and fleet subscriptions",
+          "body": "Business plans are commercial contracts. Statutory consumer withdrawal rights do not apply to purchases made in a business capacity.\n\nCancellation stops renewal at the end of the current term, and fees for the current term remain payable. Where we agree custom terms, a longer commitment, or invoiced billing in writing, those terms take precedence over this section."
+        },
+        {
+          "title": "10. Chargebacks",
+          "body": "Please contact us before disputing a charge with your bank. We can usually resolve billing problems faster than a chargeback, and a dispute freezes the payment while it is investigated.\n\nUnfounded chargebacks may lead to suspension of paid features while we review the case. We will always provide the transaction records needed to resolve a legitimate dispute."
+        },
+        {
+          "title": "11. Your statutory rights",
+          "body": "Nothing in this policy limits mandatory consumer rights under applicable law, including rights relating to services that are not supplied as described. If a provision of this policy conflicts with those rights, the law applies."
+        },
+        {
+          "title": "12. Contact",
+          "body": "Billing, cancellation, and refunds: office@carcaredigital.com"
         }
       ]
     }
