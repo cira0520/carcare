@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "@/components/landing/BrandLogo";
-import { IconSidebarLink, WorkshopNavIcons } from "@/components/ui/IconNav";
+import { IconSidebarLink } from "@/components/ui/IconSidebarLink";
 import { logoutAction } from "@/lib/auth/actions";
 import type { Workshop } from "@/lib/db/schema/workshop";
 import { roleHasPermission } from "@/features/workshop/rbac";
@@ -94,17 +94,13 @@ export async function WorkshopShell({
       <div className="relative mx-auto flex max-w-7xl gap-8 px-5 py-8 md:px-8">
         <aside className="hidden w-56 shrink-0 md:block">
           <nav className="flex flex-col gap-0.5 rounded-2xl border border-border/70 bg-surface/70 p-2 backdrop-blur-md">
-            {links.map((item) => {
-              const Icon = WorkshopNavIcons[item.href] || LayoutDashboard;
-              return (
-                <IconSidebarLink
-                  key={item.href}
-                  href={item.href}
-                  label={t(item.labelKey)}
-                  Icon={Icon}
-                />
-              );
-            })}
+            {links.map((item) => (
+              <IconSidebarLink
+                key={item.href}
+                href={item.href}
+                label={t(item.labelKey)}
+              />
+            ))}
           </nav>
           <Link
             href={`/s/${workshop.slug}`}

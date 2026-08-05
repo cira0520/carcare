@@ -2,11 +2,41 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 import type { LucideIcon } from "lucide-react";
+import {
+  BarChart3,
+  BookMarked,
+  CalendarDays,
+  Car,
+  ClipboardList,
+  CreditCard,
+  LayoutDashboard,
+  MessagesSquare,
+  Search,
+  Settings,
+  Sparkles,
+  Users,
+  UsersRound,
+} from "lucide-react";
+
+const WorkshopNavIcons: Record<string, LucideIcon> = {
+  "/workshop": LayoutDashboard,
+  "/workshop/customers": Users,
+  "/workshop/vehicles": Car,
+  "/workshop/work-orders": ClipboardList,
+  "/workshop/records": BookMarked,
+  "/workshop/calendar": CalendarDays,
+  "/workshop/stats": BarChart3,
+  "/workshop/ai": Sparkles,
+  "/workshop/communications": MessagesSquare,
+  "/workshop/team": UsersRound,
+  "/workshop/billing": CreditCard,
+  "/workshop/settings": Settings,
+  "/workshop/search": Search,
+};
 
 type NavLinkProps = {
   href: string;
   label: string;
-  Icon: LucideIcon;
 };
 
 function isSidebarActive(pathname: string, href: string) {
@@ -14,9 +44,10 @@ function isSidebarActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function IconSidebarLink({ href, label, Icon }: NavLinkProps) {
+export function IconSidebarLink({ href, label }: NavLinkProps) {
   const pathname = usePathname();
   const active = isSidebarActive(pathname, href);
+  const Icon = WorkshopNavIcons[href] ?? LayoutDashboard;
 
   return (
     <Link
