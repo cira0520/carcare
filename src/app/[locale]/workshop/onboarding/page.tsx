@@ -7,6 +7,7 @@ import { WorkshopForm } from "@/features/workshop/WorkshopForm";
 import { onboardWorkshopAction } from "@/features/workshop/actions";
 import { WORKSHOP_TYPES } from "@/lib/db/schema/workshop";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { WorkshopCompanyRequirements } from "@/components/auth/WorkshopCompanyRequirements";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -38,6 +39,8 @@ export default async function WorkshopOnboardingPage({ params }: PageProps) {
     >
       <WorkshopForm action={onboardWorkshopAction} className="space-y-6">
         <input type="hidden" name="locale" value={locale} />
+
+        <WorkshopCompanyRequirements variant="onboarding" />
 
         <section className="space-y-3">
           <div>

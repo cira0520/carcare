@@ -8,6 +8,7 @@ import {
   type AuthActionState,
 } from "@/lib/auth/actions";
 import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
+import { WorkshopCompanyRequirements } from "@/components/auth/WorkshopCompanyRequirements";
 
 const initialState: AuthActionState = { ok: false };
 
@@ -31,9 +32,13 @@ export function RegisterForm({ intent = "driver" }: RegisterFormProps) {
         <input type="hidden" name="next" value="/workshop/onboarding" />
       ) : null}
 
-      <div className="rounded-xl border border-border/70 bg-surface/60 px-3.5 py-3 text-xs leading-relaxed text-muted">
-        {isWorkshop ? t("workshopAccountHint") : t("driverAccountHint")}
-      </div>
+      {isWorkshop ? (
+        <WorkshopCompanyRequirements variant="register" />
+      ) : (
+        <div className="rounded-xl border border-border/70 bg-surface/60 px-3.5 py-3 text-xs leading-relaxed text-muted">
+          {t("driverAccountHint")}
+        </div>
+      )}
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor="name" className="text-sm font-medium text-foreground">
