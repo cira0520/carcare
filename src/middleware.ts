@@ -44,10 +44,8 @@ export default function middleware(request: NextRequest) {
     pathWithoutLocale === "/admin" ||
     (pathWithoutLocale.startsWith("/admin/") &&
       !pathWithoutLocale.startsWith("/admin/login"));
-  const isAuthRoute =
-    pathWithoutLocale === "/login" ||
+  const isRegisterRoute =
     pathWithoutLocale === "/register" ||
-    pathWithoutLocale.startsWith("/login/") ||
     pathWithoutLocale.startsWith("/register/");
 
   if (isAdminPanelRoute && !hasAdminSession) {
@@ -64,7 +62,9 @@ export default function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (isAuthRoute && hasSession) {
+  // Login always shows the credentials form (never auto-open the account).
+  // Register still redirects signed-in users into the app.
+  if (isRegisterRoute && hasSession) {
     return NextResponse.redirect(new URL(`/${locale}/app`, request.url));
   }
 

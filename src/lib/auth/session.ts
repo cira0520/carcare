@@ -6,6 +6,7 @@ import { sessions, users, type User } from "@/lib/db/schema";
 import {
   SESSION_COOKIE,
   SESSION_DAYS,
+  SESSION_IDLE_MS,
   sessionCookieOptions,
 } from "./cookies";
 import { effectiveUserPlan } from "@/features/billing/plan-membership";
@@ -63,11 +64,13 @@ export async function createSessionToken(userId: string): Promise<string> {
   const token = randomBytes(32).toString("hex");
   const tokenHash = hashToken(token);
   const expiresAt = sessionExpiryDate();
+  const now = new Date();
   const db = await getDb();
   await db.insert(sessions).values({
     userId,
     tokenHash,
     expiresAt,
+    lastSeenAt: now,
   });
   return token;
 }
@@ -108,6 +111,8 @@ export async function getUserFromToken(
 
   const rows = await db
     .select({
+      sessionId: sessions.id,
+      lastSeenAt: sessions.lastSeenAt,
       id: users.id,
       email: users.email,
       name: users.name,
@@ -136,6 +141,38 @@ export async function getUserFromToken(
 
   const row = rows[0];
   if (!row) return null;
+
+  // Idle logout: no activity within SESSION_IDLE_MS → revoke session.
+  const lastSeen = row.lastSeenAt ? new Date(row.lastSeenAt).getTime() : 0;
+  if (!lastSeen || now.getTime() - lastSeen > SESSION_IDLE_MS) {
+    await db.delete(sessions).where(eq(sessions.id, row.sessionId));
+    return null;
+  }
+
+  // Rolling activity touch (throttle writes to ~1/min).
+  if (now.getTime() - lastSeen > 60_000) {
+    try {
+      await db
+        .update(sessions)
+        .set({ lastSeenAt: now })
+        .where(eq(sessions.id, row.sessionId));
+      await db
+        .update(users)
+        .set({ lastActiveAt: now, updatedAt: now })
+        .where(eq(users.id, row.id));
+    } catch {
+      // last_seen_at / last_active_at may be missing on very old DBs — ignore.
+      try {
+        await db
+          .update(sessions)
+          .set({ lastSeenAt: now })
+          .where(eq(sessions.id, row.sessionId));
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+
   return toSessionUser(row);
 }
 

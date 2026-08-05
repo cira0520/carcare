@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/AppChromeNav";
 import { logoutAction } from "@/lib/auth/actions";
 import { getSessionUser } from "@/lib/auth/session";
+import { IdleSessionGuard } from "@/components/auth/IdleSessionGuard";
 import { LogOut } from "lucide-react";
 
 type AppLayoutProps = {
@@ -39,6 +40,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
 
   return (
     <div className="relative min-h-screen app-shell-bg text-foreground">
+      <IdleSessionGuard />
       <div
         className="pointer-events-none absolute -right-16 top-0 -z-10 h-72 w-72 rounded-full bg-accent/15 blur-[90px]"
         aria-hidden

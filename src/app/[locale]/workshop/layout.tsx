@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { resolveWorkshopOrNull } from "@/features/workshop/resolve";
 import { WorkshopShell } from "@/features/workshop/WorkshopShell";
+import { IdleSessionGuard } from "@/components/auth/IdleSessionGuard";
 
 type LayoutProps = {
   children: React.ReactNode;
@@ -19,12 +20,20 @@ export default async function WorkshopLayout({
   // Onboarding has its own minimal chrome
   const access = await resolveWorkshopOrNull(user.id);
   if (!access) {
-    return <>{children}</>;
+    return (
+      <>
+        <IdleSessionGuard />
+        {children}
+      </>
+    );
   }
 
   return (
-    <WorkshopShell workshop={access.workshop} role={access.role}>
-      {children}
-    </WorkshopShell>
+    <>
+      <IdleSessionGuard />
+      <WorkshopShell workshop={access.workshop} role={access.role}>
+        {children}
+      </WorkshopShell>
+    </>
   );
 }
