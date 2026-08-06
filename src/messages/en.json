@@ -742,6 +742,8 @@
     "bannerBody": "Sample data only — nothing is saved.",
     "exit": "Exit demo",
     "navLabel": "Demo navigation",
+    "navMenu": "Menu",
+    "navClose": "Close",
     "nav": {
       "dashboard": "Dashboard",
       "vehicles": "Vehicles",
@@ -818,6 +820,7 @@
       "itemRecommendation": "Buyer recommendation",
       "enabled": "Passport enabled",
       "openPreview": "Open vehicle passport",
+      "embeddedPreview": "In-app passport preview",
       "preview": {
         "bmw": "Workshop-confirmed history, verified documents, and an excellent trust score — see the full public passport.",
         "focus": "Verified service timeline with workshop entries and buyer recommendation — ideal for a transparent sale."
@@ -1621,6 +1624,7 @@
     "emptyService": "No service history published yet.",
     "emptyMaintenance": "No active maintenance reminders.",
     "footerTrust": "Shared via CarCare Digital vehicle passport.",
+    "photoCount": "{count} photos",
     "demoBannerTitle": "Demo vehicle passport",
     "demoBannerBody": "This is a sample public passport page — the same view a buyer or workshop sees when scanning the QR code.",
     "demoBannerCta": "← Back to demo app",

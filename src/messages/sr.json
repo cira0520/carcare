@@ -741,6 +741,8 @@
     "bannerBody": "Samo primerni podaci — ništa se ne čuva.",
     "exit": "Izađi iz dema",
     "navLabel": "Demo navigacija",
+    "navMenu": "Meni",
+    "navClose": "Zatvori",
     "nav": {
       "dashboard": "Dashboard",
       "vehicles": "Vozila",
@@ -817,6 +819,7 @@
       "itemRecommendation": "Preporuka za kupca",
       "enabled": "Pasoš aktivan",
       "openPreview": "Otvori pasoš vozila",
+      "embeddedPreview": "Pregled pasoša u aplikaciji",
       "preview": {
         "bmw": "Servis potvrđen od radionice, verifikovani dokumenti i odličan trust skor — pogledajte pun javni pasoš.",
         "focus": "Verifikovana servisna istorija sa radionicama i preporuka za kupca — idealno za transparentnu prodaju."
@@ -1620,6 +1623,7 @@
     "emptyService": "Još nema objavljene servisne istorije.",
     "emptyMaintenance": "Nema aktivnih podsetnika za održavanje.",
     "footerTrust": "Podeljeno preko CarCare Digital pasoša vozila.",
+    "photoCount": "{count} fotografija",
     "demoBannerTitle": "Demo pasoš vozila",
     "demoBannerBody": "Ovo je primer javne stranice pasoša — isti prikaz koji kupac ili servis vidi nakon skeniranja QR koda.",
     "demoBannerCta": "← Nazad na demo aplikaciju",

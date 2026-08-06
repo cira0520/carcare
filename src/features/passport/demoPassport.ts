@@ -129,7 +129,7 @@ function buildDemoPassport(
         powerHp: 190,
         vinMasked: maskVin("WBADEMO520D00001"),
         currentKm: 124_500,
-        photoUrl: "/demo/bmw-520d.svg",
+        photoUrl: "/demo/bmw-520d.jpg",
       },
       services,
       mileageLog: [

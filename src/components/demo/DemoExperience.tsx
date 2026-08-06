@@ -18,12 +18,12 @@ import {
   marketplaceTierLabel,
 } from "@/components/demo/demoProfiles";
 import { DemoBusinessExperience } from "@/components/demo/DemoBusinessExperience";
+import { DemoMobileNav } from "@/components/demo/DemoMobileNav";
 import { DemoLocked } from "@/components/demo/DemoLocked";
 import {
   DemoProfilePicker,
   DemoProfileSwitcher,
 } from "@/components/demo/DemoProfilePicker";
-import { AppNavChip } from "@/components/ui/AppNavChip";
 import {
   LayoutDashboard,
   Car,
@@ -150,18 +150,18 @@ export function DemoExperience() {
   }
 
   return (
-    <div className="relative min-h-screen app-shell-bg text-foreground">
-      <div className="border-b border-accent/30 bg-accent/15 px-5 py-2.5 text-center text-sm md:px-8">
+    <div className="relative min-h-screen overflow-x-hidden app-shell-bg text-foreground">
+      <div className="border-b border-accent/30 bg-accent/15 px-4 py-2 text-center text-xs sm:px-5 sm:text-sm md:px-8">
         <span className="font-medium text-accent">{t("bannerTitle")}</span>
-        <span className="mx-2 text-muted">·</span>
+        <span className="mx-1.5 text-muted sm:mx-2">·</span>
         <span className="text-muted">
           {t("profiles.viewingAs", { plan: profile.displayName })}
         </span>
       </div>
 
       <header className="sticky top-0 z-40 glass-nav">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
+          <div className="flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <BrandLogo variant="header" tone="onDark" />
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
@@ -178,24 +178,19 @@ export function DemoExperience() {
               </button>
             </div>
           </div>
-          <nav
-            className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            aria-label={t("navLabel")}
-          >
-            {NAV.map(({ key, Icon }) => (
-              <AppNavChip
-                key={key}
-                label={t(`nav.${key}`)}
-                active={tab === key}
-                Icon={Icon}
-                onClick={() => setTab(key)}
-              />
-            ))}
-          </nav>
+          <DemoMobileNav
+            items={NAV}
+            active={tab}
+            onSelect={setTab}
+            labelFor={(key) => t(`nav.${key}`)}
+            ariaLabel={t("navLabel")}
+            menuLabel={t("navMenu")}
+            closeLabel={t("navClose")}
+          />
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
         {tab === "dashboard" ? <DemoDashboard t={t} profile={profile} /> : null}
         {tab === "vehicles" ? <DemoVehicles t={t} profile={profile} /> : null}
         {tab === "expenses" ? <DemoExpenses t={t} /> : null}
@@ -632,11 +627,12 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const token = activeKey === "bmw" ? "demo-bmw" : "demo-focus";
   const publicPath = `/p/${token}`;
   const qrSrc = `/api/demo/passport-qr?locale=${locale}&token=${token}`;
+  const photoSrc = activeKey === "bmw" ? "/demo/bmw-520d.jpg" : "/demo/ford-focus.svg";
 
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-semibold">{t("nav.passport")}</h1>
+        <h1 className="text-xl font-semibold sm:text-2xl">{t("nav.passport")}</h1>
         <p className="mt-1 text-sm text-muted">{t("passport.subtitle")}</p>
       </header>
 
@@ -670,26 +666,37 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
         })}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
-        <div className="dash-card flex flex-col items-center rounded-xl p-6">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,11rem)_1fr] lg:gap-6">
+        <div className="dash-card flex flex-col items-center rounded-xl p-4 sm:p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={qrSrc}
             alt={t("passport.scanHint")}
             width={160}
             height={160}
-            className="rounded-lg border border-border bg-white p-2"
+            className="w-full max-w-[10rem] rounded-lg border border-border bg-white p-2"
           />
           <p className="mt-3 text-center text-xs text-muted">{t("passport.scanHint")}</p>
         </div>
-        <div className="dash-card space-y-4 rounded-xl p-5 text-sm">
+
+        <div className="dash-card space-y-4 rounded-xl p-4 sm:p-5 text-sm">
           <div className="overflow-hidden rounded-lg border border-border/80">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={activeKey === "bmw" ? "/demo/bmw-520d.svg" : "/demo/ford-focus.svg"}
+              src={photoSrc}
               alt={t(`cars.${activeKey}.name`)}
               className="aspect-[16/10] w-full object-cover"
             />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              CarCare Verified
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
+              <FileText className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+              {t("passport.enabled")}
+            </span>
           </div>
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
@@ -702,22 +709,31 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
               {t("passport.publicUrl")}
             </p>
-            <p className="mt-1 break-all font-mono text-accent">
+            <p className="mt-1 break-all font-mono text-xs text-accent sm:text-sm">
               /{locale}/p/{token}
             </p>
           </div>
-          <span className="inline-flex rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
-            {t("passport.enabled")}
-          </span>
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
               {t("passport.includes")}
             </p>
-            <ul className="mt-2 space-y-1 text-muted">
-              <li>{t("passport.itemHistory")}</li>
-              <li>{t("passport.itemDocs")}</li>
-              <li>{t("passport.itemScore")}</li>
-              <li>{t("passport.itemRecommendation")}</li>
+            <ul className="mt-2 space-y-1.5 text-muted">
+              <li className="flex items-start gap-2">
+                <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+                {t("passport.itemHistory")}
+              </li>
+              <li className="flex items-start gap-2">
+                <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+                {t("passport.itemDocs")}
+              </li>
+              <li className="flex items-start gap-2">
+                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+                {t("passport.itemScore")}
+              </li>
+              <li className="flex items-start gap-2">
+                <Gauge className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
+                {t("passport.itemRecommendation")}
+              </li>
             </ul>
           </div>
           <p className="text-sm leading-relaxed text-muted">{t(`passport.preview.${activeKey}`)}</p>
@@ -725,12 +741,26 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
             href={publicPath}
             target="_blank"
             rel="noreferrer"
-            className="btn-primary inline-flex w-fit"
+            className="btn-primary inline-flex w-full justify-center sm:w-fit"
           >
             {t("passport.openPreview")}
           </Link>
         </div>
       </div>
+
+      <section className="dash-card overflow-hidden rounded-xl">
+        <div className="border-b border-border/70 px-4 py-3 sm:px-5">
+          <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+            {t("passport.embeddedPreview")}
+          </p>
+        </div>
+        <iframe
+          title={t(`cars.${activeKey}.name`)}
+          src={`/${locale}/p/${token}`}
+          className="h-[min(70vh,720px)] w-full border-0 bg-background"
+          loading="lazy"
+        />
+      </section>
     </div>
   );
 }

@@ -741,6 +741,8 @@
     "bannerBody": "Nur Beispieldaten — nichts wird gespeichert.",
     "exit": "Demo beenden",
     "navLabel": "Demo-Navigation",
+    "navMenu": "Menü",
+    "navClose": "Schließen",
     "nav": {
       "dashboard": "Dashboard",
       "vehicles": "Fahrzeuge",
@@ -817,6 +819,7 @@
       "itemRecommendation": "Käuferempfehlung",
       "enabled": "Pass aktiv",
       "openPreview": "Fahrzeugpass öffnen",
+      "embeddedPreview": "Pass-Vorschau in der App",
       "preview": {
         "bmw": "Werkstattbestätigte Historie, verifizierte Dokumente und ausgezeichneter Trust-Score — vollständigen Pass ansehen.",
         "focus": "Verifizierte Servicehistorie mit Werkstatteinträgen und Käuferempfehlung — ideal für einen transparenten Verkauf."
@@ -1619,6 +1622,7 @@
     "emptyService": "Noch keine Servicehistorie veröffentlicht.",
     "emptyMaintenance": "Keine aktiven Wartungserinnerungen.",
     "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass.",
+    "photoCount": "{count} Fotos",
     "demoBannerTitle": "Demo-Fahrzeugpass",
     "demoBannerBody": "Dies ist eine Beispiel-Passseite — dieselbe Ansicht, die Käufer oder Werkstätten beim QR-Scan sehen.",
     "demoBannerCta": "← Zurück zur Demo-App",

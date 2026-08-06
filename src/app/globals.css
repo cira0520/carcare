@@ -1275,12 +1275,6 @@ html:not(.dark) .header-sign-in:active {
   scroll-snap-align: start;
 }
 
-@media (max-width: 1023px) {
-  .app-nav-scroll {
-    mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 100%);
-  }
-}
-
 .tab-pill {
   will-change: transform;
   transition:

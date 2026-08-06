@@ -8,6 +8,7 @@ import type { DemoProfile, DemoProfileId } from "@/components/demo/demoProfiles"
 import {
   DemoProfileSwitcher,
 } from "@/components/demo/DemoProfilePicker";
+import { DemoMobileNav } from "@/components/demo/DemoMobileNav";
 import {
   LayoutDashboard,
   Users,
@@ -58,16 +59,16 @@ export function DemoBusinessExperience({
   const [tab, setTab] = useState<BusinessTab>("dashboard");
 
   return (
-    <div className="relative min-h-screen app-shell-bg text-foreground">
-      <div className="border-b border-accent/30 bg-accent/15 px-5 py-2.5 text-center text-sm md:px-8">
+    <div className="relative min-h-screen overflow-x-hidden app-shell-bg text-foreground">
+      <div className="border-b border-accent/30 bg-accent/15 px-4 py-2 text-center text-xs sm:px-5 sm:text-sm md:px-8">
         <span className="font-medium text-accent">{t("bannerTitle")}</span>
         <span className="mx-2 text-muted">·</span>
         <span className="text-muted">{t("business.banner")}</span>
       </div>
 
       <header className="sticky top-0 z-40 glass-nav">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
+        <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
+          <div className="flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <BrandLogo variant="header" tone="onDark" />
               <div className="hidden sm:block">
@@ -92,32 +93,19 @@ export function DemoBusinessExperience({
               </button>
             </div>
           </div>
-          <nav className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1">
-            {NAV.map(({ key, Icon }) => {
-              const active = tab === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setTab(key)}
-                  className={`nav-chip inline-flex shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-sm font-medium min-w-[3.75rem] touch-manipulation lg:flex-row lg:gap-2 lg:rounded-lg lg:px-3 lg:text-left ${
-                    active ? "bg-accent/12 text-foreground" : "text-muted"
-                  }`}
-                >
-                  <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl lg:h-7 lg:w-7 lg:rounded-md ${active ? "bg-accent text-white" : "bg-background"}`}>
-                    <Icon className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={2} aria-hidden />
-                  </span>
-                  <span className="max-w-[4.5rem] truncate text-[10px] leading-tight lg:max-w-none lg:text-sm">
-                    {t(`business.nav.${key}`)}
-                  </span>
-                </button>
-              );
-            })}
-          </nav>
+          <DemoMobileNav
+            items={NAV}
+            active={tab}
+            onSelect={setTab}
+            labelFor={(key) => t(`business.nav.${key}`)}
+            ariaLabel={t("navLabel")}
+            menuLabel={t("navMenu")}
+            closeLabel={t("navClose")}
+          />
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
         {tab === "dashboard" ? (
           <BusinessDashboard t={t} profile={profile} />
         ) : null}
