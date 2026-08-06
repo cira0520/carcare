@@ -815,7 +815,8 @@
       "itemHistory": "Verified service timeline",
       "itemDocs": "Document checklist",
       "itemScore": "Trust score summary",
-      "enabled": "Passport enabled"
+      "enabled": "Passport enabled",
+      "openPreview": "Open vehicle passport"
     },
     "vin": {
       "subtitle": "Decode VIN to autofill vehicle data — same as the real app.",
@@ -1614,7 +1615,10 @@
     "emptyMileage": "No mileage records yet.",
     "emptyService": "No service history published yet.",
     "emptyMaintenance": "No active maintenance reminders.",
-    "footerTrust": "Shared via CarCare Digital vehicle passport."
+    "footerTrust": "Shared via CarCare Digital vehicle passport.",
+    "demoBannerTitle": "Demo vehicle passport",
+    "demoBannerBody": "This is a sample public passport page — the same view a buyer or workshop sees when scanning the QR code.",
+    "demoBannerCta": "← Back to demo app"
   },
   "advisor": {
     "eyebrow": "AI Assistant",

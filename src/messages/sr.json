@@ -814,7 +814,8 @@
       "itemHistory": "Verifikovanu servisnu istoriju",
       "itemDocs": "Listu dokumenata",
       "itemScore": "Rezime trust skora",
-      "enabled": "Pasoš aktivan"
+      "enabled": "Pasoš aktivan",
+      "openPreview": "Otvori pasoš vozila"
     },
     "vin": {
       "subtitle": "Dekodirajte VIN za automatsko popunjavanje — isto kao u pravoj aplikaciji.",
@@ -1613,7 +1614,10 @@
     "emptyMileage": "Još nema zapisa kilometraže.",
     "emptyService": "Još nema objavljene servisne istorije.",
     "emptyMaintenance": "Nema aktivnih podsetnika za održavanje.",
-    "footerTrust": "Podeljeno preko CarCare Digital pasoša vozila."
+    "footerTrust": "Podeljeno preko CarCare Digital pasoša vozila.",
+    "demoBannerTitle": "Demo pasoš vozila",
+    "demoBannerBody": "Ovo je primer javne stranice pasoša — isti izgled kao kada vlasnik objavi QR link kupcu ili servisu.",
+    "demoBannerCta": "← Nazad na demo aplikaciju"
   },
   "advisor": {
     "eyebrow": "AI asistent",

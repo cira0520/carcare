@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { DrawChart } from "@/components/ui/DrawChart";
@@ -624,11 +624,10 @@ function DemoMarketplace({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 }
 
 function DemoPassport({ t }: { t: DemoT }) {
-  const qrSvg =
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="80" y="80" width="40" height="40" fill="#2563eb"/></svg>`,
-    );
+  const locale = useLocale();
+  const token = "demo-bmw";
+  const publicPath = `/p/${token}`;
+  const qrSrc = `/api/demo/passport-qr?locale=${locale}&token=${token}`;
 
   return (
     <div className="space-y-6">
@@ -639,14 +638,52 @@ function DemoPassport({ t }: { t: DemoT }) {
       <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
         <div className="dash-card flex flex-col items-center rounded-xl p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={qrSvg} alt="" width={160} height={160} className="rounded-lg" />
+          <img
+            src={qrSrc}
+            alt={t("passport.scanHint")}
+            width={160}
+            height={160}
+            className="rounded-lg border border-border bg-white p-2"
+          />
+          <p className="mt-3 text-center text-xs text-muted">{t("passport.scanHint")}</p>
         </div>
-        <div className="dash-card space-y-3 rounded-xl p-5 text-sm">
-          <p className="font-semibold">{t("cars.bmw.name")}</p>
-          <p className="font-mono text-accent">https://carcaredigital.com/p/demo-bmw</p>
+        <div className="dash-card space-y-4 rounded-xl p-5 text-sm">
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("passport.vehicle")}
+            </p>
+            <p className="mt-1 font-semibold">{t("cars.bmw.name")}</p>
+            <p className="text-muted">{t("cars.bmw.meta")}</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("passport.publicUrl")}
+            </p>
+            <p className="mt-1 break-all font-mono text-accent">
+              /{locale}/p/{token}
+            </p>
+          </div>
           <span className="inline-flex rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
             {t("passport.enabled")}
           </span>
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("passport.includes")}
+            </p>
+            <ul className="mt-2 space-y-1 text-muted">
+              <li>{t("passport.itemHistory")}</li>
+              <li>{t("passport.itemDocs")}</li>
+              <li>{t("passport.itemScore")}</li>
+            </ul>
+          </div>
+          <Link
+            href={publicPath}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary inline-flex w-fit"
+          >
+            {t("passport.openPreview")}
+          </Link>
         </div>
       </div>
     </div>

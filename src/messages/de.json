@@ -814,7 +814,8 @@
       "itemHistory": "Verifizierte Servicehistorie",
       "itemDocs": "Dokumenten-Checkliste",
       "itemScore": "Trust-Score-Zusammenfassung",
-      "enabled": "Pass aktiv"
+      "enabled": "Pass aktiv",
+      "openPreview": "Fahrzeugpass öffnen"
     },
     "vin": {
       "subtitle": "VIN dekodieren für Auto-Ausfüllung — wie in der echten App.",
@@ -1612,7 +1613,10 @@
     "emptyMileage": "Noch keine Kilometerstände.",
     "emptyService": "Noch keine Servicehistorie veröffentlicht.",
     "emptyMaintenance": "Keine aktiven Wartungserinnerungen.",
-    "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass."
+    "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass.",
+    "demoBannerTitle": "Demo-Fahrzeugpass",
+    "demoBannerBody": "Dies ist eine Beispiel-Passseite — dieselbe Ansicht, die Käufer oder Werkstätten beim QR-Scan sehen.",
+    "demoBannerCta": "← Zurück zur Demo-App"
   },
   "advisor": {
     "eyebrow": "AI Assistant",

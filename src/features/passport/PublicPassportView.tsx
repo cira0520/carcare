@@ -19,6 +19,7 @@ import { toBcp47 } from "@/lib/i18n/locale";
 type PublicPassportViewProps = {
   passport: PublicPassport;
   locale: string;
+  isDemo?: boolean;
 };
 
 function isServiceType(value: string): value is (typeof SERVICE_TYPES)[number] {
@@ -34,6 +35,7 @@ function isReminderType(
 export async function PublicPassportView({
   passport,
   locale,
+  isDemo = false,
 }: PublicPassportViewProps) {
   const t = await getTranslations("passport");
   const tv = await getTranslations("vehicles");
@@ -87,6 +89,18 @@ export async function PublicPassportView({
       </header>
 
       <main className="mx-auto max-w-5xl px-5 py-10 md:px-8">
+        {isDemo ? (
+          <div className="mb-8 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-foreground">
+            <p className="font-semibold text-accent">{t("demoBannerTitle")}</p>
+            <p className="mt-1 text-muted">{t("demoBannerBody")}</p>
+            <Link
+              href="/demo"
+              className="mt-3 inline-flex text-sm font-medium text-accent underline"
+            >
+              {t("demoBannerCta")}
+            </Link>
+          </div>
+        ) : null}
         <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
           {t("eyebrow")}
         </p>
