@@ -42,12 +42,16 @@ plans. Service-history limits are not yet enforced.
 Create subscription variants in Lemon Squeezy:
 
 ```env
-STRIPE_PRICE_PREMIUM=price_...          # Plus €4.99/month
-STRIPE_PRICE_PREMIUM_YEARLY=price_...   # Plus €49.99/year
-STRIPE_PRICE_PRO=price_...              # Pro €9.99/month
-STRIPE_PRICE_PRO_YEARLY=price_...       # Pro €99.99/year
+LEMON_SQUEEZY_API_KEY=
+LEMON_SQUEEZY_WEBHOOK_SECRET=
+LEMON_SQUEEZY_STORE_ID=
+LEMON_SQUEEZY_VARIANT_PREMIUM=          # Plus €4.99/month
+LEMON_SQUEEZY_VARIANT_PREMIUM_YEARLY=   # Plus yearly
+LEMON_SQUEEZY_VARIANT_PRO=              # Pro €9.99/month
+LEMON_SQUEEZY_VARIANT_PRO_YEARLY=       # Pro yearly
+# Webhook URL: https://YOUR_DOMAIN/api/lemon/webhook
 ```
 
 They can also be entered in **Admin → Billing → Lemon Squeezy**. Lemon webhooks map
-both monthly and yearly Price IDs back to the same Plus/Pro entitlements.
+both monthly and yearly variant IDs back to the same Plus/Pro entitlements.
 
