@@ -538,9 +538,35 @@
           "body": "Ako mislite da ste pronašli ranjivost, pišite nam sa naslovom „Security“, opisom problema i koracima za reprodukciju. Molimo vas da ne testirate na tuđim nalozima i podacima. Potvrdićemo prijem i obaveštavati vas tokom analize."
         }
       ],
-      "emailLabel": "Email",
+      "emailLabel": "Ili pišite direktno",
       "email": "office@carcaredigital.com",
-      "note": "Za zahteve u vezi sa privatnošću i podacima, dodajte „Privacy“ u naslov da bismo ih obradili u zakonskim rokovima."
+      "note": "Za zahteve u vezi sa privatnošću i podacima, izaberite temu „Privacy“ (ili dodajte „Privacy“ u naslov) da bismo ih obradili u zakonskim rokovima.",
+      "formTitle": "Pošaljite poruku",
+      "formIntro": "Popunite formular i odgovorićemo na vaš email, obično u roku od jednog do dva radna dana.",
+      "form": {
+        "name": "Ime",
+        "email": "Email",
+        "topic": "Tema",
+        "message": "Poruka",
+        "messagePlaceholder": "Kako možemo da pomognemo? Navedite email naloga i, ako je relevantno, detalje o vozilu ili računu.",
+        "company": "Kompanija",
+        "submit": "Pošalji poruku",
+        "sending": "Slanje…",
+        "success": "Hvala — poruka je poslata. Javićemo se uskoro.",
+        "topics": {
+          "support": "Nalog i podrška",
+          "billing": "Naplata",
+          "privacy": "Privatnost",
+          "security": "Bezbednost",
+          "business": "Biznis / servis",
+          "other": "Ostalo"
+        },
+        "errors": {
+          "validation": "Proverite formu i pokušajte ponovo.",
+          "rate_limited": "Previše poruka sa ove veze. Pokušajte kasnije.",
+          "send_failed": "Trenutno ne možemo da pošaljemo poruku. Pišite na office@carcaredigital.com ili pokušajte uskoro."
+        }
+      }
     },
     "privacy": {
       "eyebrow": "Pravno",

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Surface } from "@/components/ui/Surface";
+import { ContactForm } from "@/features/contact/ContactForm";
 
 type Props = {
   namespace: "about" | "contact" | "privacy" | "terms" | "refund";
@@ -75,19 +76,28 @@ export async function LegalContentPage({ namespace }: Props) {
         </div>
       ) : null}
       {namespace === "contact" ? (
-        <Surface className="mt-10" tone="glass">
-          <p className="text-sm font-semibold text-foreground">
-            {t("emailLabel")}
+        <Surface className="mt-10" tone="glass" padding="lg">
+          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
+            {t("formTitle")}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            {t("formIntro")}
           </p>
-          <a
-            href={`mailto:${t("email")}`}
-            className="mt-1 inline-block text-accent hover:underline"
-          >
-            {t("email")}
-          </a>
-          {t.has("note") ? (
-            <p className="mt-4 text-sm text-muted">{t("note")}</p>
-          ) : null}
+          <ContactForm />
+          <div className="mt-8 border-t border-border/60 pt-6">
+            <p className="text-sm font-semibold text-foreground">
+              {t("emailLabel")}
+            </p>
+            <a
+              href={`mailto:${t("email")}`}
+              className="mt-1 inline-block text-accent hover:underline"
+            >
+              {t("email")}
+            </a>
+            {t.has("note") ? (
+              <p className="mt-4 text-sm text-muted">{t("note")}</p>
+            ) : null}
+          </div>
         </Surface>
       ) : null}
     </article>

@@ -3,6 +3,8 @@ export type SendEmailInput = {
   subject: string;
   html: string;
   text: string;
+  /** Optional Reply-To (e.g. contact form submitter). */
+  replyTo?: string | string[];
 };
 
 export type SendEmailResult =
@@ -45,6 +47,7 @@ export async function sendEmail(
       body: JSON.stringify({
         from,
         to: Array.isArray(input.to) ? input.to : [input.to],
+        ...(input.replyTo ? { reply_to: input.replyTo } : {}),
         subject: input.subject,
         html: input.html,
         text: input.text,

@@ -538,9 +538,35 @@
           "body": "Wenn Sie eine Schwachstelle gefunden haben, schreiben Sie uns mit dem Betreff „Security“, einer Beschreibung und Schritten zur Reproduktion. Bitte testen Sie nicht an Konten oder Daten anderer Personen. Wir bestätigen den Eingang und halten Sie während der Prüfung informiert."
         }
       ],
-      "emailLabel": "E-Mail",
+      "emailLabel": "Oder direkt per E-Mail",
       "email": "office@carcaredigital.com",
-      "note": "Bitte ergänzen Sie bei Datenschutzanfragen „Privacy“ im Betreff, damit wir die gesetzlichen Fristen einhalten können."
+      "note": "Bitte wählen Sie bei Datenschutzanfragen das Thema „Privacy“ (oder setzen Sie „Privacy“ in den Betreff), damit wir die gesetzlichen Fristen einhalten können.",
+      "formTitle": "Nachricht senden",
+      "formIntro": "Füllen Sie das Formular aus — wir antworten in der Regel innerhalb von ein bis zwei Werktagen auf Ihre E-Mail.",
+      "form": {
+        "name": "Name",
+        "email": "E-Mail",
+        "topic": "Thema",
+        "message": "Nachricht",
+        "messagePlaceholder": "Wie können wir helfen? Nennen Sie bitte die E-Mail Ihres Kontos und ggf. Fahrzeug- oder Rechnungsdetails.",
+        "company": "Unternehmen",
+        "submit": "Nachricht senden",
+        "sending": "Wird gesendet…",
+        "success": "Danke — Ihre Nachricht ist unterwegs. Wir melden uns bald.",
+        "topics": {
+          "support": "Konto & Produktsupport",
+          "billing": "Abrechnung",
+          "privacy": "Datenschutz",
+          "security": "Sicherheit",
+          "business": "Business / Werkstatt",
+          "other": "Sonstiges"
+        },
+        "errors": {
+          "validation": "Bitte prüfen Sie das Formular und versuchen Sie es erneut.",
+          "rate_limited": "Zu viele Nachrichten von dieser Verbindung. Bitte später erneut versuchen.",
+          "send_failed": "Die Nachricht konnte gerade nicht gesendet werden. Schreiben Sie an office@carcaredigital.com oder versuchen Sie es in Kürze erneut."
+        }
+      }
     },
     "privacy": {
       "eyebrow": "Rechtliches",
