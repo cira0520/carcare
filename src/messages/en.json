@@ -271,7 +271,7 @@
     "billingMonthly": "Monthly",
     "billingYearly": "Yearly",
     "saveBadge": "Save 20%",
-    "trialNote": "Free demonstrates the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI questions per month.",
+    "trialNote": "The Free plan shows the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI questions per month.",
     "annualNote": "Pay yearly and save {percent}% on every paid plan.",
     "intervalMonthly": "Monthly",
     "intervalAnnual": "Annual",
@@ -1106,7 +1106,7 @@
       "email_taken": "An account with this email already exists.",
       "invalid_credentials": "Invalid email or password.",
       "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
-      "server": "Something went wrong. Is the database running?",
+      "server": "Something went wrong. Please try again.",
       "unauthorized": "Please sign in again."
     },
     "tryDemo": "Try interactive demo",

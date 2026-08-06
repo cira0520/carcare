@@ -10,7 +10,7 @@
     "forWorkshops": "Business",
     "getApp": "App",
     "about": "Über uns",
-    "signIn": "Login",
+    "signIn": "Anmelden",
     "getStarted": "Starten",
     "demo": "Demo",
     "sample": "Beispiel"
@@ -107,7 +107,7 @@
   "howItWorks": {
     "eyebrow": "So funktioniert es",
     "title": "Von der Garage zum Käufer — in drei Schritten",
-    "subtitle": "Kein Papierkram-Chaos. Bauen Sie einen vertrauenswürdigen Eintrag auf, dem die nächste Werkstatt oder der Käufer vertrauen kann.",
+    "subtitle": "Kein Papierkram-Chaos. Bauen Sie eine nachvollziehbare Historie auf, der die nächste Werkstatt oder der Käufer vertrauen kann.",
     "steps": {
       "add": {
         "title": "Fahrzeug hinzufügen",
@@ -115,7 +115,7 @@
       },
       "record": {
         "title": "Wartung erfassen",
-        "description": "Services protokollieren, Rechnungen hochladen und Kosten tracken. Erinnerungen halten den nächsten Termin im Blick."
+        "description": "Services protokollieren, Rechnungen hochladen und Kosten erfassen. Erinnerungen halten den nächsten Termin im Blick."
       },
       "share": {
         "title": "Digitalen Pass teilen",
@@ -206,10 +206,10 @@
       },
       "passport": {
         "title": "Fahrzeugpass",
-        "description": "Ein lebendiges Profil Ihres Autos — Specs, Dokumente und Besitzhistorie in einer Ansicht."
+        "description": "Ein lebendiges Profil Ihres Autos — technische Daten, Dokumente und Besitzhistorie in einer Ansicht."
       },
       "ai": {
-        "title": "AI Vehicle Assistant",
+        "title": "KI-Fahrzeugassistent",
         "description": "Plus: „Basierend auf Ihrem Kilometerstand und Ihrer Servicehistorie könnte Ihr Auto bei diesen Punkten Aufmerksamkeit brauchen…“ — fundiert auf Ihren Einträgen."
       },
       "costs": {
@@ -397,7 +397,7 @@
     "items": [
       {
         "q": "Was passiert, wenn ich das Auto verkaufe?",
-        "a": "Sie können dem Käufer einen QR-/Pass-Link teilen, damit er die verifizierte Servicehistorie sieht. Das Konto bleibt bei Ihnen, sofern Sie den Zugang nicht übertragen; Sie können das Fahrzeug archivieren oder persönliche Dokumente vor dem Verkauf entfernen."
+        "a": "Sie können mit dem Käufer einen QR-/Pass-Link teilen, damit er die verifizierte Servicehistorie sieht. Das Konto bleibt bei Ihnen, sofern Sie den Zugang nicht übertragen; Sie können das Fahrzeug archivieren oder persönliche Dokumente vor dem Verkauf entfernen."
       },
       {
         "q": "Kann ich meine Daten löschen?",
@@ -405,7 +405,7 @@
       },
       {
         "q": "Wie funktionieren AI-Limits?",
-        "a": "Free umfasst 10 AI-Tipps pro Kalendermonat. Plus umfasst 300 und Pro 1000. Ungenutzte Tipps verfallen nicht auf den nächsten Monat. Limits werden zu Monatsbeginn zurückgesetzt."
+        "a": "Free umfasst 10 AI-Tipps pro Kalendermonat. Plus umfasst 300 und Pro 1000. Ungenutzte Tipps werden nicht in den nächsten Monat übertragen. Limits werden zu Monatsbeginn zurückgesetzt."
       },
       {
         "q": "Ist die QR-Historie sicher zu teilen?",
@@ -517,11 +517,10 @@
       ]
     },
     "contact": {
-      "eyebrow": "Support",
-      "title": "Kontakt",
+      "eyebrow": "Hilfe",
       "metaDescription": "Kontaktieren Sie CarCare Digital für Support, Werkstatt-Onboarding, Abrechnungsfragen, Partnerschaften und Datenschutzanfragen.",
       "paragraphs": [
-        "Senden Sie unten eine Nachricht — wir antworten in der Regel innerhalb von ein bis zwei Werktagen."
+        "Senden Sie unten eine Nachricht — wir antworten in der Regel innerhalb von einem bis zwei Werktagen."
       ],
       "sections": [],
       "emailLabel": "Oder direkt per E-Mail",
@@ -1103,7 +1102,7 @@
     "errors": {
       "validation": "Bitte prüfen Sie das Formular und versuchen Sie es erneut.",
       "email_taken": "Ein Konto mit dieser E-Mail existiert bereits.",
-      "invalid_credentials": "Ungültige E-Mail oder Passwort.",
+      "invalid_credentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort.",
       "rate_limited": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
       "server": "Etwas ist schiefgelaufen. Läuft die Datenbank?",
       "unauthorized": "Bitte melden Sie sich erneut an."

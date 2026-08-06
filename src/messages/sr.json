@@ -7,7 +7,7 @@
   "nav": {
     "features": "Funkcije",
     "pricing": "Cene",
-    "forWorkshops": "Za biznis",
+    "forWorkshops": "Za servise",
     "getApp": "Aplikacija",
     "about": "O nama",
     "signIn": "Prijava",
@@ -36,7 +36,7 @@
       "assistant": "Asistent",
       "billing": "Naplata",
       "profile": "Profil",
-      "greeting": "Dobrodošao",
+      "greeting": "Dobrodošli",
       "subtitle": "Pregled garaže — prikaz pravog proizvoda",
       "metricVehicles": "Vozila",
       "metricKm": "Ukupno km",
@@ -49,7 +49,7 @@
       "lastService": "Poslednji servis",
       "lastServiceValue": "Ulje + filteri · 12. mar",
       "aiTitle": "AI asistent",
-      "aiHint": "Sledeći servis za ~1.800 km — zakaži mali servis pre letnjih putovanja.",
+      "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis pre letnjih putovanja.",
       "costsTrend": "Trend troškova"
     },
     "preview": {
@@ -115,7 +115,7 @@
       },
       "record": {
         "title": "Beležite održavanje",
-        "description": "Upisujte servise, uploadujte račune i pratite troškove. Podsetnici čuvaju sledeći termin."
+        "description": "Upisujte servise, otpremite račune i pratite troškove. Podsetnici čuvaju sledeći termin."
       },
       "share": {
         "title": "Podelite digitalni pasoš",
@@ -197,8 +197,8 @@
   },
   "features": {
     "eyebrow": "Platforma",
-    "title": "Sve o tvom vozilu. Na jednom mestu.",
-    "subtitle": "Ne samo skladište — poverljiva hronologija koja pomaže da prodate skuplje i ne zaboravite servis.",
+    "title": "Sve o vašem vozilu. Na jednom mestu.",
+    "subtitle": "Ne samo skladište — pouzdana hronologija koja pomaže da prodate skuplje i ne zaboravite servis.",
     "items": {
       "serviceBook": {
         "title": "Digitalna servisna knjižica",
@@ -210,7 +210,7 @@
       },
       "ai": {
         "title": "AI asistent za vozilo",
-        "description": "Plus: „Na osnovu kilometraže i servisa, Focusu treba pažnja na ovim stavkama…“ — na osnovu vaših podataka."
+        "description": "Plus: „Na osnovu kilometraže i servisa, vašem autu može trebati pažnja na ovim stavkama…“ — na osnovu vaših podataka."
       },
       "costs": {
         "title": "Praćenje troškova",
@@ -276,7 +276,7 @@
     "intervalAnnual": "Godišnje",
     "savePercent": "Uštedite {percent}% kad platite celu godinu unapred.",
     "equivMonthly": "≈ €{price}/mesec pri godišnjoj naplati",
-    "paymentMethodsLabel": "Prihvaćeno na checkout-u",
+    "paymentMethodsLabel": "Prihvaćeno pri plaćanju",
     "paymentMethods": [
       "Kartica",
       "Apple Pay",
@@ -325,7 +325,7 @@
         "yearly": "€99.99 godišnje",
         "description": "Za više vozila i naprednu analizu.",
         "features": [
-          "Neograničeno vozila",
+          "Neograničen broj vozila",
           "1000 AI saveta / mesec",
           "Dokumenta (20 GB)",
           "Napredni AI kontekst",
@@ -347,7 +347,7 @@
       }
     },
     "addOns": {
-      "title": "Dodatne usluge — plati samo kada ti trebaju",
+      "title": "Dodatne usluge — platite samo kada vam trebaju",
       "subtitle": "Jednokratne usluge neće veštački podizati cenu mesečne pretplate.",
       "items": [
         "Premium VIN izveštaj",
@@ -381,7 +381,7 @@
     "eyebrow": "Mobilna",
     "title": "Ponesite CarCare sa sobom",
     "subtitle": "Preuzmite Android ili iOS aplikaciju — ili APK za direktnu instalaciju.",
-    "subtitleSoon": "Native aplikacije su u finalnom testiranju. Store listing stiže uskoro — koristite web app danas ili proverite kasnije za Android APK / Play Store.",
+    "subtitleSoon": "Nativne aplikacije su u finalnom testiranju. Unos u prodavnice stiže uskoro — koristite veb aplikaciju danas ili proverite kasnije za Android APK / Play Store.",
     "comingSoon": "Uskoro",
     "getItOn": "Get it on",
     "downloadOn": "Download on the",
@@ -496,7 +496,7 @@
         },
         {
           "title": "Za servise, prodavce i flote",
-          "body": "Business nalozi dobijaju dosijee klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, koriste oba: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
+          "body": "Business nalozi dobijaju dosijei klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, korist imaju obe strane: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
         },
         {
           "title": "Marketplace zasnovan na dokazima",
@@ -519,7 +519,7 @@
     "contact": {
       "eyebrow": "Podrška",
       "title": "Kontakt",
-      "metaDescription": "Kontaktirajte CarCare Digital za podršku, onboarding servisa, pitanja o naplati, partnerstva i zahteve u vezi sa privatnošću.",
+      "metaDescription": "Kontaktirajte CarCare Digital za podršku, priključivanje servisa, pitanja o naplati, partnerstva i zahteve u vezi sa privatnošću.",
       "paragraphs": [
         "Pošaljite poruku ispod — obično odgovaramo u roku od jednog do dva radna dana."
       ],
@@ -537,7 +537,7 @@
         "message": "Poruka",
         "messagePlaceholder": "Kako možemo da pomognemo? Navedite email naloga i, ako je relevantno, detalje o vozilu ili računu.",
         "company": "Kompanija",
-        "submit": "Pošalji poruku",
+        "submit": "Pošaljite poruku",
         "sending": "Slanje…",
         "success": "Hvala — poruka je poslata. Javićemo se uskoro.",
         "topics": {
@@ -546,7 +546,7 @@
           "partnership": "Poslovna saradnja",
           "billing": "Naplata i plaćanja",
           "privacy": "Privatnost / zahtev za podatke",
-          "press": "Mediji i press",
+          "press": "Mediji i štampa",
           "other": "Ostalo"
         },
         "errors": {
@@ -648,7 +648,7 @@
         },
         {
           "title": "5. Dozvoljena upotreba",
-          "body": "Obavezujete se da nećete:\n\n• otpremati nezakonit sadržaj, sadržaj koji krši prava ili namerno netačne podatke\n• unositi servisne zapise ili oglase za koje znate da su netačni, niti lažno predstavljati istoriju vozila\n• pokušavati neovlašćen pristup, ispitivati ili narušavati rad platforme, niti izbegavati kvote, ograničenja zahteva i ograničenja paketa\n• skrejpovati, preprodavati ili sistematski izvlačiti podatke bez pisane dozvole\n• koristiti funkcije komunikacije za neželjene masovne poruke\n• lažno se predstavljati kao druga osoba, servis ili firma\n\nMožemo suspendovati ili ukinuti pristup zbog postupanja koje šteti platformi, drugim korisnicima ili integritetu zapisa o vozilima."
+          "body": "Obavezujete se da nećete:\n\n• otpremati nezakonit sadržaj, sadržaj koji krši prava ili namerno netačne podatke\n• unositi servisne zapise ili oglase za koje znate da su netačni, niti lažno predstavljati istoriju vozila\n• pokušavati neovlašćen pristup, ispitivati ili narušavati rad platforme, niti izbegavati kvote, ograničenja zahteva i ograničenja paketa\n• automatski prikupljati, preprodavati ili sistematski izvlačiti podatke bez pisane dozvole\n• koristiti funkcije komunikacije za neželjene masovne poruke\n• lažno se predstavljati kao druga osoba, servis ili firma\n\nMožemo suspendovati ili ukinuti pristup zbog postupanja koje šteti platformi, drugim korisnicima ili integritetu zapisa o vozilima."
         },
         {
           "title": "6. Vaš sadržaj i licenca koju nam dajete",
@@ -676,7 +676,7 @@
         },
         {
           "title": "12. Ograničenje odgovornosti",
-          "body": "U najvećoj meri dozvoljenoj zakonom, servis se pruža „takav kakav je“ i „prema dostupnosti“, bez podrazumevanih garancija podobnosti za određenu namenu.\n\nNe odgovaramo za indirektnu ili poslednu štetu, izgubljenu zaradu, izgubljenu prodajnu vrednost ili gubitak podataka izvan naše zakonske odgovornosti. Gde se odgovornost ne može isključiti, ograničena je na iznos koji ste nam platili za servis u dvanaest meseci pre nastanka događaja.\n\nNijedna odredba ne ograničava odgovornost za nameru, grubu nepažnju, telesnu povredu ili odgovornost koja se po zakonu ne može ograničiti. Obavezna prava potrošača ostaju nedirnuta."
+          "body": "U najvećoj meri dozvoljenoj zakonom, servis se pruža „takav kakav je“ i „prema dostupnosti“, bez podrazumevanih garancija podobnosti za određenu namenu.\n\nNe odgovaramo za indirektnu ili posledičnu štetu, izgubljenu zaradu, izgubljenu prodajnu vrednost ili gubitak podataka izvan naše zakonske odgovornosti. Gde se odgovornost ne može isključiti, ograničena je na iznos koji ste nam platili za servis u dvanaest meseci pre nastanka događaja.\n\nNijedna odredba ne ograničava odgovornost za nameru, grubu nepažnju, telesnu povredu ili odgovornost koja se po zakonu ne može ograničiti. Obavezna prava potrošača ostaju nedirnuta."
         },
         {
           "title": "13. Suspenzija i prekid",
@@ -792,7 +792,7 @@
     },
     "dash": {
       "eyebrow": "Garaža",
-      "greeting": "Dobrodošao",
+      "greeting": "Dobrodošli",
       "subtitle": "Pun Pro pregled garaže — VIN, PDF, gorivo, marketplace, pasoš i AI uključeni.",
       "proBadge": "Pro plan — sve funkcije otključane",
       "metricVehicles": "Vozila",
@@ -1029,7 +1029,7 @@
         "marketplace": "Verified bedž i AI tekst oglasa na marketplace-u."
       },
       "pro": {
-        "hint": "Neograničeno vozila · 1000 AI/mes · Certified marketplace · 20 GB",
+        "hint": "Neograničen broj vozila · 1000 AI/mes · Certified marketplace · 20 GB",
         "dashboard": "Pro garaža — maksimum potrošačkih funkcija uključujući Certified marketplace.",
         "assistant": "Napredni AI sa najvećom potrošačkom kvotom — 1.000 pitanja mesečno.",
         "marketplace": "Certified bedž, neograničeni oglasi i marketplace AI asistent."
@@ -1108,7 +1108,7 @@
       "server": "Došlo je do greške. Da li je baza pokrenuta?",
       "unauthorized": "Prijavite se ponovo."
     },
-    "tryDemo": "Isprobaj interaktivni demo",
+    "tryDemo": "Isprobajte interaktivni demo",
     "or": "ili",
     "langDe": "Nemački",
     "registerDriverTitle": "Nalog za vozača",
