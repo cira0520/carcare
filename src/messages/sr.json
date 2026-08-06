@@ -814,7 +814,13 @@
       "itemHistory": "Verifikovanu servisnu istoriju",
       "itemDocs": "Listu dokumenata",
       "itemScore": "Rezime trust skora",
-      "enabled": "Pasoš aktivan"
+      "itemRecommendation": "Preporuka za kupca",
+      "enabled": "Pasoš aktivan",
+      "openPreview": "Otvori pasoš vozila",
+      "preview": {
+        "bmw": "Servis potvrđen od radionice, verifikovani dokumenti i odličan trust skor — pogledajte pun javni pasoš.",
+        "focus": "Verifikovana servisna istorija sa radionicama i preporuka za kupca — idealno za transparentnu prodaju."
+      }
     },
     "vin": {
       "subtitle": "Dekodirajte VIN za automatsko popunjavanje — isto kao u pravoj aplikaciji.",
@@ -1613,7 +1619,52 @@
     "emptyMileage": "Još nema zapisa kilometraže.",
     "emptyService": "Još nema objavljene servisne istorije.",
     "emptyMaintenance": "Nema aktivnih podsetnika za održavanje.",
-    "footerTrust": "Podeljeno preko CarCare Digital pasoša vozila."
+    "footerTrust": "Podeljeno preko CarCare Digital pasoša vozila.",
+    "demoBannerTitle": "Demo pasoš vozila",
+    "demoBannerBody": "Ovo je primer javne stranice pasoša — isti prikaz koji kupac ili servis vidi nakon skeniranja QR koda.",
+    "demoBannerCta": "← Nazad na demo aplikaciju",
+    "demo": {
+      "documentsTitle": "Verifikovani dokumenti u dosijeu",
+      "recommendationTitle": "Preporuka za automobil",
+      "bmw": {
+        "verifiedBadge": "CarCare Verified",
+        "verifiedTitle": "Istorija vozila verifikovana",
+        "verifiedBody": "6 servisnih unosa. 5 potvrđeno od servisa, 1 sa računom. Bez praznina u kilometraži. VIN se poklapa sa registracijom.",
+        "documents": [
+          "Računi servisa (Auto Servis Novi, BMW Partner)",
+          "Fotografije kočnica i velikog servisa",
+          "Račun za zimske gume (2024)",
+          "Digitalna očitavanja km na svakoj poseti"
+        ],
+        "recommendationVerdict": "Preporučena kupovina",
+        "recommendationBody": "BMW 520d ima uredno održavanje sa zapisima potvrđenim od servisa. Sledeći mali servis pre 130.000 km — planirajte trošak, ali ukupno stanje i istorija su jaki za preprodaju.",
+        "highlights": [
+          "Odličan trust skor istorije",
+          "Veliki servis na 112.400 km dokumentovan",
+          "Nema neobjašnjivih praznina u km",
+          "Kočnice servisirane na 118.200 km"
+        ]
+      },
+      "focus": {
+        "verifiedBadge": "CarCare Verified",
+        "verifiedTitle": "Istorija vozila verifikovana",
+        "verifiedBody": "4 servisna unosa sa potvrdom servisa ili računom. Zupčasti kaiš zamenjen na 52.800 km. Trenutna km 61.700.",
+        "documents": [
+          "Račun za zupčasti kaiš (Ford Partner)",
+          "Zapis servisa kočnica",
+          "Račun za gume",
+          "Poslednji tehnički pregled"
+        ],
+        "recommendationVerdict": "Dobra vrednost sa proverenom istorijom",
+        "recommendationBody": "Ford Focus sa dokumentovanom zamenom zupčastog kaiša — ključna stavka za ovaj motor. Sledeća provera kočnica oko 63.500 km. Pogodan za kupca koji traži dokaz o održavanju.",
+        "highlights": [
+          "Zupčasti kaiš dokumentovan na 52.800 km",
+          "Dobar trust skor",
+          "Niska km za godište (61.700 km)",
+          "Skorašnji tehnički pregled završen"
+        ]
+      }
+    }
   },
   "advisor": {
     "eyebrow": "AI asistent",

@@ -70,6 +70,8 @@ export type PublicPassport = {
     total: number;
     counts: Record<string, number>;
   };
+  /** Set on static demo passports for localized recommendation copy */
+  demoVehicleKey?: "bmw" | "focus";
 };
 
 export type OwnerPassportState = {

@@ -19,6 +19,7 @@ import { toBcp47 } from "@/lib/i18n/locale";
 type PublicPassportViewProps = {
   passport: PublicPassport;
   locale: string;
+  isDemo?: boolean;
 };
 
 function isServiceType(value: string): value is (typeof SERVICE_TYPES)[number] {
@@ -34,8 +35,13 @@ function isReminderType(
 export async function PublicPassportView({
   passport,
   locale,
+  isDemo = false,
 }: PublicPassportViewProps) {
   const t = await getTranslations("passport");
+  const demoKey = passport.demoVehicleKey;
+  const td = demoKey
+    ? await getTranslations({ locale, namespace: "passport.demo" })
+    : null;
   const tv = await getTranslations("vehicles");
   const ts = await getTranslations("services");
   const tr = await getTranslations("reminders");
@@ -87,6 +93,46 @@ export async function PublicPassportView({
       </header>
 
       <main className="mx-auto max-w-5xl px-5 py-10 md:px-8">
+        {isDemo && td && demoKey ? (
+          <div className="mb-8 space-y-4">
+            <div className="rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">
+              <p className="font-semibold text-accent">{t("demoBannerTitle")}</p>
+              <p className="mt-1 text-muted">{t("demoBannerBody")}</p>
+              <Link
+                href="/demo"
+                className="mt-3 inline-flex text-sm font-medium text-accent underline"
+              >
+                {t("demoBannerCta")}
+              </Link>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="dash-card rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5">
+                <p className="text-xs font-semibold tracking-[0.14em] text-emerald-600 uppercase dark:text-emerald-400">
+                  {td(`${demoKey}.verifiedBadge`)}
+                </p>
+                <p className="mt-2 font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
+                  {td(`${demoKey}.verifiedTitle`)}
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {td(`${demoKey}.verifiedBody`)}
+                </p>
+              </div>
+              <div className="dash-card rounded-xl p-5">
+                <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+                  {td("documentsTitle")}
+                </p>
+                <ul className="mt-3 space-y-2 text-sm text-muted">
+                  {(td.raw(`${demoKey}.documents`) as string[]).map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        ) : null}
         <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
           {t("eyebrow")}
         </p>
@@ -146,6 +192,30 @@ export async function PublicPassportView({
             legend={trustLegend}
           />
         </div>
+
+        {isDemo && td && demoKey ? (
+          <section className="mt-8 overflow-hidden rounded-xl border border-accent/25 bg-gradient-to-br from-accent/15 to-transparent p-6 md:p-7">
+            <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+              {td("recommendationTitle")}
+            </p>
+            <p className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
+              {td(`${demoKey}.recommendationVerdict`)}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {td(`${demoKey}.recommendationBody`)}
+            </p>
+            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              {(td.raw(`${demoKey}.highlights`) as string[]).map((item) => (
+                <li
+                  key={item}
+                  className="rounded-lg border border-border/80 bg-background/60 px-3 py-2.5 text-sm text-foreground"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <section className="mt-12">
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">

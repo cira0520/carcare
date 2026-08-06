@@ -815,7 +815,13 @@
       "itemHistory": "Verified service timeline",
       "itemDocs": "Document checklist",
       "itemScore": "Trust score summary",
-      "enabled": "Passport enabled"
+      "itemRecommendation": "Buyer recommendation",
+      "enabled": "Passport enabled",
+      "openPreview": "Open vehicle passport",
+      "preview": {
+        "bmw": "Workshop-confirmed history, verified documents, and an excellent trust score — see the full public passport.",
+        "focus": "Verified service timeline with workshop entries and buyer recommendation — ideal for a transparent sale."
+      }
     },
     "vin": {
       "subtitle": "Decode VIN to autofill vehicle data — same as the real app.",
@@ -1614,7 +1620,52 @@
     "emptyMileage": "No mileage records yet.",
     "emptyService": "No service history published yet.",
     "emptyMaintenance": "No active maintenance reminders.",
-    "footerTrust": "Shared via CarCare Digital vehicle passport."
+    "footerTrust": "Shared via CarCare Digital vehicle passport.",
+    "demoBannerTitle": "Demo vehicle passport",
+    "demoBannerBody": "This is a sample public passport page — the same view a buyer or workshop sees when scanning the QR code.",
+    "demoBannerCta": "← Back to demo app",
+    "demo": {
+      "documentsTitle": "Verified documents on file",
+      "recommendationTitle": "Buyer recommendation",
+      "bmw": {
+        "verifiedBadge": "CarCare Verified",
+        "verifiedTitle": "Vehicle history verified",
+        "verifiedBody": "6 service entries on record. 5 workshop-confirmed, 1 with receipt. No gaps in mileage. VIN matches registration data.",
+        "documents": [
+          "Workshop invoices (Auto Servis Novi, BMW Partner)",
+          "Brake and major service photos",
+          "Winter tire receipt (2024)",
+          "Digital odometer readings at each visit"
+        ],
+        "recommendationVerdict": "Recommended purchase",
+        "recommendationBody": "This BMW 520d shows consistent maintenance with workshop-backed records. Next oil service is due before 130,000 km — budget accordingly, but overall condition and history are strong for resale.",
+        "highlights": [
+          "Excellent history trust score",
+          "Major service at 112,400 km documented",
+          "No unexplained mileage gaps",
+          "Brakes serviced at 118,200 km"
+        ]
+      },
+      "focus": {
+        "verifiedBadge": "CarCare Verified",
+        "verifiedTitle": "Vehicle history verified",
+        "verifiedBody": "4 service entries with workshop confirmation or receipt. Timing belt replaced at 52,800 km. Current mileage 61,700 km.",
+        "documents": [
+          "Timing belt service invoice (Ford Partner)",
+          "Brake service workshop record",
+          "Tire purchase receipt",
+          "Latest inspection report"
+        ],
+        "recommendationVerdict": "Good value with transparent history",
+        "recommendationBody": "Ford Focus with documented timing belt replacement — a critical item for this engine. Next brake check due around 63,500 km. Suitable for a buyer who wants proof of care without premium pricing.",
+        "highlights": [
+          "Timing belt documented at 52,800 km",
+          "Good trust score from mixed verification",
+          "Low mileage for year (61,700 km)",
+          "Recent inspection completed"
+        ]
+      }
+    }
   },
   "advisor": {
     "eyebrow": "AI Assistant",

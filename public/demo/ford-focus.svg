@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Ford Focus">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0c1220"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="690" rx="480" ry="36" fill="#000" opacity="0.3"/>
+  <rect x="0" y="570" width="1200" height="180" fill="#111827"/>
+  <path d="M260 530 Q430 450 600 445 Q770 450 940 530 L880 575 L320 575 Z" fill="url(#car)"/>
+  <path d="M350 485 Q500 420 600 415 Q700 420 850 485 L810 525 L390 525 Z" fill="#3b82f6"/>
+  <rect x="420" y="455" width="360" height="55" rx="10" fill="#60a5fa" opacity="0.45"/>
+  <circle cx="390" cy="575" r="52" fill="#0f172a" stroke="#1e40af" stroke-width="7"/>
+  <circle cx="810" cy="575" r="52" fill="#0f172a" stroke="#1e40af" stroke-width="7"/>
+  <circle cx="390" cy="575" r="20" fill="#cbd5e1"/>
+  <circle cx="810" cy="575" r="20" fill="#cbd5e1"/>
+  <text x="48" y="64" fill="#bfdbfe" font-family="system-ui,sans-serif" font-size="28" font-weight="700">Ford Focus · 2016</text>
+  <text x="48" y="98" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Demo vehicle photo · CarCare Digital</text>
+</svg>

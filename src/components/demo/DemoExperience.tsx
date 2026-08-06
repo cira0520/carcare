@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { DrawChart } from "@/components/ui/DrawChart";
@@ -203,7 +203,7 @@ export function DemoExperience() {
         {tab === "reminders" ? <DemoReminders t={t} profile={profile} /> : null}
         {tab === "assistant" ? <DemoAssistant t={t} profile={profile} /> : null}
         {tab === "marketplace" ? <DemoMarketplace t={t} profile={profile} /> : null}
-        {tab === "passport" ? <DemoPassport t={t} /> : null}
+        {tab === "passport" ? <DemoPassport t={t} profile={profile} /> : null}
         {tab === "vin" ? <DemoVin t={t} profile={profile} /> : null}
         {tab === "billing" ? <DemoBilling t={t} profile={profile} /> : null}
         {tab === "profile" ? (
@@ -623,12 +623,15 @@ function DemoMarketplace({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   );
 }
 
-function DemoPassport({ t }: { t: DemoT }) {
-  const qrSvg =
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="80" y="80" width="40" height="40" fill="#2563eb"/></svg>`,
-    );
+function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
+  const locale = useLocale();
+  const cars = visibleCars(profile);
+  const [vehicleKey, setVehicleKey] = useState<"bmw" | "focus">("bmw");
+  const selected = cars.find((c) => c.key === vehicleKey) ?? cars[0];
+  const activeKey = selected?.key ?? "bmw";
+  const token = activeKey === "bmw" ? "demo-bmw" : "demo-focus";
+  const publicPath = `/p/${token}`;
+  const qrSrc = `/api/demo/passport-qr?locale=${locale}&token=${token}`;
 
   return (
     <div className="space-y-6">
@@ -636,17 +639,96 @@ function DemoPassport({ t }: { t: DemoT }) {
         <h1 className="text-2xl font-semibold">{t("nav.passport")}</h1>
         <p className="mt-1 text-sm text-muted">{t("passport.subtitle")}</p>
       </header>
+
+      <div className="flex flex-wrap gap-2">
+        {cars.map(({ key, locked }) => {
+          const label = t(`cars.${key}.name`);
+          if (locked) {
+            return (
+              <span
+                key={key}
+                className="inline-flex cursor-not-allowed items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-muted opacity-60"
+              >
+                {label}
+              </span>
+            );
+          }
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setVehicleKey(key)}
+              className={`inline-flex rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                activeKey === key
+                  ? "border-accent bg-accent/15 text-foreground"
+                  : "border-border text-muted hover:border-accent/40"
+              }`}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
         <div className="dash-card flex flex-col items-center rounded-xl p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={qrSvg} alt="" width={160} height={160} className="rounded-lg" />
+          <img
+            src={qrSrc}
+            alt={t("passport.scanHint")}
+            width={160}
+            height={160}
+            className="rounded-lg border border-border bg-white p-2"
+          />
+          <p className="mt-3 text-center text-xs text-muted">{t("passport.scanHint")}</p>
         </div>
-        <div className="dash-card space-y-3 rounded-xl p-5 text-sm">
-          <p className="font-semibold">{t("cars.bmw.name")}</p>
-          <p className="font-mono text-accent">https://carcaredigital.com/p/demo-bmw</p>
+        <div className="dash-card space-y-4 rounded-xl p-5 text-sm">
+          <div className="overflow-hidden rounded-lg border border-border/80">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={activeKey === "bmw" ? "/demo/bmw-520d.svg" : "/demo/ford-focus.svg"}
+              alt={t(`cars.${activeKey}.name`)}
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("passport.vehicle")}
+            </p>
+            <p className="mt-1 font-semibold">{t(`cars.${activeKey}.name`)}</p>
+            <p className="text-muted">{t(`cars.${activeKey}.meta`)}</p>
+          </div>
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("passport.publicUrl")}
+            </p>
+            <p className="mt-1 break-all font-mono text-accent">
+              /{locale}/p/{token}
+            </p>
+          </div>
           <span className="inline-flex rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
             {t("passport.enabled")}
           </span>
+          <div>
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("passport.includes")}
+            </p>
+            <ul className="mt-2 space-y-1 text-muted">
+              <li>{t("passport.itemHistory")}</li>
+              <li>{t("passport.itemDocs")}</li>
+              <li>{t("passport.itemScore")}</li>
+              <li>{t("passport.itemRecommendation")}</li>
+            </ul>
+          </div>
+          <p className="text-sm leading-relaxed text-muted">{t(`passport.preview.${activeKey}`)}</p>
+          <Link
+            href={publicPath}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary inline-flex w-fit"
+          >
+            {t("passport.openPreview")}
+          </Link>
         </div>
       </div>
     </div>

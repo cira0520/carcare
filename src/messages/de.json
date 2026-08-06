@@ -814,7 +814,13 @@
       "itemHistory": "Verifizierte Servicehistorie",
       "itemDocs": "Dokumenten-Checkliste",
       "itemScore": "Trust-Score-Zusammenfassung",
-      "enabled": "Pass aktiv"
+      "itemRecommendation": "Käuferempfehlung",
+      "enabled": "Pass aktiv",
+      "openPreview": "Fahrzeugpass öffnen",
+      "preview": {
+        "bmw": "Werkstattbestätigte Historie, verifizierte Dokumente und ausgezeichneter Trust-Score — vollständigen Pass ansehen.",
+        "focus": "Verifizierte Servicehistorie mit Werkstatteinträgen und Käuferempfehlung — ideal für einen transparenten Verkauf."
+      }
     },
     "vin": {
       "subtitle": "VIN dekodieren für Auto-Ausfüllung — wie in der echten App.",
@@ -1612,7 +1618,52 @@
     "emptyMileage": "Noch keine Kilometerstände.",
     "emptyService": "Noch keine Servicehistorie veröffentlicht.",
     "emptyMaintenance": "Keine aktiven Wartungserinnerungen.",
-    "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass."
+    "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass.",
+    "demoBannerTitle": "Demo-Fahrzeugpass",
+    "demoBannerBody": "Dies ist eine Beispiel-Passseite — dieselbe Ansicht, die Käufer oder Werkstätten beim QR-Scan sehen.",
+    "demoBannerCta": "← Zurück zur Demo-App",
+    "demo": {
+      "documentsTitle": "Verifizierte Dokumente",
+      "recommendationTitle": "Käuferempfehlung",
+      "bmw": {
+        "verifiedBadge": "CarCare Verified",
+        "verifiedTitle": "Fahrzeughistorie verifiziert",
+        "verifiedBody": "6 Serviceeinträge. 5 werkstattbestätigt, 1 mit Beleg. Keine Lücken in der Kilometerstandshistorie. FIN stimmt mit Zulassung überein.",
+        "documents": [
+          "Werkstattrechnungen (Auto Servis Novi, BMW Partner)",
+          "Bremsen- und Inspektionsfotos",
+          "Winterreifen-Beleg (2024)",
+          "Digitale km-Stand-Messungen bei jedem Besuch"
+        ],
+        "recommendationVerdict": "Kaufempfehlung",
+        "recommendationBody": "Der BMW 520d zeigt konsequente Wartung mit werkstattbestätigten Einträgen. Nächster Ölservice vor 130.000 km einplanen — insgesamt starke Historie für den Weiterverkauf.",
+        "highlights": [
+          "Ausgezeichneter Trust-Score",
+          "Großer Service bei 112.400 km dokumentiert",
+          "Keine ungeklärten km-Lücken",
+          "Bremsen bei 118.200 km gewartet"
+        ]
+      },
+      "focus": {
+        "verifiedBadge": "CarCare Verified",
+        "verifiedTitle": "Fahrzeughistorie verifiziert",
+        "verifiedBody": "4 Serviceeinträge mit Werkstatt- oder Belegnachweis. Zahnriemen bei 52.800 km erneuert. Aktuell 61.700 km.",
+        "documents": [
+          "Zahnriemen-Rechnung (Ford Partner)",
+          "Bremsen-Werkstatteintrag",
+          "Reifenbeleg",
+          "Aktueller Inspektionsbericht"
+        ],
+        "recommendationVerdict": "Gutes Preis-Leistungs-Verhältnis",
+        "recommendationBody": "Ford Focus mit dokumentiertem Zahnriemenwechsel — wichtig für diesen Motor. Nächste Bremsenkontrolle ca. 63.500 km. Für Käufer mit Wunsch nach nachweisbarer Pflege.",
+        "highlights": [
+          "Zahnriemen bei 52.800 km dokumentiert",
+          "Guter Trust-Score",
+          "Niedrige km für das Baujahr (61.700 km)",
+          "Aktuelle Inspektion abgeschlossen"
+        ]
+      }
+    }
   },
   "advisor": {
     "eyebrow": "AI Assistant",

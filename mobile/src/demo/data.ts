@@ -300,16 +300,30 @@ export function getDemoFuelLogs(vehicleId?: string) {
   return demoFuelLogs.filter((l) => l.vehicleId === vehicleId);
 }
 
+function demoPassportToken(vehicleId: string): string {
+  if (vehicleId === "demo-bmw") return "demo-bmw";
+  if (vehicleId === "demo-focus") return "demo-focus";
+  return `demo-${vehicleId}`;
+}
+
+function demoWebBase(): string {
+  return (
+    process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ||
+    "https://carcaredigital.com"
+  );
+}
+
 export function getDemoPassport(vehicleId: string): PassportState {
+  const token = demoPassportToken(vehicleId);
+  const locale = "sr";
+  const base = demoWebBase();
+  const publicUrl = `${base}/${locale}/p/${token}`;
+
   return {
     enabled: true,
-    token: `demo-${vehicleId}`,
-    publicUrl: `https://carcaredigital.com/p/demo-${vehicleId}`,
-    qrDataUrl:
-      "data:image/svg+xml;utf8," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#fff"/><rect x="24" y="24" width="56" height="56" fill="#0a1017"/><rect x="160" y="24" width="56" height="56" fill="#0a1017"/><rect x="24" y="160" width="56" height="56" fill="#0a1017"/><rect x="96" y="96" width="48" height="48" fill="#2563eb"/></svg>`,
-      ),
+    token,
+    publicUrl,
+    qrDataUrl: `${base}/api/demo/passport-qr?locale=${locale}&token=${token}`,
   };
 }
 
