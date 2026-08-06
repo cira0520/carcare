@@ -805,7 +805,74 @@
       "certifiedBadge": "CarCare Certified",
       "published": "Objavljeno",
       "views": "{count} pregleda",
-      "inquiries": "{count} upita"
+      "inquiries": "{count} upita",
+      "yourListing": "Vaš oglas na ovom planu",
+      "basicBadge": "Basic oglas",
+      "basicHint": "Samo tekst i cena — bez pečata poverenja, trust skora ni pasoša.",
+      "verifiedHint": "Plus plan — VIN, servisna istorija i CarCare Verified bedž vidljivi kupcu.",
+      "certifiedHint": "Pro plan — najviši nivo: dijagnostika, pregled servisa i CarCare Certified bedž."
+    },
+    "trustGuide": {
+      "eyebrow": "Poverenje i verifikacija",
+      "title": "Uočite razliku: provereno vs neprovereno",
+      "intro": "CarCare ne prodaje samo listu servisa — svaki unos ima nivo dokaza. Kupac i radionica odmah vide da li je istorija potvrđena od servisa, uz račun, uneta od vlasnika ili neproverena.",
+      "verified": {
+        "badge": "Provereno vozilo",
+        "title": "Istorija sa dokazima",
+        "body": "Servisi potvrđeni od radionice, računi u dosijeu, trust skor visok. Pasoš i marketplace prikazuju CarCare Verified / Certified.",
+        "verdict": "Kupac dobija preporuku za kupovinu — jasna kilometraža, dokumenti i potvrde servisa."
+      },
+      "unverified": {
+        "badge": "Neproverena istorija",
+        "title": "Samo beleške bez dokaza",
+        "body": "Unosi od vlasnika ili bez potvrde. Nema radionice, nema računa — trust skor nizak, bez Verified pečata na oglasu.",
+        "verdict": "Kupac vidi upozorenje — nije moguće proveriti da li su servisi stvarno urađeni."
+      },
+      "verificationTitle": "Šta znače oznake na servisu",
+      "verificationIntro": "Svaki servisni unos ima jednu od četiri oznake. Zelena (radionica) daje najviše poverenja.",
+      "verificationDesc": {
+        "workshop_confirmed": "Radionica je potvrdila posao u CarCare sistemu — najjači dokaz za kupca.",
+        "receipt": "Račun ili PDF priložen — dobar dokaz, plava oznaka.",
+        "owner": "Vlasnik je uneo ručno — korisno, ali kupac ne može sam da proveri.",
+        "unverified": "Nema dokaza — samo tekst. Ne ulazi značajno u trust skor."
+      },
+      "marketplaceTitle": "Tri nivoa na marketplace-u",
+      "marketplaceIntro": "Isti automobil može izgledati potpuno drugačije zavisno od plana prodavca i dokaza u CarCare evidenciji.",
+      "marketplaceTiers": {
+        "basic": {
+          "badge": "Basic oglas",
+          "listing": "€18.900 · bez pečata",
+          "includes": [
+            "Naslov, cena i opis",
+            "Bez trust skora",
+            "Bez pasoša vozila",
+            "Kupac ne vidi verifikaciju"
+          ],
+          "buyerNote": "Kupac vidi običan oglas — mora sam da proverava istoriju."
+        },
+        "verified": {
+          "badge": "CarCare Verified",
+          "listing": "€18.900 · trust skor 78/100",
+          "includes": [
+            "VIN provera i servisna istorija",
+            "Trust skor i AI rezime",
+            "QR pasoš vozila",
+            "Plavi Verified bedž"
+          ],
+          "buyerNote": "Kupac vidi proverenu istoriju pre kontakta — manji rizik."
+        },
+        "certified": {
+          "badge": "CarCare Certified",
+          "listing": "€18.900 · trust skor 92/100",
+          "includes": [
+            "Sve iz Verified nivoa",
+            "Servisni pregled i dijagnostika",
+            "Kompletan izveštaj za kupca",
+            "Ljubičasti Certified bedž"
+          ],
+          "buyerNote": "Najviše poverenja — idealno za brzu prodaju sa dokazima."
+        }
+      }
     },
     "passport": {
       "subtitle": "Deljivi digitalni pasoš vozila sa QR kodom.",

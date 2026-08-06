@@ -805,7 +805,74 @@
       "certifiedBadge": "CarCare Certified",
       "published": "Veröffentlicht",
       "views": "{count} Aufrufe",
-      "inquiries": "{count} Anfragen"
+      "inquiries": "{count} Anfragen",
+      "yourListing": "Ihr Inserat in diesem Plan",
+      "basicBadge": "Basic-Inserat",
+      "basicHint": "Nur Titel und Preis — kein Vertrauenssiegel, Score oder Pass-Link.",
+      "verifiedHint": "Plus-Plan — FIN, Servicehistorie und CarCare Verified Badge für Käufer sichtbar.",
+      "certifiedHint": "Pro-Plan — höchste Stufe: Inspektion, Diagnose und CarCare Certified Badge."
+    },
+    "trustGuide": {
+      "eyebrow": "Vertrauen & Verifizierung",
+      "title": "Der Unterschied: verifiziert vs. unverifiziert",
+      "intro": "CarCare ist nicht nur eine Serviceliste — jeder Eintrag hat einen Nachweisgrad. Käufer und Werkstätten sehen sofort, ob die Historie werkstattbestätigt, mit Beleg, vom Halter oder unverifiziert ist.",
+      "verified": {
+        "badge": "Verifiziertes Fahrzeug",
+        "title": "Historie mit Nachweisen",
+        "body": "Werkstattbestätigte Services, Belege in der Akte, hoher Trust-Score. Pass und Marktplatz zeigen CarCare Verified / Certified.",
+        "verdict": "Käufer erhält eine positive Empfehlung — klare Kilometerstände, Dokumente und Werkstattbestätigungen."
+      },
+      "unverified": {
+        "badge": "Unverifizierte Historie",
+        "title": "Notizen ohne Nachweis",
+        "body": "Haltereinträge oder ohne Bestätigung. Keine Werkstatt, kein Beleg — niedriger Trust-Score, kein Verified-Siegel.",
+        "verdict": "Käufer sieht eine Warnung — nicht prüfbar, ob Services wirklich durchgeführt wurden."
+      },
+      "verificationTitle": "Bedeutung der Service-Badges",
+      "verificationIntro": "Jeder Serviceeintrag hat eines von vier Badges. Grün (Werkstatt) liefert das stärkste Vertrauen.",
+      "verificationDesc": {
+        "workshop_confirmed": "Die Werkstatt hat den Auftrag in CarCare bestätigt — stärkster Nachweis für Käufer.",
+        "receipt": "Beleg oder PDF angehängt — guter Nachweis, blaues Badge.",
+        "owner": "Vom Halter manuell eingegeben — nützlich, aber für Käufer nicht unabhängig prüfbar.",
+        "unverified": "Kein Nachweis — nur Text. Kaum Einfluss auf den Trust-Score."
+      },
+      "marketplaceTitle": "Drei Vertrauensstufen auf dem Marktplatz",
+      "marketplaceIntro": "Derselbe Wagen kann je nach Plan und Nachweisen in CarCare völlig unterschiedlich wirken.",
+      "marketplaceTiers": {
+        "basic": {
+          "badge": "Basic-Inserat",
+          "listing": "€18.900 · ohne Siegel",
+          "includes": [
+            "Titel, Preis und Beschreibung",
+            "Kein Trust-Score",
+            "Kein Fahrzeugpass",
+            "Käufer sieht keine Verifizierung"
+          ],
+          "buyerNote": "Käufer sieht eine normale Anzeige — muss Historie selbst prüfen."
+        },
+        "verified": {
+          "badge": "CarCare Verified",
+          "listing": "€18.900 · Trust-Score 78/100",
+          "includes": [
+            "FIN-Check und Servicehistorie",
+            "Trust-Score und KI-Zusammenfassung",
+            "QR-Fahrzeugpass",
+            "Blaues Verified-Badge"
+          ],
+          "buyerNote": "Käufer sieht verifizierte Historie vor dem Kontakt — geringeres Risiko."
+        },
+        "certified": {
+          "badge": "CarCare Certified",
+          "listing": "€18.900 · Trust-Score 92/100",
+          "includes": [
+            "Alles aus Verified",
+            "Service-Inspektion und Diagnose",
+            "Vollständiger Käuferbericht",
+            "Lila Certified-Badge"
+          ],
+          "buyerNote": "Höchstes Vertrauen — ideal für schnellen Verkauf mit Nachweisen."
+        }
+      }
     },
     "passport": {
       "subtitle": "Teilbarer digitaler Fahrzeugpass mit QR-Code.",

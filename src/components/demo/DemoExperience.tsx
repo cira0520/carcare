@@ -21,6 +21,14 @@ import { DemoBusinessExperience } from "@/components/demo/DemoBusinessExperience
 import { DemoMobileNav } from "@/components/demo/DemoMobileNav";
 import { OpenPassportLink } from "@/features/passport/OpenPassportLink";
 import { passportPublicPath } from "@/features/passport/token";
+import {
+  HistoryTrustMeter,
+  VerificationBadge,
+} from "@/features/service-book/VerificationBadge";
+import {
+  DEMO_VERIFIED_TRUST,
+} from "@/components/demo/demoTrustData";
+import { DemoTrustGuide } from "@/components/demo/DemoTrustGuide";
 import { DemoLocked } from "@/components/demo/DemoLocked";
 import {
   DemoProfilePicker,
@@ -325,26 +333,52 @@ function DemoDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 
 function DemoVehicles({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const pdf = profile.entitlements!.pdfReports;
+  const ts = useTranslations("services");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold">{t("nav.vehicles")}</h1>
         <p className="mt-1 text-sm text-muted">{t("vehicles.subtitle")}</p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">
         {visibleCars(profile).map(({ key, vin, locked }) => {
+          const isVerifiedDemo = key === "bmw";
           const inner = (
             <li className="hover-glow dash-card rounded-xl p-5">
-              <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
-                {t(`cars.${key}.name`)}
-              </p>
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
+                  {t(`cars.${key}.name`)}
+                </p>
+                {isVerifiedDemo ? (
+                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                    <ShieldCheck className="h-3 w-3" aria-hidden />
+                    CarCare Verified
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
+                    <ShieldCheck className="h-3 w-3" aria-hidden />
+                    Verified
+                  </span>
+                )}
+              </div>
               <p className="mt-1 text-sm text-muted">{t(`cars.${key}.meta`)}</p>
               {vin ? <p className="mt-2 font-mono text-xs text-muted">{vin}</p> : null}
               <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent">
                 <Wrench className="h-4 w-4" strokeWidth={1.75} />
                 {t(`cars.${key}.service`)}
               </p>
+              {isVerifiedDemo ? (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <VerificationBadge
+                    status="workshop_confirmed"
+                    label={ts("verification.workshop_confirmed")}
+                  />
+                  <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400">
+                    {ts("trust.levels.excellent")} · {DEMO_VERIFIED_TRUST.score}%
+                  </span>
+                </div>
+              ) : null}
               {pdf ? (
                 <button
                   type="button"
@@ -387,6 +421,7 @@ function DemoVehicles({ t, profile }: { t: DemoT; profile: DemoProfile }) {
           return <div key={key}>{inner}</div>;
         })}
       </ul>
+      <DemoTrustGuide sections={["compare", "verification"]} />
     </div>
   );
 }
@@ -566,56 +601,76 @@ function DemoMarketplace({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const showCertified = ent.marketplaceCertifiedBadge;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <header>
         <h1 className="text-2xl font-semibold">{t("nav.marketplace")}</h1>
         <p className="mt-1 text-sm text-muted">{t(`profiles.${profile.id}.marketplace`)}</p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="dash-card rounded-xl p-4">
-          <p className="text-xs text-muted">{t("marketplace.plan")}</p>
-          <p className="mt-1 text-lg font-semibold">{profile.displayName}</p>
-        </div>
-        <div className="dash-card rounded-xl p-4">
-          <p className="text-xs text-muted">{t("marketplace.maxTier")}</p>
-          <p className="mt-1 text-lg font-semibold text-accent">{tier}</p>
-        </div>
-        <div className="dash-card rounded-xl p-4">
-          <p className="text-xs text-muted">{t("marketplace.aiCopy")}</p>
-          <p className="mt-1 text-lg font-semibold">
-            {ent.marketplaceAi ? t("marketplace.included") : t("profiles.notIncluded")}
-          </p>
-        </div>
-      </div>
+      <DemoTrustGuide sections={["marketplace", "compare", "verification"]} />
 
-      {showCertified ? (
-        <div className="dash-card rounded-xl p-5">
-          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-300">
-            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-            {t("marketplace.certifiedBadge")}
-          </span>
-          <p className="mt-3 text-xl font-semibold">{listing.title}</p>
-          <p className="text-2xl font-semibold text-accent">{listing.price}</p>
-          <p className="mt-4 text-sm text-muted">{listing.description}</p>
-        </div>
-      ) : (
-        <DemoLocked
-          title={t("profiles.lockedMarketplaceTitle")}
-          body={t("profiles.lockedMarketplaceBody")}
-          requiredPlan={ent.marketplaceMaxTrustTier === "basic" ? "plus" : "pro"}
-          planLabel={
-            ent.marketplaceMaxTrustTier === "basic"
-              ? t("profiles.requiresPlus")
-              : t("profiles.requiresPro")
-          }
-        >
-          <div className="dash-card rounded-xl p-5">
-            <p className="text-xl font-semibold">{listing.title}</p>
-            <p className="text-muted">{listing.description}</p>
+      <section className="space-y-4 border-t border-border/60 pt-8">
+        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold">
+          {t("marketplace.yourListing")}
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="dash-card rounded-xl p-4">
+            <p className="text-xs text-muted">{t("marketplace.plan")}</p>
+            <p className="mt-1 text-lg font-semibold">{profile.displayName}</p>
           </div>
-        </DemoLocked>
-      )}
+          <div className="dash-card rounded-xl p-4">
+            <p className="text-xs text-muted">{t("marketplace.maxTier")}</p>
+            <p className="mt-1 text-lg font-semibold text-accent">{tier}</p>
+          </div>
+          <div className="dash-card rounded-xl p-4">
+            <p className="text-xs text-muted">{t("marketplace.aiCopy")}</p>
+            <p className="mt-1 text-lg font-semibold">
+              {ent.marketplaceAi ? t("marketplace.included") : t("profiles.notIncluded")}
+            </p>
+          </div>
+        </div>
+
+        {showCertified ? (
+          <div className="dash-card rounded-xl p-5">
+            <span className="inline-flex items-center gap-1 rounded-md border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-300">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+              {t("marketplace.certifiedBadge")}
+            </span>
+            <p className="mt-3 text-xl font-semibold">{listing.title}</p>
+            <p className="text-2xl font-semibold text-accent">{listing.price}</p>
+            <p className="mt-4 text-sm text-muted">{listing.description}</p>
+            <p className="mt-3 text-xs text-muted">{t("marketplace.certifiedHint")}</p>
+          </div>
+        ) : ent.marketplaceMaxTrustTier === "verified" ? (
+          <div className="dash-card rounded-xl border border-sky-500/30 p-5">
+            <span className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+              CarCare Verified
+            </span>
+            <p className="mt-3 text-xl font-semibold">{listing.title}</p>
+            <p className="text-muted">{listing.description}</p>
+            <p className="mt-3 text-xs text-muted">{t("marketplace.verifiedHint")}</p>
+          </div>
+        ) : (
+          <DemoLocked
+            title={t("profiles.lockedMarketplaceTitle")}
+            body={t("profiles.lockedMarketplaceBody")}
+            requiredPlan="plus"
+            planLabel={t("profiles.requiresPlus")}
+          >
+            <div className="dash-card rounded-xl border border-zinc-500/30 p-5">
+              <span className="inline-flex rounded-md border border-zinc-500/40 bg-zinc-500/10 px-2.5 py-1 text-xs font-semibold text-zinc-400">
+                {t("marketplace.basicBadge")}
+              </span>
+              <p className="mt-3 text-xl font-semibold">{listing.title}</p>
+              <p className="text-muted">{listing.description}</p>
+              <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
+                {t("marketplace.basicHint")}
+              </p>
+            </div>
+          </DemoLocked>
+        )}
+      </section>
     </div>
   );
 }
@@ -774,6 +829,8 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
           loading="lazy"
         />
       </section>
+
+      <DemoTrustGuide sections={["compare", "verification"]} />
     </div>
   );
 }

@@ -806,7 +806,74 @@
       "certifiedBadge": "CarCare Certified",
       "published": "Published",
       "views": "{count} views",
-      "inquiries": "{count} inquiries"
+      "inquiries": "{count} inquiries",
+      "yourListing": "Your listing on this plan",
+      "basicBadge": "Basic listing",
+      "basicHint": "Title and price only — no trust seal, score, or passport link.",
+      "verifiedHint": "Plus plan — VIN, service history, and CarCare Verified badge visible to buyers.",
+      "certifiedHint": "Pro plan — highest tier: inspection, diagnostics, and CarCare Certified badge."
+    },
+    "trustGuide": {
+      "eyebrow": "Trust & verification",
+      "title": "See the difference: verified vs unverified",
+      "intro": "CarCare is not just a service list — every entry has an evidence level. Buyers and workshops instantly see whether history was workshop-confirmed, receipt-backed, owner-entered, or unverified.",
+      "verified": {
+        "badge": "Verified vehicle",
+        "title": "History with proof",
+        "body": "Workshop-confirmed services, receipts on file, high trust score. Passport and marketplace show CarCare Verified / Certified.",
+        "verdict": "Buyer gets a positive recommendation — clear mileage trail, documents, and workshop confirmations."
+      },
+      "unverified": {
+        "badge": "Unverified history",
+        "title": "Notes without proof",
+        "body": "Owner entries or missing confirmation. No workshop, no receipt — low trust score, no Verified seal on listings.",
+        "verdict": "Buyer sees a warning — impossible to confirm whether services actually happened."
+      },
+      "verificationTitle": "What service badges mean",
+      "verificationIntro": "Each service entry has one of four badges. Green (workshop) gives the strongest buyer confidence.",
+      "verificationDesc": {
+        "workshop_confirmed": "The workshop confirmed the job in CarCare — strongest proof for buyers.",
+        "receipt": "Receipt or PDF attached — solid proof, blue badge.",
+        "owner": "Owner entered manually — useful, but buyers cannot verify independently.",
+        "unverified": "No proof — text only. Barely affects the trust score."
+      },
+      "marketplaceTitle": "Three marketplace trust tiers",
+      "marketplaceIntro": "The same car can look completely different depending on the seller's plan and evidence in CarCare.",
+      "marketplaceTiers": {
+        "basic": {
+          "badge": "Basic listing",
+          "listing": "€18,900 · no seal",
+          "includes": [
+            "Title, price, and description",
+            "No trust score",
+            "No vehicle passport",
+            "Buyer sees no verification"
+          ],
+          "buyerNote": "Buyer sees a plain classified ad — must verify history themselves."
+        },
+        "verified": {
+          "badge": "CarCare Verified",
+          "listing": "€18,900 · trust score 78/100",
+          "includes": [
+            "VIN check and service history",
+            "Trust score and AI summary",
+            "QR vehicle passport",
+            "Blue Verified badge"
+          ],
+          "buyerNote": "Buyer sees verified history before contact — lower risk."
+        },
+        "certified": {
+          "badge": "CarCare Certified",
+          "listing": "€18,900 · trust score 92/100",
+          "includes": [
+            "Everything in Verified",
+            "Service inspection and diagnostics",
+            "Full buyer report",
+            "Purple Certified badge"
+          ],
+          "buyerNote": "Highest confidence — ideal for a fast sale with proof."
+        }
+      }
     },
     "passport": {
       "subtitle": "Shareable digital vehicle passport with QR code.",
