@@ -19,6 +19,8 @@ import {
 } from "@/components/demo/demoProfiles";
 import { DemoBusinessExperience } from "@/components/demo/DemoBusinessExperience";
 import { DemoMobileNav } from "@/components/demo/DemoMobileNav";
+import { OpenPassportLink } from "@/features/passport/OpenPassportLink";
+import { passportPublicPath } from "@/features/passport/token";
 import { DemoLocked } from "@/components/demo/DemoLocked";
 import {
   DemoProfilePicker,
@@ -625,8 +627,8 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const selected = cars.find((c) => c.key === vehicleKey) ?? cars[0];
   const activeKey = selected?.key ?? "bmw";
   const token = activeKey === "bmw" ? "demo-bmw" : "demo-focus";
-  const publicPath = `/p/${token}`;
   const qrSrc = `/api/demo/passport-qr?locale=${locale}&token=${token}`;
+  const passportPath = passportPublicPath(token, locale);
   const photoSrc = activeKey === "bmw" ? "/demo/bmw-520d.jpg" : "/demo/ford-focus.svg";
 
   return (
@@ -668,15 +670,23 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,11rem)_1fr] lg:gap-6">
         <div className="dash-card flex flex-col items-center rounded-xl p-4 sm:p-6">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={qrSrc}
-            alt={t("passport.scanHint")}
-            width={160}
-            height={160}
-            className="w-full max-w-[10rem] rounded-lg border border-border bg-white p-2"
-          />
-          <p className="mt-3 text-center text-xs text-muted">{t("passport.scanHint")}</p>
+          <OpenPassportLink
+            token={token}
+            newTab
+            className="group flex flex-col items-center"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={qrSrc}
+              alt={t("passport.scanHint")}
+              width={160}
+              height={160}
+              className="w-full max-w-[10rem] rounded-lg border border-border bg-white p-2 transition group-hover:border-accent"
+            />
+            <p className="mt-3 text-center text-xs text-muted group-hover:text-accent">
+              {t("passport.openPreview")}
+            </p>
+          </OpenPassportLink>
         </div>
 
         <div className="dash-card space-y-4 rounded-xl p-4 sm:p-5 text-sm">
@@ -709,9 +719,13 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
               {t("passport.publicUrl")}
             </p>
-            <p className="mt-1 break-all font-mono text-xs text-accent sm:text-sm">
-              /{locale}/p/{token}
-            </p>
+            <OpenPassportLink
+              token={token}
+              newTab
+              className="mt-2 inline-flex text-sm font-semibold text-accent underline"
+            >
+              {t("passport.openPreview")}
+            </OpenPassportLink>
           </div>
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
@@ -737,14 +751,13 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
             </ul>
           </div>
           <p className="text-sm leading-relaxed text-muted">{t(`passport.preview.${activeKey}`)}</p>
-          <Link
-            href={publicPath}
-            target="_blank"
-            rel="noreferrer"
+          <OpenPassportLink
+            token={token}
+            newTab
             className="btn-primary inline-flex w-full justify-center sm:w-fit"
           >
             {t("passport.openPreview")}
-          </Link>
+          </OpenPassportLink>
         </div>
       </div>
 
@@ -756,7 +769,7 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
         </div>
         <iframe
           title={t(`cars.${activeKey}.name`)}
-          src={`/${locale}/p/${token}`}
+          src={passportPath}
           className="h-[min(70vh,720px)] w-full border-0 bg-background"
           loading="lazy"
         />

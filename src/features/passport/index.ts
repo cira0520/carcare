@@ -1,4 +1,5 @@
 export { PassportManageView } from "./PassportManageView";
+export { OpenPassportLink } from "./OpenPassportLink";
 export { PublicPassportView } from "./PublicPassportView";
 export {
   DEMO_PASSPORT_TOKEN_BMW,

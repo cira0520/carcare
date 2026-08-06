@@ -306,6 +306,10 @@ function demoPassportToken(vehicleId: string): string {
   return `demo-${vehicleId}`;
 }
 
+function passportPublicPath(token: string, locale: string) {
+  return `/${locale}/p/${token}`;
+}
+
 function demoWebBase(): string {
   return (
     process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ||
@@ -313,11 +317,10 @@ function demoWebBase(): string {
   );
 }
 
-export function getDemoPassport(vehicleId: string): PassportState {
+export function getDemoPassport(vehicleId: string, locale = "en"): PassportState {
   const token = demoPassportToken(vehicleId);
-  const locale = "sr";
   const base = demoWebBase();
-  const publicUrl = `${base}/${locale}/p/${token}`;
+  const publicUrl = `${base}${passportPublicPath(token, locale)}`;
 
   return {
     enabled: true,

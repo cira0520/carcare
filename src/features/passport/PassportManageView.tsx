@@ -7,6 +7,7 @@ import {
   regeneratePassportAction,
 } from "./actions";
 import { CopyPassportLink } from "./CopyPassportLink";
+import { OpenPassportLink } from "./OpenPassportLink";
 
 type PassportManageViewProps = {
   locale: string;
@@ -75,31 +76,29 @@ export async function PassportManageView({
             )}
           </div>
 
-          {state.enabled && state.publicUrl ? (
+          {state.enabled && state.token ? (
             <div className="mt-6 space-y-4 border-t border-border pt-6">
+              <OpenPassportLink
+                token={state.token}
+                newTab
+                className="btn-primary inline-flex w-full justify-center sm:w-auto"
+              >
+                {t("openPublic")}
+              </OpenPassportLink>
               <div>
                 <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">
                   {t("publicLink")}
                 </p>
-                <a
-                  href={state.publicUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                <OpenPassportLink
+                  token={state.token}
+                  newTab
                   className="mt-2 block break-all text-sm font-medium text-accent underline"
                 >
                   {state.publicUrl}
-                </a>
+                </OpenPassportLink>
               </div>
               <div className="flex flex-wrap gap-2">
-                <CopyPassportLink url={state.publicUrl} />
-                <a
-                  href={state.publicUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded bg-steel px-4 py-2.5 text-sm font-semibold text-hero-ink transition hover:brightness-125"
-                >
-                  {t("openPublic")}
-                </a>
+                <CopyPassportLink url={state.publicUrl!} />
                 <form action={regeneratePassportAction}>
                   <input type="hidden" name="locale" value={locale} />
                   <input type="hidden" name="vehicleId" value={vehicle.id} />

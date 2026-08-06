@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   Image,
+  Linking,
   Share,
   StyleSheet,
   Text,
@@ -82,17 +83,24 @@ export default function PassportScreen() {
               resizeMode="contain"
             />
             {state.publicUrl ? (
-              <Button
-                label="Share link"
-                variant="ghost"
-                style={{ marginTop: spacing.md }}
-                onPress={() =>
-                  void Share.share({
-                    message: state.publicUrl || "",
-                    url: state.publicUrl || undefined,
-                  })
-                }
-              />
+              <>
+                <Button
+                  label="Open passport"
+                  style={{ marginTop: spacing.md }}
+                  onPress={() => void Linking.openURL(state.publicUrl!)}
+                />
+                <Button
+                  label="Share link"
+                  variant="ghost"
+                  style={{ marginTop: spacing.sm }}
+                  onPress={() =>
+                    void Share.share({
+                      message: state.publicUrl || "",
+                      url: state.publicUrl || undefined,
+                    })
+                  }
+                />
+              </>
             ) : null}
             <Text style={styles.url} selectable>
               {state.publicUrl}
