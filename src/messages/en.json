@@ -2640,7 +2640,7 @@
       "href": "Website URL",
       "hrefHint": "Optional. Opens in a new tab when visitors click the logo.",
       "logo": "Logo file",
-      "logoHint": "Transparent PNG works best. Max 2 MB.",
+      "logoHint": "Use a PNG with a transparent background when possible. Logos with a black box are placed on a white plate so they stay readable. Max 2 MB.",
       "sortOrder": "Sort order",
       "enabled": "Partner is active",
       "add": "Add partner",

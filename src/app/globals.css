@@ -1404,19 +1404,16 @@ details[open] .faq-toggle {
   animation-play-state: paused;
 }
 
-.partners-marquee-logo {
-  opacity: 0.72;
-  filter: grayscale(1);
-  transition:
-    opacity var(--motion-base, 200ms) ease,
-    filter var(--motion-base, 200ms) ease,
-    transform var(--motion-base, 200ms) ease;
+.partners-marquee-logo,
+.partner-logo-img {
+  opacity: 1;
+  filter: none;
 }
 
 .partners-marquee-item:hover .partners-marquee-logo {
   opacity: 1;
-  filter: grayscale(0);
-  transform: translateY(-1px);
+  filter: none;
+  transform: none;
 }
 
 .partners-marquee-fade {
@@ -1450,9 +1447,10 @@ details[open] .faq-toggle {
     display: none;
   }
 
-  .partners-marquee-logo {
+  .partners-marquee-logo,
+  .partner-logo-img {
     filter: none;
-    opacity: 0.9;
+    opacity: 1;
   }
 }
 
