@@ -126,7 +126,7 @@ export default function LoginScreen() {
           </View>
 
           <Button
-            label={busy ? "…" : "Try interactive demo"}
+            label={busy ? "…" : "Try Pro demo"}
             variant="ghost"
             onPress={onDemo}
             disabled={busy}

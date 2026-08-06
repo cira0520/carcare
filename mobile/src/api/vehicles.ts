@@ -6,6 +6,7 @@ import {
   getDemoPassport,
   getDemoServices,
   getDemoVehicle,
+  pickDemoAdvisorReply,
 } from "../demo/data";
 
 export type Vehicle = {
@@ -172,10 +173,10 @@ export async function askAdvisor(
 ) {
   if (await isDemo()) {
     const panel = getDemoAdvisor();
+    const answer = pickDemoAdvisorReply(question);
     return {
       ok: true as const,
-      answer:
-        "Demo mode reply: create a free account to use live AI grounded in your real service history.",
+      answer,
       messages: [
         ...panel.messages,
         {
@@ -187,8 +188,7 @@ export async function askAdvisor(
         {
           id: `a-${Date.now()}`,
           role: "assistant" as const,
-          content:
-            "Demo mode reply: create a free account to use live AI grounded in your real service history.",
+          content: answer,
           createdAt: new Date().toISOString(),
         },
       ],

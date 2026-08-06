@@ -6,6 +6,16 @@ import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { DrawChart } from "@/components/ui/DrawChart";
 import {
+  DEMO_PLAN,
+  DEMO_PLAN_PRICE,
+  DEMO_VIN,
+  DEMO_ASSISTANT_REPLIES,
+  DEMO_FUEL_LOGS,
+  DEMO_MARKETPLACE_LISTING,
+  PRO_ENTITLEMENTS,
+  mockVinDecode,
+} from "@/components/demo/demoData";
+import {
   LayoutDashboard,
   Car,
   Wallet,
@@ -17,6 +27,13 @@ import {
   Gauge,
   TriangleAlert,
   Wrench,
+  Fuel,
+  Store,
+  QrCode,
+  ScanSearch,
+  FileText,
+  ShieldCheck,
+  Download,
   type LucideIcon,
 } from "lucide-react";
 
@@ -24,8 +41,12 @@ type DemoTab =
   | "dashboard"
   | "vehicles"
   | "expenses"
+  | "fuel"
   | "reminders"
   | "assistant"
+  | "marketplace"
+  | "passport"
+  | "vin"
   | "billing"
   | "profile";
 
@@ -33,8 +54,12 @@ const NAV: { key: DemoTab; Icon: LucideIcon }[] = [
   { key: "dashboard", Icon: LayoutDashboard },
   { key: "vehicles", Icon: Car },
   { key: "expenses", Icon: Wallet },
+  { key: "fuel", Icon: Fuel },
   { key: "reminders", Icon: Bell },
   { key: "assistant", Icon: Sparkles },
+  { key: "marketplace", Icon: Store },
+  { key: "passport", Icon: QrCode },
+  { key: "vin", Icon: ScanSearch },
   { key: "billing", Icon: CreditCard },
   { key: "profile", Icon: User },
 ];
@@ -160,6 +185,9 @@ export function DemoExperience() {
           <div className="flex items-center justify-between gap-4 py-3.5">
             <BrandLogo variant="header" tone="onDark" />
             <div className="flex items-center gap-2">
+              <span className="hidden rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent sm:inline">
+                {DEMO_PLAN}
+              </span>
               <button
                 type="button"
                 onClick={() => setEntered(false)}
@@ -214,8 +242,12 @@ export function DemoExperience() {
         {tab === "dashboard" ? <DemoDashboard t={t} /> : null}
         {tab === "vehicles" ? <DemoVehicles t={t} /> : null}
         {tab === "expenses" ? <DemoExpenses t={t} /> : null}
+        {tab === "fuel" ? <DemoFuel t={t} /> : null}
         {tab === "reminders" ? <DemoReminders t={t} /> : null}
         {tab === "assistant" ? <DemoAssistant t={t} /> : null}
+        {tab === "marketplace" ? <DemoMarketplace t={t} /> : null}
+        {tab === "passport" ? <DemoPassport t={t} /> : null}
+        {tab === "vin" ? <DemoVin t={t} /> : null}
         {tab === "billing" ? <DemoBilling t={t} /> : null}
         {tab === "profile" ? <DemoProfile t={t} /> : null}
       </main>
@@ -225,6 +257,7 @@ export function DemoExperience() {
 
 type DemoT = {
   (key: string): string;
+  (key: string, values: Record<string, string | number>): string;
 };
 
 function DemoDashboard({ t }: { t: DemoT }) {
@@ -250,6 +283,10 @@ function DemoDashboard({ t }: { t: DemoT }) {
             {t("dash.greeting")}
           </h1>
           <p className="mt-2 max-w-lg text-hero-ink/70">{t("dash.subtitle")}</p>
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold text-accent">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+            {t("dash.proBadge")}
+          </p>
 
           <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {metrics.map(({ label, value, Icon }) => (
@@ -282,12 +319,14 @@ function DemoDashboard({ t }: { t: DemoT }) {
               meta: t("cars.bmw.meta"),
               status: t("cars.bmw.status"),
               service: t("cars.bmw.service"),
+              vin: DEMO_VIN,
             },
             {
               name: t("cars.focus.name"),
               meta: t("cars.focus.meta"),
               status: t("cars.focus.status"),
               service: t("cars.focus.service"),
+              vin: null,
             },
           ].map((car) => (
             <li key={car.name} className="hover-glow dash-card overflow-hidden rounded-xl">
@@ -302,6 +341,9 @@ function DemoDashboard({ t }: { t: DemoT }) {
                         {car.name}
                       </p>
                       <p className="mt-1 text-sm text-muted">{car.meta}</p>
+                      {car.vin ? (
+                        <p className="mt-1 font-mono text-xs text-muted">{car.vin}</p>
+                      ) : null}
                     </div>
                     <span className="rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
                       {car.status}
@@ -317,6 +359,21 @@ function DemoDashboard({ t }: { t: DemoT }) {
           ))}
         </ul>
       </section>
+
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          { label: t("dash.quickVin"), Icon: ScanSearch },
+          { label: t("dash.quickPdf"), Icon: FileText },
+          { label: t("dash.quickMarketplace"), Icon: Store },
+        ].map(({ label, Icon }) => (
+          <div key={label} className="dash-card flex items-center gap-3 rounded-xl p-4">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent/15 text-accent">
+              <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+            </span>
+            <p className="text-sm font-medium">{label}</p>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }
@@ -331,18 +388,29 @@ function DemoVehicles({ t }: { t: DemoT }) {
         <p className="mt-1 text-sm text-muted">{t("vehicles.subtitle")}</p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {[t("cars.bmw.name"), t("cars.focus.name")].map((name, i) => (
-          <li key={name} className="hover-glow dash-card rounded-xl p-5">
+        {[
+          { name: t("cars.bmw.name"), meta: t("cars.bmw.meta"), service: t("cars.bmw.service"), vin: DEMO_VIN },
+          { name: t("cars.focus.name"), meta: t("cars.focus.meta"), service: t("cars.focus.service"), vin: null },
+        ].map((car) => (
+          <li key={car.name} className="hover-glow dash-card rounded-xl p-5">
             <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
-              {name}
+              {car.name}
             </p>
-            <p className="mt-1 text-sm text-muted">
-              {i === 0 ? t("cars.bmw.meta") : t("cars.focus.meta")}
-            </p>
+            <p className="mt-1 text-sm text-muted">{car.meta}</p>
+            {car.vin ? (
+              <p className="mt-2 font-mono text-xs text-muted">{car.vin}</p>
+            ) : null}
             <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent">
               <Wrench className="h-4 w-4" strokeWidth={1.75} />
-              {i === 0 ? t("cars.bmw.service") : t("cars.focus.service")}
+              {car.service}
             </p>
+            <button
+              type="button"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden />
+              {t("vehicles.pdfDownload")}
+            </button>
           </li>
         ))}
       </ul>
@@ -382,6 +450,53 @@ function DemoExpenses({ t }: { t: DemoT }) {
               <p className="text-xs text-muted">{row.date}</p>
             </div>
             <p className="font-semibold tabular-nums">{row.amount}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function DemoFuel({ t }: { t: DemoT }) {
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
+          {t("nav.fuel")}
+        </h1>
+        <p className="mt-1 text-sm text-muted">{t("fuel.subtitle")}</p>
+      </header>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("fuel.avgConsumption")}</p>
+          <p className="mt-1 text-2xl font-semibold">6.2 L/100km</p>
+        </div>
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("fuel.totalSpent")}</p>
+          <p className="mt-1 text-2xl font-semibold">€224</p>
+        </div>
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("fuel.fills")}</p>
+          <p className="mt-1 text-2xl font-semibold">3</p>
+        </div>
+      </div>
+
+      <ul className="divide-y divide-border overflow-hidden dash-card rounded-xl">
+        {DEMO_FUEL_LOGS.map((log) => (
+          <li key={log.id} className="px-4 py-3.5 text-sm">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="font-medium">{log.vehicle}</p>
+                <p className="text-xs text-muted">
+                  {log.date} · {log.liters} L · {log.odometer.toLocaleString()} km
+                </p>
+              </div>
+              <div className="text-right">
+                <p className="font-semibold tabular-nums">€{log.total}</p>
+                <p className="text-xs text-muted">{log.consumption} L/100km</p>
+              </div>
+            </div>
           </li>
         ))}
       </ul>
@@ -430,7 +545,37 @@ function DemoReminders({ t }: { t: DemoT }) {
   );
 }
 
+type ChatMessage = { role: "user" | "assistant"; content: string };
+
 function DemoAssistant({ t }: { t: DemoT }) {
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { role: "user", content: t("assistant.user") },
+    { role: "assistant", content: t("assistant.reply") },
+  ]);
+
+  function pickReply(text: string): string {
+    const lower = text.toLowerCase();
+    if (lower.includes("vin")) return DEMO_ASSISTANT_REPLIES.vin;
+    if (lower.includes("pdf") || lower.includes("report"))
+      return DEMO_ASSISTANT_REPLIES.pdf;
+    if (lower.includes("market") || lower.includes("sell"))
+      return DEMO_ASSISTANT_REPLIES.marketplace;
+    return DEMO_ASSISTANT_REPLIES.default;
+  }
+
+  function sendMessage(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed) return;
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", content: trimmed },
+      { role: "assistant", content: pickReply(trimmed) },
+    ]);
+    setInput("");
+  }
+
   return (
     <div className="space-y-6">
       <header>
@@ -438,26 +583,227 @@ function DemoAssistant({ t }: { t: DemoT }) {
           {t("nav.assistant")}
         </h1>
         <p className="mt-1 text-sm text-muted">{t("assistant.subtitle")}</p>
+        <p className="mt-2 text-xs text-accent">{t("assistant.quota", { used: 24, limit: 1000 })}</p>
       </header>
       <div className="dash-card space-y-4 rounded-xl p-5">
-        <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-accent/15 px-4 py-3 text-sm">
-          {t("assistant.user")}
-        </div>
-        <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-md border border-border/80 bg-background/70 px-4 py-3 text-sm text-muted">
-          {t("assistant.reply")}
-        </div>
-        <div className="flex gap-2 border-t border-border/60 pt-4">
+        {messages.map((msg, i) => (
+          <div
+            key={`${msg.role}-${i}`}
+            className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
+              msg.role === "user"
+                ? "rounded-tl-md bg-accent/15"
+                : "ml-auto rounded-tr-md border border-border/80 bg-background/70 text-muted"
+            }`}
+          >
+            {msg.content}
+          </div>
+        ))}
+        <form onSubmit={sendMessage} className="flex gap-2 border-t border-border/60 pt-4">
           <input
-            disabled
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
             placeholder={t("assistant.placeholder")}
-            className="flex-1 rounded-lg border border-border bg-background px-3 py-2.5 text-sm opacity-70"
+            className="flex-1 rounded-lg border border-border bg-background px-3 py-2.5 text-sm outline-none focus:border-accent"
           />
-          <button type="button" disabled className="btn-primary opacity-70">
+          <button type="submit" className="btn-primary">
             {t("assistant.send")}
           </button>
-        </div>
-        <p className="text-xs text-muted">{t("assistant.locked")}</p>
+        </form>
+        <p className="text-xs text-muted">{t("assistant.unlocked")}</p>
       </div>
+    </div>
+  );
+}
+
+function DemoMarketplace({ t }: { t: DemoT }) {
+  const listing = DEMO_MARKETPLACE_LISTING;
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
+          {t("nav.marketplace")}
+        </h1>
+        <p className="mt-1 text-sm text-muted">{t("marketplace.subtitle")}</p>
+      </header>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("marketplace.plan")}</p>
+          <p className="mt-1 text-lg font-semibold">{DEMO_PLAN}</p>
+        </div>
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("marketplace.maxTier")}</p>
+          <p className="mt-1 text-lg font-semibold text-accent">
+            {t("marketplace.certified")}
+          </p>
+        </div>
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("marketplace.aiCopy")}</p>
+          <p className="mt-1 text-lg font-semibold">{t("marketplace.included")}</p>
+        </div>
+      </div>
+
+      <div className="dash-card rounded-xl p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-300">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+              {t("marketplace.certifiedBadge")}
+            </span>
+            <p className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold">
+              {listing.title}
+            </p>
+            <p className="mt-1 text-2xl font-semibold text-accent">{listing.price}</p>
+          </div>
+          <span className="rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
+            {t("marketplace.published")}
+          </span>
+        </div>
+        <p className="mt-4 text-sm text-muted">{listing.description}</p>
+        <div className="mt-4 flex gap-4 text-xs text-muted">
+          <span>{t("marketplace.views", { count: listing.views })}</span>
+          <span>{t("marketplace.inquiries", { count: listing.inquiries })}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DemoPassport({ t }: { t: DemoT }) {
+  const qrSvg =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="20" y="20" width="48" height="48" fill="#0a1017"/><rect x="132" y="20" width="48" height="48" fill="#0a1017"/><rect x="20" y="132" width="48" height="48" fill="#0a1017"/><rect x="80" y="80" width="40" height="40" fill="#2563eb"/></svg>`,
+    );
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
+          {t("nav.passport")}
+        </h1>
+        <p className="mt-1 text-sm text-muted">{t("passport.subtitle")}</p>
+      </header>
+
+      <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
+        <div className="dash-card flex flex-col items-center rounded-xl p-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={qrSvg} alt="" width={160} height={160} className="rounded-lg" />
+          <p className="mt-3 text-xs text-muted">{t("passport.scanHint")}</p>
+        </div>
+        <div className="dash-card space-y-4 rounded-xl p-5">
+          <div>
+            <p className="text-xs text-muted">{t("passport.vehicle")}</p>
+            <p className="mt-1 font-semibold">{t("cars.bmw.name")}</p>
+          </div>
+          <div>
+            <p className="text-xs text-muted">{t("passport.publicUrl")}</p>
+            <p className="mt-1 break-all font-mono text-sm text-accent">
+              https://carcaredigital.com/p/demo-bmw
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-muted">{t("passport.includes")}</p>
+            <ul className="mt-2 space-y-1 text-sm text-muted">
+              <li>· {t("passport.itemHistory")}</li>
+              <li>· {t("passport.itemDocs")}</li>
+              <li>· {t("passport.itemScore")}</li>
+            </ul>
+          </div>
+          <span className="inline-flex w-fit items-center gap-1 rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
+            {t("passport.enabled")}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DemoVin({ t }: { t: DemoT }) {
+  const [vin, setVin] = useState(DEMO_VIN);
+  const [result, setResult] = useState<ReturnType<typeof mockVinDecode>>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  function decode() {
+    const decoded = mockVinDecode(vin);
+    if (!decoded) {
+      setResult(null);
+      setError(t("vin.invalid"));
+      return;
+    }
+    setError(null);
+    setResult(decoded);
+  }
+
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
+          {t("nav.vin")}
+        </h1>
+        <p className="mt-1 text-sm text-muted">{t("vin.subtitle")}</p>
+      </header>
+
+      <div className="dash-card space-y-4 rounded-xl p-5">
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span className="font-medium">{t("vin.label")}</span>
+          <input
+            value={vin}
+            onChange={(e) => {
+              setVin(e.target.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/gi, "").slice(0, 17));
+              setError(null);
+            }}
+            className="rounded-lg border border-border bg-background px-3 py-2.5 font-mono text-sm outline-none focus:border-accent"
+            placeholder="WBADEMO520D00001"
+          />
+        </label>
+        <button type="button" onClick={decode} className="btn-primary w-fit">
+          {t("vin.decode")}
+        </button>
+        {error ? <p className="text-sm text-amber-400">{error}</p> : null}
+      </div>
+
+      {result ? (
+        <div className="dash-card rounded-xl p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-semibold">{t("vin.reportTitle")}</p>
+            {result.partial ? (
+              <span className="rounded-md bg-amber-500/15 px-2 py-1 text-xs font-semibold text-amber-300">
+                {t("vin.partial")}
+              </span>
+            ) : (
+              <span className="rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-300">
+                {t("vin.complete")}
+              </span>
+            )}
+          </div>
+          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+            {[
+              [t("vin.fields.make"), result.make],
+              [t("vin.fields.model"), result.model],
+              [t("vin.fields.year"), String(result.year)],
+              [t("vin.fields.fuel"), result.fuel],
+              [t("vin.fields.transmission"), result.transmission],
+              [t("vin.fields.engine"), result.engine],
+              [t("vin.fields.body"), result.bodyClass],
+              [t("vin.fields.plant"), result.plantCountry],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs text-muted">{label}</dt>
+                <dd className="mt-0.5 font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <button
+            type="button"
+            className="mt-6 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium"
+          >
+            <FileText className="h-4 w-4" aria-hidden />
+            {t("vin.pdfPreview")}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -476,9 +822,21 @@ function DemoBilling({ t }: { t: DemoT }) {
           {t("billing.plan")}
         </p>
         <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold">
-          Plus
+          {DEMO_PLAN}
         </p>
-        <p className="mt-1 text-sm text-muted">€4.99{t("billing.perMonth")}</p>
+        <p className="mt-1 text-sm text-muted">€{DEMO_PLAN_PRICE}{t("billing.perMonth")}</p>
+
+        <ul className="mt-6 space-y-2 text-sm">
+          {PRO_ENTITLEMENTS.map(({ key, value }) => (
+            <li key={key} className="flex items-center justify-between gap-3 border-b border-border/50 py-2 last:border-0">
+              <span className="text-muted">{t(`billing.entitlements.${key}`)}</span>
+              <span className="font-medium">
+                {value === "yes" ? t("billing.included") : value === "certified" ? t("marketplace.certified") : value}
+              </span>
+            </li>
+          ))}
+        </ul>
+
         <Link href="/register" className="btn-primary mt-6 inline-flex">
           {t("createAccount")}
         </Link>
@@ -507,7 +865,15 @@ function DemoProfile({ t }: { t: DemoT }) {
         </div>
         <div className="flex justify-between gap-3">
           <span className="text-muted">{t("profile.plan")}</span>
-          <span className="font-medium">Plus</span>
+          <span className="font-medium text-accent">{DEMO_PLAN}</span>
+        </div>
+        <div className="flex justify-between gap-3">
+          <span className="text-muted">{t("profile.storage")}</span>
+          <span className="font-medium">1.2 GB / 20 GB</span>
+        </div>
+        <div className="flex justify-between gap-3">
+          <span className="text-muted">{t("profile.aiQuota")}</span>
+          <span className="font-medium">24 / 1000</span>
         </div>
       </div>
     </div>

@@ -725,19 +725,19 @@
   },
   "demo": {
     "metaTitle": "Demo — CarCare Digital",
-    "metaDescription": "Probieren Sie eine Beispiel-Garage von CarCare Digital ohne Konto.",
-    "badge": "Interaktive Demo",
+    "metaDescription": "Probieren Sie eine volle Pro-Garage von CarCare Digital ohne Konto.",
+    "badge": "Interaktive Demo · Pro-Plan",
     "loginTitle": "Demo-Anmeldung",
-    "loginSubtitle": "Erkunden Sie die Produkt-UI mit Beispielfahrzeugen, Kosten und Erinnerungen. Kein echtes Konto nötig.",
+    "loginSubtitle": "Erkunden Sie alle Pro-Funktionen — VIN-Decoder, PDF-Berichte, Tankbuch, Marktplatz, digitaler Pass und AI-Assistent. Kein echtes Konto nötig.",
     "email": "E-Mail",
     "password": "Passwort",
-    "hint": "Demo-Zugangsdaten sind vorausgefüllt. Tippen Sie auf Demo starten, um die Beispielgarage zu öffnen.",
+    "hint": "Demo-Zugangsdaten sind vorausgefüllt. Öffnet eine Pro-Garage mit allen Premium-Funktionen.",
     "enter": "Demo starten",
     "entering": "Demo wird geöffnet…",
     "wantReal": "Bereit für Ihre eigene Garage?",
     "createAccount": "Kostenloses Konto erstellen",
     "backHome": "Zurück zur Startseite",
-    "bannerTitle": "Demo-Modus",
+    "bannerTitle": "Demo-Modus · Pro-Plan",
     "bannerBody": "Nur Beispieldaten — nichts wird gespeichert.",
     "exit": "Demo beenden",
     "navLabel": "Demo-Navigation",
@@ -745,21 +745,29 @@
       "dashboard": "Dashboard",
       "vehicles": "Fahrzeuge",
       "expenses": "Kosten",
+      "fuel": "Kraftstoff",
       "reminders": "Erinnerungen",
       "assistant": "Assistent",
+      "marketplace": "Marktplatz",
+      "passport": "Pass",
+      "vin": "VIN-Bericht",
       "billing": "Abrechnung",
       "profile": "Profil"
     },
     "dash": {
       "eyebrow": "Garage",
       "greeting": "Willkommen zurück",
-      "subtitle": "Beispiel-Garage im Überblick — so sieht die echte App nach dem Login aus.",
+      "subtitle": "Voller Pro-Garagenüberblick — VIN, PDF, Kraftstoff, Marktplatz, Pass und AI inklusive.",
+      "proBadge": "Pro-Plan — alle Funktionen freigeschaltet",
       "metricVehicles": "Fahrzeuge",
       "metricKm": "Gesamt km",
       "metricCosts": "Kosten YTD",
       "metricDue": "Bald fällig",
       "fleet": "Ihre Flotte",
-      "lastService": "Letzter Service"
+      "lastService": "Letzter Service",
+      "quickVin": "VIN-Decoder & Bericht",
+      "quickPdf": "PDF-Fahrzeugbericht",
+      "quickMarketplace": "Certified-Marktplatz-Inserat"
     },
     "cars": {
       "bmw": {
@@ -776,7 +784,57 @@
       }
     },
     "vehicles": {
-      "subtitle": "Demo-Fahrzeuge in Ihrer Beispielgarage."
+      "subtitle": "Demo-Fahrzeuge mit VIN und PDF-Export (Pro).",
+      "pdfDownload": "PDF-Bericht herunterladen"
+    },
+    "fuel": {
+      "subtitle": "Tankvorgänge und Verbrauch erfassen — in allen Plänen enthalten.",
+      "avgConsumption": "Durchschnittsverbrauch",
+      "totalSpent": "Kraftstoffkosten YTD",
+      "fills": "Tankvorgänge"
+    },
+    "marketplace": {
+      "subtitle": "Verkaufen mit Certified-Vertrauensstufe — Pro schaltet das höchste Badge frei.",
+      "plan": "Ihr Plan",
+      "maxTier": "Max. Vertrauensstufe",
+      "certified": "Certified",
+      "aiCopy": "AI-Inseratstext",
+      "included": "Enthalten",
+      "certifiedBadge": "CarCare Certified",
+      "published": "Veröffentlicht",
+      "views": "{count} Aufrufe",
+      "inquiries": "{count} Anfragen"
+    },
+    "passport": {
+      "subtitle": "Teilbarer digitaler Fahrzeugpass mit QR-Code.",
+      "scanHint": "Scannen für öffentliche Historie",
+      "vehicle": "Fahrzeug",
+      "publicUrl": "Öffentlicher Link",
+      "includes": "Pass enthält",
+      "itemHistory": "Verifizierte Servicehistorie",
+      "itemDocs": "Dokumenten-Checkliste",
+      "itemScore": "Trust-Score-Zusammenfassung",
+      "enabled": "Pass aktiv"
+    },
+    "vin": {
+      "subtitle": "VIN dekodieren für Auto-Ausfüllung — wie in der echten App.",
+      "label": "Fahrzeug-Identifizierungsnummer (VIN)",
+      "decode": "VIN dekodieren",
+      "invalid": "Geben Sie eine gültige 17-stellige VIN ein.",
+      "reportTitle": "VIN-Dekodierbericht",
+      "partial": "Teildaten",
+      "complete": "Vollständige Dekodierung",
+      "pdfPreview": "PDF-Bericht ansehen",
+      "fields": {
+        "make": "Marke",
+        "model": "Modell",
+        "year": "Jahr",
+        "fuel": "Kraftstoff",
+        "transmission": "Getriebe",
+        "engine": "Motor",
+        "body": "Karosserie",
+        "plant": "Produktionsland"
+      }
     },
     "expenses": {
       "subtitle": "Kraftstoff, Service und Besitzkosten auf einen Blick.",
@@ -799,22 +857,36 @@
       }
     },
     "assistant": {
-      "subtitle": "Fragen Sie nach Wartung auf Basis Ihrer Einträge.",
+      "subtitle": "Erweiterte AI auf Basis Ihrer Einträge — Pro enthält 1.000 Fragen/Monat.",
       "user": "Wann sollte ich den nächsten Service für den BMW buchen?",
       "reply": "Basierend auf dem letzten Ölwechsel bei 122.700 km und Ihrem aktuellen Stand von 124.500 km planen Sie einen kleinen Service innerhalb der nächsten 1.800 km — vor längeren Sommerfahrten.",
       "placeholder": "AI-Assistenten fragen…",
       "send": "Senden",
-      "locked": "Der Chat ist in der Demo illustrativ. Erstellen Sie ein Konto für live AI."
+      "unlocked": "Demo-AI mit Beispilantworten. Erstellen Sie ein Konto für live AI mit Ihren echten Daten.",
+      "quota": "AI-Kontingent: {used} / {limit} diesen Monat"
     },
     "billing": {
-      "subtitle": "Pläne zur Veranschaulichung.",
+      "subtitle": "Sie sehen den Pro-Plan — alles inklusive.",
       "plan": "Aktueller Plan",
-      "perMonth": "/Monat"
+      "perMonth": "/Monat",
+      "included": "Enthalten",
+      "entitlements": {
+        "vehicles": "Fahrzeuge",
+        "ai": "AI-Fragen / Monat",
+        "storage": "Dokumentenspeicher",
+        "pdf": "PDF-Fahrzeugberichte",
+        "marketplace": "Marktplatz-Vertrauensstufe",
+        "passport": "Digitaler Pass",
+        "vin": "VIN-Decoder",
+        "fuel": "Tankbuch"
+      }
     },
     "profile": {
-      "subtitle": "Demo-Profildetails.",
+      "subtitle": "Demo-Profil im Pro-Plan.",
       "name": "Name",
-      "plan": "Plan"
+      "plan": "Plan",
+      "storage": "Speicher genutzt",
+      "aiQuota": "AI-Kontingent"
     }
   },
   "auth": {

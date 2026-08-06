@@ -725,19 +725,19 @@
   },
   "demo": {
     "metaTitle": "Demo — CarCare Digital",
-    "metaDescription": "Isprobajte primer CarCare Digital garaže bez kreiranja naloga.",
-    "badge": "Interaktivni demo",
+    "metaDescription": "Isprobajte punu Pro garažu CarCare Digital bez kreiranja naloga.",
+    "badge": "Interaktivni demo · Pro plan",
     "loginTitle": "Demo prijava",
-    "loginSubtitle": "Istražite izgled aplikacije sa primerima vozila, troškova i podsetnika. Pravi nalog nije potreban.",
+    "loginSubtitle": "Istražite sve Pro funkcije — VIN dekoder, PDF izveštaji, evidencija goriva, marketplace, digitalni pasoš i AI asistent. Pravi nalog nije potreban.",
     "email": "Email",
     "password": "Lozinka",
-    "hint": "Demo podaci su već uneti. Pritisnite Uđi u demo da otvorite primer garaže.",
+    "hint": "Demo podaci su već uneti. Otvara Pro garažu sa svim premium funkcijama.",
     "enter": "Uđi u demo",
     "entering": "Otvaranje dema…",
     "wantReal": "Želite sopstvenu garažu?",
     "createAccount": "Napravi besplatan nalog",
     "backHome": "Nazad na početnu",
-    "bannerTitle": "Demo režim",
+    "bannerTitle": "Demo režim · Pro plan",
     "bannerBody": "Samo primerni podaci — ništa se ne čuva.",
     "exit": "Izađi iz dema",
     "navLabel": "Demo navigacija",
@@ -745,21 +745,29 @@
       "dashboard": "Dashboard",
       "vehicles": "Vozila",
       "expenses": "Troškovi",
+      "fuel": "Gorivo",
       "reminders": "Podsetnici",
       "assistant": "Asistent",
+      "marketplace": "Marketplace",
+      "passport": "Pasoš",
+      "vin": "VIN izveštaj",
       "billing": "Naplata",
       "profile": "Profil"
     },
     "dash": {
       "eyebrow": "Garaža",
       "greeting": "Dobrodošao",
-      "subtitle": "Pregled primerne garaže — ovako izgleda prava aplikacija posle prijave.",
+      "subtitle": "Pun Pro pregled garaže — VIN, PDF, gorivo, marketplace, pasoš i AI uključeni.",
+      "proBadge": "Pro plan — sve funkcije otključane",
       "metricVehicles": "Vozila",
       "metricKm": "Ukupno km",
       "metricCosts": "Troškovi YTD",
       "metricDue": "Uskoro",
       "fleet": "Vaša flota",
-      "lastService": "Poslednji servis"
+      "lastService": "Poslednji servis",
+      "quickVin": "VIN dekoder i izveštaj",
+      "quickPdf": "PDF izveštaj o vozilu",
+      "quickMarketplace": "Certified oglas na marketplace-u"
     },
     "cars": {
       "bmw": {
@@ -776,7 +784,57 @@
       }
     },
     "vehicles": {
-      "subtitle": "Demo vozila u primernoj garaži."
+      "subtitle": "Demo vozila sa VIN-om i PDF izvozom (Pro).",
+      "pdfDownload": "Preuzmi PDF izveštaj"
+    },
+    "fuel": {
+      "subtitle": "Pratite sipanje i potrošnju — uključeno u sve planove.",
+      "avgConsumption": "Prosečna potrošnja",
+      "totalSpent": "Trošak goriva YTD",
+      "fills": "Sipanja"
+    },
+    "marketplace": {
+      "subtitle": "Prodajte sa Certified nivoom poverenja — Pro otključava najviši bedž.",
+      "plan": "Vaš plan",
+      "maxTier": "Max nivo poverenja",
+      "certified": "Certified",
+      "aiCopy": "AI tekst oglasa",
+      "included": "Uključeno",
+      "certifiedBadge": "CarCare Certified",
+      "published": "Objavljeno",
+      "views": "{count} pregleda",
+      "inquiries": "{count} upita"
+    },
+    "passport": {
+      "subtitle": "Deljivi digitalni pasoš vozila sa QR kodom.",
+      "scanHint": "Skenirajte za javnu istoriju",
+      "vehicle": "Vozilo",
+      "publicUrl": "Javni link",
+      "includes": "Pasoš uključuje",
+      "itemHistory": "Verifikovanu servisnu istoriju",
+      "itemDocs": "Listu dokumenata",
+      "itemScore": "Rezime trust skora",
+      "enabled": "Pasoš aktivan"
+    },
+    "vin": {
+      "subtitle": "Dekodirajte VIN za automatsko popunjavanje — isto kao u pravoj aplikaciji.",
+      "label": "Broj šasije (VIN)",
+      "decode": "Dekodiraj VIN",
+      "invalid": "Unesite ispravan 17-karakterni VIN.",
+      "reportTitle": "VIN dekoder izveštaj",
+      "partial": "Delimični podaci",
+      "complete": "Kompletan dekod",
+      "pdfPreview": "Pregled PDF izveštaja",
+      "fields": {
+        "make": "Marka",
+        "model": "Model",
+        "year": "Godina",
+        "fuel": "Gorivo",
+        "transmission": "Menjač",
+        "engine": "Motor",
+        "body": "Karoserija",
+        "plant": "Zemlja proizvodnje"
+      }
     },
     "expenses": {
       "subtitle": "Gorivo, servis i troškovi vlasništva na jednom mestu.",
@@ -799,22 +857,36 @@
       }
     },
     "assistant": {
-      "subtitle": "Pitajte o održavanju na osnovu evidencije.",
+      "subtitle": "Napredni AI na osnovu vaše evidencije — Pro uključuje 1.000 pitanja mesečno.",
       "user": "Kada da zakažem sledeći servis za BMW?",
       "reply": "Na osnovu poslednje zamene ulja na 122.700 km i trenutnih 124.500 km, planirajte mali servis u narednih 1.800 km — pre dužih letnjih putovanja.",
       "placeholder": "Pitajte AI asistenta…",
       "send": "Pošalji",
-      "locked": "Ćaskanje je ilustrativno u demu. Napravite nalog za pravi AI."
+      "unlocked": "Demo AI sa primer odgovorima. Napravite nalog za pravi AI na vašim podacima.",
+      "quota": "AI kvota: {used} / {limit} ovog meseca"
     },
     "billing": {
-      "subtitle": "Planovi su prikazani kao primer.",
+      "subtitle": "Gledate Pro plan — sve je uključeno.",
       "plan": "Trenutni plan",
-      "perMonth": "/mesec"
+      "perMonth": "/mesec",
+      "included": "Uključeno",
+      "entitlements": {
+        "vehicles": "Vozila",
+        "ai": "AI pitanja / mesec",
+        "storage": "Skladište dokumenata",
+        "pdf": "PDF izveštaji o vozilu",
+        "marketplace": "Marketplace nivo poverenja",
+        "passport": "Digitalni pasoš",
+        "vin": "VIN dekoder",
+        "fuel": "Evidencija goriva"
+      }
     },
     "profile": {
-      "subtitle": "Demo podaci profila.",
+      "subtitle": "Demo profil na Pro planu.",
       "name": "Ime",
-      "plan": "Plan"
+      "plan": "Plan",
+      "storage": "Iskorišćeno skladište",
+      "aiQuota": "AI kvota"
     }
   },
   "auth": {

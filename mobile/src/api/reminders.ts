@@ -26,7 +26,7 @@ export async function listReminders(vehicleId?: string) {
     return [
       {
         id: "demo-rem-1",
-        vehicleId: "demo-v1",
+        vehicleId: "demo-bmw",
         vehicleMake: "BMW",
         vehicleModel: "520d",
         type: "oil",
@@ -38,6 +38,21 @@ export async function listReminders(vehicleId?: string) {
         urgency: "due_soon",
         note: null,
         currentKm: 124500,
+      },
+      {
+        id: "demo-rem-2",
+        vehicleId: "demo-focus",
+        vehicleMake: "Ford",
+        vehicleModel: "Focus",
+        type: "registration",
+        title: "Registration renewal",
+        triggerMode: "date",
+        dueDate: "2026-08-14",
+        dueKm: null,
+        status: "active",
+        urgency: "scheduled",
+        note: null,
+        currentKm: 61700,
       },
     ] satisfies Reminder[];
   }

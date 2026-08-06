@@ -726,19 +726,19 @@
   },
   "demo": {
     "metaTitle": "Demo — CarCare Digital",
-    "metaDescription": "Try a sample CarCare Digital garage without creating an account.",
-    "badge": "Interactive demo",
+    "metaDescription": "Try a full Pro-plan CarCare Digital garage without creating an account.",
+    "badge": "Interactive demo · Pro plan",
     "loginTitle": "Demo sign in",
-    "loginSubtitle": "Explore the product UI with sample vehicles, costs, and reminders. No real account required.",
+    "loginSubtitle": "Explore every Pro feature — VIN decode, PDF reports, fuel log, marketplace, digital passport, and AI assistant. No real account required.",
     "email": "Email",
     "password": "Password",
-    "hint": "Demo credentials are prefilled. Press Enter demo to open the sample garage.",
+    "hint": "Demo credentials are prefilled. Opens a Pro garage with all premium features unlocked.",
     "enter": "Enter demo",
     "entering": "Opening demo…",
     "wantReal": "Ready for your own garage?",
     "createAccount": "Create free account",
     "backHome": "Back to home",
-    "bannerTitle": "Demo mode",
+    "bannerTitle": "Demo mode · Pro plan",
     "bannerBody": "Sample data only — nothing is saved.",
     "exit": "Exit demo",
     "navLabel": "Demo navigation",
@@ -746,21 +746,29 @@
       "dashboard": "Dashboard",
       "vehicles": "Vehicles",
       "expenses": "Expenses",
+      "fuel": "Fuel",
       "reminders": "Reminders",
       "assistant": "Assistant",
+      "marketplace": "Marketplace",
+      "passport": "Passport",
+      "vin": "VIN report",
       "billing": "Billing",
       "profile": "Profile"
     },
     "dash": {
       "eyebrow": "Garage",
       "greeting": "Welcome back",
-      "subtitle": "Sample garage overview — this is how the real app looks after login.",
+      "subtitle": "Full Pro garage overview — VIN, PDF, fuel, marketplace, passport, and AI included.",
+      "proBadge": "Pro plan — all features unlocked",
       "metricVehicles": "Vehicles",
       "metricKm": "Total km",
       "metricCosts": "Costs YTD",
       "metricDue": "Due soon",
       "fleet": "Your fleet",
-      "lastService": "Last service"
+      "lastService": "Last service",
+      "quickVin": "VIN decode & report",
+      "quickPdf": "PDF vehicle report",
+      "quickMarketplace": "Certified marketplace listing"
     },
     "cars": {
       "bmw": {
@@ -777,7 +785,57 @@
       }
     },
     "vehicles": {
-      "subtitle": "Demo vehicles in your sample garage."
+      "subtitle": "Demo vehicles with VIN and PDF export (Pro).",
+      "pdfDownload": "Download PDF report"
+    },
+    "fuel": {
+      "subtitle": "Track fill-ups and consumption — included on all plans.",
+      "avgConsumption": "Avg consumption",
+      "totalSpent": "Fuel spend YTD",
+      "fills": "Fill-ups"
+    },
+    "marketplace": {
+      "subtitle": "Sell with Certified trust tier — Pro unlocks the highest badge.",
+      "plan": "Your plan",
+      "maxTier": "Max trust tier",
+      "certified": "Certified",
+      "aiCopy": "AI listing copy",
+      "included": "Included",
+      "certifiedBadge": "CarCare Certified",
+      "published": "Published",
+      "views": "{count} views",
+      "inquiries": "{count} inquiries"
+    },
+    "passport": {
+      "subtitle": "Shareable digital vehicle passport with QR code.",
+      "scanHint": "Scan to open public history",
+      "vehicle": "Vehicle",
+      "publicUrl": "Public link",
+      "includes": "Passport includes",
+      "itemHistory": "Verified service timeline",
+      "itemDocs": "Document checklist",
+      "itemScore": "Trust score summary",
+      "enabled": "Passport enabled"
+    },
+    "vin": {
+      "subtitle": "Decode VIN to autofill vehicle data — same as the real app.",
+      "label": "Vehicle identification number (VIN)",
+      "decode": "Decode VIN",
+      "invalid": "Enter a valid 17-character VIN.",
+      "reportTitle": "VIN decode report",
+      "partial": "Partial data",
+      "complete": "Complete decode",
+      "pdfPreview": "Preview PDF report",
+      "fields": {
+        "make": "Make",
+        "model": "Model",
+        "year": "Year",
+        "fuel": "Fuel",
+        "transmission": "Transmission",
+        "engine": "Engine",
+        "body": "Body class",
+        "plant": "Plant country"
+      }
     },
     "expenses": {
       "subtitle": "Fuel, service, and ownership spend at a glance.",
@@ -800,22 +858,36 @@
       }
     },
     "assistant": {
-      "subtitle": "Ask about maintenance grounded in your records.",
+      "subtitle": "Advanced AI grounded in your service records — Pro includes 1,000 questions/month.",
       "user": "When should I book the next service for the BMW?",
       "reply": "Based on the last oil change at 122,700 km and your current 124,500 km, plan a small service within the next 1,800 km — before longer summer trips.",
       "placeholder": "Ask the AI assistant…",
       "send": "Send",
-      "locked": "Chat is illustrative in demo. Create an account to use live AI."
+      "unlocked": "Demo AI with sample replies. Create an account for live AI on your real records.",
+      "quota": "AI quota: {used} / {limit} this month"
     },
     "billing": {
-      "subtitle": "Plans shown for illustration.",
+      "subtitle": "You are viewing the Pro plan — everything included.",
       "plan": "Current plan",
-      "perMonth": "/month"
+      "perMonth": "/month",
+      "included": "Included",
+      "entitlements": {
+        "vehicles": "Vehicles",
+        "ai": "AI questions / month",
+        "storage": "Document storage",
+        "pdf": "PDF vehicle reports",
+        "marketplace": "Marketplace trust tier",
+        "passport": "Digital passport",
+        "vin": "VIN decoder",
+        "fuel": "Fuel log"
+      }
     },
     "profile": {
-      "subtitle": "Demo profile details.",
+      "subtitle": "Demo profile on the Pro plan.",
       "name": "Name",
-      "plan": "Plan"
+      "plan": "Plan",
+      "storage": "Storage used",
+      "aiQuota": "AI quota"
     }
   },
   "auth": {

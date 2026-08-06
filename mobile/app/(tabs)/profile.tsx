@@ -57,8 +57,8 @@ export default function ProfileScreen() {
 
       {isDemo ? (
         <Text style={styles.hint}>
-          Demo data is not saved. Create a free account on the web or register
-          here for your real garage.
+          Pro plan demo — VIN, PDF, passport, fuel, marketplace, and AI included.
+          Nothing is saved. Create a free account for your real garage.
         </Text>
       ) : null}
 
