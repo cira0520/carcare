@@ -4,12 +4,18 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useAuth } from "../src/auth/AuthContext";
+import {
+  DEMO_PROFILE_ORDER,
+  DEMO_PROFILES,
+  type DemoProfileId,
+} from "../src/demo/data";
 import { Button, Field } from "../src/ui";
 import { colors, radii, shadows, spacing, typography } from "../src/theme";
 import { getApiBaseUrl } from "../src/api/client";
@@ -21,6 +27,7 @@ export default function LoginScreen() {
   const [name, setName] = useState("");
   const [mode, setMode] = useState<"login" | "register">("login");
   const [busy, setBusy] = useState(false);
+  const [demoProfile, setDemoProfile] = useState<DemoProfileId>("pro");
 
   async function onSubmit() {
     setBusy(true);
@@ -40,7 +47,7 @@ export default function LoginScreen() {
   async function onDemo() {
     setBusy(true);
     try {
-      await enterDemo();
+      await enterDemo(demoProfile);
     } catch (e) {
       Alert.alert("Error", e instanceof Error ? e.message : "Demo failed");
     } finally {
@@ -67,6 +74,11 @@ export default function LoginScreen() {
         style={styles.inner}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
         <Text style={styles.badge}>CarCare Digital</Text>
         <Text style={styles.brand}>
           {mode === "login" ? "Welcome back" : "Create account"}
@@ -121,12 +133,34 @@ export default function LoginScreen() {
 
           <View style={styles.orRow}>
             <View style={styles.orLine} />
-            <Text style={styles.orText}>or</Text>
+            <Text style={styles.orText}>or try demo</Text>
             <View style={styles.orLine} />
           </View>
 
+          <Text style={styles.demoTitle}>Pick a plan profile</Text>
+          <Text style={styles.demoSub}>
+            Compare Free, Plus, Pro, and Business before you subscribe.
+          </Text>
+          <View style={styles.demoGrid}>
+            {DEMO_PROFILE_ORDER.map((id) => {
+              const profile = DEMO_PROFILES[id];
+              const selected = demoProfile === id;
+              return (
+                <Pressable
+                  key={id}
+                  onPress={() => setDemoProfile(id)}
+                  style={[styles.demoCard, selected && styles.demoCardActive]}
+                >
+                  <Text style={styles.demoCardTitle}>{profile.displayName}</Text>
+                  <Text style={styles.demoCardPrice}>{profile.priceLabel}</Text>
+                  <Text style={styles.demoCardHint}>{profile.hint}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+
           <Button
-            label={busy ? "…" : "Try Pro demo"}
+            label={busy ? "…" : `Enter ${DEMO_PROFILES[demoProfile].displayName} demo`}
             variant="ghost"
             onPress={onDemo}
             disabled={busy}
@@ -134,6 +168,7 @@ export default function LoginScreen() {
         </View>
 
         <Text style={styles.api}>API: {getApiBaseUrl()}</Text>
+        </ScrollView>
       </KeyboardAvoidingView>
     </View>
   );
@@ -141,10 +176,12 @@ export default function LoginScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  inner: {
-    flex: 1,
+  inner: { flex: 1 },
+  scroll: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: spacing.lg,
+    paddingBottom: spacing.xl,
   },
   badge: {
     ...typography.label,
@@ -181,6 +218,40 @@ const styles = StyleSheet.create({
   },
   orLine: { flex: 1, height: 1, backgroundColor: colors.border },
   orText: { color: colors.muted, fontSize: 12 },
+  demoTitle: {
+    color: colors.text,
+    fontWeight: "700",
+    fontSize: 14,
+    marginBottom: 4,
+  },
+  demoSub: {
+    color: colors.muted,
+    fontSize: 12,
+    lineHeight: 18,
+    marginBottom: 12,
+  },
+  demoGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: 14,
+  },
+  demoCard: {
+    width: "48%",
+    flexGrow: 1,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: 10,
+    backgroundColor: "rgba(255,255,255,0.03)",
+  },
+  demoCardActive: {
+    borderColor: colors.accent,
+    backgroundColor: colors.accentSoft,
+  },
+  demoCardTitle: { color: colors.text, fontWeight: "700", fontSize: 13 },
+  demoCardPrice: { color: colors.accent, fontSize: 11, marginTop: 2 },
+  demoCardHint: { color: colors.muted, fontSize: 10, lineHeight: 14, marginTop: 4 },
   api: {
     color: colors.muted,
     fontSize: 11,

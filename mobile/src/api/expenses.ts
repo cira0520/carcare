@@ -1,5 +1,5 @@
 import { apiFetch, getToken } from "./client";
-import { DEMO_TOKEN } from "../demo/data";
+import { isDemoToken } from "../demo/data";
 
 export type Expense = {
   id: string;
@@ -14,7 +14,7 @@ export type Expense = {
 };
 
 async function isDemo() {
-  return (await getToken()) === DEMO_TOKEN;
+  return isDemoToken(await getToken());
 }
 
 export async function listExpenses(vehicleId?: string) {

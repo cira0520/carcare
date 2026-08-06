@@ -726,18 +726,18 @@
   "demo": {
     "metaTitle": "Demo — CarCare Digital",
     "metaDescription": "Isprobajte punu Pro garažu CarCare Digital bez kreiranja naloga.",
-    "badge": "Interaktivni demo · Pro plan",
+    "badge": "Interaktivni demo",
     "loginTitle": "Demo prijava",
-    "loginSubtitle": "Istražite sve Pro funkcije — VIN dekoder, PDF izveštaji, evidencija goriva, marketplace, digitalni pasoš i AI asistent. Pravi nalog nije potreban.",
+    "loginSubtitle": "Izaberite demo profil — Free, Plus, Pro ili Business — i uporedite šta svaka pretplata otključava. Pravi nalog nije potreban.",
     "email": "Email",
     "password": "Lozinka",
-    "hint": "Demo podaci su već uneti. Otvara Pro garažu sa svim premium funkcijama.",
+    "hint": "Izaberite profil iznad, pa uđite u demo. Plan možete promeniti u headeru ili na profil tabu.",
     "enter": "Uđi u demo",
     "entering": "Otvaranje dema…",
     "wantReal": "Želite sopstvenu garažu?",
     "createAccount": "Napravi besplatan nalog",
     "backHome": "Nazad na početnu",
-    "bannerTitle": "Demo režim · Pro plan",
+    "bannerTitle": "Demo režim",
     "bannerBody": "Samo primerni podaci — ništa se ne čuva.",
     "exit": "Izađi iz dema",
     "navLabel": "Demo navigacija",
@@ -882,11 +882,93 @@
       }
     },
     "profile": {
-      "subtitle": "Demo profil na Pro planu.",
+      "subtitle": "Uporedite demo profile i odmah promenite plan.",
       "name": "Ime",
       "plan": "Plan",
       "storage": "Iskorišćeno skladište",
       "aiQuota": "AI kvota"
+    },
+    "profiles": {
+      "pickTitle": "Izaberite demo profil",
+      "pickSubtitle": "Vidite tačno šta dobijaju Free, Plus, Pro i Business pretplatnici.",
+      "switch": "Plan",
+      "viewingAs": "Pregled kao {plan}",
+      "freePrice": "Besplatno",
+      "notIncluded": "Nije uključeno",
+      "requiresPlus": "Zahteva Plus ili viši",
+      "requiresPro": "Zahteva Pro",
+      "lockedVehicleTitle": "Dodatno vozilo zaključano",
+      "lockedVehicleBody": "Free uključuje 1 vozilo. Nadogradite na {plan} za više mesta u garaži.",
+      "lockedPdfTitle": "PDF izveštaji zaključani",
+      "lockedPdfBody": "PDF izveštaji su uključeni u Plus i Pro planu.",
+      "lockedAiTitle": "Mesečna AI kvota potrošena",
+      "lockedAiBody": "Free uključuje 10 AI pitanja mesečno. Nadogradite na {plan} za više.",
+      "lockedMarketplaceTitle": "Viši marketplace nivo zaključan",
+      "lockedMarketplaceBody": "Nadogradite za Verified ili Certified bedž i AI tekst oglasa.",
+      "aiBasicOnly": "Free plan koristi osnovni AI kontekst. Plus daje napredne odgovore na celu istoriju.",
+      "free": {
+        "hint": "1 vozilo · 10 AI/mes · osnovni marketplace · bez PDF",
+        "dashboard": "Free garaža — osnovno praćenje sa limitima na vozila, AI i PDF.",
+        "assistant": "Osnovni AI asistent — 10 pitanja mesečno.",
+        "marketplace": "Osnovni marketplace — Certified oglasi zahtevaju Plus ili Pro."
+      },
+      "plus": {
+        "hint": "3 vozila · 300 AI/mes · PDF · Verified marketplace",
+        "dashboard": "Plus garaža — glavni plan za vozače sa PDF-om i Verified oglasima.",
+        "assistant": "Napredni AI sa punom servisnom istorijom — 300 pitanja mesečno.",
+        "marketplace": "Verified bedž i AI tekst oglasa na marketplace-u."
+      },
+      "pro": {
+        "hint": "Neograničeno vozila · 1000 AI/mes · Certified marketplace · 20 GB",
+        "dashboard": "Pro garaža — maksimum potrošačkih funkcija uključujući Certified marketplace.",
+        "assistant": "Napredni AI sa najvećom potrošačkom kvotom — 1.000 pitanja mesečno.",
+        "marketplace": "Certified bedž, neograničeni oglasi i marketplace AI asistent."
+      },
+      "business": {
+        "hint": "Workshop portal · tim · radni nalozi · B2B AI",
+        "dashboard": "Business workshop portal za servisne naloge.",
+        "assistant": "Workshop AI za dijagnostiku i komunikaciju sa klijentima.",
+        "marketplace": "Dealer oglasi i B2B marketplace alati."
+      }
+    },
+    "business": {
+      "banner": "Business workshop demo — klijenti, radni nalozi i tim.",
+      "badge": "Workshop portal",
+      "dashboardSubtitle": "Upravljajte klijentima, vozilima, radnim nalozima i timom na jednom mestu.",
+      "recentOrders": "Skorašnji radni nalozi",
+      "statusInProgress": "U toku",
+      "statusWaiting": "Čeka delove",
+      "statusDone": "Završeno",
+      "unlimited": "Neograničeno",
+      "aiSubtitle": "Business AI kvota za dijagnostiku, odgovore klijentima i rad u servisu.",
+      "aiSample": "Predlog za WO-1042: potvrdite ulje 5W-30 LL-04 i pošaljite SMS klijentu za preuzimanje.",
+      "teamSeats": "Mesta u timu na Business planu: {max}",
+      "features": {
+        "multiBranch": "Podrška za više lokacija",
+        "api": "API pristup",
+        "advancedStats": "Napredna workshop statistika",
+        "photos": "Fotografije posla i prilozi"
+      },
+      "metrics": {
+        "customers": "Klijenti",
+        "vehicles": "Vozila u servisu",
+        "openOrders": "Otvoreni nalozi",
+        "revenue": "Prihod MTD"
+      },
+      "stats": {
+        "revenue": "Prihod ovog meseca",
+        "completed": "Završeni poslovi"
+      },
+      "nav": {
+        "dashboard": "Dashboard",
+        "customers": "Klijenti",
+        "vehicles": "Vozila",
+        "workOrders": "Radni nalozi",
+        "stats": "Statistika",
+        "ai": "Workshop AI",
+        "team": "Tim",
+        "billing": "Naplata"
+      }
     }
   },
   "auth": {

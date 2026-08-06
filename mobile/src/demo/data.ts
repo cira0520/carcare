@@ -6,16 +6,121 @@ import type {
 } from "../api/vehicles";
 import type { MobileUser } from "../api/auth";
 
-export const DEMO_TOKEN = "demo";
+export type DemoProfileId = "free" | "plus" | "pro" | "business";
 
-export const demoUser: MobileUser = {
-  id: "demo-user",
-  email: "demo@carcaredigital.com",
-  name: "Demo User",
-  locale: "en",
-  theme: "dark",
-  plan: "pro",
+export const DEMO_PROFILE_ORDER: DemoProfileId[] = [
+  "free",
+  "plus",
+  "pro",
+  "business",
+];
+
+/** @deprecated Legacy token — treated as Pro. */
+export const DEMO_TOKEN = "demo";
+export const DEMO_TOKEN_PREFIX = "demo:";
+
+export type DemoProfileConfig = {
+  id: DemoProfileId;
+  plan: string;
+  displayName: string;
+  priceLabel: string;
+  hint: string;
+  vehicleSlots: number;
+  aiUsed: number;
+  aiLimit: number;
+  pdfReports: boolean;
+  isWorkshop: boolean;
 };
+
+export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
+  free: {
+    id: "free",
+    plan: "free",
+    displayName: "Free",
+    priceLabel: "Free",
+    hint: "1 vehicle · 10 AI/mo · no PDF",
+    vehicleSlots: 1,
+    aiUsed: 10,
+    aiLimit: 10,
+    pdfReports: false,
+    isWorkshop: false,
+  },
+  plus: {
+    id: "plus",
+    plan: "premium",
+    displayName: "Plus",
+    priceLabel: "€4.99/mo",
+    hint: "3 vehicles · 300 AI/mo · PDF",
+    vehicleSlots: 2,
+    aiUsed: 48,
+    aiLimit: 300,
+    pdfReports: true,
+    isWorkshop: false,
+  },
+  pro: {
+    id: "pro",
+    plan: "pro",
+    displayName: "Pro",
+    priceLabel: "€9.99/mo",
+    hint: "Unlimited vehicles · 1000 AI/mo",
+    vehicleSlots: 2,
+    aiUsed: 24,
+    aiLimit: 1000,
+    pdfReports: true,
+    isWorkshop: false,
+  },
+  business: {
+    id: "business",
+    plan: "business",
+    displayName: "Business",
+    priceLabel: "€99.99/mo",
+    hint: "Workshop portal · team · work orders",
+    vehicleSlots: 0,
+    aiUsed: 186,
+    aiLimit: 5000,
+    pdfReports: true,
+    isWorkshop: true,
+  },
+};
+
+export function demoTokenForProfile(id: DemoProfileId): string {
+  return `${DEMO_TOKEN_PREFIX}${id}`;
+}
+
+export function isDemoToken(token: string | null | undefined): boolean {
+  return token === DEMO_TOKEN || (typeof token === "string" && token.startsWith(DEMO_TOKEN_PREFIX));
+}
+
+export function getDemoProfileIdFromToken(
+  token: string | null | undefined,
+): DemoProfileId {
+  if (!token || token === DEMO_TOKEN) return "pro";
+  if (!token.startsWith(DEMO_TOKEN_PREFIX)) return "pro";
+  const id = token.slice(DEMO_TOKEN_PREFIX.length) as DemoProfileId;
+  return DEMO_PROFILES[id] ? id : "pro";
+}
+
+export function getDemoProfile(token: string | null | undefined): DemoProfileConfig {
+  return DEMO_PROFILES[getDemoProfileIdFromToken(token)];
+}
+
+export function getDemoUser(profileId: DemoProfileId): MobileUser {
+  const p = DEMO_PROFILES[profileId];
+  return {
+    id: `demo-user-${profileId}`,
+    email:
+      profileId === "business"
+        ? "demo-workshop@carcaredigital.com"
+        : `demo-${profileId}@carcaredigital.com`,
+    name: profileId === "business" ? "Demo Workshop" : `Demo ${p.displayName}`,
+    locale: "en",
+    theme: "dark",
+    plan: p.plan,
+  };
+}
+
+/** @deprecated Use getDemoUser(getDemoProfileIdFromToken(token)). */
+export const demoUser = getDemoUser("pro");
 
 export const demoVehicles: Vehicle[] = [
   {
@@ -178,6 +283,10 @@ export const demoMarketplaceListing = {
   inquiries: 6,
 };
 
+export function getDemoVehiclesForProfile(profileId: DemoProfileId) {
+  return demoVehicles.slice(0, DEMO_PROFILES[profileId].vehicleSlots);
+}
+
 export function getDemoVehicle(id: string) {
   return demoVehicles.find((v) => v.id === id) || null;
 }
@@ -204,7 +313,8 @@ export function getDemoPassport(vehicleId: string): PassportState {
   };
 }
 
-export function getDemoAdvisor(): AdvisorPanel {
+export function getDemoAdvisor(profileId: DemoProfileId = "pro"): AdvisorPanel {
+  const p = DEMO_PROFILES[profileId];
   return {
     messages: [
       {
@@ -222,16 +332,20 @@ export function getDemoAdvisor(): AdvisorPanel {
       },
     ],
     quota: {
-      plan: "pro",
-      used: 24,
-      limit: 1000,
-      remaining: 976,
+      plan: p.plan,
+      used: p.aiUsed,
+      limit: p.aiLimit,
+      remaining: Math.max(0, p.aiLimit - p.aiUsed),
     },
   };
 }
 
-export function pickDemoAdvisorReply(question: string): string {
+export function pickDemoAdvisorReply(question: string, profileId: DemoProfileId = "pro"): string {
   const lower = question.toLowerCase();
+  const p = DEMO_PROFILES[profileId];
+  if (!p.pdfReports && (lower.includes("pdf") || lower.includes("report"))) {
+    return "PDF vehicle reports require Plus or Pro. Upgrade in Billing on the web app.";
+  }
   if (lower.includes("vin")) {
     return "VIN WBADEMO520D00001 decodes to BMW 520d (2019, diesel). Pro includes unlimited VIN decode with NHTSA data autofill.";
   }

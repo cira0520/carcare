@@ -1,5 +1,11 @@
 import { apiFetch, getToken, setToken } from "./client";
-import { DEMO_TOKEN, demoUser } from "../demo/data";
+import {
+  demoTokenForProfile,
+  getDemoProfileIdFromToken,
+  getDemoUser,
+  isDemoToken,
+  type DemoProfileId,
+} from "../demo/data";
 
 export type MobileUser = {
   id: string;
@@ -44,21 +50,23 @@ export async function register(input: {
   return data.user;
 }
 
-export async function enterDemo() {
-  await setToken(DEMO_TOKEN);
-  return demoUser;
+export async function enterDemo(profileId: DemoProfileId = "pro") {
+  await setToken(demoTokenForProfile(profileId));
+  return getDemoUser(profileId);
 }
 
 export async function me() {
   const token = await getToken();
-  if (token === DEMO_TOKEN) return demoUser;
+  if (isDemoToken(token)) {
+    return getDemoUser(getDemoProfileIdFromToken(token));
+  }
   return apiFetch<MobileUser>("/api/v1/auth/me");
 }
 
 export async function logout() {
   const token = await getToken();
   try {
-    if (token && token !== DEMO_TOKEN) {
+    if (token && !isDemoToken(token)) {
       await apiFetch("/api/v1/auth/logout", { method: "POST" });
     }
   } finally {

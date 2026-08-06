@@ -1,7 +1,4 @@
-/** Sample data for the interactive /demo experience (Pro plan showcase). */
-
-export const DEMO_PLAN = "Pro" as const;
-export const DEMO_PLAN_PRICE = "9.99";
+/** Sample data for the interactive /demo experience. */
 
 export const DEMO_VIN = "WBADEMO520D00001";
 
@@ -115,14 +112,3 @@ export const DEMO_ASSISTANT_REPLIES: Record<string, string> = {
   marketplace:
     "Your Pro plan unlocks Certified marketplace listings with the CarCare Verified badge and AI listing copy assistant.",
 };
-
-export const PRO_ENTITLEMENTS = [
-  { key: "vehicles", value: "999" },
-  { key: "ai", value: "1000" },
-  { key: "storage", value: "20 GB" },
-  { key: "pdf", value: "yes" },
-  { key: "marketplace", value: "certified" },
-  { key: "passport", value: "yes" },
-  { key: "vin", value: "yes" },
-  { key: "fuel", value: "yes" },
-] as const;

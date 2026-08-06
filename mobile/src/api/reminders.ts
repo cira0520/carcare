@@ -1,5 +1,5 @@
 import { apiFetch, getToken } from "./client";
-import { DEMO_TOKEN } from "../demo/data";
+import { isDemoToken } from "../demo/data";
 
 export type Reminder = {
   id: string;
@@ -18,7 +18,7 @@ export type Reminder = {
 };
 
 async function isDemo() {
-  return (await getToken()) === DEMO_TOKEN;
+  return isDemoToken(await getToken());
 }
 
 export async function listReminders(vehicleId?: string) {

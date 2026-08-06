@@ -727,18 +727,18 @@
   "demo": {
     "metaTitle": "Demo — CarCare Digital",
     "metaDescription": "Try a full Pro-plan CarCare Digital garage without creating an account.",
-    "badge": "Interactive demo · Pro plan",
+    "badge": "Interactive demo",
     "loginTitle": "Demo sign in",
-    "loginSubtitle": "Explore every Pro feature — VIN decode, PDF reports, fuel log, marketplace, digital passport, and AI assistant. No real account required.",
+    "loginSubtitle": "Pick a plan profile — Free, Plus, Pro, or Business — and compare what each subscription unlocks. No real account required.",
     "email": "Email",
     "password": "Password",
-    "hint": "Demo credentials are prefilled. Opens a Pro garage with all premium features unlocked.",
+    "hint": "Choose a profile above, then enter the demo. Switch plans anytime from the header or profile tab.",
     "enter": "Enter demo",
     "entering": "Opening demo…",
     "wantReal": "Ready for your own garage?",
     "createAccount": "Create free account",
     "backHome": "Back to home",
-    "bannerTitle": "Demo mode · Pro plan",
+    "bannerTitle": "Demo mode",
     "bannerBody": "Sample data only — nothing is saved.",
     "exit": "Exit demo",
     "navLabel": "Demo navigation",
@@ -883,11 +883,93 @@
       }
     },
     "profile": {
-      "subtitle": "Demo profile on the Pro plan.",
+      "subtitle": "Compare demo profiles and switch plans instantly.",
       "name": "Name",
       "plan": "Plan",
       "storage": "Storage used",
       "aiQuota": "AI quota"
+    },
+    "profiles": {
+      "pickTitle": "Choose a demo profile",
+      "pickSubtitle": "See exactly what Free, Plus, Pro, and Business subscribers get.",
+      "switch": "Plan",
+      "viewingAs": "Viewing as {plan}",
+      "freePrice": "Free",
+      "notIncluded": "Not included",
+      "requiresPlus": "Requires Plus or higher",
+      "requiresPro": "Requires Pro",
+      "lockedVehicleTitle": "Extra vehicle slot locked",
+      "lockedVehicleBody": "Free includes 1 vehicle. Upgrade to {plan} for more garage slots.",
+      "lockedPdfTitle": "PDF reports locked",
+      "lockedPdfBody": "PDF vehicle reports are included on Plus and Pro.",
+      "lockedAiTitle": "Monthly AI quota reached",
+      "lockedAiBody": "Free includes 10 AI questions per month. Upgrade to {plan} for more.",
+      "lockedMarketplaceTitle": "Higher marketplace tier locked",
+      "lockedMarketplaceBody": "Upgrade to publish with Verified or Certified trust badges and AI listing copy.",
+      "aiBasicOnly": "Free plan uses basic AI context. Upgrade to Plus for advanced answers grounded in full history.",
+      "free": {
+        "hint": "1 vehicle · 10 AI/mo · basic marketplace · no PDF",
+        "dashboard": "Free garage — core tracking with tight limits on vehicles, AI, and PDF export.",
+        "assistant": "Basic AI assistant — 10 questions per month.",
+        "marketplace": "Basic marketplace tier — Certified listings require Plus or Pro."
+      },
+      "plus": {
+        "hint": "3 vehicles · 300 AI/mo · PDF · Verified marketplace",
+        "dashboard": "Plus garage — the mainstream driver plan with PDF export and Verified listings.",
+        "assistant": "Advanced AI with full service history context — 300 questions per month.",
+        "marketplace": "Verified trust badge and AI listing copy on marketplace."
+      },
+      "pro": {
+        "hint": "Unlimited vehicles · 1000 AI/mo · Certified marketplace · 20 GB",
+        "dashboard": "Pro garage — maximum consumer features including Certified marketplace path.",
+        "assistant": "Advanced AI with the highest consumer quota — 1,000 questions per month.",
+        "marketplace": "Certified trust badge, unlimited listings, and marketplace AI assistant."
+      },
+      "business": {
+        "hint": "Workshop portal · team seats · work orders · B2B AI",
+        "dashboard": "Business workshop portal for service accounts.",
+        "assistant": "Workshop AI for diagnostics and customer comms.",
+        "marketplace": "Dealer listings and B2B marketplace tools."
+      }
+    },
+    "business": {
+      "banner": "Business workshop demo — customers, work orders, and team tools.",
+      "badge": "Workshop portal",
+      "dashboardSubtitle": "Manage customers, vehicles, work orders, and team access from one place.",
+      "recentOrders": "Recent work orders",
+      "statusInProgress": "In progress",
+      "statusWaiting": "Waiting parts",
+      "statusDone": "Completed",
+      "unlimited": "Unlimited",
+      "aiSubtitle": "Business AI quota for diagnostics, customer replies, and shop workflows.",
+      "aiSample": "Suggested reply for WO-1042: confirm oil spec 5W-30 LL-04 and send pickup SMS to customer.",
+      "teamSeats": "Team seats on Business plan: {max}",
+      "features": {
+        "multiBranch": "Multi-branch support",
+        "api": "API access",
+        "advancedStats": "Advanced workshop statistics",
+        "photos": "Job photos and attachments"
+      },
+      "metrics": {
+        "customers": "Customers",
+        "vehicles": "Vehicles in shop",
+        "openOrders": "Open orders",
+        "revenue": "Revenue MTD"
+      },
+      "stats": {
+        "revenue": "Revenue this month",
+        "completed": "Completed jobs"
+      },
+      "nav": {
+        "dashboard": "Dashboard",
+        "customers": "Customers",
+        "vehicles": "Vehicles",
+        "workOrders": "Work orders",
+        "stats": "Statistics",
+        "ai": "Workshop AI",
+        "team": "Team",
+        "billing": "Billing"
+      }
     }
   },
   "auth": {

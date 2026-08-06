@@ -1,11 +1,12 @@
 import { apiFetch, getToken } from "./client";
 import {
-  DEMO_TOKEN,
-  demoVehicles,
   getDemoAdvisor,
   getDemoPassport,
+  getDemoProfileIdFromToken,
   getDemoServices,
   getDemoVehicle,
+  getDemoVehiclesForProfile,
+  isDemoToken,
   pickDemoAdvisorReply,
 } from "../demo/data";
 
@@ -55,12 +56,18 @@ export type AdvisorPanel = {
   };
 };
 
+async function demoProfileId() {
+  return getDemoProfileIdFromToken(await getToken());
+}
+
 async function isDemo() {
-  return (await getToken()) === DEMO_TOKEN;
+  return isDemoToken(await getToken());
 }
 
 export async function listVehicles() {
-  if (await isDemo()) return demoVehicles;
+  if (await isDemo()) {
+    return getDemoVehiclesForProfile(await demoProfileId());
+  }
   return apiFetch<Vehicle[]>("/api/v1/vehicles");
 }
 
@@ -162,7 +169,7 @@ export async function enablePassport(vehicleId: string) {
 }
 
 export async function getAdvisor(vehicleId: string) {
-  if (await isDemo()) return getDemoAdvisor();
+  if (await isDemo()) return getDemoAdvisor(await demoProfileId());
   return apiFetch<AdvisorPanel>(`/api/v1/vehicles/${vehicleId}/advisor`);
 }
 
@@ -172,8 +179,9 @@ export async function askAdvisor(
   locale = "en",
 ) {
   if (await isDemo()) {
-    const panel = getDemoAdvisor();
-    const answer = pickDemoAdvisorReply(question);
+    const profileId = await demoProfileId();
+    const panel = getDemoAdvisor(profileId);
+    const answer = pickDemoAdvisorReply(question, profileId);
     return {
       ok: true as const,
       answer,

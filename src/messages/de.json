@@ -726,18 +726,18 @@
   "demo": {
     "metaTitle": "Demo — CarCare Digital",
     "metaDescription": "Probieren Sie eine volle Pro-Garage von CarCare Digital ohne Konto.",
-    "badge": "Interaktive Demo · Pro-Plan",
+    "badge": "Interaktive Demo",
     "loginTitle": "Demo-Anmeldung",
-    "loginSubtitle": "Erkunden Sie alle Pro-Funktionen — VIN-Decoder, PDF-Berichte, Tankbuch, Marktplatz, digitaler Pass und AI-Assistent. Kein echtes Konto nötig.",
+    "loginSubtitle": "Wählen Sie ein Demo-Profil — Free, Plus, Pro oder Business — und vergleichen Sie die enthaltenen Funktionen. Kein echtes Konto nötig.",
     "email": "E-Mail",
     "password": "Passwort",
-    "hint": "Demo-Zugangsdaten sind vorausgefüllt. Öffnet eine Pro-Garage mit allen Premium-Funktionen.",
+    "hint": "Profil oben wählen, dann Demo starten. Plan jederzeit im Header oder Profil-Tab wechseln.",
     "enter": "Demo starten",
     "entering": "Demo wird geöffnet…",
     "wantReal": "Bereit für Ihre eigene Garage?",
     "createAccount": "Kostenloses Konto erstellen",
     "backHome": "Zurück zur Startseite",
-    "bannerTitle": "Demo-Modus · Pro-Plan",
+    "bannerTitle": "Demo-Modus",
     "bannerBody": "Nur Beispieldaten — nichts wird gespeichert.",
     "exit": "Demo beenden",
     "navLabel": "Demo-Navigation",
@@ -882,11 +882,93 @@
       }
     },
     "profile": {
-      "subtitle": "Demo-Profil im Pro-Plan.",
+      "subtitle": "Demo-Profile vergleichen und den Plan sofort wechseln.",
       "name": "Name",
       "plan": "Plan",
       "storage": "Speicher genutzt",
       "aiQuota": "AI-Kontingent"
+    },
+    "profiles": {
+      "pickTitle": "Demo-Profil wählen",
+      "pickSubtitle": "Sehen Sie genau, was Free-, Plus-, Pro- und Business-Abonnenten erhalten.",
+      "switch": "Plan",
+      "viewingAs": "Ansicht als {plan}",
+      "freePrice": "Kostenlos",
+      "notIncluded": "Nicht enthalten",
+      "requiresPlus": "Plus oder höher erforderlich",
+      "requiresPro": "Pro erforderlich",
+      "lockedVehicleTitle": "Zusätzlicher Fahrzeugplatz gesperrt",
+      "lockedVehicleBody": "Free enthält 1 Fahrzeug. Upgrade auf {plan} für mehr Plätze.",
+      "lockedPdfTitle": "PDF-Berichte gesperrt",
+      "lockedPdfBody": "PDF-Fahrzeugberichte sind in Plus und Pro enthalten.",
+      "lockedAiTitle": "Monatliches AI-Kontingent erreicht",
+      "lockedAiBody": "Free enthält 10 AI-Fragen pro Monat. Upgrade auf {plan} für mehr.",
+      "lockedMarketplaceTitle": "Höhere Marktplatz-Stufe gesperrt",
+      "lockedMarketplaceBody": "Upgrade für Verified- oder Certified-Badge und AI-Inseratstext.",
+      "aiBasicOnly": "Free nutzt basic AI-Kontext. Plus liefert erweiterte Antworten mit voller Historie.",
+      "free": {
+        "hint": "1 Fahrzeug · 10 AI/Monat · Basic-Marktplatz · kein PDF",
+        "dashboard": "Free-Garage — Kernfunktionen mit engen Limits bei Fahrzeugen, AI und PDF.",
+        "assistant": "Basic AI-Assistent — 10 Fragen pro Monat.",
+        "marketplace": "Basic-Marktplatz — Certified-Inserate erfordern Plus oder Pro."
+      },
+      "plus": {
+        "hint": "3 Fahrzeuge · 300 AI/Monat · PDF · Verified-Marktplatz",
+        "dashboard": "Plus-Garage — der Standardplan mit PDF-Export und Verified-Inseraten.",
+        "assistant": "Erweiterte AI mit voller Servicehistorie — 300 Fragen pro Monat.",
+        "marketplace": "Verified-Badge und AI-Inseratstext auf dem Marktplatz."
+      },
+      "pro": {
+        "hint": "Unbegrenzte Fahrzeuge · 1000 AI/Monat · Certified-Marktplatz · 20 GB",
+        "dashboard": "Pro-Garage — maximale Consumer-Funktionen inkl. Certified-Marktplatz.",
+        "assistant": "Erweiterte AI mit dem höchsten Consumer-Kontingent — 1.000 Fragen pro Monat.",
+        "marketplace": "Certified-Badge, unbegrenzte Inserate und Marktplatz-AI."
+      },
+      "business": {
+        "hint": "Werkstatt-Portal · Team · Aufträge · B2B-AI",
+        "dashboard": "Business-Werkstattportal für Servicekonten.",
+        "assistant": "Werkstatt-AI für Diagnose und Kundenkommunikation.",
+        "marketplace": "Händler-Inserate und B2B-Marktplatz-Tools."
+      }
+    },
+    "business": {
+      "banner": "Business-Werkstatt-Demo — Kunden, Aufträge und Team-Tools.",
+      "badge": "Werkstatt-Portal",
+      "dashboardSubtitle": "Kunden, Fahrzeuge, Aufträge und Teamzugriff an einem Ort verwalten.",
+      "recentOrders": "Aktuelle Aufträge",
+      "statusInProgress": "In Arbeit",
+      "statusWaiting": "Wartet auf Teile",
+      "statusDone": "Abgeschlossen",
+      "unlimited": "Unbegrenzt",
+      "aiSubtitle": "Business-AI-Kontingent für Diagnose, Kundenantworten und Werkstatt-Workflows.",
+      "aiSample": "Vorschlag für WO-1042: Ölspezifikation 5W-30 LL-04 bestätigen und Abhol-SMS senden.",
+      "teamSeats": "Teamplätze im Business-Plan: {max}",
+      "features": {
+        "multiBranch": "Multi-Standort-Unterstützung",
+        "api": "API-Zugang",
+        "advancedStats": "Erweiterte Werkstatt-Statistik",
+        "photos": "Job-Fotos und Anhänge"
+      },
+      "metrics": {
+        "customers": "Kunden",
+        "vehicles": "Fahrzeuge in der Werkstatt",
+        "openOrders": "Offene Aufträge",
+        "revenue": "Umsatz MTD"
+      },
+      "stats": {
+        "revenue": "Umsatz diesen Monat",
+        "completed": "Abgeschlossene Jobs"
+      },
+      "nav": {
+        "dashboard": "Dashboard",
+        "customers": "Kunden",
+        "vehicles": "Fahrzeuge",
+        "workOrders": "Aufträge",
+        "stats": "Statistik",
+        "ai": "Werkstatt-AI",
+        "team": "Team",
+        "billing": "Abrechnung"
+      }
     }
   },
   "auth": {
