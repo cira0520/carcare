@@ -4,6 +4,9 @@ import {
   type PartnerItem,
 } from "@/features/landing/partners";
 
+/** Below this count, show a static row so one logo is not repeated across the strip. */
+const MARQUEE_MIN_UNIQUE = 5;
+
 function PartnerLogo({ partner }: { partner: PartnerItem }) {
   const image = (
     // eslint-disable-next-line @next/next/no-img-element -- dynamic admin uploads
@@ -43,13 +46,42 @@ function PartnerLogo({ partner }: { partner: PartnerItem }) {
   );
 }
 
-/** Repeat until the half-track is long enough for a seamless scroll. */
-function buildHalf(partners: PartnerItem[], minCount = 6): PartnerItem[] {
-  const half: PartnerItem[] = [];
-  while (half.length < minCount) {
-    half.push(...partners);
-  }
-  return half;
+function StaticRow({ partners }: { partners: PartnerItem[] }) {
+  return (
+    <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-2 gap-y-2 px-5 md:px-8">
+      {partners.map((partner) => (
+        <PartnerLogo key={partner.id} partner={partner} />
+      ))}
+    </div>
+  );
+}
+
+function MarqueeTrack({ partners }: { partners: PartnerItem[] }) {
+  return (
+    <div className="partners-marquee relative">
+      <div className="partners-marquee-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-12 md:w-24" />
+      <div className="partners-marquee-fade partners-marquee-fade-right pointer-events-none absolute inset-y-0 right-0 z-10 w-12 md:w-24" />
+
+      <div className="partners-marquee-viewport overflow-hidden">
+        <div className="partners-marquee-track">
+          <div className="partners-marquee-half flex shrink-0 items-center">
+            {partners.map((partner) => (
+              <PartnerLogo key={`${partner.id}-a`} partner={partner} />
+            ))}
+          </div>
+          {/* Exact copy for seamless -50% loop — not visible as spam when unique count is high */}
+          <div
+            className="partners-marquee-half partners-marquee-dup flex shrink-0 items-center"
+            aria-hidden
+          >
+            {partners.map((partner) => (
+              <PartnerLogo key={`${partner.id}-b`} partner={partner} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export async function PartnersMarquee() {
@@ -57,7 +89,7 @@ export async function PartnersMarquee() {
   if (partners.length === 0) return null;
 
   const t = await getTranslations("partners");
-  const half = buildHalf(partners);
+  const useMarquee = partners.length >= MARQUEE_MIN_UNIQUE;
 
   return (
     <section
@@ -70,33 +102,12 @@ export async function PartnersMarquee() {
         </p>
       </div>
 
-      <div className="partners-marquee relative mt-6 pb-10 md:mt-8 md:pb-12">
-        <div className="partners-marquee-fade pointer-events-none absolute inset-y-0 left-0 z-10 w-12 md:w-24" />
-        <div className="partners-marquee-fade partners-marquee-fade-right pointer-events-none absolute inset-y-0 right-0 z-10 w-12 md:w-24" />
-
-        <div className="partners-marquee-viewport overflow-hidden">
-          <div className="partners-marquee-track">
-            <div className="partners-marquee-half flex shrink-0 items-center">
-              {half.map((partner, index) => (
-                <PartnerLogo
-                  key={`${partner.id}-a-${index}`}
-                  partner={partner}
-                />
-              ))}
-            </div>
-            <div
-              className="partners-marquee-half partners-marquee-dup flex shrink-0 items-center"
-              aria-hidden
-            >
-              {half.map((partner, index) => (
-                <PartnerLogo
-                  key={`${partner.id}-b-${index}`}
-                  partner={partner}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+      <div className="mt-6 pb-10 md:mt-8 md:pb-12">
+        {useMarquee ? (
+          <MarqueeTrack partners={partners} />
+        ) : (
+          <StaticRow partners={partners} />
+        )}
       </div>
     </section>
   );
