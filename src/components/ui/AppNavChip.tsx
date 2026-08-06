@@ -10,7 +10,7 @@ type AppNavChipProps = {
 };
 
 const chipClass = (active: boolean) =>
-  `nav-chip group relative inline-flex shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-center lg:flex-row lg:gap-2 lg:rounded-lg lg:px-3 lg:py-2 lg:text-left text-sm font-medium min-w-[3.75rem] max-w-[4.75rem] lg:min-w-0 lg:max-w-none touch-manipulation ${
+  `nav-chip group relative inline-flex shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-center lg:flex-row lg:gap-2 lg:rounded-lg lg:px-3 lg:py-2 lg:text-left text-sm font-medium min-w-[3.75rem] lg:min-w-0 touch-manipulation ${
     active
       ? "bg-accent/12 text-foreground"
       : "text-muted hover:bg-background/80 hover:text-foreground"
@@ -35,7 +35,7 @@ export function AppNavChip({
       <span className={iconClass(active)}>
         <Icon className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={2} aria-hidden />
       </span>
-      <span className="nav-chip-label w-full truncate text-[10px] leading-tight lg:w-auto lg:text-sm lg:whitespace-nowrap">
+      <span className="nav-chip-label w-full px-0.5 text-center text-[10px] leading-tight line-clamp-2 lg:w-auto lg:px-0 lg:text-sm lg:line-clamp-none lg:whitespace-nowrap">
         {label}
       </span>
       {active ? (
