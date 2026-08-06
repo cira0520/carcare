@@ -120,7 +120,7 @@ const en = {
       },
       {
         title: "5. Service providers we use",
-        body: "We share data with a limited number of processors, only to the extent needed to run the service, and under contractual confidentiality and security obligations:\n\n• Hosting and infrastructure — servers, database, and object storage for your account and files.\n• Payment processing — Stripe, for subscriptions, invoices, and card handling.\n• Transactional email — our email provider, for account, reminder, and billing messages.\n• Messaging channels — WhatsApp Business and Viber Business, only when you enable those reminder channels.\n• AI processing — the configured assistant provider, which receives the question and the vehicle context needed to answer it.\n• Error monitoring and analytics — for reliability diagnostics and aggregated usage statistics.\n\nWe do not sell personal data, and we do not share it for third-party advertising.",
+        body: "We share data with a limited number of processors, only to the extent needed to run the service, and under contractual confidentiality and security obligations:\n\n• Hosting and infrastructure — servers, database, and object storage for your account and files.\n• Payment processing — Lemon Squeezy, for subscriptions, invoices, and card handling.\n• Transactional email — our email provider, for account, reminder, and billing messages.\n• Messaging channels — WhatsApp Business and Viber Business, only when you enable those reminder channels.\n• AI processing — the configured assistant provider, which receives the question and the vehicle context needed to answer it.\n• Error monitoring and analytics — for reliability diagnostics and aggregated usage statistics.\n\nWe do not sell personal data, and we do not share it for third-party advertising.",
       },
       {
         title: "6. International transfers",
@@ -252,7 +252,7 @@ const en = {
       },
       {
         title: "2. How billing works",
-        body: "Paid plans are billed in advance for each billing period — monthly or annual, as selected at checkout. Card payments are processed by Stripe. Taxes may be added depending on your location and the processor's rules.\n\nSubscriptions renew automatically at the end of each period until you cancel renewal. Manual or crypto activations run for a fixed term and simply expire, returning the account to Free.",
+        body: "Paid plans are billed in advance for each billing period — monthly or annual, as selected at checkout. Card payments are processed by Lemon Squeezy. Taxes may be added depending on your location and the processor's rules.\n\nSubscriptions renew automatically at the end of each period until you cancel renewal. Manual or crypto activations run for a fixed term and simply expire, returning the account to Free.",
       },
       {
         title: "3. How to cancel",
@@ -401,7 +401,7 @@ const sr = {
       },
       {
         title: "5. Pružaoci usluga koje koristimo",
-        body: "Podatke delimo sa ograničenim brojem obrađivača, samo u meri potrebnoj za rad servisa i uz ugovorne obaveze poverljivosti i bezbednosti:\n\n• Hosting i infrastruktura — serveri, baza podataka i skladište datoteka.\n• Obrada plaćanja — Stripe, za pretplate, račune i rad sa karticama.\n• Transakcioni email — naš email provajder, za poruke o nalogu, podsetnicima i naplati.\n• Messaging kanali — WhatsApp Business i Viber Business, samo kada uključite te kanale.\n• AI obrada — konfigurisani provajder asistenta, koji prima pitanje i kontekst vozila potreban za odgovor.\n• Nadzor grešaka i analitika — za dijagnostiku stabilnosti i agregiranu statistiku.\n\nNe prodajemo lične podatke i ne delimo ih za reklamiranje trećih strana.",
+        body: "Podatke delimo sa ograničenim brojem obrađivača, samo u meri potrebnoj za rad servisa i uz ugovorne obaveze poverljivosti i bezbednosti:\n\n• Hosting i infrastruktura — serveri, baza podataka i skladište datoteka.\n• Obrada plaćanja — Lemon Squeezy, za pretplate, račune i rad sa karticama.\n• Transakcioni email — naš email provajder, za poruke o nalogu, podsetnicima i naplati.\n• Messaging kanali — WhatsApp Business i Viber Business, samo kada uključite te kanale.\n• AI obrada — konfigurisani provajder asistenta, koji prima pitanje i kontekst vozila potreban za odgovor.\n• Nadzor grešaka i analitika — za dijagnostiku stabilnosti i agregiranu statistiku.\n\nNe prodajemo lične podatke i ne delimo ih za reklamiranje trećih strana.",
       },
       {
         title: "6. Međunarodni prenosi",
@@ -533,7 +533,7 @@ const sr = {
       },
       {
         title: "2. Kako funkcioniše naplata",
-        body: "Plaćeni paketi se naplaćuju unapred za svaki period — mesečno ili godišnje, prema izboru na plaćanju. Plaćanja karticom obrađuje Stripe. Porez se može dodati u zavisnosti od vaše lokacije i pravila procesora.\n\nPretplate se automatski obnavljaju na kraju svakog perioda dok ne otkažete obnavljanje. Ručne ili crypto aktivacije važe određeni rok i jednostavno isteknu, a nalog se vraća na Free.",
+        body: "Plaćeni paketi se naplaćuju unapred za svaki period — mesečno ili godišnje, prema izboru na plaćanju. Plaćanja karticom obrađuje Lemon Squeezy. Porez se može dodati u zavisnosti od vaše lokacije i pravila procesora.\n\nPretplate se automatski obnavljaju na kraju svakog perioda dok ne otkažete obnavljanje. Ručne ili crypto aktivacije važe određeni rok i jednostavno isteknu, a nalog se vraća na Free.",
       },
       {
         title: "3. Kako da otkažete",
@@ -682,7 +682,7 @@ const de = {
       },
       {
         title: "5. Eingesetzte Dienstleister",
-        body: "Wir geben Daten an eine begrenzte Zahl von Auftragsverarbeitern weiter, nur im erforderlichen Umfang und unter vertraglichen Vertraulichkeits- und Sicherheitspflichten:\n\n• Hosting und Infrastruktur — Server, Datenbank und Objektspeicher.\n• Zahlungsabwicklung — Stripe, für Abonnements, Rechnungen und Kartenzahlungen.\n• Transaktions-E-Mail — unser E-Mail-Dienstleister für Konto-, Erinnerungs- und Abrechnungsnachrichten.\n• Messaging-Kanäle — WhatsApp Business und Viber Business, nur bei Aktivierung dieser Kanäle.\n• AI-Verarbeitung — der konfigurierte Assistenz-Anbieter, der Frage und erforderlichen Fahrzeugkontext erhält.\n• Fehlerüberwachung und Analytics — für Stabilitätsdiagnosen und aggregierte Statistiken.\n\nWir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung Dritter weiter.",
+        body: "Wir geben Daten an eine begrenzte Zahl von Auftragsverarbeitern weiter, nur im erforderlichen Umfang und unter vertraglichen Vertraulichkeits- und Sicherheitspflichten:\n\n• Hosting und Infrastruktur — Server, Datenbank und Objektspeicher.\n• Zahlungsabwicklung — Lemon Squeezy, für Abonnements, Rechnungen und Kartenzahlungen.\n• Transaktions-E-Mail — unser E-Mail-Dienstleister für Konto-, Erinnerungs- und Abrechnungsnachrichten.\n• Messaging-Kanäle — WhatsApp Business und Viber Business, nur bei Aktivierung dieser Kanäle.\n• AI-Verarbeitung — der konfigurierte Assistenz-Anbieter, der Frage und erforderlichen Fahrzeugkontext erhält.\n• Fehlerüberwachung und Analytics — für Stabilitätsdiagnosen und aggregierte Statistiken.\n\nWir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung Dritter weiter.",
       },
       {
         title: "6. Internationale Übermittlungen",
@@ -814,7 +814,7 @@ const de = {
       },
       {
         title: "2. So funktioniert die Abrechnung",
-        body: "Bezahlte Tarife werden je Abrechnungszeitraum im Voraus abgerechnet — monatlich oder jährlich, wie beim Kauf gewählt. Kartenzahlungen verarbeitet Stripe. Je nach Standort und Vorgaben des Dienstleisters können Steuern hinzukommen.\n\nAbonnements verlängern sich am Ende jedes Zeitraums automatisch, bis Sie kündigen. Manuelle oder Krypto-Aktivierungen laufen über eine feste Laufzeit und enden mit Ablauf; das Konto wechselt dann zu Free.",
+        body: "Bezahlte Tarife werden je Abrechnungszeitraum im Voraus abgerechnet — monatlich oder jährlich, wie beim Kauf gewählt. Kartenzahlungen verarbeitet Lemon Squeezy. Je nach Standort und Vorgaben des Dienstleisters können Steuern hinzukommen.\n\nAbonnements verlängern sich am Ende jedes Zeitraums automatisch, bis Sie kündigen. Manuelle oder Krypto-Aktivierungen laufen über eine feste Laufzeit und enden mit Ablauf; das Konto wechselt dann zu Free.",
       },
       {
         title: "3. So kündigen Sie",

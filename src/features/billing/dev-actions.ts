@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { users } from "@/lib/db/schema";
-import { isUserPlan, isStripeConfigured } from "@/features/billing/plans";
+import { isUserPlan, isLemonConfigured } from "@/features/billing/plans";
 
 /** Dev-only plan switch when Stripe is not configured. */
 export async function setDevPlanAction(formData: FormData): Promise<void> {
@@ -15,7 +15,7 @@ export async function setDevPlanAction(formData: FormData): Promise<void> {
 
   if (
     process.env.NODE_ENV !== "development" ||
-    (await isStripeConfigured())
+    (await isLemonConfigured())
   ) {
     redirect(`/${locale}/app/billing`);
   }

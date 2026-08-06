@@ -12,7 +12,7 @@ feature count.
 
 ## Compatibility
 
-The database and Stripe compatibility key for **Plus** remains `premium`.
+The database and Lemon Squeezy compatibility key for **Plus** remains `premium`.
 Existing subscribers therefore keep their plan and entitlements without a data
 migration. Only the customer-facing name changed.
 
@@ -37,9 +37,9 @@ plans. Service-history limits are not yet enforced.
 - featured marketplace listing
 - real receipt OCR (the current scan endpoint is a stub)
 
-## Stripe setup
+## Lemon Squeezy setup
 
-Create four recurring prices in Stripe:
+Create subscription variants in Lemon Squeezy:
 
 ```env
 STRIPE_PRICE_PREMIUM=price_...          # Plus €4.99/month
@@ -48,6 +48,6 @@ STRIPE_PRICE_PRO=price_...              # Pro €9.99/month
 STRIPE_PRICE_PRO_YEARLY=price_...       # Pro €99.99/year
 ```
 
-They can also be entered in **Admin → Billing → Stripe**. Stripe webhooks map
+They can also be entered in **Admin → Billing → Lemon Squeezy**. Lemon webhooks map
 both monthly and yearly Price IDs back to the same Plus/Pro entitlements.
 

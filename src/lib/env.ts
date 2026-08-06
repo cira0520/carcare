@@ -34,8 +34,9 @@ const serverEnvSchema = z.object({
   STORAGE_PUBLIC_URL: z.string().optional(),
 
   // Optional integrations — features degrade instead of failing when unset.
-  STRIPE_SECRET_KEY: z.string().optional(),
-  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+  LEMON_SQUEEZY_API_KEY: z.string().optional(),
+  LEMON_SQUEEZY_WEBHOOK_SECRET: z.string().optional(),
+  LEMON_SQUEEZY_STORE_ID: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
   AI_SERVICE_URL: z.string().optional(),
   AI_JWT_SECRET: z.string().optional(),

@@ -1,82 +1,93 @@
 import { eq } from "drizzle-orm";
-import type Stripe from "stripe";
 import { getDb } from "@/lib/db/client";
 import { users } from "@/lib/db/schema";
 import { workshops } from "@/lib/db/schema/workshop";
-import { getStripe } from "./stripe";
 import {
-  findUserIdByCustomerId,
-  syncSubscriptionToUser,
-} from "./sync";
+  parseLemonSubscription,
+  type LemonJson,
+} from "./lemon";
+import { syncSubscriptionToUser, findUserIdByCustomerId } from "./sync";
 import {
   findWorkshopIdByCustomerId,
   syncSubscriptionToWorkshop,
 } from "@/features/workshop/billing/service";
 
-function isB2bEvent(meta?: Stripe.Metadata | null): boolean {
-  return meta?.tenant === "b2b" || Boolean(meta?.workshopId);
+type LemonWebhookPayload = {
+  meta?: {
+    event_name?: string;
+    custom_data?: Record<string, string>;
+  };
+  data?: LemonJson;
+};
+
+function isB2bCustom(custom?: Record<string, string> | null): boolean {
+  if (!custom) return false;
+  return (
+    custom.tenant === "b2b" ||
+    Boolean(custom.workshop_id || custom.workshopId)
+  );
 }
 
-export async function handleStripeWebhookEvent(
-  event: Stripe.Event,
+export async function handleLemonWebhookEvent(
+  payload: LemonWebhookPayload,
 ): Promise<void> {
-  switch (event.type) {
-    case "checkout.session.completed": {
-      const session = event.data.object as Stripe.Checkout.Session;
-      if (session.mode !== "subscription") break;
-      const subscriptionId =
-        typeof session.subscription === "string"
-          ? session.subscription
-          : session.subscription?.id;
-      if (!subscriptionId) break;
+  const eventName = payload.meta?.event_name || "";
+  const custom = payload.meta?.custom_data || {};
+  const data = payload.data;
 
-      const stripe = await getStripe();
-      const subscription =
-        await stripe.subscriptions.retrieve(subscriptionId);
-      const customerId =
-        typeof session.customer === "string"
-          ? session.customer
-          : session.customer?.id;
+  switch (eventName) {
+    case "subscription_created":
+    case "subscription_updated":
+    case "subscription_resumed":
+    case "subscription_unpaused":
+    case "subscription_paused":
+    case "subscription_cancelled":
+    case "subscription_expired":
+    case "subscription_payment_success":
+    case "subscription_payment_recovered": {
+      const subscription = parseLemonSubscription(data, custom);
+      if (!subscription) break;
 
-      if (
-        isB2bEvent(session.metadata) ||
-        isB2bEvent(subscription.metadata)
-      ) {
+      const ended =
+        eventName === "subscription_cancelled" ||
+        eventName === "subscription_expired";
+      const subForSync = ended
+        ? { ...subscription, status: subscription.status || "cancelled" }
+        : subscription;
+
+      if (isB2bCustom(custom) || subscription.workshopId) {
         const workshopId =
-          session.metadata?.workshopId ||
-          subscription.metadata?.workshopId ||
-          session.client_reference_id ||
+          subscription.workshopId ||
+          custom.workshop_id ||
+          custom.workshopId ||
           null;
-        if (customerId && workshopId) {
+        if (subscription.customerId && workshopId) {
           const db = await getDb();
           await db
             .update(workshops)
             .set({
-              stripeCustomerId: customerId,
+              stripeCustomerId: subscription.customerId,
               updatedAt: new Date(),
             })
             .where(eq(workshops.id, workshopId));
         }
         await syncSubscriptionToWorkshop({
           workshopId,
-          customerId,
-          subscription,
+          customerId: subscription.customerId,
+          subscription: ended ? null : subForSync,
         });
         break;
       }
 
       const userId =
-        session.client_reference_id ||
-        session.metadata?.userId ||
-        subscription.metadata?.userId ||
-        null;
+        subscription.userId || custom.user_id || custom.userId || null;
 
-      if (customerId && userId) {
+      if (subscription.customerId && userId) {
         const db = await getDb();
         await db
           .update(users)
           .set({
-            stripeCustomerId: customerId,
+            stripeCustomerId: subscription.customerId,
             updatedAt: new Date(),
           })
           .where(eq(users.id, userId));
@@ -84,66 +95,39 @@ export async function handleStripeWebhookEvent(
 
       await syncSubscriptionToUser({
         userId,
-        customerId,
-        subscription,
+        customerId: subscription.customerId,
+        subscription: ended
+          ? { ...subscription, status: "cancelled" }
+          : subForSync,
       });
       break;
     }
-    case "customer.subscription.updated":
-    case "customer.subscription.deleted": {
-      const subscription = event.data.object as Stripe.Subscription;
-      const customerId =
-        typeof subscription.customer === "string"
-          ? subscription.customer
-          : subscription.customer?.id;
-      const subOrNull =
-        event.type === "customer.subscription.deleted" ? null : subscription;
-
-      if (isB2bEvent(subscription.metadata)) {
-        await syncSubscriptionToWorkshop({
-          workshopId: subscription.metadata?.workshopId,
-          customerId,
-          subscription: subOrNull,
-        });
+    case "subscription_payment_failed": {
+      const subscription = parseLemonSubscription(data, custom);
+      if (!subscription) break;
+      if (isB2bCustom(custom) || subscription.workshopId) {
+        const workshopId =
+          subscription.workshopId ||
+          (subscription.customerId
+            ? await findWorkshopIdByCustomerId(subscription.customerId)
+            : null);
+        if (workshopId) {
+          const db = await getDb();
+          await db
+            .update(workshops)
+            .set({
+              stripeSubscriptionStatus: "past_due",
+              updatedAt: new Date(),
+            })
+            .where(eq(workshops.id, workshopId));
+        }
         break;
       }
-
-      const handled = await syncSubscriptionToWorkshop({
-        workshopId: null,
-        customerId,
-        subscription: subOrNull,
-      });
-      if (handled) break;
-
-      await syncSubscriptionToUser({
-        userId: subscription.metadata?.userId,
-        customerId,
-        subscription: subOrNull,
-      });
-      break;
-    }
-    case "invoice.payment_failed": {
-      const invoice = event.data.object as Stripe.Invoice;
-      const customerId =
-        typeof invoice.customer === "string"
-          ? invoice.customer
-          : invoice.customer?.id;
-      if (!customerId) break;
-
-      const workshopId = await findWorkshopIdByCustomerId(customerId);
-      if (workshopId) {
-        const db = await getDb();
-        await db
-          .update(workshops)
-          .set({
-            stripeSubscriptionStatus: "past_due",
-            updatedAt: new Date(),
-          })
-          .where(eq(workshops.id, workshopId));
-        break;
-      }
-
-      const userId = await findUserIdByCustomerId(customerId);
+      const userId =
+        subscription.userId ||
+        (subscription.customerId
+          ? await findUserIdByCustomerId(subscription.customerId)
+          : null);
       if (!userId) break;
       const db = await getDb();
       await db

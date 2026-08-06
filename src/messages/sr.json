@@ -284,7 +284,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Stripe Checkout-a stižu uskoro — trenutno nisu aktivni. Crypto plaćanje je dostupno kad su novčanici podešeni.",
+    "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Lemon Squeezy Checkout-a stižu uskoro — trenutno nisu aktivni. Crypto plaćanje je dostupno kad su novčanici podešeni.",
     "perMonth": "/mesec",
     "perYear": "/godina",
     "cta": "Izaberi plan",
@@ -570,7 +570,7 @@
         },
         {
           "title": "5. Pružaoci usluga koje koristimo",
-          "body": "Podatke delimo sa ograničenim brojem obrađivača, samo u meri potrebnoj za rad servisa i uz ugovorne obaveze poverljivosti i bezbednosti:\n\n• Hosting i infrastruktura — serveri, baza podataka i skladište datoteka.\n• Obrada plaćanja — Stripe, za pretplate, račune i rad sa karticama.\n• Transakcioni email — naš email provajder, za poruke o nalogu, podsetnicima i naplati.\n• Messaging kanali — WhatsApp Business i Viber Business, samo kada uključite te kanale.\n• AI obrada — konfigurisani provajder asistenta, koji prima pitanje i kontekst vozila potreban za odgovor.\n• Nadzor grešaka i analitika — za dijagnostiku stabilnosti i agregiranu statistiku.\n\nNe prodajemo lične podatke i ne delimo ih za reklamiranje trećih strana."
+          "body": "Podatke delimo sa ograničenim brojem obrađivača, samo u meri potrebnoj za rad servisa i uz ugovorne obaveze poverljivosti i bezbednosti:\n\n• Hosting i infrastruktura — serveri, baza podataka i skladište datoteka.\n• Obrada plaćanja — Lemon Squeezy, za pretplate, račune i rad sa karticama.\n• Transakcioni email — naš email provajder, za poruke o nalogu, podsetnicima i naplati.\n• Messaging kanali — WhatsApp Business i Viber Business, samo kada uključite te kanale.\n• AI obrada — konfigurisani provajder asistenta, koji prima pitanje i kontekst vozila potreban za odgovor.\n• Nadzor grešaka i analitika — za dijagnostiku stabilnosti i agregiranu statistiku.\n\nNe prodajemo lične podatke i ne delimo ih za reklamiranje trećih strana."
         },
         {
           "title": "6. Međunarodni prenosi",
@@ -698,7 +698,7 @@
         },
         {
           "title": "2. Kako funkcioniše naplata",
-          "body": "Plaćeni paketi se naplaćuju unapred za svaki period — mesečno ili godišnje, prema izboru na plaćanju. Plaćanja karticom obrađuje Stripe. Porez se može dodati u zavisnosti od vaše lokacije i pravila procesora.\n\nPretplate se automatski obnavljaju na kraju svakog perioda dok ne otkažete obnavljanje. Ručne ili crypto aktivacije važe određeni rok i jednostavno isteknu, a nalog se vraća na Free."
+          "body": "Plaćeni paketi se naplaćuju unapred za svaki period — mesečno ili godišnje, prema izboru na plaćanju. Plaćanja karticom obrađuje Lemon Squeezy. Porez se može dodati u zavisnosti od vaše lokacije i pravila procesora.\n\nPretplate se automatski obnavljaju na kraju svakog perioda dok ne otkažete obnavljanje. Ručne ili crypto aktivacije važe određeni rok i jednostavno isteknu, a nalog se vraća na Free."
         },
         {
           "title": "3. Kako da otkažete",
@@ -1865,10 +1865,10 @@
     "intervalYearlyPlus": "Godišnje",
     "intervalYearlyPro": "Godišnje",
     "intervalYearlyPrice": "Godišnje — €{price} (−{percent}%)",
-    "manage": "Otvori Stripe portal",
-    "stripeNotConfigured": "Stripe nije konfigurisan. Dodajte STRIPE_SECRET_KEY i price ID-jeve.",
+    "manage": "Otvori Lemon Squeezy portal",
+    "stripeNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ, store ID i variant ID-jeve.",
     "checkoutHint": "Plaćanje karticom (uključujući Apple Pay, Google Pay i PayPal) stiže uskoro.",
-    "checkoutHintLive": "Upgrade otvara Stripe Checkout — plati karticom, Apple Pay, Google Pay ili PayPal.",
+    "checkoutHintLive": "Upgrade otvara Lemon Squeezy Checkout — plati karticom, Apple Pay, Google Pay ili PayPal.",
     "paymentMethodsLabel": "Načini plaćanja",
     "paymentMethods": [
       "Kartica",
@@ -1877,10 +1877,9 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsSoonHint": "Ovi Stripe načini još nisu aktivni. Koristi crypto ispod ako je uključen, ili ostani na Free dok kartice ne krenu.",
-    "stripeReadyNotLive": "Stripe ključevi postoje, ali javni checkout je još isključen (uključi u Admin → Billing → Stripe).",
+    "paymentMethodsSoonHint": "Ovi Lemon Squeezy načini još nisu aktivni. Koristi crypto ispod ako je uključen, ili ostani na Free dok kartice ne krenu.",
     "devPlanTitle": "Dev promena plana",
-    "devPlanHint": "Dostupno samo u development režimu dok Stripe nije podešen.",
+    "devPlanHint": "Dostupno samo u development režimu dok Lemon Squeezy nije podešen.",
     "devPlanSave": "Primeni plan",
     "flash": {
       "success": "Pretplata je ažurirana. Dobrodošli!",
@@ -1905,10 +1904,10 @@
       }
     },
     "errors": {
-      "not_configured": "Stripe nije konfigurisan na serveru.",
+      "not_configured": "Lemon Squeezy nije konfigurisan na serveru.",
       "coming_soon": "Plaćanje karticom stiže uskoro.",
       "invalid_plan": "Neispravan plan.",
-      "price_missing": "Nedostaje Stripe price ID za izabrani plan i period naplate.",
+      "price_missing": "Nedostaje Lemon Squeezy variant ID za izabrani plan i period naplate.",
       "checkout_failed": "Checkout nije uspeo. Pokušajte ponovo.",
       "portal_failed": "Portal za naplatu nije dostupan.",
       "plan_limit_pdf": "PDF izveštaji zahtevaju Plus ili Pro."
@@ -1946,7 +1945,9 @@
         "not_ready": "Crypto plaćanja još nisu spremna.",
         "send_failed": "Email nije poslat. Pokušajte ponovo ili pišite na office@carcaredigital.com."
       }
-    }
+    },
+    "lemonReadyNotLive": "Lemon Squeezy je podešen. Uključite checkout u Admin → Naplata kada zahtev bude odobren.",
+    "lemonNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ, store ID i variant ID-jeve."
   },
   "workshop": {
     "badge": "Portal za servise",
@@ -2176,17 +2177,17 @@
       "users": "Korisnici: {max}",
       "ai": "AI saveti / mesec: {count}",
       "subscribe": "Pretplati se",
-      "manage": "Otvori Stripe portal",
-      "stripeNotConfigured": "Stripe nije konfigurisan. Dodajte STRIPE_SECRET_KEY i B2B price ID-jeve.",
+      "manage": "Otvori Lemon Squeezy portal",
+      "stripeNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ i B2B variant ID-jeve.",
       "devPlanSave": "Primeni plan (dev)",
       "flash": {
         "success": "Pretplata ažurirana.",
         "canceled": "Checkout otkazan."
       },
       "errors": {
-        "not_configured": "Stripe nije konfigurisan.",
+        "not_configured": "Lemon Squeezy nije konfigurisan.",
         "invalid_plan": "Neispravan plan.",
-        "price_missing": "Nedostaju STRIPE_PRICE_B2B_* promenljive.",
+        "price_missing": "Nedostaju LEMON_SQUEEZY_VARIANT_B2B_* promenljive.",
         "checkout_failed": "Checkout nije uspeo.",
         "portal_failed": "Portal nije dostupan."
       }
@@ -2461,7 +2462,7 @@
     "topMakes": "Najčešći proizvođači",
     "topModels": "Najčešći modeli",
     "packages": "Paketi",
-    "billingNote": "Cene se prikazuju u app-u i ulaze u MRR. Stripe naplata i dalje koristi Price ID iz env (STRIPE_PRICE_*). Kad menjate naplaćeni iznos, ažurirajte i Stripe Dashboard. Uključi Apple Pay, Google Pay i PayPal u Stripe → Settings → Payment methods (za Apple Pay može trebati verifikacija domena).",
+    "billingNote": "Cene se prikazuju u app-u i ulaze u MRR. Lemon Squeezy naplata i dalje koristi variant ID-jeve iz Admin / env (LEMON_SQUEEZY_VARIANT_*). Kad menjate naplaćeni iznos, ažurirajte i Lemon Squeezy Dashboard. Uključi Apple Pay, Google Pay i PayPal u Lemon Squeezy → Settings → Payment methods (za Apple Pay može trebati verifikacija domena).",
     "cryptoConfig": {
       "title": "Crypto novčanici",
       "hint": "Nalepi samo adrese za primanje (nikad private key). Uključi crypto plaćanja, pa popuni mreže koje prihvataš. Prazna polja se ne prikazuju korisnicima.",
@@ -2483,32 +2484,6 @@
         "usdt_bep20": "USDT · BEP20 (BSC)",
         "usdc_erc20": "USDC · ERC20 (Ethereum)"
       }
-    },
-    "stripeConfig": {
-      "title": "Stripe API ključevi",
-      "hint": "Nalepi ključeve iz Stripe Dashboard → Developers → API keys. Ostavi secret/webhook prazno da zadržiš postojeće. Price ID-jeve uzmi iz Products → Pricing (price_…).",
-      "secretKey": "Secret key (sk_test_… / sk_live_…)",
-      "secretKeyPlaceholder": "Nalepi novi secret key za zamenu…",
-      "clearSecretKey": "Obriši secret key iz baze (koristi env)",
-      "publishableKey": "Publishable key (pk_test_… / pk_live_…)",
-      "clearPublishableKey": "Obriši publishable key",
-      "webhookSecret": "Webhook signing secret (whsec_…)",
-      "webhookSecretPlaceholder": "Nalepi novi webhook secret za zamenu…",
-      "clearWebhookSecret": "Obriši webhook secret",
-      "checkoutEnabled": "Uključi javni Stripe checkout (sklanja Coming soon)",
-      "pricePremium": "Price ID — Plus mesečno (B2C)",
-      "pricePremiumYearly": "Price ID — Plus godišnje (B2C)",
-      "pricePro": "Price ID — Pro mesečno (B2C)",
-      "priceProYearly": "Price ID — Pro godišnje (B2C)",
-      "priceB2bStarter": "Price ID — B2B Starter",
-      "priceB2bPro": "Price ID — B2B Professional",
-      "priceB2bBusiness": "Price ID — B2B Business",
-      "status": "Aktivni izvor",
-      "sourceNone": "Nije podešeno",
-      "sourceEnv": "Environment varijabla",
-      "sourceDb": "Admin baza",
-      "save": "Sačuvaj Stripe podešavanja",
-      "saved": "Stripe podešavanja sačuvana."
     },
     "dbStats": "Broj zapisa",
     "search": "Pretraga…",
@@ -2532,7 +2507,7 @@
     "membershipActivated": "Članarina aktivirana. Po isteku se automatski vraća na Free (cron + pri pristupu).",
     "membershipStatus": "Trenutna članarina",
     "membershipStatusLine": "Efektivno: {plan} · izvor: {source} · ističe: {expires}",
-    "membershipNoExpiry": "nema (trajno ili Stripe)",
+    "membershipNoExpiry": "nema (trajno ili Lemon Squeezy)",
     "planOverrideHint": "Trajna izmena (bez auto-isteka). Za crypto/ručne uplate na 1 mesec koristi „Aktiviraj plaćenu članarinu“.",
     "deleteUser": "Obriši nalog",
     "deleteHint": "Ukucajte DELETE za soft-delete.",
@@ -2657,6 +2632,31 @@
       "placementStrip": "Traka na početnoj (ispod hero)",
       "placementVin": "VIN / istorija spotlight",
       "placementFooter": "Footer sajta"
+    },
+    "lemonConfig": {
+      "title": "Lemon Squeezy (kartice)",
+      "hint": "API ključ, store ID, webhook secret i variant ID-jevi. Webhook URL: /api/lemon/webhook. Checkout ostaje isključen dok ga ne uključite — kripto i ručna članarina ostaju dostupni.",
+      "apiKey": "API ključ",
+      "apiKeyPlaceholder": "Ostavi prazno da zadržiš trenutni ključ",
+      "clearApiKey": "Obriši sačuvani API ključ (koristi env)",
+      "storeId": "Store ID",
+      "webhookSecret": "Webhook signing secret",
+      "webhookSecretPlaceholder": "Ostavi prazno da zadržiš trenutni secret",
+      "clearWebhookSecret": "Obriši sačuvani webhook secret",
+      "checkoutEnabled": "Uključi Lemon Squeezy checkout (kartice preko Lemon-a)",
+      "variantPremium": "Plus mesečni variant ID",
+      "variantPremiumYearly": "Plus godišnji variant ID",
+      "variantPro": "Pro mesečni variant ID",
+      "variantProYearly": "Pro godišnji variant ID",
+      "variantB2bStarter": "B2B Starter variant ID",
+      "variantB2bPro": "B2B Professional variant ID",
+      "variantB2bBusiness": "B2B Business variant ID",
+      "status": "Izvor",
+      "sourceNone": "Nije podešeno",
+      "sourceEnv": "Environment",
+      "sourceDb": "Baza (admin)",
+      "save": "Sačuvaj Lemon Squeezy",
+      "saved": "Lemon Squeezy podešavanja sačuvana."
     }
   },
   "whyItMatters": {

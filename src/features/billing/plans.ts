@@ -1,11 +1,21 @@
 import type { UserPlan } from "@/lib/db/schema/users";
 import { USER_PLANS } from "@/lib/db/schema/users";
-import { resolveStripeConfig } from "./stripe-config";
+import {
+  isLemonCheckoutLive,
+  isLemonConfigured,
+  resolveLemonConfig,
+} from "./lemon-config";
 
-export {
-  isStripeConfigured,
-  isStripeCheckoutLive,
-} from "./stripe-config";
+export { isLemonConfigured, isLemonCheckoutLive };
+
+/** @deprecated Use isLemonConfigured */
+export async function isStripeConfigured(): Promise<boolean> {
+  return isLemonConfigured();
+}
+/** @deprecated Use isLemonCheckoutLive */
+export async function isStripeCheckoutLive(): Promise<boolean> {
+  return isLemonCheckoutLive();
+}
 
 export function isUserPlan(value: unknown): value is UserPlan {
   return (
@@ -28,20 +38,15 @@ export type PlanEntitlements = {
   storageBytes: number;
   pdfReports: boolean;
   priceEur: number | null;
-  /** Active marketplace listings allowed (published). */
   maxListings: number;
-  /** Highest trust tier the plan may publish. */
   marketplaceMaxTrustTier: MarketplaceTrustTierCap;
-  /** CarCare Verified badge on listings (Verified+). */
   marketplaceVerifiedBadge: boolean;
-  /** CarCare Certified badge path (inspection-grade). */
   marketplaceCertifiedBadge: boolean;
-  /** AI listing copy + buyer assistant. */
   marketplaceAi: boolean;
 };
 
 /**
- * Database/Stripe compatibility:
+ * Database compatibility:
  * the internal `premium` key is intentionally kept for existing subscribers,
  * while every customer-facing surface calls this plan "Plus".
  */
@@ -73,7 +78,6 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     marketplaceAi: false,
   },
   premium: {
-    // Plus: the mainstream private-driver plan.
     maxVehicles: 3,
     aiMonthly: 300,
     aiHistory: null,
@@ -87,9 +91,7 @@ export const PLAN_ENTITLEMENTS: Record<UserPlan, PlanEntitlements> = {
     marketplaceCertifiedBadge: false,
     marketplaceAi: true,
   },
-  // Pro unlocks Certified marketplace path.
   pro: {
-    // Marketing: unlimited — practical ceiling for abuse protection.
     maxVehicles: 999,
     aiMonthly: 1000,
     aiHistory: null,
@@ -118,41 +120,53 @@ export function getPlanEntitlements(
   return PLAN_ENTITLEMENTS[normalizeUserPlan(plan)];
 }
 
-/** Stripe Price IDs — DB admin config overrides env. */
-export async function getStripePriceId(
+/** Lemon Squeezy variant IDs — DB admin config overrides env. */
+export async function getLemonVariantId(
   plan: PaidPlan,
   interval: BillingInterval = "monthly",
 ): Promise<string | null> {
-  const c = await resolveStripeConfig();
+  const c = await resolveLemonConfig();
   if (interval === "yearly") {
-    return plan === "premium" ? c.pricePremiumYearly : c.priceProYearly;
+    return plan === "premium" ? c.variantPremiumYearly : c.variantProYearly;
   }
-  return plan === "premium" ? c.pricePremium : c.pricePro;
+  return plan === "premium" ? c.variantPremium : c.variantPro;
 }
 
-export async function planFromStripePriceId(
-  priceId: string | null | undefined,
+/** @deprecated Use getLemonVariantId */
+export const getStripePriceId = getLemonVariantId;
+
+export async function planFromLemonVariantId(
+  variantId: string | null | undefined,
 ): Promise<UserPlan> {
-  if (!priceId) return "free";
-  const c = await resolveStripeConfig();
+  if (!variantId) return "free";
+  const id = String(variantId);
+  const c = await resolveLemonConfig();
   if (
-    (c.pricePremium && priceId === c.pricePremium) ||
-    (c.pricePremiumYearly && priceId === c.pricePremiumYearly)
+    (c.variantPremium && id === c.variantPremium) ||
+    (c.variantPremiumYearly && id === c.variantPremiumYearly)
   ) {
     return "premium";
   }
   if (
-    (c.pricePro && priceId === c.pricePro) ||
-    (c.priceProYearly && priceId === c.priceProYearly)
+    (c.variantPro && id === c.variantPro) ||
+    (c.variantProYearly && id === c.variantProYearly)
   ) {
     return "pro";
   }
   return "free";
 }
 
-/** Active-like statuses that keep paid entitlements. */
+/** @deprecated Use planFromLemonVariantId */
+export const planFromStripePriceId = planFromLemonVariantId;
+
+/** Active-like statuses that keep paid entitlements (Lemon + legacy). */
 export function isActiveSubscriptionStatus(
   status: string | null | undefined,
 ): boolean {
-  return status === "active" || status === "trialing";
+  return (
+    status === "active" ||
+    status === "on_trial" ||
+    status === "trialing" ||
+    status === "paid"
+  );
 }

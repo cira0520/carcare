@@ -7,8 +7,8 @@ import { createBillingPortalSession } from "./portal";
 import {
   isBillingInterval,
   isPaidPlan,
-  isStripeCheckoutLive,
-  isStripeConfigured,
+  isLemonCheckoutLive,
+  isLemonConfigured,
 } from "./plans";
 import type { PaidPlan } from "./plans";
 import { resolveCryptoWalletConfig } from "./crypto-wallet";
@@ -107,10 +107,10 @@ export async function createCheckoutAction(
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!(await isStripeCheckoutLive())) {
+  if (!(await isLemonCheckoutLive())) {
     redirect(
       `/${locale}/app/billing?error=${
-        (await isStripeConfigured()) ? "coming_soon" : "not_configured"
+        (await isLemonConfigured()) ? "coming_soon" : "not_configured"
       }`,
     );
   }
@@ -142,7 +142,7 @@ export async function createCheckoutAction(
     }
     console.error("checkout failed", error);
     const code =
-      error instanceof Error && error.message === "STRIPE_PRICE_MISSING"
+      error instanceof Error && error.message === "LEMON_VARIANT_MISSING"
         ? "price_missing"
         : "checkout_failed";
     redirect(`/${locale}/app/billing?error=${code}`);
@@ -154,7 +154,7 @@ export async function createPortalAction(formData: FormData): Promise<void> {
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!(await isStripeConfigured())) {
+  if (!(await isLemonConfigured())) {
     redirect(`/${locale}/app/billing?error=not_configured`);
   }
 

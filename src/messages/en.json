@@ -285,7 +285,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Coming soon",
-    "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Stripe Checkout are coming soon — not active yet. Crypto payment is available when wallets are configured.",
+    "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Lemon Squeezy Checkout are coming soon — not active yet. Crypto payment is available when wallets are configured.",
     "perMonth": "/month",
     "perYear": "/year",
     "cta": "Choose plan",
@@ -571,7 +571,7 @@
         },
         {
           "title": "5. Service providers we use",
-          "body": "We share data with a limited number of processors, only to the extent needed to run the service, and under contractual confidentiality and security obligations:\n\n• Hosting and infrastructure — servers, database, and object storage for your account and files.\n• Payment processing — Stripe, for subscriptions, invoices, and card handling.\n• Transactional email — our email provider, for account, reminder, and billing messages.\n• Messaging channels — WhatsApp Business and Viber Business, only when you enable those reminder channels.\n• AI processing — the configured assistant provider, which receives the question and the vehicle context needed to answer it.\n• Error monitoring and analytics — for reliability diagnostics and aggregated usage statistics.\n\nWe do not sell personal data, and we do not share it for third-party advertising."
+          "body": "We share data with a limited number of processors, only to the extent needed to run the service, and under contractual confidentiality and security obligations:\n\n• Hosting and infrastructure — servers, database, and object storage for your account and files.\n• Payment processing — Lemon Squeezy, for subscriptions, invoices, and card handling.\n• Transactional email — our email provider, for account, reminder, and billing messages.\n• Messaging channels — WhatsApp Business and Viber Business, only when you enable those reminder channels.\n• AI processing — the configured assistant provider, which receives the question and the vehicle context needed to answer it.\n• Error monitoring and analytics — for reliability diagnostics and aggregated usage statistics.\n\nWe do not sell personal data, and we do not share it for third-party advertising."
         },
         {
           "title": "6. International transfers",
@@ -699,7 +699,7 @@
         },
         {
           "title": "2. How billing works",
-          "body": "Paid plans are billed in advance for each billing period — monthly or annual, as selected at checkout. Card payments are processed by Stripe. Taxes may be added depending on your location and the processor's rules.\n\nSubscriptions renew automatically at the end of each period until you cancel renewal. Manual or crypto activations run for a fixed term and simply expire, returning the account to Free."
+          "body": "Paid plans are billed in advance for each billing period — monthly or annual, as selected at checkout. Card payments are processed by Lemon Squeezy. Taxes may be added depending on your location and the processor's rules.\n\nSubscriptions renew automatically at the end of each period until you cancel renewal. Manual or crypto activations run for a fixed term and simply expire, returning the account to Free."
         },
         {
           "title": "3. How to cancel",
@@ -1866,10 +1866,10 @@
     "intervalYearlyPlus": "Yearly",
     "intervalYearlyPro": "Yearly",
     "intervalYearlyPrice": "Yearly — €{price} (−{percent}%)",
-    "manage": "Open Stripe customer portal",
-    "stripeNotConfigured": "Stripe is not configured. Add STRIPE_SECRET_KEY and price IDs to enable checkout.",
+    "manage": "Open Lemon Squeezy customer portal",
+    "stripeNotConfigured": "Lemon Squeezy is not configured. Add Lemon Squeezy API key, store ID, and variant IDs to enable checkout.",
     "checkoutHint": "Card checkout (including Apple Pay, Google Pay, and PayPal) is coming soon.",
-    "checkoutHintLive": "Upgrade opens Stripe Checkout — pay with card, Apple Pay, Google Pay, or PayPal.",
+    "checkoutHintLive": "Upgrade opens Lemon Squeezy Checkout — pay with card, Apple Pay, Google Pay, or PayPal.",
     "paymentMethodsLabel": "Payment methods",
     "paymentMethods": [
       "Card",
@@ -1878,10 +1878,9 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Coming soon",
-    "paymentMethodsSoonHint": "These Stripe methods are not active yet. Use crypto below if enabled, or stay on Free until card payments go live.",
-    "stripeReadyNotLive": "Stripe keys are present, but public checkout is still off (enable in Admin → Billing → Stripe).",
+    "paymentMethodsSoonHint": "These Lemon Squeezy methods are not active yet. Use crypto below if enabled, or stay on Free until card payments go live.",
     "devPlanTitle": "Dev plan switch",
-    "devPlanHint": "Available only in development when Stripe is not configured.",
+    "devPlanHint": "Available only in development when Lemon Squeezy is not configured.",
     "devPlanSave": "Apply plan",
     "flash": {
       "success": "Subscription updated. Welcome aboard!",
@@ -1906,10 +1905,10 @@
       }
     },
     "errors": {
-      "not_configured": "Stripe is not configured on this server.",
+      "not_configured": "Lemon Squeezy is not configured on this server.",
       "coming_soon": "Card payments are coming soon.",
       "invalid_plan": "Invalid plan selected.",
-      "price_missing": "The Stripe Price ID for this plan and billing interval is missing.",
+      "price_missing": "The Lemon Squeezy variant ID for this plan and billing interval is missing.",
       "checkout_failed": "Could not start checkout. Try again.",
       "portal_failed": "Could not open the billing portal.",
       "plan_limit_pdf": "PDF reports require Plus or Pro."
@@ -1947,7 +1946,9 @@
         "not_ready": "Crypto payments are not ready yet.",
         "send_failed": "Could not send the email. Try again or write to office@carcaredigital.com."
       }
-    }
+    },
+    "lemonReadyNotLive": "Lemon Squeezy is configured. Turn on checkout in Admin → Billing when your application is approved.",
+    "lemonNotConfigured": "Lemon Squeezy is not configured. Add Lemon Squeezy API key, store ID, and variant IDs to enable checkout."
   },
   "workshop": {
     "badge": "Workshop portal",
@@ -2177,17 +2178,17 @@
       "users": "Users: {max}",
       "ai": "AI tips / month: {count}",
       "subscribe": "Subscribe",
-      "manage": "Open Stripe portal",
-      "stripeNotConfigured": "Stripe is not configured. Add STRIPE_SECRET_KEY and B2B price IDs.",
+      "manage": "Open Lemon Squeezy portal",
+      "stripeNotConfigured": "Lemon Squeezy is not configured. Add STRIPE_SECRET_KEY and B2B price IDs.",
       "devPlanSave": "Apply plan (dev)",
       "flash": {
         "success": "Subscription updated.",
         "canceled": "Checkout canceled."
       },
       "errors": {
-        "not_configured": "Stripe is not configured.",
+        "not_configured": "Lemon Squeezy is not configured.",
         "invalid_plan": "Invalid plan.",
-        "price_missing": "Missing STRIPE_PRICE_B2B_* env vars.",
+        "price_missing": "Missing LEMON_SQUEEZY_VARIANT_B2B_* env vars.",
         "checkout_failed": "Checkout failed.",
         "portal_failed": "Portal failed."
       }
@@ -2462,7 +2463,7 @@
     "topMakes": "Top manufacturers",
     "topModels": "Top models",
     "packages": "Packages",
-    "billingNote": "Prices shown in the app and used for MRR. Stripe checkout still uses Price IDs from env (STRIPE_PRICE_*). Update Stripe Dashboard separately when you change charged amounts. Enable Apple Pay, Google Pay, and PayPal under Stripe → Settings → Payment methods (domain verification may be required for Apple Pay).",
+    "billingNote": "Prices shown in the app and used for MRR. Lemon Squeezy checkout still uses variant IDs from Admin / env (LEMON_SQUEEZY_VARIANT_*). Update Lemon Squeezy Dashboard separately when you change charged amounts. Enable Apple Pay, Google Pay, and PayPal under Lemon Squeezy → Settings → Payment methods (domain verification may be required for Apple Pay).",
     "cryptoConfig": {
       "title": "Crypto wallets",
       "hint": "Paste receiving addresses only (never private keys). Enable crypto payments, then fill the networks you accept. Empty fields are hidden from customers.",
@@ -2484,32 +2485,6 @@
         "usdt_bep20": "USDT · BEP20 (BSC)",
         "usdc_erc20": "USDC · ERC20 (Ethereum)"
       }
-    },
-    "stripeConfig": {
-      "title": "Stripe API keys",
-      "hint": "Paste keys from Stripe Dashboard → Developers → API keys. Leave secret/webhook blank to keep the current value. Price IDs come from Products → Pricing (price_…).",
-      "secretKey": "Secret key (sk_test_… / sk_live_…)",
-      "secretKeyPlaceholder": "Paste new secret key to replace…",
-      "clearSecretKey": "Clear database secret key (fall back to env)",
-      "publishableKey": "Publishable key (pk_test_… / pk_live_…)",
-      "clearPublishableKey": "Clear publishable key",
-      "webhookSecret": "Webhook signing secret (whsec_…)",
-      "webhookSecretPlaceholder": "Paste new webhook secret to replace…",
-      "clearWebhookSecret": "Clear webhook secret",
-      "checkoutEnabled": "Enable public Stripe checkout (removes Coming soon)",
-      "pricePremium": "Price ID — Plus monthly (B2C)",
-      "pricePremiumYearly": "Price ID — Plus yearly (B2C)",
-      "pricePro": "Price ID — Pro monthly (B2C)",
-      "priceProYearly": "Price ID — Pro yearly (B2C)",
-      "priceB2bStarter": "Price ID — B2B Starter",
-      "priceB2bPro": "Price ID — B2B Professional",
-      "priceB2bBusiness": "Price ID — B2B Business",
-      "status": "Active source",
-      "sourceNone": "Not configured",
-      "sourceEnv": "Environment variable",
-      "sourceDb": "Admin database",
-      "save": "Save Stripe settings",
-      "saved": "Stripe settings saved."
     },
     "dbStats": "Table counts",
     "search": "Search…",
@@ -2533,7 +2508,7 @@
     "membershipActivated": "Membership activated. It will auto-revert to Free when the period ends (cron + on access).",
     "membershipStatus": "Current membership",
     "membershipStatusLine": "Effective: {plan} · source: {source} · expires: {expires}",
-    "membershipNoExpiry": "none (permanent or Stripe)",
+    "membershipNoExpiry": "none (permanent or Lemon Squeezy)",
     "planOverrideHint": "Permanent override (no auto-expiry). Prefer “Activate paid membership” for 1-month crypto/manual payments.",
     "deleteUser": "Delete account",
     "deleteHint": "Type DELETE to soft-delete this account.",
@@ -2658,6 +2633,31 @@
       "placementStrip": "Homepage strip (under hero)",
       "placementVin": "VIN / history spotlight",
       "placementFooter": "Site footer"
+    },
+    "lemonConfig": {
+      "title": "Lemon Squeezy (cards)",
+      "hint": "API key, store ID, webhook secret, and variant IDs. Webhook URL: /api/lemon/webhook. Checkout stays off until you enable it below — crypto and manual membership stay available.",
+      "apiKey": "API key",
+      "apiKeyPlaceholder": "Leave blank to keep the current key",
+      "clearApiKey": "Clear stored API key (fall back to env)",
+      "storeId": "Store ID",
+      "webhookSecret": "Webhook signing secret",
+      "webhookSecretPlaceholder": "Leave blank to keep the current secret",
+      "clearWebhookSecret": "Clear stored webhook secret",
+      "checkoutEnabled": "Enable live Lemon Squeezy checkout (Card / Apple Pay / etc. via Lemon)",
+      "variantPremium": "Plus monthly variant ID",
+      "variantPremiumYearly": "Plus yearly variant ID",
+      "variantPro": "Pro monthly variant ID",
+      "variantProYearly": "Pro yearly variant ID",
+      "variantB2bStarter": "B2B Starter variant ID",
+      "variantB2bPro": "B2B Professional variant ID",
+      "variantB2bBusiness": "B2B Business variant ID",
+      "status": "Source",
+      "sourceNone": "Not configured",
+      "sourceEnv": "Environment",
+      "sourceDb": "Database (admin)",
+      "save": "Save Lemon Squeezy settings",
+      "saved": "Lemon Squeezy settings saved."
     }
   },
   "whyItMatters": {

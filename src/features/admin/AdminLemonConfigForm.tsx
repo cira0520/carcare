@@ -1,6 +1,6 @@
 "use client";
 
-import { adminUpdateStripeConfigAction } from "@/features/admin/actions";
+import { adminUpdateLemonConfigAction } from "@/features/admin/actions";
 
 const fieldClass =
   "mt-1 w-full rounded-md border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none focus:border-accent";
@@ -11,37 +11,36 @@ type Props = {
   saved?: boolean;
   status: {
     source: "database" | "env" | "none";
-    secretKeyHint: string | null;
+    apiKeyHint: string | null;
     webhookSecretHint: string | null;
     checkoutEnabled: boolean;
-    publishableKey: string;
-    pricePremium: string;
-    pricePremiumYearly: string;
-    pricePro: string;
-    priceProYearly: string;
-    priceB2bStarter: string;
-    priceB2bPro: string;
-    priceB2bBusiness: string;
+    storeId: string;
+    variantPremium: string;
+    variantPremiumYearly: string;
+    variantPro: string;
+    variantProYearly: string;
+    variantB2bStarter: string;
+    variantB2bPro: string;
+    variantB2bBusiness: string;
   };
   labels: {
     title: string;
     hint: string;
-    secretKey: string;
-    secretKeyPlaceholder: string;
-    clearSecretKey: string;
-    publishableKey: string;
-    clearPublishableKey: string;
+    apiKey: string;
+    apiKeyPlaceholder: string;
+    clearApiKey: string;
+    storeId: string;
     webhookSecret: string;
     webhookSecretPlaceholder: string;
     clearWebhookSecret: string;
     checkoutEnabled: string;
-    pricePremium: string;
-    pricePremiumYearly: string;
-    pricePro: string;
-    priceProYearly: string;
-    priceB2bStarter: string;
-    priceB2bPro: string;
-    priceB2bBusiness: string;
+    variantPremium: string;
+    variantPremiumYearly: string;
+    variantPro: string;
+    variantProYearly: string;
+    variantB2bStarter: string;
+    variantB2bPro: string;
+    variantB2bBusiness: string;
     status: string;
     sourceNone: string;
     sourceEnv: string;
@@ -51,7 +50,7 @@ type Props = {
   };
 };
 
-export function AdminStripeConfigForm({
+export function AdminLemonConfigForm({
   locale,
   canEdit,
   saved,
@@ -67,7 +66,7 @@ export function AdminStripeConfigForm({
 
   return (
     <form
-      action={adminUpdateStripeConfigAction}
+      action={adminUpdateLemonConfigAction}
       className="mt-8 rounded-lg border border-border bg-surface p-5"
     >
       <input type="hidden" name="locale" value={locale} />
@@ -82,7 +81,7 @@ export function AdminStripeConfigForm({
         <p className="rounded-md border border-border bg-background px-3 py-1.5 text-xs text-muted">
           {labels.status}:{" "}
           <span className="font-medium text-foreground">{sourceLabel}</span>
-          {status.secretKeyHint ? ` · ${status.secretKeyHint}` : ""}
+          {status.apiKeyHint ? ` · ${status.apiKeyHint}` : ""}
         </p>
       </div>
 
@@ -110,17 +109,17 @@ export function AdminStripeConfigForm({
       <div className="mt-5 grid gap-4 md:grid-cols-2">
         <div className="md:col-span-2">
           <label
-            htmlFor="stripeSecretKey"
+            htmlFor="lemonApiKey"
             className="text-sm font-medium text-foreground"
           >
-            {labels.secretKey}
+            {labels.apiKey}
           </label>
           <input
-            id="stripeSecretKey"
-            name="secretKey"
+            id="lemonApiKey"
+            name="apiKey"
             type="password"
             autoComplete="off"
-            placeholder={labels.secretKeyPlaceholder}
+            placeholder={labels.apiKeyPlaceholder}
             disabled={!canEdit}
             className={fieldClass}
           />
@@ -128,54 +127,43 @@ export function AdminStripeConfigForm({
             <label className="mt-2 flex items-center gap-2 text-sm text-muted">
               <input
                 type="checkbox"
-                name="clearSecretKey"
+                name="clearApiKey"
                 value="1"
                 className="size-4 rounded border-border"
               />
-              {labels.clearSecretKey}
+              {labels.clearApiKey}
             </label>
           ) : null}
         </div>
 
         <div className="md:col-span-2">
           <label
-            htmlFor="stripePublishableKey"
+            htmlFor="lemonStoreId"
             className="text-sm font-medium text-foreground"
           >
-            {labels.publishableKey}
+            {labels.storeId}
           </label>
           <input
-            id="stripePublishableKey"
-            name="publishableKey"
+            id="lemonStoreId"
+            name="storeId"
             type="text"
             autoComplete="off"
             spellCheck={false}
-            defaultValue={status.publishableKey}
+            defaultValue={status.storeId}
             disabled={!canEdit}
             className={fieldClass}
           />
-          {canEdit ? (
-            <label className="mt-2 flex items-center gap-2 text-sm text-muted">
-              <input
-                type="checkbox"
-                name="clearPublishableKey"
-                value="1"
-                className="size-4 rounded border-border"
-              />
-              {labels.clearPublishableKey}
-            </label>
-          ) : null}
         </div>
 
         <div className="md:col-span-2">
           <label
-            htmlFor="stripeWebhookSecret"
+            htmlFor="lemonWebhookSecret"
             className="text-sm font-medium text-foreground"
           >
             {labels.webhookSecret}
           </label>
           <input
-            id="stripeWebhookSecret"
+            id="lemonWebhookSecret"
             name="webhookSecret"
             type="password"
             autoComplete="off"
@@ -199,113 +187,92 @@ export function AdminStripeConfigForm({
         </div>
 
         <div>
-          <label
-            htmlFor="pricePremium"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.pricePremium}
+          <label htmlFor="variantPremium" className="text-sm font-medium text-foreground">
+            {labels.variantPremium}
           </label>
           <input
-            id="pricePremium"
-            name="pricePremium"
+            id="variantPremium"
+            name="variantPremium"
             type="text"
-            defaultValue={status.pricePremium}
+            defaultValue={status.variantPremium}
             disabled={!canEdit}
             className={fieldClass}
           />
         </div>
         <div>
-          <label
-            htmlFor="pricePremiumYearly"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.pricePremiumYearly}
+          <label htmlFor="variantPremiumYearly" className="text-sm font-medium text-foreground">
+            {labels.variantPremiumYearly}
           </label>
           <input
-            id="pricePremiumYearly"
-            name="pricePremiumYearly"
+            id="variantPremiumYearly"
+            name="variantPremiumYearly"
             type="text"
-            defaultValue={status.pricePremiumYearly}
+            defaultValue={status.variantPremiumYearly}
             disabled={!canEdit}
             className={fieldClass}
           />
         </div>
         <div>
-          <label
-            htmlFor="pricePro"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.pricePro}
+          <label htmlFor="variantPro" className="text-sm font-medium text-foreground">
+            {labels.variantPro}
           </label>
           <input
-            id="pricePro"
-            name="pricePro"
+            id="variantPro"
+            name="variantPro"
             type="text"
-            defaultValue={status.pricePro}
+            defaultValue={status.variantPro}
             disabled={!canEdit}
             className={fieldClass}
           />
         </div>
         <div>
-          <label
-            htmlFor="priceProYearly"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.priceProYearly}
+          <label htmlFor="variantProYearly" className="text-sm font-medium text-foreground">
+            {labels.variantProYearly}
           </label>
           <input
-            id="priceProYearly"
-            name="priceProYearly"
+            id="variantProYearly"
+            name="variantProYearly"
             type="text"
-            defaultValue={status.priceProYearly}
+            defaultValue={status.variantProYearly}
             disabled={!canEdit}
             className={fieldClass}
           />
         </div>
         <div>
-          <label
-            htmlFor="priceB2bStarter"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.priceB2bStarter}
+          <label htmlFor="variantB2bStarter" className="text-sm font-medium text-foreground">
+            {labels.variantB2bStarter}
           </label>
           <input
-            id="priceB2bStarter"
-            name="priceB2bStarter"
+            id="variantB2bStarter"
+            name="variantB2bStarter"
             type="text"
-            defaultValue={status.priceB2bStarter}
+            defaultValue={status.variantB2bStarter}
             disabled={!canEdit}
             className={fieldClass}
           />
         </div>
         <div>
-          <label
-            htmlFor="priceB2bPro"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.priceB2bPro}
+          <label htmlFor="variantB2bPro" className="text-sm font-medium text-foreground">
+            {labels.variantB2bPro}
           </label>
           <input
-            id="priceB2bPro"
-            name="priceB2bPro"
+            id="variantB2bPro"
+            name="variantB2bPro"
             type="text"
-            defaultValue={status.priceB2bPro}
+            defaultValue={status.variantB2bPro}
             disabled={!canEdit}
             className={fieldClass}
           />
         </div>
         <div>
-          <label
-            htmlFor="priceB2bBusiness"
-            className="text-sm font-medium text-foreground"
-          >
-            {labels.priceB2bBusiness}
+          <label htmlFor="variantB2bBusiness" className="text-sm font-medium text-foreground">
+            {labels.variantB2bBusiness}
           </label>
           <input
-            id="priceB2bBusiness"
-            name="priceB2bBusiness"
+            id="variantB2bBusiness"
+            name="variantB2bBusiness"
             type="text"
-            defaultValue={status.priceB2bBusiness}
+            defaultValue={status.variantB2bBusiness}
             disabled={!canEdit}
             className={fieldClass}
           />
@@ -313,10 +280,7 @@ export function AdminStripeConfigForm({
       </div>
 
       {canEdit ? (
-        <button
-          type="submit"
-          className="btn-primary mt-6"
-        >
+        <button type="submit" className="btn-primary mt-6">
           {labels.save}
         </button>
       ) : null}

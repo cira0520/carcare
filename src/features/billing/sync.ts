@@ -1,24 +1,17 @@
 import { eq } from "drizzle-orm";
-import type Stripe from "stripe";
 import { getDb } from "@/lib/db/client";
 import { users, type UserPlan } from "@/lib/db/schema";
 import {
   isActiveSubscriptionStatus,
-  planFromStripePriceId,
+  planFromLemonVariantId,
 } from "./plans";
 import { effectiveUserPlan } from "./plan-membership";
-
-function priceIdFromSubscription(sub: Stripe.Subscription): string | null {
-  const item = sub.items?.data?.[0];
-  const price = item?.price;
-  if (!price) return null;
-  return typeof price === "string" ? price : price.id;
-}
+import type { LemonSubscriptionSnapshot } from "./lemon";
 
 export async function syncSubscriptionToUser(input: {
   userId?: string | null;
   customerId?: string | null;
-  subscription: Stripe.Subscription | null;
+  subscription: LemonSubscriptionSnapshot | null;
 }): Promise<void> {
   const db = await getDb();
 
@@ -32,8 +25,8 @@ export async function syncSubscriptionToUser(input: {
     userId = rows[0]?.id ?? null;
   }
 
-  if (!userId && input.subscription?.metadata?.userId) {
-    userId = input.subscription.metadata.userId;
+  if (!userId && input.subscription?.userId) {
+    userId = input.subscription.userId;
   }
 
   if (!userId) {
@@ -72,27 +65,27 @@ export async function syncSubscriptionToUser(input: {
               planSource: "free",
             }),
         stripeSubscriptionId: sub?.id ?? null,
-        stripeSubscriptionStatus: sub?.status ?? "canceled",
+        stripeSubscriptionStatus: sub?.status ?? "cancelled",
         updatedAt: new Date(),
       })
       .where(eq(users.id, userId));
     return;
   }
 
-  const priceId = priceIdFromSubscription(sub);
-  let plan: UserPlan = await planFromStripePriceId(priceId);
+  let plan: UserPlan = await planFromLemonVariantId(sub.variantId);
+  if (plan === "free" && sub.plan === "pro") plan = "pro";
+  if (plan === "free" && (sub.plan === "premium" || sub.plan === "plus")) {
+    plan = "premium";
+  }
   if (plan === "free") plan = "premium";
-
-  const customerId =
-    typeof sub.customer === "string" ? sub.customer : sub.customer?.id;
 
   await db
     .update(users)
     .set({
       plan,
-      planSource: "stripe",
+      planSource: "lemon",
       planExpiresAt: null,
-      ...(customerId ? { stripeCustomerId: customerId } : {}),
+      ...(sub.customerId ? { stripeCustomerId: sub.customerId } : {}),
       stripeSubscriptionId: sub.id,
       stripeSubscriptionStatus: sub.status,
       updatedAt: new Date(),

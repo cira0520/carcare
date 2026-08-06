@@ -10,10 +10,10 @@ import type { BillingSummary } from "@/features/billing/service";
 type BillingPanelProps = {
   locale: string;
   summary: BillingSummary;
-  /** Stripe keys present (may still be coming-soon). */
-  stripeConfigured: boolean;
-  /** Card / Apple Pay / Google Pay / PayPal checkout is live. */
-  stripeCheckoutLive: boolean;
+  /** Lemon Squeezy keys present (may still be coming-soon). */
+  lemonConfigured: boolean;
+  /** Card checkout via Lemon Squeezy is live. */
+  lemonCheckoutLive: boolean;
   flash?: string | null;
   /** Live prices from admin catalog. */
   planPrices?: {
@@ -36,8 +36,8 @@ function formatBytes(bytes: number): string {
 export function BillingPanel({
   locale,
   summary,
-  stripeConfigured,
-  stripeCheckoutLive,
+  lemonConfigured,
+  lemonCheckoutLive,
   flash,
   planPrices,
 }: BillingPanelProps) {
@@ -118,7 +118,7 @@ export function BillingPanel({
 
       <div className="flex flex-col gap-3">
         <p className="text-sm text-muted">
-          {stripeCheckoutLive ? t("checkoutHintLive") : t("checkoutHint")}
+          {lemonCheckoutLive ? t("checkoutHintLive") : t("checkoutHint")}
         </p>
         <ul
           className="flex flex-wrap gap-2"
@@ -128,13 +128,13 @@ export function BillingPanel({
             <li
               key={name}
               className={
-                stripeCheckoutLive
+                lemonCheckoutLive
                   ? "rounded border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground"
                   : "rounded border border-dashed border-border bg-background/60 px-2.5 py-1 text-xs font-medium text-muted"
               }
             >
               {name}
-              {!stripeCheckoutLive ? (
+              {!lemonCheckoutLive ? (
                 <span className="ml-1.5 text-[10px] uppercase opacity-80">
                   · {t("paymentMethodsSoon")}
                 </span>
@@ -143,11 +143,11 @@ export function BillingPanel({
           ))}
         </ul>
 
-        {!stripeCheckoutLive ? (
+        {!lemonCheckoutLive ? (
           <p className="text-xs text-muted">{t("paymentMethodsSoonHint")}</p>
         ) : null}
 
-        {stripeCheckoutLive ? (
+        {lemonCheckoutLive ? (
           <>
             {summary.plan !== "premium" ? (
               <form action={createCheckoutAction} className="flex flex-wrap gap-2">
@@ -217,8 +217,8 @@ export function BillingPanel({
               </form>
             ) : null}
           </>
-        ) : stripeConfigured ? (
-          <p className="text-xs text-muted">{t("stripeReadyNotLive")}</p>
+        ) : lemonConfigured ? (
+          <p className="text-xs text-muted">{t("lemonReadyNotLive")}</p>
         ) : null}
       </div>
     </div>

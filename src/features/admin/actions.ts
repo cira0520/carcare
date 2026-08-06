@@ -3,14 +3,14 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { isUserPlan } from "@/features/billing/plans";
-import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
-import { saveAiConfig } from "@/features/advisor/ai-config";
+import { saveLemonConfig } from "@/features/billing/lemon-config";
+import { saveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
 import {
   CRYPTO_WALLET_OPTIONS,
   type CryptoWalletOptionId,
 } from "@/features/billing/crypto-wallet-options";
-import { saveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
-import { saveStripeConfig } from "@/features/billing/stripe-config";
+import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
+import { saveAiConfig } from "@/features/advisor/ai-config";
 import {
   deletePartnerLogo,
   savePartnerLogo,
@@ -410,7 +410,7 @@ export async function adminUpdateCryptoWalletAction(formData: FormData) {
   redirect(`/${locale}/admin/billing?crypto=1`);
 }
 
-export async function adminUpdateStripeConfigAction(formData: FormData) {
+export async function adminUpdateLemonConfigAction(formData: FormData) {
   const admin = await getAdminSessionUser();
   if (!admin || !can(admin.role, "billing:write")) {
     throw new Error("forbidden");
@@ -420,50 +420,49 @@ export async function adminUpdateStripeConfigAction(formData: FormData) {
     formData.get("checkoutEnabled") === "1" ||
     formData.get("checkoutEnabled") === "on";
 
-  await saveStripeConfig({
+  await saveLemonConfig({
     adminId: admin.id,
-    secretKey: String(formData.get("secretKey") || ""),
-    clearSecretKey:
-      formData.get("clearSecretKey") === "1" ||
-      formData.get("clearSecretKey") === "on",
-    publishableKey: String(formData.get("publishableKey") || ""),
-    clearPublishableKey:
-      formData.get("clearPublishableKey") === "1" ||
-      formData.get("clearPublishableKey") === "on",
+    apiKey: String(formData.get("apiKey") || ""),
+    clearApiKey:
+      formData.get("clearApiKey") === "1" ||
+      formData.get("clearApiKey") === "on",
     webhookSecret: String(formData.get("webhookSecret") || ""),
     clearWebhookSecret:
       formData.get("clearWebhookSecret") === "1" ||
       formData.get("clearWebhookSecret") === "on",
-    pricePremium: String(formData.get("pricePremium") || "").trim() || null,
-    pricePremiumYearly:
-      String(formData.get("pricePremiumYearly") || "").trim() || null,
-    pricePro: String(formData.get("pricePro") || "").trim() || null,
-    priceProYearly:
-      String(formData.get("priceProYearly") || "").trim() || null,
-    priceB2bStarter:
-      String(formData.get("priceB2bStarter") || "").trim() || null,
-    priceB2bPro: String(formData.get("priceB2bPro") || "").trim() || null,
-    priceB2bBusiness:
-      String(formData.get("priceB2bBusiness") || "").trim() || null,
+    storeId: String(formData.get("storeId") || "").trim() || null,
+    variantPremium:
+      String(formData.get("variantPremium") || "").trim() || null,
+    variantPremiumYearly:
+      String(formData.get("variantPremiumYearly") || "").trim() || null,
+    variantPro: String(formData.get("variantPro") || "").trim() || null,
+    variantProYearly:
+      String(formData.get("variantProYearly") || "").trim() || null,
+    variantB2bStarter:
+      String(formData.get("variantB2bStarter") || "").trim() || null,
+    variantB2bPro: String(formData.get("variantB2bPro") || "").trim() || null,
+    variantB2bBusiness:
+      String(formData.get("variantB2bBusiness") || "").trim() || null,
     checkoutEnabled,
   });
 
   const meta = await requestMeta();
   await writeAuditLog({
     adminId: admin.id,
-    action: "billing.stripe_update",
+    action: "billing.lemon_update",
     entityType: "platform_settings",
-    entityId: "billing.stripe",
+    entityId: "billing.lemon",
     meta: {
       checkoutEnabled,
-      secretUpdated: Boolean(String(formData.get("secretKey") || "").trim()),
+      apiKeyUpdated: Boolean(String(formData.get("apiKey") || "").trim()),
       webhookUpdated: Boolean(
         String(formData.get("webhookSecret") || "").trim(),
       ),
+      storeId: String(formData.get("storeId") || "").trim() || null,
     },
     ip: meta.ip,
   });
-  redirect(`/${locale}/admin/billing?stripe=1`);
+  redirect(`/${locale}/admin/billing?lemon=1`);
 }
 
 export async function adminAddPartnerAction(formData: FormData) {

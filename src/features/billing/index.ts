@@ -1,5 +1,5 @@
 /**
- * Stripe subscriptions: Checkout, Customer Portal, webhooks, entitlements.
+ * Lemon Squeezy subscriptions: Checkout, Customer Portal, webhooks, entitlements.
  */
 export {
   createCheckoutAction,
@@ -8,6 +8,8 @@ export {
 export {
   getPlanEntitlements,
   PLAN_ENTITLEMENTS,
+  isLemonConfigured,
+  isLemonCheckoutLive,
   isStripeConfigured,
   isStripeCheckoutLive,
   isPaidPlan,

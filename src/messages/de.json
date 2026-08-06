@@ -284,7 +284,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Demnächst",
-    "paymentMethodsHint": "Karte, Apple Pay, Google Pay und PayPal über Stripe Checkout kommen bald — noch nicht aktiv. Krypto-Zahlung ist verfügbar, wenn Wallets konfiguriert sind.",
+    "paymentMethodsHint": "Karte, Apple Pay, Google Pay und PayPal über Lemon Squeezy Checkout kommen bald — noch nicht aktiv. Krypto-Zahlung ist verfügbar, wenn Wallets konfiguriert sind.",
     "perMonth": "/Monat",
     "perYear": "/Jahr",
     "cta": "Plan wählen",
@@ -570,7 +570,7 @@
         },
         {
           "title": "5. Eingesetzte Dienstleister",
-          "body": "Wir geben Daten an eine begrenzte Zahl von Auftragsverarbeitern weiter, nur im erforderlichen Umfang und unter vertraglichen Vertraulichkeits- und Sicherheitspflichten:\n\n• Hosting und Infrastruktur — Server, Datenbank und Objektspeicher.\n• Zahlungsabwicklung — Stripe, für Abonnements, Rechnungen und Kartenzahlungen.\n• Transaktions-E-Mail — unser E-Mail-Dienstleister für Konto-, Erinnerungs- und Abrechnungsnachrichten.\n• Messaging-Kanäle — WhatsApp Business und Viber Business, nur bei Aktivierung dieser Kanäle.\n• AI-Verarbeitung — der konfigurierte Assistenz-Anbieter, der Frage und erforderlichen Fahrzeugkontext erhält.\n• Fehlerüberwachung und Analytics — für Stabilitätsdiagnosen und aggregierte Statistiken.\n\nWir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung Dritter weiter."
+          "body": "Wir geben Daten an eine begrenzte Zahl von Auftragsverarbeitern weiter, nur im erforderlichen Umfang und unter vertraglichen Vertraulichkeits- und Sicherheitspflichten:\n\n• Hosting und Infrastruktur — Server, Datenbank und Objektspeicher.\n• Zahlungsabwicklung — Lemon Squeezy, für Abonnements, Rechnungen und Kartenzahlungen.\n• Transaktions-E-Mail — unser E-Mail-Dienstleister für Konto-, Erinnerungs- und Abrechnungsnachrichten.\n• Messaging-Kanäle — WhatsApp Business und Viber Business, nur bei Aktivierung dieser Kanäle.\n• AI-Verarbeitung — der konfigurierte Assistenz-Anbieter, der Frage und erforderlichen Fahrzeugkontext erhält.\n• Fehlerüberwachung und Analytics — für Stabilitätsdiagnosen und aggregierte Statistiken.\n\nWir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung Dritter weiter."
         },
         {
           "title": "6. Internationale Übermittlungen",
@@ -698,7 +698,7 @@
         },
         {
           "title": "2. So funktioniert die Abrechnung",
-          "body": "Bezahlte Tarife werden je Abrechnungszeitraum im Voraus abgerechnet — monatlich oder jährlich, wie beim Kauf gewählt. Kartenzahlungen verarbeitet Stripe. Je nach Standort und Vorgaben des Dienstleisters können Steuern hinzukommen.\n\nAbonnements verlängern sich am Ende jedes Zeitraums automatisch, bis Sie kündigen. Manuelle oder Krypto-Aktivierungen laufen über eine feste Laufzeit und enden mit Ablauf; das Konto wechselt dann zu Free."
+          "body": "Bezahlte Tarife werden je Abrechnungszeitraum im Voraus abgerechnet — monatlich oder jährlich, wie beim Kauf gewählt. Kartenzahlungen verarbeitet Lemon Squeezy. Je nach Standort und Vorgaben des Dienstleisters können Steuern hinzukommen.\n\nAbonnements verlängern sich am Ende jedes Zeitraums automatisch, bis Sie kündigen. Manuelle oder Krypto-Aktivierungen laufen über eine feste Laufzeit und enden mit Ablauf; das Konto wechselt dann zu Free."
         },
         {
           "title": "3. So kündigen Sie",
@@ -1864,10 +1864,10 @@
     "intervalYearlyPlus": "Jährlich",
     "intervalYearlyPro": "Jährlich",
     "intervalYearlyPrice": "Jährlich — €{price} (−{percent}%)",
-    "manage": "Stripe-Kundenportal öffnen",
-    "stripeNotConfigured": "Stripe ist nicht konfiguriert. Fügen Sie STRIPE_SECRET_KEY und Price-IDs hinzu, um den Checkout zu aktivieren.",
+    "manage": "Lemon-Squeezy-Kundenportal öffnen",
+    "stripeNotConfigured": "Lemon Squeezy ist nicht konfiguriert. Fügen Sie Lemon-Squeezy-API-Schlüssel, Store-ID und Varianten-IDs hinzu, um den Checkout zu aktivieren.",
     "checkoutHint": "Karten-Checkout (einschließlich Apple Pay, Google Pay und PayPal) kommt bald.",
-    "checkoutHintLive": "Upgrade öffnet Stripe Checkout — zahlen Sie mit Karte, Apple Pay, Google Pay oder PayPal.",
+    "checkoutHintLive": "Upgrade öffnet Lemon Squeezy Checkout — zahlen Sie mit Karte, Apple Pay, Google Pay oder PayPal.",
     "paymentMethodsLabel": "Zahlungsmethoden",
     "paymentMethods": [
       "Karte",
@@ -1876,10 +1876,9 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Demnächst",
-    "paymentMethodsSoonHint": "Diese Stripe-Methoden sind noch nicht aktiv. Nutzen Sie unten Krypto, falls aktiviert, oder bleiben Sie bei Free, bis Kartenzahlungen live gehen.",
-    "stripeReadyNotLive": "Stripe-Keys sind vorhanden, aber der öffentliche Checkout ist noch aus (aktivieren unter Admin → Abrechnung → Stripe).",
+    "paymentMethodsSoonHint": "Diese Lemon Squeezy-Methoden sind noch nicht aktiv. Nutzen Sie unten Krypto, falls aktiviert, oder bleiben Sie bei Free, bis Kartenzahlungen live gehen.",
     "devPlanTitle": "Dev-Planwechsel",
-    "devPlanHint": "Nur in der Entwicklung verfügbar, wenn Stripe nicht konfiguriert ist.",
+    "devPlanHint": "Nur in der Entwicklung verfügbar, wenn Lemon Squeezy nicht konfiguriert ist.",
     "devPlanSave": "Plan anwenden",
     "flash": {
       "success": "Abonnement aktualisiert. Willkommen an Bord!",
@@ -1904,10 +1903,10 @@
       }
     },
     "errors": {
-      "not_configured": "Stripe ist auf diesem Server nicht konfiguriert.",
+      "not_configured": "Lemon Squeezy ist auf diesem Server nicht konfiguriert.",
       "coming_soon": "Kartenzahlungen kommen bald.",
       "invalid_plan": "Ungültiger Plan ausgewählt.",
-      "price_missing": "Die Stripe Price ID für diesen Plan und dieses Abrechnungsintervall fehlt.",
+      "price_missing": "Die Lemon Squeezy variant ID für diesen Plan und dieses Abrechnungsintervall fehlt.",
       "checkout_failed": "Checkout konnte nicht gestartet werden. Bitte erneut versuchen.",
       "portal_failed": "Abrechnungsportal konnte nicht geöffnet werden.",
       "plan_limit_pdf": "PDF-Berichte erfordern Plus oder Pro."
@@ -1933,7 +1932,9 @@
       "memo": "In der Transfer-Notiz/Memo (falls verfügbar) Ihre Konto-E-Mail angeben: {email}",
       "manualNote": "Die Freischaltung erfolgt vorerst manuell (meist innerhalb eines Werktags nach Bestätigung der Tx).",
       "notify": "Ich habe bezahlt — E-Mail-Bestätigung"
-    }
+    },
+    "lemonReadyNotLive": "Lemon Squeezy ist konfiguriert. Aktivieren Sie den Checkout unter Admin → Abrechnung, wenn der Antrag genehmigt ist.",
+    "lemonNotConfigured": "Lemon Squeezy ist nicht konfiguriert. Fügen Sie Lemon-Squeezy-API-Schlüssel, Store-ID und Varianten-IDs hinzu, um den Checkout zu aktivieren."
   },
   "workshop": {
     "badge": "Werkstattportal",
@@ -2163,17 +2164,17 @@
       "users": "Nutzer: {max}",
       "ai": "AI-Tipps / Monat: {count}",
       "subscribe": "Abonnieren",
-      "manage": "Stripe-Portal öffnen",
-      "stripeNotConfigured": "Stripe ist nicht konfiguriert. Fügen Sie STRIPE_SECRET_KEY und B2B Price-IDs hinzu.",
+      "manage": "Lemon-Squeezy-Portal öffnen",
+      "stripeNotConfigured": "Lemon Squeezy ist nicht konfiguriert. Fügen Sie Lemon-Squeezy-API-Schlüssel und B2B-Varianten-IDs hinzu.",
       "devPlanSave": "Plan anwenden (Dev)",
       "flash": {
         "success": "Abonnement aktualisiert.",
         "canceled": "Checkout abgebrochen."
       },
       "errors": {
-        "not_configured": "Stripe ist nicht konfiguriert.",
+        "not_configured": "Lemon Squeezy ist nicht konfiguriert.",
         "invalid_plan": "Ungültiger Plan.",
-        "price_missing": "Fehlende STRIPE_PRICE_B2B_* Umgebungsvariablen.",
+        "price_missing": "Fehlende LEMON_SQUEEZY_VARIANT_B2B_* Umgebungsvariablen.",
         "checkout_failed": "Checkout fehlgeschlagen.",
         "portal_failed": "Portal fehlgeschlagen."
       }
@@ -2442,7 +2443,7 @@
     "topMakes": "Top-Hersteller",
     "topModels": "Top-Modelle",
     "packages": "Pakete",
-    "billingNote": "Preise, die in der App angezeigt und für MRR genutzt werden. Stripe Checkout verwendet weiterhin Price-IDs aus der Env (STRIPE_PRICE_*). Stripe Dashboard separat aktualisieren, wenn berechnete Beträge ändern. Apple Pay, Google Pay und PayPal unter Stripe → Settings → Payment methods aktivieren (Domain-Verifizierung kann für Apple Pay erforderlich sein).",
+    "billingNote": "Preise, die in der App angezeigt und für MRR genutzt werden. Lemon Squeezy Checkout verwendet weiterhin variant IDs from Admin / env (LEMON_SQUEEZY_VARIANT_*). Lemon Squeezy Dashboard separat aktualisieren, wenn berechnete Beträge ändern. Apple Pay, Google Pay und PayPal unter Lemon Squeezy → Settings → Payment methods aktivieren (Domain-Verifizierung kann für Apple Pay erforderlich sein).",
     "cryptoConfig": {
       "title": "Krypto-Wallets",
       "hint": "Nur Empfangsadressen einfügen (niemals private Keys). Krypto-Zahlungen aktivieren, dann Netzwerke ausfüllen, die Sie akzeptieren. Leere Felder sind für Kunden ausgeblendet.",
@@ -2464,32 +2465,6 @@
         "usdt_bep20": "USDT · BEP20 (BSC)",
         "usdc_erc20": "USDC · ERC20 (Ethereum)"
       }
-    },
-    "stripeConfig": {
-      "title": "Stripe API-Keys",
-      "hint": "Keys aus Stripe Dashboard → Developers → API keys einfügen. Secret/Webhook leer lassen, um den aktuellen Wert zu behalten. Price-IDs kommen von Products → Pricing (price_…).",
-      "secretKey": "Secret Key (sk_test_… / sk_live_…)",
-      "secretKeyPlaceholder": "Neuen Secret Key zum Ersetzen einfügen…",
-      "clearSecretKey": "Datenbank-Secret-Key löschen (Fallback auf Env)",
-      "publishableKey": "Publishable Key (pk_test_… / pk_live_…)",
-      "clearPublishableKey": "Publishable Key löschen",
-      "webhookSecret": "Webhook-Signatur-Secret (whsec_…)",
-      "webhookSecretPlaceholder": "Neues Webhook-Secret zum Ersetzen einfügen…",
-      "clearWebhookSecret": "Webhook-Secret löschen",
-      "checkoutEnabled": "Öffentlichen Stripe-Checkout aktivieren (entfernt „Demnächst“)",
-      "pricePremium": "Price ID — Plus monatlich (B2C)",
-      "pricePremiumYearly": "Price ID — Plus jährlich (B2C)",
-      "pricePro": "Price ID — Pro monatlich (B2C)",
-      "priceProYearly": "Price ID — Pro jährlich (B2C)",
-      "priceB2bStarter": "Price ID — B2B Starter",
-      "priceB2bPro": "Price ID — B2B Professional",
-      "priceB2bBusiness": "Price ID — B2B Business",
-      "status": "Aktive Quelle",
-      "sourceNone": "Nicht konfiguriert",
-      "sourceEnv": "Umgebungsvariable",
-      "sourceDb": "Admin-Datenbank",
-      "save": "Stripe-Einstellungen speichern",
-      "saved": "Stripe-Einstellungen gespeichert."
     },
     "dbStats": "Tabellenzählungen",
     "search": "Suchen…",
@@ -2513,7 +2488,7 @@
     "membershipActivated": "Mitgliedschaft aktiviert. Sie kehrt automatisch zu Free zurück, wenn der Zeitraum endet (Cron + bei Zugriff).",
     "membershipStatus": "Aktuelle Mitgliedschaft",
     "membershipStatusLine": "Effektiv: {plan} · Quelle: {source} · Ablauf: {expires}",
-    "membershipNoExpiry": "keine (permanent oder Stripe)",
+    "membershipNoExpiry": "keine (permanent oder Lemon Squeezy)",
     "planOverrideHint": "Permanenter Override (kein Auto-Ablauf). Für 1-Monats-Krypto-/Manuelle Zahlungen „Kostenpflichtige Mitgliedschaft aktivieren“ bevorzugen.",
     "deleteUser": "Konto löschen",
     "deleteHint": "DELETE eingeben, um dieses Konto soft zu löschen.",
@@ -2638,6 +2613,31 @@
       "placementStrip": "Startseiten-Leiste (unter Hero)",
       "placementVin": "VIN- / Historie-Spotlight",
       "placementFooter": "Website-Footer"
+    },
+    "lemonConfig": {
+      "title": "Lemon Squeezy (Karten)",
+      "hint": "API-Schlüssel, Store-ID, Webhook-Secret und Varianten-IDs. Webhook-URL: /api/lemon/webhook. Checkout bleibt aus, bis Sie ihn aktivieren — Krypto und manuelle Mitgliedschaft bleiben verfügbar.",
+      "apiKey": "API-Schlüssel",
+      "apiKeyPlaceholder": "Leer lassen, um den aktuellen Schlüssel zu behalten",
+      "clearApiKey": "Gespeicherten API-Schlüssel löschen (Env nutzen)",
+      "storeId": "Store-ID",
+      "webhookSecret": "Webhook-Signing-Secret",
+      "webhookSecretPlaceholder": "Leer lassen, um das aktuelle Secret zu behalten",
+      "clearWebhookSecret": "Gespeichertes Webhook-Secret löschen",
+      "checkoutEnabled": "Live-Lemon-Squeezy-Checkout aktivieren (Karten über Lemon)",
+      "variantPremium": "Plus monatliche Varianten-ID",
+      "variantPremiumYearly": "Plus jährliche Varianten-ID",
+      "variantPro": "Pro monatliche Varianten-ID",
+      "variantProYearly": "Pro jährliche Varianten-ID",
+      "variantB2bStarter": "B2B Starter Varianten-ID",
+      "variantB2bPro": "B2B Professional Varianten-ID",
+      "variantB2bBusiness": "B2B Business Varianten-ID",
+      "status": "Quelle",
+      "sourceNone": "Nicht konfiguriert",
+      "sourceEnv": "Umgebung",
+      "sourceDb": "Datenbank (Admin)",
+      "save": "Lemon-Squeezy-Einstellungen speichern",
+      "saved": "Lemon-Squeezy-Einstellungen gespeichert."
     }
   },
   "whyItMatters": {

@@ -3,7 +3,7 @@ import { getDb } from "@/lib/db/client";
 import { users, type UserPlan } from "@/lib/db/schema/users";
 import { normalizeUserPlan } from "@/features/billing/plans";
 
-export type PlanSource = "free" | "manual" | "stripe";
+export type PlanSource = "free" | "manual" | "lemon" | "stripe";
 
 export type PlanMembershipRow = {
   plan: string | null;
@@ -31,14 +31,14 @@ export function isPlanExpired(expiresAt: Date | null | undefined): boolean {
 /**
  * Effective plan for entitlements.
  * Manual memberships with past planExpiresAt act as free even before cron runs.
- * Stripe plans trust the column (webhook keeps it in sync) and ignore expiry.
+ * Lemon (and legacy stripe) plans trust the column (webhook keeps it in sync).
  */
 export function effectiveUserPlan(row: PlanMembershipRow): UserPlan {
   const plan = normalizeUserPlan(row.plan);
   if (plan === "free") return "free";
 
   const source = row.planSource;
-  if (source === "stripe") return plan;
+  if (source === "lemon" || source === "stripe") return plan;
 
   if (row.planExpiresAt && isPlanExpired(row.planExpiresAt)) {
     return "free";

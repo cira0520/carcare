@@ -1,6 +1,6 @@
 import type { WorkshopPlan } from "@/lib/db/schema/workshop";
 import { WORKSHOP_PLANS } from "@/lib/db/schema/workshop";
-import { resolveStripeConfig } from "@/features/billing/stripe-config";
+import { resolveLemonConfig } from "@/features/billing/lemon-config";
 
 export { WORKSHOP_PLANS };
 
@@ -84,22 +84,29 @@ export function isB2bPaidPlan(value: unknown): value is B2bPaidPlan {
   );
 }
 
-export async function getB2bStripePriceId(
+export async function getB2bLemonVariantId(
   plan: B2bPaidPlan,
 ): Promise<string | null> {
-  const c = await resolveStripeConfig();
-  if (plan === "starter") return c.priceB2bStarter;
-  if (plan === "professional") return c.priceB2bPro;
-  return c.priceB2bBusiness;
+  const c = await resolveLemonConfig();
+  if (plan === "starter") return c.variantB2bStarter;
+  if (plan === "professional") return c.variantB2bPro;
+  return c.variantB2bBusiness;
 }
 
-export async function workshopPlanFromStripePriceId(
-  priceId: string | null | undefined,
+/** @deprecated Use getB2bLemonVariantId */
+export const getB2bStripePriceId = getB2bLemonVariantId;
+
+export async function workshopPlanFromLemonVariantId(
+  variantId: string | null | undefined,
 ): Promise<WorkshopPlan | null> {
-  if (!priceId) return null;
-  const c = await resolveStripeConfig();
-  if (c.priceB2bStarter && priceId === c.priceB2bStarter) return "starter";
-  if (c.priceB2bPro && priceId === c.priceB2bPro) return "professional";
-  if (c.priceB2bBusiness && priceId === c.priceB2bBusiness) return "business";
+  if (!variantId) return null;
+  const id = String(variantId);
+  const c = await resolveLemonConfig();
+  if (c.variantB2bStarter && id === c.variantB2bStarter) return "starter";
+  if (c.variantB2bPro && id === c.variantB2bPro) return "professional";
+  if (c.variantB2bBusiness && id === c.variantB2bBusiness) return "business";
   return null;
 }
+
+/** @deprecated Use workshopPlanFromLemonVariantId */
+export const workshopPlanFromStripePriceId = workshopPlanFromLemonVariantId;

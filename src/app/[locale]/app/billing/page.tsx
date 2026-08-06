@@ -6,8 +6,8 @@ import { BillingPanel } from "@/features/billing/BillingPanel";
 import { CryptoPayPanel } from "@/features/billing/CryptoPayPanel";
 import { resolveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
 import {
-  isStripeCheckoutLive,
-  isStripeConfigured,
+  isLemonCheckoutLive,
+  isLemonConfigured,
 } from "@/features/billing/plans";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -34,9 +34,9 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
 
   const t = await getTranslations("billing");
   const summary = await getBillingSummary(user.id);
-  const [stripeConfigured, stripeCheckoutLive, cryptoConfig] = await Promise.all([
-    isStripeConfigured(),
-    isStripeCheckoutLive(),
+  const [lemonConfigured, lemonCheckoutLive, cryptoConfig] = await Promise.all([
+    isLemonConfigured(),
+    isLemonCheckoutLive(),
     resolveCryptoWalletConfig(),
   ]);
 
@@ -46,7 +46,7 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   else if (sp.error) flash = `error:${sp.error}`;
 
   const showDevPlan =
-    process.env.NODE_ENV === "development" && !stripeCheckoutLive;
+    process.env.NODE_ENV === "development" && !lemonCheckoutLive;
 
   const [premiumEnt, proEnt, priceCatalog] = await Promise.all([
     resolveUserPlanEntitlements("premium"),
@@ -66,8 +66,8 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
         <BillingPanel
           locale={locale}
           summary={summary}
-          stripeConfigured={stripeConfigured}
-          stripeCheckoutLive={stripeCheckoutLive}
+          lemonConfigured={lemonConfigured}
+          lemonCheckoutLive={lemonCheckoutLive}
           flash={flash}
           planPrices={{
             premiumMonthly: priceCatalog.b2c.premium.monthlyEur ?? 4.99,

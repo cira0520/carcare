@@ -13,18 +13,18 @@ import {
   getStoredCryptoConfig,
   resolveCryptoWalletConfig,
 } from "@/features/billing/crypto-wallet";
-import { resolveStripeConfig } from "@/features/billing/stripe-config";
+import { resolveLemonConfig } from "@/features/billing/lemon-config";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { can } from "@/features/admin/rbac";
 import { AdminBillingCatalogForm } from "@/features/admin/AdminBillingCatalogForm";
 import { AdminCryptoWalletForm } from "@/features/admin/AdminCryptoWalletForm";
-import { AdminStripeConfigForm } from "@/features/admin/AdminStripeConfigForm";
+import { AdminLemonConfigForm } from "@/features/admin/AdminLemonConfigForm";
 import { AdminPageHeader, AdminStatCard } from "@/features/admin/ui";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ saved?: string; crypto?: string; stripe?: string }>;
+  searchParams: Promise<{ saved?: string; crypto?: string; lemon?: string }>;
 };
 
 export default async function AdminBillingPage({ params, searchParams }: Props) {
@@ -33,7 +33,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   setRequestLocale(locale);
   await requireAdminPage(locale, "billing:read");
   const t = await getTranslations("admin");
-  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, stripe, priceCatalog] =
+  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, lemon, priceCatalog] =
     await Promise.all([
       getAdminDashboardMetrics(),
       resolveAllUserPlans(),
@@ -41,7 +41,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
       getAdminSessionUser(),
       resolveCryptoWalletConfig(),
       getStoredCryptoConfig(),
-      resolveStripeConfig(),
+      resolveLemonConfig(),
       resolvePublicPriceCatalog(),
     ]);
   const canEdit = Boolean(admin && can(admin.role, "billing:write"));
@@ -81,49 +81,48 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
         <AdminStatCard label="B2B" value={`€${m.finance.b2bMrr}`} />
       </div>
 
-      <AdminStripeConfigForm
+      <AdminLemonConfigForm
         locale={locale}
         canEdit={canEdit}
-        saved={sp.stripe === "1"}
+        saved={sp.lemon === "1"}
         status={{
-          source: stripe.source,
-          secretKeyHint: stripe.secretKeyHint,
-          webhookSecretHint: stripe.webhookSecretHint,
-          checkoutEnabled: stripe.checkoutEnabled,
-          publishableKey: stripe.publishableKey ?? "",
-          pricePremium: stripe.pricePremium ?? "",
-          pricePremiumYearly: stripe.pricePremiumYearly ?? "",
-          pricePro: stripe.pricePro ?? "",
-          priceProYearly: stripe.priceProYearly ?? "",
-          priceB2bStarter: stripe.priceB2bStarter ?? "",
-          priceB2bPro: stripe.priceB2bPro ?? "",
-          priceB2bBusiness: stripe.priceB2bBusiness ?? "",
+          source: lemon.source,
+          apiKeyHint: lemon.apiKeyHint,
+          webhookSecretHint: lemon.webhookSecretHint,
+          checkoutEnabled: lemon.checkoutEnabled,
+          storeId: lemon.storeId ?? "",
+          variantPremium: lemon.variantPremium ?? "",
+          variantPremiumYearly: lemon.variantPremiumYearly ?? "",
+          variantPro: lemon.variantPro ?? "",
+          variantProYearly: lemon.variantProYearly ?? "",
+          variantB2bStarter: lemon.variantB2bStarter ?? "",
+          variantB2bPro: lemon.variantB2bPro ?? "",
+          variantB2bBusiness: lemon.variantB2bBusiness ?? "",
         }}
         labels={{
-          title: t("stripeConfig.title"),
-          hint: t("stripeConfig.hint"),
-          secretKey: t("stripeConfig.secretKey"),
-          secretKeyPlaceholder: t("stripeConfig.secretKeyPlaceholder"),
-          clearSecretKey: t("stripeConfig.clearSecretKey"),
-          publishableKey: t("stripeConfig.publishableKey"),
-          clearPublishableKey: t("stripeConfig.clearPublishableKey"),
-          webhookSecret: t("stripeConfig.webhookSecret"),
-          webhookSecretPlaceholder: t("stripeConfig.webhookSecretPlaceholder"),
-          clearWebhookSecret: t("stripeConfig.clearWebhookSecret"),
-          checkoutEnabled: t("stripeConfig.checkoutEnabled"),
-          pricePremium: t("stripeConfig.pricePremium"),
-          pricePremiumYearly: t("stripeConfig.pricePremiumYearly"),
-          pricePro: t("stripeConfig.pricePro"),
-          priceProYearly: t("stripeConfig.priceProYearly"),
-          priceB2bStarter: t("stripeConfig.priceB2bStarter"),
-          priceB2bPro: t("stripeConfig.priceB2bPro"),
-          priceB2bBusiness: t("stripeConfig.priceB2bBusiness"),
-          status: t("stripeConfig.status"),
-          sourceNone: t("stripeConfig.sourceNone"),
-          sourceEnv: t("stripeConfig.sourceEnv"),
-          sourceDb: t("stripeConfig.sourceDb"),
-          save: t("stripeConfig.save"),
-          saved: t("stripeConfig.saved"),
+          title: t("lemonConfig.title"),
+          hint: t("lemonConfig.hint"),
+          apiKey: t("lemonConfig.apiKey"),
+          apiKeyPlaceholder: t("lemonConfig.apiKeyPlaceholder"),
+          clearApiKey: t("lemonConfig.clearApiKey"),
+          storeId: t("lemonConfig.storeId"),
+          webhookSecret: t("lemonConfig.webhookSecret"),
+          webhookSecretPlaceholder: t("lemonConfig.webhookSecretPlaceholder"),
+          clearWebhookSecret: t("lemonConfig.clearWebhookSecret"),
+          checkoutEnabled: t("lemonConfig.checkoutEnabled"),
+          variantPremium: t("lemonConfig.variantPremium"),
+          variantPremiumYearly: t("lemonConfig.variantPremiumYearly"),
+          variantPro: t("lemonConfig.variantPro"),
+          variantProYearly: t("lemonConfig.variantProYearly"),
+          variantB2bStarter: t("lemonConfig.variantB2bStarter"),
+          variantB2bPro: t("lemonConfig.variantB2bPro"),
+          variantB2bBusiness: t("lemonConfig.variantB2bBusiness"),
+          status: t("lemonConfig.status"),
+          sourceNone: t("lemonConfig.sourceNone"),
+          sourceEnv: t("lemonConfig.sourceEnv"),
+          sourceDb: t("lemonConfig.sourceDb"),
+          save: t("lemonConfig.save"),
+          saved: t("lemonConfig.saved"),
         }}
       />
 

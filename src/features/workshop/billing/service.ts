@@ -1,57 +1,29 @@
 import { eq } from "drizzle-orm";
-import type Stripe from "stripe";
 import { getDb } from "@/lib/db/client";
 import { workshops, type WorkshopPlan } from "@/lib/db/schema/workshop";
-import { getStripe, getAppBaseUrl } from "@/features/billing/stripe";
+import { getAppBaseUrl, lemonFetch, type LemonSubscriptionSnapshot } from "@/features/billing/lemon";
 import { isActiveSubscriptionStatus } from "@/features/billing/plans";
+import { resolveLemonConfig } from "@/features/billing/lemon-config";
 import {
-  getB2bStripePriceId,
+  getB2bLemonVariantId,
   isB2bPaidPlan,
   type B2bPaidPlan,
-  workshopPlanFromStripePriceId,
+  workshopPlanFromLemonVariantId,
   normalizeWorkshopPlan,
 } from "../plans";
 import { resolveWorkshopPlanEntitlements } from "@/features/billing/plan-catalog";
 
-function priceIdFromSubscription(sub: Stripe.Subscription): string | null {
-  const item = sub.items?.data?.[0];
-  const price = item?.price;
-  if (!price) return null;
-  return typeof price === "string" ? price : price.id;
-}
+type CheckoutResponse = {
+  data?: { attributes?: { url?: string } };
+};
 
-export async function getOrCreateWorkshopStripeCustomer(input: {
-  workshopId: string;
-  email: string;
-  name: string;
-}): Promise<string> {
-  const db = await getDb();
-  const rows = await db
-    .select()
-    .from(workshops)
-    .where(eq(workshops.id, input.workshopId))
-    .limit(1);
-  const workshop = rows[0];
-  if (!workshop) throw new Error("WORKSHOP_NOT_FOUND");
-  if (workshop.stripeCustomerId) return workshop.stripeCustomerId;
-
-  const stripe = await getStripe();
-  const customer = await stripe.customers.create({
-    email: input.email,
-    name: input.name,
-    metadata: { workshopId: input.workshopId, tenant: "b2b" },
-  });
-
-  await db
-    .update(workshops)
-    .set({
-      stripeCustomerId: customer.id,
-      updatedAt: new Date(),
-    })
-    .where(eq(workshops.id, input.workshopId));
-
-  return customer.id;
-}
+type SubscriptionResponse = {
+  data?: {
+    attributes?: {
+      urls?: { customer_portal?: string };
+    };
+  };
+};
 
 export async function createWorkshopCheckoutSession(input: {
   workshopId: string;
@@ -62,47 +34,51 @@ export async function createWorkshopCheckoutSession(input: {
   userId: string;
 }): Promise<string> {
   if (!isB2bPaidPlan(input.plan)) throw new Error("INVALID_PLAN");
-  const priceId = await getB2bStripePriceId(input.plan);
-  if (!priceId) throw new Error("STRIPE_PRICE_MISSING");
+  const variantId = await getB2bLemonVariantId(input.plan);
+  if (!variantId) throw new Error("LEMON_VARIANT_MISSING");
 
-  const customerId = await getOrCreateWorkshopStripeCustomer({
-    workshopId: input.workshopId,
-    email: input.email,
-    name: input.name,
-  });
+  const { storeId } = await resolveLemonConfig();
+  if (!storeId) throw new Error("LEMON_NOT_CONFIGURED");
 
-  const stripe = await getStripe();
   const base = getAppBaseUrl();
   const locale = input.locale || "en";
 
-  const session = await stripe.checkout.sessions.create({
-    mode: "subscription",
-    customer: customerId,
-    client_reference_id: input.workshopId,
-    metadata: {
-      tenant: "b2b",
-      workshopId: input.workshopId,
-      plan: input.plan,
-      userId: input.userId,
-    },
-    subscription_data: {
-      metadata: {
-        tenant: "b2b",
-        workshopId: input.workshopId,
-        plan: input.plan,
-        userId: input.userId,
+  const res = await lemonFetch<CheckoutResponse>("/checkouts", {
+    method: "POST",
+    json: {
+      data: {
+        type: "checkouts",
+        attributes: {
+          checkout_data: {
+            email: input.email,
+            name: input.name || undefined,
+            custom: {
+              tenant: "b2b",
+              workshop_id: input.workshopId,
+              plan: input.plan,
+              user_id: input.userId,
+            },
+          },
+          product_options: {
+            redirect_url: `${base}/${locale}/workshop/billing?success=1&plan=${input.plan}`,
+          },
+          checkout_options: { embed: false },
+        },
+        relationships: {
+          store: {
+            data: { type: "stores", id: String(storeId) },
+          },
+          variant: {
+            data: { type: "variants", id: String(variantId) },
+          },
+        },
       },
     },
-    line_items: [{ price: priceId, quantity: 1 }],
-    success_url: `${base}/${locale}/workshop/billing?success=1&plan=${input.plan}`,
-    cancel_url: `${base}/${locale}/workshop/billing?canceled=1`,
-    allow_promotion_codes: true,
-    // Dynamic payment methods (Card / Apple Pay / Google Pay / PayPal) from Dashboard.
-    billing_address_collection: "auto",
   });
 
-  if (!session.url) throw new Error("CHECKOUT_URL_MISSING");
-  return session.url;
+  const url = res.data?.attributes?.url;
+  if (!url) throw new Error("CHECKOUT_URL_MISSING");
+  return url;
 }
 
 export async function createWorkshopPortalSession(input: {
@@ -111,25 +87,29 @@ export async function createWorkshopPortalSession(input: {
   name: string;
   locale: string;
 }): Promise<string> {
-  const customerId = await getOrCreateWorkshopStripeCustomer({
-    workshopId: input.workshopId,
-    email: input.email,
-    name: input.name,
-  });
-  const stripe = await getStripe();
-  const base = getAppBaseUrl();
-  const locale = input.locale || "en";
-  const session = await stripe.billingPortal.sessions.create({
-    customer: customerId,
-    return_url: `${base}/${locale}/workshop/billing`,
-  });
-  return session.url;
+  const db = await getDb();
+  const rows = await db
+    .select({
+      stripeSubscriptionId: workshops.stripeSubscriptionId,
+    })
+    .from(workshops)
+    .where(eq(workshops.id, input.workshopId))
+    .limit(1);
+  const subId = rows[0]?.stripeSubscriptionId;
+  if (!subId) throw new Error("LEMON_SUBSCRIPTION_MISSING");
+
+  const res = await lemonFetch<SubscriptionResponse>(
+    `/subscriptions/${subId}`,
+  );
+  const url = res.data?.attributes?.urls?.customer_portal;
+  if (!url) throw new Error("PORTAL_URL_MISSING");
+  return url;
 }
 
 export async function syncSubscriptionToWorkshop(input: {
   workshopId?: string | null;
   customerId?: string | null;
-  subscription: Stripe.Subscription | null;
+  subscription: LemonSubscriptionSnapshot | null;
 }): Promise<boolean> {
   const db = await getDb();
   let workshopId = input.workshopId ?? null;
@@ -143,8 +123,8 @@ export async function syncSubscriptionToWorkshop(input: {
     workshopId = rows[0]?.id ?? null;
   }
 
-  if (!workshopId && input.subscription?.metadata?.workshopId) {
-    workshopId = input.subscription.metadata.workshopId;
+  if (!workshopId && input.subscription?.workshopId) {
+    workshopId = input.subscription.workshopId;
   }
 
   if (!workshopId) return false;
@@ -156,28 +136,24 @@ export async function syncSubscriptionToWorkshop(input: {
       .set({
         plan: "starter",
         stripeSubscriptionId: sub?.id ?? null,
-        stripeSubscriptionStatus: sub?.status ?? "canceled",
+        stripeSubscriptionStatus: sub?.status ?? "cancelled",
         updatedAt: new Date(),
       })
       .where(eq(workshops.id, workshopId));
     return true;
   }
 
-  const priceId = priceIdFromSubscription(sub);
   let plan: WorkshopPlan =
-    (await workshopPlanFromStripePriceId(priceId)) ?? "starter";
-  if (sub.metadata?.plan && isB2bPaidPlan(sub.metadata.plan)) {
-    plan = sub.metadata.plan;
+    (await workshopPlanFromLemonVariantId(sub.variantId)) ?? "starter";
+  if (sub.plan && isB2bPaidPlan(sub.plan)) {
+    plan = sub.plan;
   }
-
-  const customerId =
-    typeof sub.customer === "string" ? sub.customer : sub.customer?.id;
 
   await db
     .update(workshops)
     .set({
       plan,
-      ...(customerId ? { stripeCustomerId: customerId } : {}),
+      ...(sub.customerId ? { stripeCustomerId: sub.customerId } : {}),
       stripeSubscriptionId: sub.id,
       stripeSubscriptionStatus: sub.status,
       updatedAt: new Date(),

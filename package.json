@@ -2,7 +2,7 @@
   "name": "carcare-digital",
   "version": "0.1.0",
   "private": true,
-  "description": "CarCare Digital \u2014 digital vehicle passport SaaS",
+  "description": "CarCare Digital — digital vehicle passport SaaS",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
@@ -41,7 +41,6 @@
     "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "stripe": "^22.4.0",
     "zod": "^3.25.42"
   },
   "devDependencies": {
