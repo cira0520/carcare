@@ -76,13 +76,7 @@ export async function LegalContentPage({ namespace }: Props) {
         </div>
       ) : null}
       {namespace === "contact" ? (
-        <Surface className="mt-10" tone="glass" padding="lg">
-          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
-            {t("formTitle")}
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            {t("formIntro")}
-          </p>
+        <Surface className="mt-8" tone="glass" padding="lg">
           <ContactForm />
           <div className="mt-8 border-t border-border/60 pt-6">
             <p className="text-sm font-semibold text-foreground">
