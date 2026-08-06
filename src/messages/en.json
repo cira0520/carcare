@@ -522,28 +522,14 @@
       "title": "Contact",
       "metaDescription": "Contact CarCare Digital for account support, workshop onboarding, billing questions, partnerships, and privacy requests.",
       "paragraphs": [
-        "We handle support by email so every request keeps a written trail you can refer back to. Most questions are answered within one to two business days.",
-        "To help us resolve things on the first reply, include the email address on your account and, where relevant, the vehicle or invoice the request concerns."
+        "Send a message below — we usually reply within one to two business days."
       ],
-      "sections": [
-        {
-          "title": "What to write about",
-          "body": "• Account and login problems\n• Vehicles, service records, documents, and passport sharing\n• Billing, invoices, plan changes, and refund requests\n• Workshop, dealer, and fleet onboarding\n• Marketplace listings and verification\n• Security reports, partnerships, and press"
-        },
-        {
-          "title": "Subject lines that route faster",
-          "body": "• \"Billing\" — invoices, plan changes, payment problems\n• \"Refund request\" — see our Refund & Cancellation Policy\n• \"Privacy\" — access, correction, deletion, or export of your data\n• \"Security\" — suspected vulnerability or account compromise\n• \"Business\" — workshop, dealer, rental, or fleet enquiries"
-        },
-        {
-          "title": "Security disclosure",
-          "body": "If you believe you have found a vulnerability, email us with the subject \"Security\" and a description of the issue and how to reproduce it. Please do not test against other people's accounts or data. We will confirm receipt and keep you informed while we investigate."
-        }
-      ],
+      "sections": [],
       "emailLabel": "Or email us directly",
       "email": "office@carcaredigital.com",
-      "note": "For privacy or data requests, choose “Privacy” as the topic (or put “Privacy” in the subject) so we can process it within statutory deadlines.",
+      "note": "For privacy requests choose “Privacy / data request”. For a suspected vulnerability choose “Other” and describe how to reproduce it — please do not test against other people’s accounts.",
       "formTitle": "Send a message",
-      "formIntro": "Fill in the form and we will reply to your email, usually within one to two business days.",
+      "formIntro": "Choose the inquiry type so we can route your message faster.",
       "form": {
         "name": "Name",
         "email": "Email",

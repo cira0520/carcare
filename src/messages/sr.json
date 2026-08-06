@@ -521,28 +521,14 @@
       "title": "Kontakt",
       "metaDescription": "Kontaktirajte CarCare Digital za podršku, onboarding servisa, pitanja o naplati, partnerstva i zahteve u vezi sa privatnošću.",
       "paragraphs": [
-        "Podršku vodimo preko email-a kako bi svaki zahtev imao pisani trag na koji možete da se vratite. Većina pitanja se rešava u roku od jednog do dva radna dana.",
-        "Da bismo rešili stvar u prvom odgovoru, navedite email adresu naloga i, kada je relevantno, vozilo ili račun na koji se zahtev odnosi."
+        "Pošaljite poruku ispod — obično odgovaramo u roku od jednog do dva radna dana."
       ],
-      "sections": [
-        {
-          "title": "O čemu možete pisati",
-          "body": "• Problemi sa nalogom i prijavom\n• Vozila, servisni zapisi, dokumenti i deljenje pasoša\n• Naplata, računi, promena paketa i zahtevi za refundaciju\n• Onboarding servisa, prodavaca i flota\n• Marketplace oglasi i verifikacija\n• Bezbednosne prijave, partnerstva i mediji"
-        },
-        {
-          "title": "Naslovi koji ubrzavaju obradu",
-          "body": "• „Billing“ — računi, promena paketa, problemi sa plaćanjem\n• „Refund request“ — vidite Politiku refundacije i otkazivanja\n• „Privacy“ — pristup, ispravka, brisanje ili izvoz podataka\n• „Security“ — sumnja na ranjivost ili kompromitovan nalog\n• „Business“ — servisi, prodavci, rent-a-car i flote"
-        },
-        {
-          "title": "Prijava bezbednosnih problema",
-          "body": "Ako mislite da ste pronašli ranjivost, pišite nam sa naslovom „Security“, opisom problema i koracima za reprodukciju. Molimo vas da ne testirate na tuđim nalozima i podacima. Potvrdićemo prijem i obaveštavati vas tokom analize."
-        }
-      ],
+      "sections": [],
       "emailLabel": "Ili pišite direktno",
       "email": "office@carcaredigital.com",
-      "note": "Za zahteve u vezi sa privatnošću i podacima, izaberite temu „Privacy“ (ili dodajte „Privacy“ u naslov) da bismo ih obradili u zakonskim rokovima.",
+      "note": "Za zahteve o privatnosti izaberite „Privatnost / zahtev za podatke“. Za sumnju na ranjivost izaberite „Ostalo“ i opišite korake reprodukcije — nemojte testirati na tuđim nalozima.",
       "formTitle": "Pošaljite poruku",
-      "formIntro": "Popunite formular i odgovorićemo na vaš email, obično u roku od jednog do dva radna dana.",
+      "formIntro": "Izaberite vrstu upita da brže usmerimo poruku.",
       "form": {
         "name": "Ime",
         "email": "Email",

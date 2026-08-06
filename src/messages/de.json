@@ -521,28 +521,14 @@
       "title": "Kontakt",
       "metaDescription": "Kontaktieren Sie CarCare Digital für Support, Werkstatt-Onboarding, Abrechnungsfragen, Partnerschaften und Datenschutzanfragen.",
       "paragraphs": [
-        "Wir bearbeiten Support per E-Mail, damit jede Anfrage schriftlich nachvollziehbar bleibt. Die meisten Fragen beantworten wir innerhalb von einem bis zwei Werktagen.",
-        "Damit wir gleich im ersten Antwortschreiben helfen können, nennen Sie bitte die E-Mail-Adresse Ihres Kontos und, falls relevant, das betroffene Fahrzeug oder die Rechnung."
+        "Senden Sie unten eine Nachricht — wir antworten in der Regel innerhalb von ein bis zwei Werktagen."
       ],
-      "sections": [
-        {
-          "title": "Worum es gehen kann",
-          "body": "• Konto- und Anmeldeprobleme\n• Fahrzeuge, Serviceeinträge, Dokumente und Pass-Freigaben\n• Abrechnung, Rechnungen, Tarifwechsel und Rückerstattungsanfragen\n• Onboarding für Werkstätten, Händler und Flotten\n• Marktplatz-Anzeigen und Verifizierung\n• Sicherheitsmeldungen, Partnerschaften und Presse"
-        },
-        {
-          "title": "Betreffzeilen für schnellere Bearbeitung",
-          "body": "• „Billing“ — Rechnungen, Tarifwechsel, Zahlungsprobleme\n• „Refund request“ — siehe Rückerstattungs- und Kündigungsrichtlinie\n• „Privacy“ — Auskunft, Korrektur, Löschung oder Export Ihrer Daten\n• „Security“ — Verdacht auf Sicherheitslücke oder kompromittiertes Konto\n• „Business“ — Werkstatt, Händler, Mietwagen oder Flotte"
-        },
-        {
-          "title": "Meldung von Sicherheitslücken",
-          "body": "Wenn Sie eine Schwachstelle gefunden haben, schreiben Sie uns mit dem Betreff „Security“, einer Beschreibung und Schritten zur Reproduktion. Bitte testen Sie nicht an Konten oder Daten anderer Personen. Wir bestätigen den Eingang und halten Sie während der Prüfung informiert."
-        }
-      ],
+      "sections": [],
       "emailLabel": "Oder direkt per E-Mail",
       "email": "office@carcaredigital.com",
-      "note": "Bitte wählen Sie bei Datenschutzanfragen das Thema „Privacy“ (oder setzen Sie „Privacy“ in den Betreff), damit wir die gesetzlichen Fristen einhalten können.",
+      "note": "Bei Datenschutzanfragen bitte „Datenschutz / Datenanfrage“ wählen. Bei einer vermuteten Sicherheitslücke „Sonstiges“ wählen und die Reproduktion beschreiben — bitte nicht an Konten anderer Personen testen.",
       "formTitle": "Nachricht senden",
-      "formIntro": "Füllen Sie das Formular aus — wir antworten in der Regel innerhalb von ein bis zwei Werktagen auf Ihre E-Mail.",
+      "formIntro": "Wählen Sie die Art der Anfrage, damit wir Ihre Nachricht schneller zuordnen können.",
       "form": {
         "name": "Name",
         "email": "E-Mail",
