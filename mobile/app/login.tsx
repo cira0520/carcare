@@ -244,7 +244,11 @@ export default function LoginScreen() {
             ) : null}
           </View>
 
-          <Text style={styles.api}>API: {getApiBaseUrl()}</Text>
+          <Text style={styles.api}>
+            API: {getApiBaseUrl()}
+            {"\n"}
+            App v1.0.1 · User + Admin login
+          </Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
