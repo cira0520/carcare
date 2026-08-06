@@ -460,7 +460,18 @@
   },
   "partners": {
     "eyebrow": "Friends & partners",
-    "aria": "Project partners and collaborators"
+    "aria": "Project partners and collaborators",
+    "vin": {
+      "aria": "Vehicle history partner",
+      "badge": "Vehicle history",
+      "partnerTag": "Partner",
+      "title": "Check history with our partners",
+      "subtitle": "Deep vehicle history checks with {name} — a trusted collaborator of CarCare Digital.",
+      "cta": "Visit {name}"
+    },
+    "footer": {
+      "eyebrow": "Partners"
+    }
   },
   "legal": {
     "about": {
@@ -2624,14 +2635,14 @@
     "partnersSubtitle": "Manage collaborator logos shown in the scrolling strip on the homepage.",
     "partnersForm": {
       "addTitle": "Add partner",
-      "addHint": "Upload a logo (PNG, JPG, or WebP). Logos scroll left-to-right on the landing page.",
+      "addHint": "Upload a logo and choose where it appears: homepage strip, VIN spotlight, and/or footer.",
       "name": "Display name",
       "href": "Website URL",
       "hrefHint": "Optional. Opens in a new tab when visitors click the logo.",
       "logo": "Logo file",
       "logoHint": "Transparent PNG works best. Max 2 MB.",
       "sortOrder": "Sort order",
-      "enabled": "Show on homepage",
+      "enabled": "Partner is active",
       "add": "Add partner",
       "listTitle": "Current partners",
       "empty": "No partners yet. Add the first logo above.",
@@ -2640,7 +2651,13 @@
       "replaceLogo": "Replace logo (optional)",
       "saved": "Partners updated.",
       "errorMissing": "Name and logo are required.",
-      "errorUpload": "Could not upload that image. Use PNG, JPG, or WebP under 2 MB."
+      "errorUpload": "Could not upload that image. Use PNG, JPG, or WebP under 2 MB.",
+      "blurb": "VIN spotlight text",
+      "blurbHint": "Optional short line under the VIN partner card (max 160 chars).",
+      "placementsTitle": "Show on",
+      "placementStrip": "Homepage strip (under hero)",
+      "placementVin": "VIN / history spotlight",
+      "placementFooter": "Site footer"
     }
   },
   "whyItMatters": {

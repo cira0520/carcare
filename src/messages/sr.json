@@ -459,7 +459,18 @@
   },
   "partners": {
     "eyebrow": "Prijatelji i partneri",
-    "aria": "Partneri i saradnici projekta"
+    "aria": "Partneri i saradnici projekta",
+    "vin": {
+      "aria": "Partner za istoriju vozila",
+      "badge": "Istorija vozila",
+      "partnerTag": "Partner",
+      "title": "Provera istorije uz naše partnere",
+      "subtitle": "Dubinska provera istorije vozila uz {name} — pouzdanog saradnika CarCare Digital-a.",
+      "cta": "Poseti {name}"
+    },
+    "footer": {
+      "eyebrow": "Partneri"
+    }
   },
   "legal": {
     "about": {
@@ -2623,14 +2634,14 @@
     "partnersSubtitle": "Upravljajte logotipima saradnika koji se prikazuju u traci koja klizi na početnoj strani.",
     "partnersForm": {
       "addTitle": "Dodaj partnera",
-      "addHint": "Otpremite logo (PNG, JPG ili WebP). Logoi klize levo–desno na početnoj strani.",
+      "addHint": "Otpremite logo i izaberite gde se prikazuje: traka na početnoj, VIN spotlight i/ili footer.",
       "name": "Naziv",
       "href": "Link ka sajtu",
       "hrefHint": "Opciono. Otvara se u novom tabu kada posetilac klikne na logo.",
       "logo": "Fajl logoa",
       "logoHint": "Najbolje radi providni PNG. Maks. 2 MB.",
       "sortOrder": "Redosled",
-      "enabled": "Prikaži na početnoj",
+      "enabled": "Partner je aktivan",
       "add": "Dodaj partnera",
       "listTitle": "Trenutni partneri",
       "empty": "Još nema partnera. Dodajte prvi logo iznad.",
@@ -2639,7 +2650,13 @@
       "replaceLogo": "Zameni logo (opciono)",
       "saved": "Partneri su ažurirani.",
       "errorMissing": "Naziv i logo su obavezni.",
-      "errorUpload": "Otpremanje nije uspelo. Koristite PNG, JPG ili WebP do 2 MB."
+      "errorUpload": "Otpremanje nije uspelo. Koristite PNG, JPG ili WebP do 2 MB.",
+      "blurb": "Tekst za VIN spotlight",
+      "blurbHint": "Opciona kratka rečenica na VIN kartici (max 160 karaktera).",
+      "placementsTitle": "Prikaži na",
+      "placementStrip": "Traka na početnoj (ispod hero)",
+      "placementVin": "VIN / istorija spotlight",
+      "placementFooter": "Footer sajta"
     }
   },
   "whyItMatters": {

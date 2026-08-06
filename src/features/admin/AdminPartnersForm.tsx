@@ -16,10 +16,16 @@ type Labels = {
   name: string;
   href: string;
   hrefHint: string;
+  blurb: string;
+  blurbHint: string;
   logo: string;
   logoHint: string;
   sortOrder: string;
   enabled: string;
+  placementsTitle: string;
+  placementStrip: string;
+  placementVin: string;
+  placementFooter: string;
   add: string;
   listTitle: string;
   empty: string;
@@ -39,6 +45,60 @@ type Props = {
   saved?: boolean;
   error?: string | null;
 };
+
+function PlacementChecks({
+  labels,
+  canEdit,
+  defaults,
+}: {
+  labels: Labels;
+  canEdit: boolean;
+  defaults?: PartnerItem["placements"];
+}) {
+  const strip = defaults?.strip ?? true;
+  const vin = defaults?.vin ?? true;
+  const footer = defaults?.footer ?? true;
+  return (
+    <fieldset className="sm:col-span-2">
+      <legend className="text-sm text-muted">{labels.placementsTitle}</legend>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-foreground">
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="placement_strip"
+            value="1"
+            defaultChecked={strip}
+            disabled={!canEdit}
+            className="rounded border-border"
+          />
+          {labels.placementStrip}
+        </label>
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="placement_vin"
+            value="1"
+            defaultChecked={vin}
+            disabled={!canEdit}
+            className="rounded border-border"
+          />
+          {labels.placementVin}
+        </label>
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="placement_footer"
+            value="1"
+            defaultChecked={footer}
+            disabled={!canEdit}
+            className="rounded border-border"
+          />
+          {labels.placementFooter}
+        </label>
+      </div>
+    </fieldset>
+  );
+}
 
 export function AdminPartnersForm({
   locale,
@@ -110,6 +170,16 @@ export function AdminPartnersForm({
               {labels.hrefHint}
             </span>
           </label>
+          <label className="block text-sm sm:col-span-2">
+            <span className="text-muted">{labels.blurb}</span>
+            <input
+              name="blurb"
+              disabled={!canEdit}
+              className={fieldClass}
+              maxLength={160}
+              placeholder={labels.blurbHint}
+            />
+          </label>
           <label className="block text-sm">
             <span className="text-muted">{labels.logo}</span>
             <input
@@ -134,6 +204,7 @@ export function AdminPartnersForm({
               className={fieldClass}
             />
           </label>
+          <PlacementChecks labels={labels} canEdit={canEdit} />
         </div>
 
         <label className="mt-4 flex items-center gap-2 text-sm text-foreground">
@@ -211,6 +282,17 @@ export function AdminPartnersForm({
                         className={fieldClass}
                       />
                     </label>
+                    <label className="block text-sm sm:col-span-2">
+                      <span className="text-muted">{labels.blurb}</span>
+                      <input
+                        name="blurb"
+                        defaultValue={item.blurb ?? ""}
+                        disabled={!canEdit}
+                        className={fieldClass}
+                        maxLength={160}
+                        placeholder={labels.blurbHint}
+                      />
+                    </label>
                     <label className="block text-sm">
                       <span className="text-muted">{labels.replaceLogo}</span>
                       <input
@@ -231,6 +313,11 @@ export function AdminPartnersForm({
                         className={fieldClass}
                       />
                     </label>
+                    <PlacementChecks
+                      labels={labels}
+                      canEdit={canEdit}
+                      defaults={item.placements}
+                    />
                     <label className="flex items-center gap-2 text-sm text-foreground sm:col-span-2">
                       <input
                         type="checkbox"

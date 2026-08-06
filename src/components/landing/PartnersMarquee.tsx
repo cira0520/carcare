@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import {
-  getEnabledPartners,
+  getPartnersForPlacement,
   type PartnerItem,
 } from "@/features/landing/partners";
 
@@ -69,7 +69,6 @@ function MarqueeTrack({ partners }: { partners: PartnerItem[] }) {
               <PartnerLogo key={`${partner.id}-a`} partner={partner} />
             ))}
           </div>
-          {/* Exact copy for seamless -50% loop — not visible as spam when unique count is high */}
           <div
             className="partners-marquee-half partners-marquee-dup flex shrink-0 items-center"
             aria-hidden
@@ -84,8 +83,9 @@ function MarqueeTrack({ partners }: { partners: PartnerItem[] }) {
   );
 }
 
+/** Homepage strip under Hero — friends & partners logos. */
 export async function PartnersMarquee() {
-  const partners = await getEnabledPartners();
+  const partners = await getPartnersForPlacement("strip");
   if (partners.length === 0) return null;
 
   const t = await getTranslations("partners");

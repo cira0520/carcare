@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./BrandLogo";
+import { PartnersFooterStrip } from "./PartnersFooterStrip";
 
 export async function SiteFooter() {
   const [t, locale] = await Promise.all([
@@ -105,6 +106,8 @@ export async function SiteFooter() {
           </ul>
         </div>
       </div>
+
+      <PartnersFooterStrip />
 
       <div className="relative border-t border-border dark:border-white/10">
         <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted dark:text-hero-ink/55 md:px-8">

@@ -459,7 +459,18 @@
   },
   "partners": {
     "eyebrow": "Freunde & Partner",
-    "aria": "Projektpartner und Mitwirkende"
+    "aria": "Projektpartner und Mitwirkende",
+    "vin": {
+      "aria": "Partner für Fahrzeughistorie",
+      "badge": "Fahrzeughistorie",
+      "partnerTag": "Partner",
+      "title": "Historie mit unseren Partnern prüfen",
+      "subtitle": "Tiefgehende Fahrzeughistorie mit {name} — einem vertrauenswürdigen Partner von CarCare Digital.",
+      "cta": "{name} besuchen"
+    },
+    "footer": {
+      "eyebrow": "Partner"
+    }
   },
   "legal": {
     "about": {
@@ -2604,14 +2615,14 @@
     "partnersSubtitle": "Verwalten Sie Logos von Partnern, die im Laufband auf der Startseite erscheinen.",
     "partnersForm": {
       "addTitle": "Partner hinzufügen",
-      "addHint": "Logo hochladen (PNG, JPG oder WebP). Logos scrollen auf der Startseite von links nach rechts.",
+      "addHint": "Logo hochladen und festlegen, wo es erscheint: Startseiten-Leiste, VIN-Spotlight und/oder Footer.",
       "name": "Anzeigename",
       "href": "Webseite",
       "hrefHint": "Optional. Öffnet in einem neuen Tab beim Klick auf das Logo.",
       "logo": "Logo-Datei",
       "logoHint": "Transparentes PNG eignet sich am besten. Max. 2 MB.",
       "sortOrder": "Reihenfolge",
-      "enabled": "Auf der Startseite anzeigen",
+      "enabled": "Partner ist aktiv",
       "add": "Partner hinzufügen",
       "listTitle": "Aktuelle Partner",
       "empty": "Noch keine Partner. Fügen Sie oben das erste Logo hinzu.",
@@ -2620,7 +2631,13 @@
       "replaceLogo": "Logo ersetzen (optional)",
       "saved": "Partner aktualisiert.",
       "errorMissing": "Name und Logo sind erforderlich.",
-      "errorUpload": "Upload fehlgeschlagen. PNG, JPG oder WebP unter 2 MB verwenden."
+      "errorUpload": "Upload fehlgeschlagen. PNG, JPG oder WebP unter 2 MB verwenden.",
+      "blurb": "VIN-Spotlight-Text",
+      "blurbHint": "Optionaler kurzer Text auf der VIN-Karte (max. 160 Zeichen).",
+      "placementsTitle": "Anzeigen auf",
+      "placementStrip": "Startseiten-Leiste (unter Hero)",
+      "placementVin": "VIN- / Historie-Spotlight",
+      "placementFooter": "Website-Footer"
     }
   },
   "whyItMatters": {

@@ -19,6 +19,7 @@ import {
   getPartnersConfig,
   newPartnerId,
   PARTNERS_SETTINGS_KEY,
+  placementsFromFormData,
   savePartnersConfig,
 } from "@/features/landing/partners";
 import { routing } from "@/i18n/routing";
@@ -38,6 +39,12 @@ import { WORKSHOP_PLANS } from "@/lib/db/schema/workshop";
 function revalidateLandingPartners() {
   for (const locale of routing.locales) {
     revalidatePath(`/${locale}`);
+    revalidatePath(`/${locale}/about`);
+    revalidatePath(`/${locale}/contact`);
+    revalidatePath(`/${locale}/privacy`);
+    revalidatePath(`/${locale}/terms`);
+    revalidatePath(`/${locale}/refund`);
+    revalidatePath(`/${locale}/sample`);
   }
 }
 
@@ -467,8 +474,10 @@ export async function adminAddPartnerAction(formData: FormData) {
   const locale = String(formData.get("locale") || "en");
   const name = String(formData.get("name") || "").trim();
   const href = String(formData.get("href") || "").trim();
+  const blurb = String(formData.get("blurb") || "").trim();
   const enabled =
     formData.get("enabled") === "1" || formData.get("enabled") === "on";
+  const placements = placementsFromFormData(formData);
   const sortRaw = Number(formData.get("sortOrder") || "0");
   const logo = formData.get("logo");
 
@@ -499,8 +508,10 @@ export async function adminAddPartnerAction(formData: FormData) {
         name,
         logoUrl,
         href: href || null,
+        blurb: blurb || null,
         sortOrder,
         enabled,
+        placements,
       },
     ],
   });
@@ -511,7 +522,7 @@ export async function adminAddPartnerAction(formData: FormData) {
     action: "landing.partners_add",
     entityType: "platform_settings",
     entityId: PARTNERS_SETTINGS_KEY,
-    meta: { name, enabled, sortOrder },
+    meta: { name, enabled, sortOrder, placements },
     ip: meta.ip,
   });
   revalidateLandingPartners();
@@ -527,8 +538,10 @@ export async function adminUpdatePartnerAction(formData: FormData) {
   const id = String(formData.get("id") || "").trim();
   const name = String(formData.get("name") || "").trim();
   const href = String(formData.get("href") || "").trim();
+  const blurb = String(formData.get("blurb") || "").trim();
   const enabled =
     formData.get("enabled") === "1" || formData.get("enabled") === "on";
+  const placements = placementsFromFormData(formData);
   const sortRaw = Number(formData.get("sortOrder") || "0");
   const logo = formData.get("logo");
 
@@ -562,7 +575,9 @@ export async function adminUpdatePartnerAction(formData: FormData) {
             ...item,
             name,
             href: href || null,
+            blurb: blurb || null,
             enabled,
+            placements,
             sortOrder: Number.isFinite(sortRaw)
               ? Math.round(sortRaw)
               : item.sortOrder,
@@ -578,7 +593,7 @@ export async function adminUpdatePartnerAction(formData: FormData) {
     action: "landing.partners_update",
     entityType: "platform_settings",
     entityId: PARTNERS_SETTINGS_KEY,
-    meta: { id, name, enabled },
+    meta: { id, name, enabled, placements },
     ip: meta.ip,
   });
   revalidateLandingPartners();
