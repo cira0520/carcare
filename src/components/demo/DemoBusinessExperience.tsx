@@ -46,12 +46,14 @@ const NAV: { key: BusinessTab; Icon: LucideIcon }[] = [
 
 type Props = {
   profile: DemoProfile;
+  profiles?: Record<DemoProfileId, DemoProfile>;
   onProfileChange: (id: DemoProfileId) => void;
   onExit: () => void;
 };
 
 export function DemoBusinessExperience({
   profile,
+  profiles,
   onProfileChange,
   onExit,
 }: Props) {
@@ -82,6 +84,7 @@ export function DemoBusinessExperience({
               <DemoProfileSwitcher
                 value={profile.id}
                 onChange={onProfileChange}
+                profiles={profiles}
               />
               <button
                 type="button"

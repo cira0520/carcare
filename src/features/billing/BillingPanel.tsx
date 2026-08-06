@@ -15,6 +15,14 @@ type BillingPanelProps = {
   /** Card / Apple Pay / Google Pay / PayPal checkout is live. */
   stripeCheckoutLive: boolean;
   flash?: string | null;
+  /** Live prices from admin catalog. */
+  planPrices?: {
+    premiumMonthly: number;
+    premiumYearly: number;
+    proMonthly: number;
+    proYearly: number;
+    yearlyDiscountPercent: number;
+  };
 };
 
 function formatBytes(bytes: number): string {
@@ -31,8 +39,14 @@ export function BillingPanel({
   stripeConfigured,
   stripeCheckoutLive,
   flash,
+  planPrices,
 }: BillingPanelProps) {
   const t = useTranslations("billing");
+  const premiumMonthly = planPrices?.premiumMonthly ?? 4.99;
+  const premiumYearly = planPrices?.premiumYearly ?? 47.9;
+  const proMonthly = planPrices?.proMonthly ?? 9.99;
+  const proYearly = planPrices?.proYearly ?? 95.9;
+  const discount = planPrices?.yearlyDiscountPercent ?? 20;
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
@@ -145,14 +159,21 @@ export function BillingPanel({
                   className="rounded border border-border bg-background px-3 py-2.5 text-sm"
                   aria-label={t("billingInterval")}
                 >
-                  <option value="monthly">{t("intervalMonthly")}</option>
-                  <option value="yearly">{t("intervalYearlyPlus")}</option>
+                  <option value="monthly">
+                    {t("intervalMonthlyPrice", { price: premiumMonthly.toFixed(2) })}
+                  </option>
+                  <option value="yearly">
+                    {t("intervalYearlyPrice", {
+                      price: premiumYearly.toFixed(2),
+                      percent: discount,
+                    })}
+                  </option>
                 </select>
                 <button
                   type="submit"
                   className="btn-primary w-full sm:w-auto"
                 >
-                  {t("subscribePlus")}
+                  {t("subscribePlusPrice", { price: premiumMonthly.toFixed(2) })}
                 </button>
               </form>
             ) : null}
@@ -166,14 +187,21 @@ export function BillingPanel({
                   className="rounded border border-border bg-background px-3 py-2.5 text-sm"
                   aria-label={t("billingInterval")}
                 >
-                  <option value="monthly">{t("intervalMonthly")}</option>
-                  <option value="yearly">{t("intervalYearlyPro")}</option>
+                  <option value="monthly">
+                    {t("intervalMonthlyPrice", { price: proMonthly.toFixed(2) })}
+                  </option>
+                  <option value="yearly">
+                    {t("intervalYearlyPrice", {
+                      price: proYearly.toFixed(2),
+                      percent: discount,
+                    })}
+                  </option>
                 </select>
                 <button
                   type="submit"
                   className="w-full rounded border border-border px-4 py-2.5 text-sm font-semibold text-foreground hover:border-steel/40 sm:w-auto"
                 >
-                  {t("subscribePro")}
+                  {t("subscribeProPrice", { price: proMonthly.toFixed(2) })}
                 </button>
               </form>
             ) : null}

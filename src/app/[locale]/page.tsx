@@ -16,6 +16,7 @@ import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
+import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -73,7 +74,8 @@ export async function generateMetadata({
   };
 }
 
-function JsonLd({ locale }: { locale: AppLocale }) {
+async function JsonLd({ locale }: { locale: AppLocale }) {
+  const catalog = await resolvePublicPriceCatalog();
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -91,25 +93,25 @@ function JsonLd({ locale }: { locale: AppLocale }) {
       {
         "@type": "Offer",
         name: "Free",
-        price: "0",
+        price: String(catalog.b2c.free.monthlyEur ?? 0),
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
         name: "Plus",
-        price: "4.99",
+        price: String(catalog.b2c.premium.monthlyEur ?? 4.99),
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
         name: "Pro",
-        price: "9.99",
+        price: String(catalog.b2c.pro.monthlyEur ?? 9.99),
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
         name: "Business",
-        price: "29.99",
+        price: String(catalog.b2b.business.monthlyEur ?? 29.99),
         priceCurrency: "EUR",
       },
     ],

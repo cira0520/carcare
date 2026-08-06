@@ -10,6 +10,7 @@ import {
   isStripeConfigured,
 } from "@/features/billing/plans";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
+import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import { DevPlanForm } from "@/features/billing/DevPlanForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -47,9 +48,10 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   const showDevPlan =
     process.env.NODE_ENV === "development" && !stripeCheckoutLive;
 
-  const [premiumEnt, proEnt] = await Promise.all([
+  const [premiumEnt, proEnt, priceCatalog] = await Promise.all([
     resolveUserPlanEntitlements("premium"),
     resolveUserPlanEntitlements("pro"),
+    resolvePublicPriceCatalog(),
   ]);
   const cryptoPrices = [
     { plan: "premium" as const, priceEur: premiumEnt.priceEur ?? 4.99 },
@@ -67,6 +69,13 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
           stripeConfigured={stripeConfigured}
           stripeCheckoutLive={stripeCheckoutLive}
           flash={flash}
+          planPrices={{
+            premiumMonthly: priceCatalog.b2c.premium.monthlyEur ?? 4.99,
+            premiumYearly: priceCatalog.b2c.premium.yearlyEur ?? 47.9,
+            proMonthly: priceCatalog.b2c.pro.monthlyEur ?? 9.99,
+            proYearly: priceCatalog.b2c.pro.yearlyEur ?? 95.9,
+            yearlyDiscountPercent: priceCatalog.yearlyDiscountPercent,
+          }}
         />
       </div>
 

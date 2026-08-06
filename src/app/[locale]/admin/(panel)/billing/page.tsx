@@ -14,6 +14,7 @@ import {
   resolveCryptoWalletConfig,
 } from "@/features/billing/crypto-wallet";
 import { resolveStripeConfig } from "@/features/billing/stripe-config";
+import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { can } from "@/features/admin/rbac";
 import { AdminBillingCatalogForm } from "@/features/admin/AdminBillingCatalogForm";
@@ -32,7 +33,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   setRequestLocale(locale);
   await requireAdminPage(locale, "billing:read");
   const t = await getTranslations("admin");
-  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, stripe] =
+  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, stripe, priceCatalog] =
     await Promise.all([
       getAdminDashboardMetrics(),
       resolveAllUserPlans(),
@@ -41,6 +42,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
       resolveCryptoWalletConfig(),
       getStoredCryptoConfig(),
       resolveStripeConfig(),
+      resolvePublicPriceCatalog(),
     ]);
   const canEdit = Boolean(admin && can(admin.role, "billing:write"));
 
@@ -128,6 +130,7 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
       <AdminBillingCatalogForm
         locale={locale}
         canEdit={canEdit}
+        yearlyDiscountPercent={priceCatalog.yearlyDiscountPercent}
         b2c={b2c}
         b2b={b2b}
         labels={{
@@ -136,6 +139,9 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
           b2bTitle: t("billingB2b"),
           marketplaceTitle: t("billingMarketplace"),
           price: t("billingField.price"),
+          yearlyPreview: t("billingField.yearlyPreview"),
+          yearlyDiscount: t("billingField.yearlyDiscount"),
+          yearlyDiscountHint: t("billingField.yearlyDiscountHint"),
           maxVehicles: t("billingField.maxVehicles"),
           maxUsers: t("billingField.maxUsers"),
           aiMonthly: t("billingField.aiMonthly"),

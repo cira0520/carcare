@@ -1,20 +1,22 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { DemoProfileId } from "@/components/demo/demoProfiles";
+import type { DemoProfile, DemoProfileId } from "@/components/demo/demoProfiles";
 import {
   DEMO_PROFILE_ORDER,
-  getDemoProfile,
+  DEMO_PROFILES,
 } from "@/components/demo/demoProfiles";
 import { Check } from "lucide-react";
 
 type Props = {
   value: DemoProfileId;
   onChange: (id: DemoProfileId) => void;
+  profiles?: Record<DemoProfileId, DemoProfile>;
 };
 
-export function DemoProfilePicker({ value, onChange }: Props) {
+export function DemoProfilePicker({ value, onChange, profiles }: Props) {
   const t = useTranslations("demo");
+  const map = profiles ?? DEMO_PROFILES;
 
   return (
     <div className="space-y-3">
@@ -22,7 +24,7 @@ export function DemoProfilePicker({ value, onChange }: Props) {
       <p className="text-xs text-muted">{t("profiles.pickSubtitle")}</p>
       <div className="grid gap-2 sm:grid-cols-2">
         {DEMO_PROFILE_ORDER.map((id) => {
-          const profile = getDemoProfile(id);
+          const profile = map[id];
           const selected = value === id;
           const price =
             profile.priceEur === "0"
@@ -65,11 +67,14 @@ export function DemoProfilePicker({ value, onChange }: Props) {
 export function DemoProfileSwitcher({
   value,
   onChange,
+  profiles,
 }: {
   value: DemoProfileId;
   onChange: (id: DemoProfileId) => void;
+  profiles?: Record<DemoProfileId, DemoProfile>;
 }) {
   const t = useTranslations("demo");
+  const map = profiles ?? DEMO_PROFILES;
 
   return (
     <label className="inline-flex items-center gap-2 text-sm">
@@ -81,7 +86,7 @@ export function DemoProfileSwitcher({
       >
         {DEMO_PROFILE_ORDER.map((id) => (
           <option key={id} value={id}>
-            {getDemoProfile(id).displayName}
+            {map[id].displayName}
           </option>
         ))}
       </select>

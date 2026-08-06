@@ -3,6 +3,10 @@ import type { WorkshopEntitlements } from "@/features/workshop/plans";
 import type { UserPlan } from "@/lib/db/schema/users";
 import type { WorkshopPlan } from "@/lib/db/schema/workshop";
 import { adminUpdatePlanCatalogAction } from "@/features/admin/actions";
+import {
+  DEFAULT_YEARLY_DISCOUNT_PERCENT,
+  yearlyPriceFromMonthly,
+} from "@/features/billing/public-prices";
 
 const inputClass =
   "w-full max-w-[7.5rem] rounded-md border border-border bg-background px-2 py-1.5 text-sm text-foreground tabular-nums";
@@ -16,12 +20,16 @@ function bytesToGb(bytes: number) {
 type Props = {
   locale: string;
   canEdit: boolean;
+  yearlyDiscountPercent?: number;
   labels: {
     save: string;
     b2cTitle: string;
     b2bTitle: string;
     marketplaceTitle: string;
     price: string;
+    yearlyPreview: string;
+    yearlyDiscount: string;
+    yearlyDiscountHint: string;
     maxVehicles: string;
     maxUsers: string;
     aiMonthly: string;
@@ -38,13 +46,36 @@ type Props = {
 export function AdminBillingCatalogForm({
   locale,
   canEdit,
+  yearlyDiscountPercent = DEFAULT_YEARLY_DISCOUNT_PERCENT,
   labels,
   b2c,
   b2b,
 }: Props) {
+  const discount = yearlyDiscountPercent;
+
   return (
     <form action={adminUpdatePlanCatalogAction} className="space-y-8">
       <input type="hidden" name="locale" value={locale} />
+
+      <section className="rounded-lg border border-border bg-surface/40 p-4">
+        <label className="block text-sm font-semibold text-foreground">
+          {labels.yearlyDiscount}
+        </label>
+        <p className="mt-1 text-xs text-muted">{labels.yearlyDiscountHint}</p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <input
+            className={inputClass}
+            name="yearlyDiscountPercent"
+            type="number"
+            min={0}
+            max={90}
+            step="1"
+            defaultValue={discount}
+            readOnly={!canEdit}
+          />
+          <span className="text-sm text-muted">%</span>
+        </div>
+      </section>
 
       <section>
         <h2 className="mb-3 text-sm font-semibold text-foreground">
@@ -56,6 +87,7 @@ export function AdminBillingCatalogForm({
               <tr>
                 <th className="px-3 py-2 font-medium">Plan</th>
                 <th className="px-3 py-2 font-medium">{labels.price}</th>
+                <th className="px-3 py-2 font-medium">{labels.yearlyPreview}</th>
                 <th className="px-3 py-2 font-medium">{labels.maxVehicles}</th>
                 <th className="px-3 py-2 font-medium">{labels.aiMonthly}</th>
               </tr>
@@ -64,6 +96,7 @@ export function AdminBillingCatalogForm({
               {(Object.keys(b2c) as UserPlan[]).map((plan) => {
                 const e = b2c[plan];
                 const p = `b2c_${plan}`;
+                const yearly = yearlyPriceFromMonthly(e.priceEur, discount);
                 return (
                   <tr key={plan}>
                     <td className="px-3 py-2.5 font-medium capitalize">{plan}</td>
@@ -92,6 +125,9 @@ export function AdminBillingCatalogForm({
                       {e.pdfReports ? (
                         <input type="hidden" name={`${p}_pdfReports`} value="on" />
                       ) : null}
+                    </td>
+                    <td className="px-3 py-2.5 tabular-nums text-muted">
+                      {yearly != null ? `€${yearly.toFixed(2)}/yr` : "—"}
                     </td>
                     <td className="px-3 py-2.5">
                       <input
@@ -205,6 +241,7 @@ export function AdminBillingCatalogForm({
               <tr>
                 <th className="px-3 py-2 font-medium">Plan</th>
                 <th className="px-3 py-2 font-medium">{labels.price}</th>
+                <th className="px-3 py-2 font-medium">{labels.yearlyPreview}</th>
                 <th className="px-3 py-2 font-medium">{labels.maxUsers}</th>
                 <th className="px-3 py-2 font-medium">{labels.aiMonthly}</th>
               </tr>
@@ -213,6 +250,7 @@ export function AdminBillingCatalogForm({
               {(Object.keys(b2b) as WorkshopPlan[]).map((plan) => {
                 const e = b2b[plan];
                 const p = `b2b_${plan}`;
+                const yearly = yearlyPriceFromMonthly(e.priceEur, discount);
                 return (
                   <tr key={plan}>
                     <td className="px-3 py-2.5 font-medium capitalize">{plan}</td>
@@ -244,6 +282,9 @@ export function AdminBillingCatalogForm({
                       {e.apiAccess ? (
                         <input type="hidden" name={`${p}_apiAccess`} value="on" />
                       ) : null}
+                    </td>
+                    <td className="px-3 py-2.5 tabular-nums text-muted">
+                      {yearly != null ? `€${yearly.toFixed(2)}/yr` : "—"}
                     </td>
                     <td className="px-3 py-2.5">
                       <input

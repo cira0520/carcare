@@ -129,6 +129,51 @@ export function getDemoProfile(id: DemoProfileId): DemoProfile {
   return DEMO_PROFILES[id];
 }
 
+/** Apply live admin catalog prices onto demo profiles (client-safe result). */
+export function applyDemoPrices(
+  prices: {
+    free?: number | null;
+    plus?: number | null;
+    premium?: number | null;
+    pro?: number | null;
+    business?: number | null;
+  },
+): Record<DemoProfileId, DemoProfile> {
+  const free = prices.free ?? DEMO_PROFILES.free.entitlements!.priceEur;
+  const plus =
+    prices.plus ?? prices.premium ?? DEMO_PROFILES.plus.entitlements!.priceEur;
+  const pro = prices.pro ?? DEMO_PROFILES.pro.entitlements!.priceEur;
+  const business = prices.business ?? Number(DEMO_PROFILES.business.priceEur);
+
+  const withPrice = (
+    base: DemoProfile,
+    price: number | null,
+  ): DemoProfile => {
+    const formatted =
+      price == null || price === 0 ? "0" : Number(price).toFixed(2);
+    return {
+      ...base,
+      priceEur: formatted,
+      entitlements: base.entitlements
+        ? { ...base.entitlements, priceEur: price ?? 0 }
+        : null,
+    };
+  };
+
+  return {
+    free: withPrice(DEMO_PROFILES.free, free ?? 0),
+    plus: withPrice(DEMO_PROFILES.plus, plus ?? 4.99),
+    pro: withPrice(DEMO_PROFILES.pro, pro ?? 9.99),
+    business: {
+      ...DEMO_PROFILES.business,
+      priceEur:
+        business == null || Number.isNaN(business)
+          ? DEMO_PROFILES.business.priceEur
+          : Number(business).toFixed(2),
+    },
+  };
+}
+
 export function marketplaceTierLabel(
   tier: DemoEntitlements["marketplaceMaxTrustTier"],
 ): string {

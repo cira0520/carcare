@@ -14,6 +14,7 @@ import {
 } from "@/components/demo/demoData";
 import type { DemoProfile, DemoProfileId } from "@/components/demo/demoProfiles";
 import {
+  applyDemoPrices,
   getDemoProfile,
   marketplaceTierLabel,
 } from "@/components/demo/demoProfiles";
@@ -83,13 +84,26 @@ const NAV: { key: DemoTab; Icon: LucideIcon }[] = [
   { key: "profile", Icon: User },
 ];
 
-export function DemoExperience() {
+export function DemoExperience({
+  priceOverrides,
+}: {
+  priceOverrides?: {
+    free?: number | null;
+    premium?: number | null;
+    pro?: number | null;
+    business?: number | null;
+  };
+} = {}) {
   const t = useTranslations("demo");
   const [entered, setEntered] = useState(false);
   const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState<DemoTab>("dashboard");
   const [profileId, setProfileId] = useState<DemoProfileId>("pro");
-  const profile = getDemoProfile(profileId);
+  const profiles = useMemo(
+    () => applyDemoPrices(priceOverrides ?? {}),
+    [priceOverrides],
+  );
+  const profile = profiles[profileId];
 
   function enterDemo(e: React.FormEvent) {
     e.preventDefault();
@@ -126,7 +140,11 @@ export function DemoExperience() {
             <p className="mt-2 text-sm text-muted">{t("loginSubtitle")}</p>
 
             <form onSubmit={enterDemo} className="mt-6 flex flex-col gap-4">
-              <DemoProfilePicker value={profileId} onChange={setProfileId} />
+              <DemoProfilePicker
+                value={profileId}
+                onChange={setProfileId}
+                profiles={profiles}
+              />
 
               <p className="rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-xs text-foreground/90">
                 {t("hint")}
@@ -153,6 +171,7 @@ export function DemoExperience() {
     return (
       <DemoBusinessExperience
         profile={profile}
+        profiles={profiles}
         onProfileChange={switchProfile}
         onExit={() => setEntered(false)}
       />
@@ -177,7 +196,11 @@ export function DemoExperience() {
               <span className="rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
                 {profile.displayName}
               </span>
-              <DemoProfileSwitcher value={profileId} onChange={switchProfile} />
+              <DemoProfileSwitcher
+                value={profileId}
+                onChange={switchProfile}
+                profiles={profiles}
+              />
               <button
                 type="button"
                 onClick={() => setEntered(false)}
@@ -212,7 +235,12 @@ export function DemoExperience() {
         {tab === "vin" ? <DemoVin t={t} profile={profile} /> : null}
         {tab === "billing" ? <DemoBilling t={t} profile={profile} /> : null}
         {tab === "profile" ? (
-          <DemoProfile t={t} profile={profile} onProfileChange={switchProfile} />
+          <DemoProfile
+            t={t}
+            profile={profile}
+            profiles={profiles}
+            onProfileChange={switchProfile}
+          />
         ) : null}
       </main>
     </div>
@@ -927,10 +955,12 @@ function DemoBilling({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 function DemoProfile({
   t,
   profile,
+  profiles,
   onProfileChange,
 }: {
   t: DemoT;
   profile: DemoProfile;
+  profiles: Record<DemoProfileId, DemoProfile>;
   onProfileChange: (id: DemoProfileId) => void;
 }) {
   const ent = profile.entitlements!;
@@ -942,7 +972,11 @@ function DemoProfile({
         <p className="mt-1 text-sm text-muted">{t("profile.subtitle")}</p>
       </header>
 
-      <DemoProfilePicker value={profile.id} onChange={onProfileChange} />
+      <DemoProfilePicker
+        value={profile.id}
+        onChange={onProfileChange}
+        profiles={profiles}
+      />
 
       <div className="dash-card space-y-3 rounded-xl p-5 text-sm">
         <div className="flex justify-between">

@@ -277,7 +277,16 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
   };
 
   await savePlanCatalogOverrides({
-    overrides: { b2c, b2b },
+    overrides: {
+      yearlyDiscountPercent: (() => {
+        const raw = String(formData.get("yearlyDiscountPercent") || "20").trim();
+        const n = Number(raw);
+        if (!Number.isFinite(n)) return 20;
+        return Math.min(90, Math.max(0, Math.round(n)));
+      })(),
+      b2c,
+      b2b,
+    },
     adminId: admin.id,
   });
   const meta = await requestMeta();
@@ -286,7 +295,7 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
     action: "billing.catalog_update",
     entityType: "platform_settings",
     entityId: "billing.catalog",
-    meta: { b2c, b2b },
+    meta: { b2c, b2b, yearlyDiscountPercent: formData.get("yearlyDiscountPercent") },
     ip: meta.ip,
   });
   redirect(`/${locale}/admin/billing?saved=1`);

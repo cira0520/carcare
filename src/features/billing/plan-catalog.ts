@@ -19,6 +19,8 @@ import {
 export const PLAN_CATALOG_KEY = "billing.catalog";
 
 export type PlanCatalogOverrides = {
+  /** Percent off monthly×12 when paying yearly (default 20). */
+  yearlyDiscountPercent?: number;
   b2c?: Partial<Record<UserPlan, Partial<PlanEntitlements>>>;
   b2b?: Partial<Record<WorkshopPlan, Partial<WorkshopEntitlements>>>;
 };

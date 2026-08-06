@@ -1,16 +1,37 @@
 import { getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges";
+import { PricingCards } from "@/components/landing/PricingCards";
 import { Reveal } from "@/components/ui/Reveal";
-import { Check } from "lucide-react";
-
-// `premium` is the compatibility slug for the customer-facing Plus plan.
-const PLAN_KEYS = ["free", "premium", "pro", "business"] as const;
+import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 
 export async function Pricing() {
   const t = await getTranslations("pricing");
   const user = await getSessionUser();
+  const catalog = await resolvePublicPriceCatalog();
+
+  const plans = {
+    free: {
+      name: t("plans.free.name"),
+      description: t("plans.free.description"),
+      features: t.raw("plans.free.features") as string[],
+    },
+    premium: {
+      name: t("plans.premium.name"),
+      description: t("plans.premium.description"),
+      features: t.raw("plans.premium.features") as string[],
+    },
+    pro: {
+      name: t("plans.pro.name"),
+      description: t("plans.pro.description"),
+      features: t.raw("plans.pro.features") as string[],
+    },
+    business: {
+      name: t("plans.business.name"),
+      description: t("plans.business.description"),
+      features: t.raw("plans.business.features") as string[],
+    },
+  };
 
   return (
     <section
@@ -28,94 +49,27 @@ export async function Pricing() {
           <p className="mt-4 text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">
             {t("subtitle")}
           </p>
-          <p className="mt-5 text-sm text-muted dark:text-white/50">{t("annualNote")}</p>
         </Reveal>
 
-        <div className="mx-auto mt-14 grid max-w-6xl gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {PLAN_KEYS.map((key, index) => {
-            const featured = key === "premium";
-            const features = t.raw(`plans.${key}.features`) as string[];
-            const href =
-              key === "business"
-                ? user
-                  ? "/workshop/onboarding"
-                  : "/register?intent=workshop"
-                : key === "free"
-                ? user
-                  ? "/app/vehicles"
-                  : "/register?intent=driver"
-                : user
-                  ? "/app/billing"
-                  : "/register?intent=driver";
-
-            return (
-              <Reveal
-                key={key}
-                as="article"
-                delay={index * 80}
-                className={`hover-glow relative flex flex-col rounded-2xl p-6 md:p-7 ${
-                  featured
-                    ? "border border-accent bg-gradient-to-b from-accent/10 to-surface shadow-[0_20px_50px_-24px_rgba(37,99,235,0.35)] dark:from-accent/20 dark:to-white/[0.03] dark:shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)]"
-                    : "landing-card"
-                }`}
-              >
-                {featured ? (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
-                    {t("featured")}
-                  </span>
-                ) : null}
-
-                <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
-                  {t(`plans.${key}.name`)}
-                </h3>
-                <p className="mt-2 text-sm text-muted dark:text-white/55">
-                  {t(`plans.${key}.description`)}
-                </p>
-
-                <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
-                    €{t(`plans.${key}.price`)}
-                  </span>
-                  <span className="text-sm text-muted dark:text-white/45">{t("perMonth")}</span>
-                </p>
-                {key === "premium" || key === "pro" ? (
-                  <p className="mt-2 text-sm font-medium text-accent dark:text-sky-200/90">
-                    {t(`plans.${key}.yearly`)}
-                  </p>
-                ) : null}
-
-                <ul className="mt-8 flex flex-1 flex-col gap-3 text-sm text-foreground/80 dark:text-white/70">
-                  {features.map((feature) => (
-                    <li key={feature} className="flex gap-2">
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                        strokeWidth={2}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={href}
-                  className={`mt-10 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                    featured
-                      ? "btn-primary w-full"
-                      : "w-full border border-border bg-surface text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
-                  }`}
-                >
-                  {key === "business"
-                    ? t("ctaBusiness")
-                    : key === "free"
-                    ? t("ctaFree")
-                    : user
-                      ? t("ctaManage")
-                      : t("cta")}
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
+        <PricingCards
+          catalog={catalog}
+          signedIn={Boolean(user)}
+          labels={{
+            perMonth: t("perMonth"),
+            perYear: t("perYear"),
+            monthly: t("intervalMonthly"),
+            annual: t("intervalAnnual"),
+            savePercent: t("savePercent"),
+            equivMonthly: t("equivMonthly"),
+            featured: t("featured"),
+            cta: t("cta"),
+            ctaFree: t("ctaFree"),
+            ctaBusiness: t("ctaBusiness"),
+            ctaManage: t("ctaManage"),
+            annualNote: t("annualNote"),
+            plans,
+          }}
+        />
 
         <Reveal delay={100} className="landing-card mt-10 rounded-2xl p-6">
           <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold">
