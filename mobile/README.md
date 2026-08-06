@@ -61,6 +61,37 @@ npm run build:apk   # EAS preview → APK
 # served at https://carcaredigital.com/apk/carcare.apk
 ```
 
+## Google Play submit (Windows)
+
+`eas` is not on PATH unless installed globally. From the `mobile` folder use **npx** or npm scripts:
+
+```bash
+cd mobile
+npm install
+npx eas-cli login
+```
+
+**Submit the latest EAS production build** (after `npm run build:aab` finishes on Expo):
+
+```bash
+npx eas-cli submit --platform android --profile production
+```
+
+**Submit a local `.aab` file** (replace the path with your real file):
+
+```bash
+npx eas-cli submit --platform android --profile production --path "D:\CarCare Digital\mobile\my-app.aab"
+```
+
+Or via npm (same as above):
+
+```bash
+npm run submit:aab
+npm run submit:aab:file -- "D:\CarCare Digital\mobile\my-app.aab"
+```
+
+First Play Console submit may ask for a Google Service Account JSON key — follow the Expo prompts or set `EXPO_ANDROID_SERVICE_ACCOUNT_KEY_PATH` in EAS.
+
 ## Auth
 
 Mobile uses `Authorization: Bearer <token>` (same session table as web `cc_session`). Login/register return a token stored in Expo SecureStore.
