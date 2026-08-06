@@ -8,7 +8,7 @@ import {
   createWorkshopPortalAction,
   setWorkshopDevPlanAction,
 } from "@/features/workshop/billing/actions";
-import { isLemonConfigured } from "@/features/billing/plans";
+import { isActiveProviderConfigured } from "@/features/billing/providers";
 import { resolveAllWorkshopPlans } from "@/features/billing/plan-catalog";
 import { Link } from "@/i18n/navigation";
 
@@ -33,9 +33,9 @@ export default async function WorkshopBillingPage({
   const access = await resolveWorkshopContext(user.id, locale);
   const t = await getTranslations("workshop");
   const summary = await workshopBillingSummary(access.workshop);
-  const lemonConfigured = await isLemonConfigured();
+  const providerConfigured = await isActiveProviderConfigured();
   const showDev =
-    process.env.NODE_ENV === "development" && !lemonConfigured;
+    process.env.NODE_ENV === "development" && !providerConfigured;
   const workshopPlans = await resolveAllWorkshopPlans();
 
   let flash: string | null = null;
@@ -99,7 +99,7 @@ export default async function WorkshopBillingPage({
                 </li>
                 <li>{t("billing.ai", { count: e.aiMonthly })}</li>
               </ul>
-              {lemonConfigured ? (
+              {providerConfigured ? (
                 <form action={createWorkshopCheckoutAction} className="mt-4">
                   <input type="hidden" name="locale" value={locale} />
                   <input
@@ -123,7 +123,7 @@ export default async function WorkshopBillingPage({
 
       <p className="mt-8 text-sm text-muted">{t("billing.enterpriseCta")}</p>
 
-      {!lemonConfigured ? (
+      {!providerConfigured ? (
         <p className="mt-4 text-sm text-muted">{t("billing.stripeNotConfigured")}</p>
       ) : summary.stripeCustomerId ? (
         <form action={createWorkshopPortalAction} className="mt-6">

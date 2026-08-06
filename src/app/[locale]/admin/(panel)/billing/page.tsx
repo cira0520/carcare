@@ -15,6 +15,12 @@ import {
 } from "@/features/billing/crypto-wallet";
 import { resolveLemonConfig } from "@/features/billing/lemon-config";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
+import {
+  getBillingOverviewMetrics,
+  getPaymentProvider,
+  getPaymentMode,
+} from "@/features/billing/providers";
+import { resolveFastSpringConfig } from "@/features/billing/providers/fastspring-adapter";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { can } from "@/features/admin/rbac";
 import { AdminBillingCatalogForm } from "@/features/admin/AdminBillingCatalogForm";
@@ -33,18 +39,31 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   setRequestLocale(locale);
   await requireAdminPage(locale, "billing:read");
   const t = await getTranslations("admin");
-  const [m, b2c, b2b, admin, cryptoResolved, cryptoStored, lemon, priceCatalog] =
-    await Promise.all([
-      getAdminDashboardMetrics(),
-      resolveAllUserPlans(),
-      resolveAllWorkshopPlans(),
-      getAdminSessionUser(),
-      resolveCryptoWalletConfig(),
-      getStoredCryptoConfig(),
-      resolveLemonConfig(),
-      resolvePublicPriceCatalog(),
-    ]);
+  const [
+    m,
+    b2c,
+    b2b,
+    admin,
+    cryptoResolved,
+    cryptoStored,
+    lemon,
+    priceCatalog,
+    subMetrics,
+  ] = await Promise.all([
+    getAdminDashboardMetrics(),
+    resolveAllUserPlans(),
+    resolveAllWorkshopPlans(),
+    getAdminSessionUser(),
+    resolveCryptoWalletConfig(),
+    getStoredCryptoConfig(),
+    resolveLemonConfig(),
+    resolvePublicPriceCatalog(),
+    getBillingOverviewMetrics().catch(() => null),
+  ]);
   const canEdit = Boolean(admin && can(admin.role, "billing:write"));
+  const activeProvider = getPaymentProvider();
+  const paymentMode = getPaymentMode();
+  const fs = resolveFastSpringConfig();
 
   const walletDefaults: Partial<Record<CryptoWalletOptionId, string>> = {
     ...(cryptoStored.wallets ?? {}),
@@ -74,12 +93,66 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
         </p>
       ) : null}
 
+      <div className="mb-4 rounded-lg border border-border bg-surface px-4 py-3 text-sm text-muted">
+        <p>
+          Active provider:{" "}
+          <span className="font-medium text-foreground">{activeProvider}</span>
+          {" · "}
+          Mode:{" "}
+          <span className="font-medium text-foreground">{paymentMode}</span>
+          {" · "}
+          Set via <code className="text-xs">PAYMENT_PROVIDER</code> /{" "}
+          <code className="text-xs">PAYMENT_MODE</code>
+        </p>
+        <p className="mt-1 text-xs">
+          Webhooks: <code>/api/webhooks/lemonsqueezy</code>,{" "}
+          <code>/api/webhooks/fastspring</code>
+          {fs.username ? " · FastSpring API credentials present" : " · FastSpring not configured in env"}
+        </p>
+      </div>
+
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <AdminStatCard label="MRR" value={`€${m.finance.mrr}`} />
         <AdminStatCard label="ARR" value={`€${m.finance.arr}`} />
         <AdminStatCard label="B2C" value={`€${m.finance.b2cMrr}`} />
         <AdminStatCard label="B2B" value={`€${m.finance.b2bMrr}`} />
       </div>
+
+      {subMetrics ? (
+        <div className="mb-8">
+          <h2 className="mb-3 text-sm font-semibold text-foreground">
+            Subscriptions overview
+          </h2>
+          <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <AdminStatCard label="Total" value={subMetrics.total} />
+            <AdminStatCard label="Active" value={subMetrics.active} />
+            <AdminStatCard label="Canceled" value={subMetrics.canceled} />
+            <AdminStatCard label="Past due" value={subMetrics.pastDue} />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {Object.entries(subMetrics.byProvider).map(([provider, stats]) => (
+              <div
+                key={provider}
+                className="rounded-lg border border-border bg-surface px-4 py-3 text-sm"
+              >
+                <p className="font-medium text-foreground capitalize">
+                  {provider}
+                </p>
+                <p className="mt-1 text-muted">
+                  Active {stats.active} · Canceled {stats.canceled} · Expired{" "}
+                  {stats.expired} · Total {stats.total}
+                </p>
+              </div>
+            ))}
+            {Object.keys(subMetrics.byProvider).length === 0 ? (
+              <p className="text-sm text-muted">
+                No provider subscriptions recorded yet (webhooks populate this
+                table).
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       <AdminLemonConfigForm
         locale={locale}

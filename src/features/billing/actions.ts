@@ -2,18 +2,16 @@
 
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { createCheckoutSession } from "./checkout";
-import { createBillingPortalSession } from "./portal";
-import {
-  isBillingInterval,
-  isPaidPlan,
-  isLemonCheckoutLive,
-  isLemonConfigured,
-} from "./plans";
+import { createProviderCheckout, createProviderPortal } from "./providers";
+import { isBillingInterval, isPaidPlan } from "./plans";
 import type { PaidPlan } from "./plans";
 import { resolveCryptoWalletConfig } from "./crypto-wallet";
 import { sendEmail } from "@/lib/email/send";
 import { rateLimit } from "@/lib/security/rate-limit";
+import {
+  isActiveProviderCheckoutLive,
+  isActiveProviderConfigured,
+} from "./providers";
 
 export type BillingActionState = {
   ok: boolean;
@@ -107,10 +105,10 @@ export async function createCheckoutAction(
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!(await isLemonCheckoutLive())) {
+  if (!(await isActiveProviderCheckoutLive())) {
     redirect(
       `/${locale}/app/billing?error=${
-        (await isLemonConfigured()) ? "coming_soon" : "not_configured"
+        (await isActiveProviderConfigured()) ? "coming_soon" : "not_configured"
       }`,
     );
   }
@@ -122,13 +120,14 @@ export async function createCheckoutAction(
   }
 
   try {
-    const url = await createCheckoutSession({
+    const { url } = await createProviderCheckout({
       userId: user.id,
       email: user.email,
       name: user.name,
       plan,
       interval: isBillingInterval(intervalRaw) ? intervalRaw : "monthly",
       locale,
+      tenant: "b2c",
     });
     redirect(url);
   } catch (error) {
@@ -142,7 +141,9 @@ export async function createCheckoutAction(
     }
     console.error("checkout failed", error);
     const code =
-      error instanceof Error && error.message === "LEMON_VARIANT_MISSING"
+      error instanceof Error &&
+      (error.message === "LEMON_VARIANT_MISSING" ||
+        error.message === "FASTSPRING_PRODUCT_MISSING")
         ? "price_missing"
         : "checkout_failed";
     redirect(`/${locale}/app/billing?error=${code}`);
@@ -154,12 +155,12 @@ export async function createPortalAction(formData: FormData): Promise<void> {
   const locale = String(formData.get("locale") || user?.locale || "en");
   if (!user) redirect(`/${locale}/login`);
 
-  if (!(await isLemonConfigured())) {
+  if (!(await isActiveProviderConfigured())) {
     redirect(`/${locale}/app/billing?error=not_configured`);
   }
 
   try {
-    const url = await createBillingPortalSession({
+    const { url } = await createProviderPortal({
       userId: user.id,
       email: user.email,
       name: user.name,

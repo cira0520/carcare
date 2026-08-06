@@ -6,9 +6,10 @@ import { BillingPanel } from "@/features/billing/BillingPanel";
 import { CryptoPayPanel } from "@/features/billing/CryptoPayPanel";
 import { resolveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
 import {
-  isLemonCheckoutLive,
-  isLemonConfigured,
-} from "@/features/billing/plans";
+  isActiveProviderCheckoutLive,
+  isActiveProviderConfigured,
+  getPaymentProvider,
+} from "@/features/billing/providers";
 import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import { DevPlanForm } from "@/features/billing/DevPlanForm";
@@ -35,10 +36,12 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   const t = await getTranslations("billing");
   const summary = await getBillingSummary(user.id);
   const [lemonConfigured, lemonCheckoutLive, cryptoConfig] = await Promise.all([
-    isLemonConfigured(),
-    isLemonCheckoutLive(),
+    isActiveProviderConfigured(),
+    isActiveProviderCheckoutLive(),
     resolveCryptoWalletConfig(),
   ]);
+  const provider = getPaymentProvider();
+  void provider;
 
   let flash: string | null = null;
   if (sp.success === "1") flash = "success";

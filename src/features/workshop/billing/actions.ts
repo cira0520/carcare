@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { isLemonConfigured } from "@/features/billing/plans";
+import { isActiveProviderConfigured } from "@/features/billing/providers";
 import { requireWorkshopPermission } from "../access";
 import { isB2bPaidPlan, WORKSHOP_PLANS, type B2bPaidPlan } from "../plans";
 import {
@@ -34,7 +34,7 @@ export async function createWorkshopCheckoutAction(
   const plan = String(formData.get("plan") || "");
   await requireWorkshopPermission(user.id, workshopId, "billing.manage");
 
-  if (!(await isLemonConfigured())) {
+  if (!(await isActiveProviderConfigured())) {
     redirect(`/${locale}/workshop/billing?error=not_configured`);
   }
   if (!isB2bPaidPlan(plan)) {
@@ -80,7 +80,7 @@ export async function createWorkshopPortalAction(
     "billing.manage",
   );
 
-  if (!(await isLemonConfigured())) {
+  if (!(await isActiveProviderConfigured())) {
     redirect(`/${locale}/workshop/billing?error=not_configured`);
   }
 
@@ -106,7 +106,7 @@ export async function setWorkshopDevPlanAction(
   if (!user) redirect(`/${locale}/login`);
   if (
     process.env.NODE_ENV !== "development" ||
-    (await isLemonConfigured())
+    (await isActiveProviderConfigured())
   ) {
     redirect(`/${locale}/workshop/billing`);
   }
