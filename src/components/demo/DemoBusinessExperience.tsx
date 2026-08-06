@@ -92,7 +92,7 @@ export function DemoBusinessExperience({
               </button>
             </div>
           </div>
-          <nav className="flex gap-1 overflow-x-auto border-t border-border/50 py-2.5">
+          <nav className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1">
             {NAV.map(({ key, Icon }) => {
               const active = tab === key;
               return (
@@ -100,12 +100,16 @@ export function DemoBusinessExperience({
                   key={key}
                   type="button"
                   onClick={() => setTab(key)}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+                  className={`nav-chip inline-flex shrink-0 flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-sm font-medium min-w-[3.75rem] touch-manipulation lg:flex-row lg:gap-2 lg:rounded-lg lg:px-3 lg:text-left ${
                     active ? "bg-accent/12 text-foreground" : "text-muted"
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                  {t(`business.nav.${key}`)}
+                  <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl lg:h-7 lg:w-7 lg:rounded-md ${active ? "bg-accent text-white" : "bg-background"}`}>
+                    <Icon className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={2} aria-hidden />
+                  </span>
+                  <span className="max-w-[4.5rem] truncate text-[10px] leading-tight lg:max-w-none lg:text-sm">
+                    {t(`business.nav.${key}`)}
+                  </span>
                 </button>
               );
             })}

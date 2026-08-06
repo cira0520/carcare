@@ -23,6 +23,7 @@ import {
   DemoProfilePicker,
   DemoProfileSwitcher,
 } from "@/components/demo/DemoProfilePicker";
+import { AppNavChip } from "@/components/ui/AppNavChip";
 import {
   LayoutDashboard,
   Car,
@@ -178,33 +179,18 @@ export function DemoExperience() {
             </div>
           </div>
           <nav
-            className="flex gap-1 overflow-x-auto border-t border-border/50 py-2.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             aria-label={t("navLabel")}
           >
-            {NAV.map(({ key, Icon }) => {
-              const active = tab === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setTab(key)}
-                  className={`group relative inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-all ${
-                    active
-                      ? "bg-accent/12 text-foreground"
-                      : "text-muted hover:bg-background/80 hover:text-foreground"
-                  }`}
-                >
-                  <span
-                    className={`inline-flex h-7 w-7 items-center justify-center rounded-md ${
-                      active ? "bg-accent text-white" : "bg-background text-muted"
-                    }`}
-                  >
-                    <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                  </span>
-                  <span>{t(`nav.${key}`)}</span>
-                </button>
-              );
-            })}
+            {NAV.map(({ key, Icon }) => (
+              <AppNavChip
+                key={key}
+                label={t(`nav.${key}`)}
+                active={tab === key}
+                Icon={Icon}
+                onClick={() => setTab(key)}
+              />
+            ))}
           </nav>
         </div>
       </header>
@@ -280,7 +266,7 @@ function DemoDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             {t("profiles.viewingAs", { plan: profile.displayName })}
           </p>
-          <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 lg:grid-cols-4 sm:gap-6">
             {metrics.map(({ label, value, Icon }) => (
               <div key={label} className="flex items-start gap-3">
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-accent">
@@ -464,8 +450,8 @@ function DemoFuel({ t }: { t: DemoT }) {
 }
 
 function DemoReminders({ t, profile }: { t: DemoT; profile: DemoProfile }) {
-  const items = [
-    { title: t("reminders.items.oil"), when: t("reminders.items.oilWhen"), tone: "due" as const },
+  const items: { title: string; when: string; tone: "due" | "ok" }[] = [
+    { title: t("reminders.items.oil"), when: t("reminders.items.oilWhen"), tone: "due" },
   ];
   if (profile.id !== "free") {
     items.push({

@@ -59,22 +59,22 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
       aria-hidden
     >
       {/* App chrome */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-        <p className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-white">
+      <div className="flex min-w-0 items-center justify-between gap-2 border-b border-white/10 px-3 py-3 sm:px-4">
+        <p className="min-w-0 truncate font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-white">
           {labels.brand}
         </p>
-        <div className="flex gap-1 overflow-x-auto">
-          {NAV.slice(0, 5).map(({ key, Icon }, i) => (
+        <div className="flex max-w-[62%] shrink-0 gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:max-w-[70%]">
+          {NAV.map(({ key, Icon }, i) => (
             <span
               key={key}
-              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] ${
+              className={`inline-flex shrink-0 flex-col items-center gap-0.5 rounded-lg px-1.5 py-1 text-[9px] sm:flex-row sm:gap-1 sm:px-2 sm:text-[10px] ${
                 i === 0
                   ? "bg-accent/20 text-white"
                   : "text-muted dark:text-white/40"
               }`}
             >
-              <Icon className="h-3 w-3" strokeWidth={1.75} />
-              <span className="hidden sm:inline">
+              <Icon className="h-4 w-4 shrink-0 sm:h-3 sm:w-3" strokeWidth={1.75} />
+              <span className="max-w-[3.25rem] truncate sm:max-w-none sm:whitespace-nowrap">
                 {labels[key as keyof typeof labels]}
               </span>
             </span>

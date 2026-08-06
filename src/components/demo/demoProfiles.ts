@@ -1,31 +1,76 @@
-import type { PlanEntitlements } from "@/features/billing/plans";
-import { PLAN_ENTITLEMENTS, PLAN_DISPLAY_NAMES } from "@/features/billing/plans";
-import { WORKSHOP_ENTITLEMENTS } from "@/features/workshop/plans";
+/** Client-safe demo profile config (no server/db imports). */
 
 export type DemoProfileId = "free" | "plus" | "pro" | "business";
 
 export type DemoProfileKind = "consumer" | "business";
 
+type DemoEntitlements = {
+  maxVehicles: number;
+  aiMonthly: number;
+  storageBytes: number;
+  pdfReports: boolean;
+  marketplaceMaxTrustTier: "basic" | "verified" | "certified";
+  marketplaceAi: boolean;
+  marketplaceCertifiedBadge: boolean;
+  aiAdvanced: boolean;
+  priceEur: number | null;
+};
+
 export type DemoProfile = {
   id: DemoProfileId;
   kind: DemoProfileKind;
-  /** Consumer DB plan key; null for business workshop demo. */
   planKey: "free" | "premium" | "pro" | null;
   displayName: string;
   priceEur: string | null;
   email: string;
   userName: string;
-  entitlements: PlanEntitlements | null;
-  /** Vehicles visible in demo garage (may be less than max to keep UI compact). */
+  entitlements: DemoEntitlements | null;
   vehicleSlotsShown: number;
   aiUsed: number;
   storageUsedLabel: string;
-  /** Workshop-only fields */
   workshopName?: string;
   workshopPlanLabel?: string;
   maxUsers?: number | null;
   aiMonthlyWorkshop?: number;
 };
+
+const ENT: Record<"free" | "premium" | "pro", DemoEntitlements> = {
+  free: {
+    maxVehicles: 1,
+    aiMonthly: 10,
+    storageBytes: 100 * 1024 * 1024,
+    pdfReports: false,
+    marketplaceMaxTrustTier: "basic",
+    marketplaceAi: false,
+    marketplaceCertifiedBadge: false,
+    aiAdvanced: false,
+    priceEur: 0,
+  },
+  premium: {
+    maxVehicles: 3,
+    aiMonthly: 300,
+    storageBytes: 5 * 1024 * 1024 * 1024,
+    pdfReports: true,
+    marketplaceMaxTrustTier: "verified",
+    marketplaceAi: true,
+    marketplaceCertifiedBadge: false,
+    aiAdvanced: true,
+    priceEur: 4.99,
+  },
+  pro: {
+    maxVehicles: 999,
+    aiMonthly: 1000,
+    storageBytes: 20 * 1024 * 1024 * 1024,
+    pdfReports: true,
+    marketplaceMaxTrustTier: "certified",
+    marketplaceAi: true,
+    marketplaceCertifiedBadge: true,
+    aiAdvanced: true,
+    priceEur: 9.99,
+  },
+};
+
+const NAMES = { free: "Free", premium: "Plus", pro: "Pro" } as const;
 
 function consumerProfile(
   id: Exclude<DemoProfileId, "business">,
@@ -34,23 +79,21 @@ function consumerProfile(
   aiUsed: number,
   storageUsedLabel: string,
 ): DemoProfile {
-  const ent = PLAN_ENTITLEMENTS[planKey];
+  const ent = ENT[planKey];
   return {
     id,
     kind: "consumer",
     planKey,
-    displayName: PLAN_DISPLAY_NAMES[planKey],
+    displayName: NAMES[planKey],
     priceEur: ent.priceEur != null ? ent.priceEur.toFixed(2) : "0",
     email: `demo-${id}@carcaredigital.com`,
-    userName: `Demo ${PLAN_DISPLAY_NAMES[planKey]}`,
+    userName: `Demo ${NAMES[planKey]}`,
     entitlements: ent,
     vehicleSlotsShown,
     aiUsed,
     storageUsedLabel,
   };
 }
-
-const businessEnt = WORKSHOP_ENTITLEMENTS.business;
 
 export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
   free: consumerProfile("free", "free", 1, 10, "42 MB"),
@@ -61,7 +104,7 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
     kind: "business",
     planKey: null,
     displayName: "Business",
-    priceEur: businessEnt.priceEur?.toFixed(2) ?? "99.99",
+    priceEur: "99.99",
     email: "demo-workshop@carcaredigital.com",
     userName: "Demo Workshop",
     entitlements: null,
@@ -70,8 +113,8 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
     storageUsedLabel: "4.8 GB",
     workshopName: "Demo Auto Servis",
     workshopPlanLabel: "Business",
-    maxUsers: businessEnt.maxUsers,
-    aiMonthlyWorkshop: businessEnt.aiMonthly,
+    maxUsers: null,
+    aiMonthlyWorkshop: 5000,
   },
 };
 
@@ -87,7 +130,7 @@ export function getDemoProfile(id: DemoProfileId): DemoProfile {
 }
 
 export function marketplaceTierLabel(
-  tier: PlanEntitlements["marketplaceMaxTrustTier"],
+  tier: DemoEntitlements["marketplaceMaxTrustTier"],
 ): string {
   if (tier === "certified") return "Certified";
   if (tier === "verified") return "Verified";

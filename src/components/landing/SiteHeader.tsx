@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { MobileSiteMenu } from "./MobileSiteMenu";
 import { Link } from "@/i18n/navigation";
 
 type SiteHeaderProps = {
@@ -20,6 +21,12 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
     ["#get-app", "getApp"],
     ["/about", "about"],
   ] as const;
+
+  const mobileNavItems = navItems.map(([href, key]) => ({
+    href: href.startsWith("#") ? home(href) : href,
+    label: t(key),
+    external: href.startsWith("#"),
+  }));
 
   return (
     <header
@@ -62,6 +69,12 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
         </nav>
 
         <div className="flex shrink-0 items-center justify-self-end gap-1.5 sm:gap-2">
+          <MobileSiteMenu
+            items={mobileNavItems}
+            signInLabel={t("signIn")}
+            getStartedLabel={t("getStarted")}
+            demoLabel={t("demo")}
+          />
           <div className="header-tools">
             <LanguageSwitcher tone="onDark" />
           </div>

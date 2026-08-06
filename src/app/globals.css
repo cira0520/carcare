@@ -47,6 +47,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 :where(button, [role="button"], a[href], summary) {
@@ -1256,6 +1262,22 @@ html:not(.dark) .header-sign-in:active {
 
 .nav-chip:hover .nav-chip-icon {
   transform: scale(1.06);
+}
+
+.app-nav-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.75rem;
+}
+
+.app-nav-scroll > * {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1023px) {
+  .app-nav-scroll {
+    mask-image: linear-gradient(to right, transparent, #000 0.75rem, #000 calc(100% - 0.75rem), transparent);
+  }
 }
 
 .tab-pill {

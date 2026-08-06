@@ -13,7 +13,8 @@ import {
   Fuel,
   type LucideIcon,
 } from "lucide-react";
-import { Link, usePathname } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
+import { AppNavChip } from "@/components/ui/AppNavChip";
 
 export type AppNavIconKey =
   | "dashboard"
@@ -59,39 +60,20 @@ export function AppChromeNav({ items }: { items: Item[] }) {
 
   return (
     <nav
-      className="flex gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      className="app-nav-scroll flex gap-1.5 overflow-x-auto pb-1 lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       aria-label="Main"
     >
       {items.map((item) => {
         const active = isActive(pathname, item.href);
         const Icon = ICONS[item.iconKey];
         return (
-          <Link
+          <AppNavChip
             key={item.href}
             href={item.href}
-            className={`nav-chip group relative inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-              active
-                ? "bg-accent/12 text-foreground"
-                : "text-muted hover:bg-background/80 hover:text-foreground"
-            }`}
-          >
-            <span
-              className={`nav-chip-icon inline-flex h-7 w-7 items-center justify-center rounded-md ${
-                active
-                  ? "bg-accent text-white shadow-[0_8px_18px_-10px_color-mix(in_oklab,var(--accent)_90%,black)]"
-                  : "bg-background text-muted group-hover:text-accent"
-              }`}
-            >
-              <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-            </span>
-            <span>{item.label}</span>
-            {active ? (
-              <span
-                className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent"
-                aria-hidden
-              />
-            ) : null}
-          </Link>
+            label={item.label}
+            active={active}
+            Icon={Icon}
+          />
         );
       })}
     </nav>
