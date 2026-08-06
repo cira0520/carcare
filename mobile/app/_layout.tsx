@@ -6,16 +6,36 @@ import { AuthProvider, useAuth } from "../src/auth/AuthContext";
 import { colors } from "../src/theme";
 
 function AuthGate({ children }: { children: React.ReactNode }) {
-  const { user, loading } = useAuth();
+  const { mode, user, admin, loading } = useAuth();
   const segments = useSegments();
   const router = useRouter();
 
   useEffect(() => {
     if (loading) return;
-    const inAuth = segments[0] === "login";
-    if (!user && !inAuth) router.replace("/login");
-    if (user && inAuth) router.replace("/(tabs)/vehicles");
-  }, [user, loading, segments, router]);
+
+    const root = segments[0];
+    const inLogin = root === "login";
+    const inAdminVerify = root === "admin-verify-2fa";
+    const inAdmin = root === "admin";
+
+    if (mode === "admin" && admin) {
+      if (inLogin || inAdminVerify) {
+        router.replace("/admin");
+      }
+      return;
+    }
+
+    if (mode === "user" && user) {
+      if (inLogin || inAdmin || inAdminVerify) {
+        router.replace("/(tabs)/vehicles");
+      }
+      return;
+    }
+
+    if (!inLogin && !inAdminVerify) {
+      router.replace("/login");
+    }
+  }, [mode, user, admin, loading, segments, router]);
 
   if (loading) {
     return (
@@ -50,6 +70,11 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="login" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="admin-verify-2fa"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen name="admin/index" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="vehicle-new" options={{ title: "Add vehicle" }} />
           <Stack.Screen name="expense-new" options={{ title: "Add expense" }} />

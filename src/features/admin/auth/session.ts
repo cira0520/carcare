@@ -29,6 +29,7 @@ export type AdminSessionUser = {
 export async function createAdminSession(
   adminId: string,
   meta?: { ip?: string; userAgent?: string | null },
+  options?: { setCookie?: boolean },
 ): Promise<string> {
   const db = await getDb();
   const token = randomBytes(32).toString("hex");
@@ -43,12 +44,14 @@ export async function createAdminSession(
     expiresAt,
   });
 
-  const store = await cookies();
-  store.set(
-    ADMIN_SESSION_COOKIE,
-    token,
-    adminSessionCookieOptions(ADMIN_SESSION_DAYS * 24 * 60 * 60),
-  );
+  if (options?.setCookie !== false) {
+    const store = await cookies();
+    store.set(
+      ADMIN_SESSION_COOKIE,
+      token,
+      adminSessionCookieOptions(ADMIN_SESSION_DAYS * 24 * 60 * 60),
+    );
+  }
   return token;
 }
 
@@ -56,13 +59,20 @@ export async function destroyAdminSession(): Promise<void> {
   const store = await cookies();
   const token = store.get(ADMIN_SESSION_COOKIE)?.value;
   if (token) {
-    const db = await getDb();
-    await db
-      .update(platformAdminSessions)
-      .set({ revokedAt: new Date() })
-      .where(eq(platformAdminSessions.tokenHash, hashToken(token)));
+    await destroyAdminSessionToken(token);
   }
   store.delete(ADMIN_SESSION_COOKIE);
+}
+
+export async function destroyAdminSessionToken(
+  token: string | null | undefined,
+): Promise<void> {
+  if (!token?.trim()) return;
+  const db = await getDb();
+  await db
+    .update(platformAdminSessions)
+    .set({ revokedAt: new Date() })
+    .where(eq(platformAdminSessions.tokenHash, hashToken(token)));
 }
 
 export async function revokeAllAdminSessions(adminId: string): Promise<number> {
@@ -82,10 +92,10 @@ export async function revokeAllAdminSessions(adminId: string): Promise<number> {
   return 1;
 }
 
-export async function getAdminSessionUser(): Promise<AdminSessionUser | null> {
-  const store = await cookies();
-  const token = store.get(ADMIN_SESSION_COOKIE)?.value;
-  if (!token) return null;
+export async function getAdminSessionUserFromToken(
+  token: string | null | undefined,
+): Promise<AdminSessionUser | null> {
+  if (!token?.trim()) return null;
 
   const db = await getDb();
   const rows = await db
@@ -122,6 +132,12 @@ export async function getAdminSessionUser(): Promise<AdminSessionUser | null> {
     role: row.role,
     totpEnabled: row.totpEnabled,
   };
+}
+
+export async function getAdminSessionUser(): Promise<AdminSessionUser | null> {
+  const store = await cookies();
+  const token = store.get(ADMIN_SESSION_COOKIE)?.value;
+  return getAdminSessionUserFromToken(token);
 }
 
 export async function requireAdmin(): Promise<AdminSessionUser> {
