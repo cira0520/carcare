@@ -546,7 +546,8 @@
       "form": {
         "name": "Name",
         "email": "E-Mail",
-        "topic": "Thema",
+        "topic": "Art der Anfrage",
+        "topicPlaceholder": "Art der Anfrage wählen…",
         "message": "Nachricht",
         "messagePlaceholder": "Wie können wir helfen? Nennen Sie bitte die E-Mail Ihres Kontos und ggf. Fahrzeug- oder Rechnungsdetails.",
         "company": "Unternehmen",
@@ -554,11 +555,12 @@
         "sending": "Wird gesendet…",
         "success": "Danke — Ihre Nachricht ist unterwegs. Wir melden uns bald.",
         "topics": {
-          "support": "Konto & Produktsupport",
-          "billing": "Abrechnung",
-          "privacy": "Datenschutz",
-          "security": "Sicherheit",
-          "business": "Business / Werkstatt",
+          "general": "Allgemeine Frage",
+          "service": "Problem mit dem Service",
+          "partnership": "Geschäftliche Zusammenarbeit",
+          "billing": "Abrechnung & Zahlungen",
+          "privacy": "Datenschutz / Datenanfrage",
+          "press": "Presse & Medien",
           "other": "Sonstiges"
         },
         "errors": {

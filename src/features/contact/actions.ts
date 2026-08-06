@@ -4,38 +4,24 @@ import { z } from "zod";
 import { headers } from "next/headers";
 import { sendEmail } from "@/lib/email/send";
 import { clientIpFromHeaders, rateLimit } from "@/lib/security/rate-limit";
+import {
+  CONTACT_TOPICS,
+  CONTACT_TOPIC_LABELS,
+} from "@/features/contact/topics";
 
 export type ContactActionState = {
   ok: boolean;
   error?: string;
 };
 
-const TOPICS = [
-  "support",
-  "billing",
-  "privacy",
-  "security",
-  "business",
-  "other",
-] as const;
-
 const contactSchema = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(254),
-  topic: z.enum(TOPICS),
+  topic: z.enum(CONTACT_TOPICS),
   message: z.string().trim().min(10).max(5000),
 });
 
 const OFFICE_EMAIL = "office@carcaredigital.com";
-
-const TOPIC_LABELS: Record<(typeof TOPICS)[number], string> = {
-  support: "Support",
-  billing: "Billing",
-  privacy: "Privacy",
-  security: "Security",
-  business: "Business",
-  other: "Other",
-};
 
 function escapeHtml(value: string): string {
   return value
@@ -81,7 +67,7 @@ export async function submitContactAction(
   }
 
   const { name, email, topic, message } = parsed.data;
-  const topicLabel = TOPIC_LABELS[topic];
+  const topicLabel = CONTACT_TOPIC_LABELS[topic];
   const subject = `[Contact] ${topicLabel} — ${name}`;
   const submittedAt = new Date().toISOString();
 

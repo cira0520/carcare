@@ -546,7 +546,8 @@
       "form": {
         "name": "Ime",
         "email": "Email",
-        "topic": "Tema",
+        "topic": "Vrsta upita",
+        "topicPlaceholder": "Izaberite vrstu upita…",
         "message": "Poruka",
         "messagePlaceholder": "Kako možemo da pomognemo? Navedite email naloga i, ako je relevantno, detalje o vozilu ili računu.",
         "company": "Kompanija",
@@ -554,11 +555,12 @@
         "sending": "Slanje…",
         "success": "Hvala — poruka je poslata. Javićemo se uskoro.",
         "topics": {
-          "support": "Nalog i podrška",
-          "billing": "Naplata",
-          "privacy": "Privatnost",
-          "security": "Bezbednost",
-          "business": "Biznis / servis",
+          "general": "Opšte pitanje",
+          "service": "Problem sa uslugom",
+          "partnership": "Poslovna saradnja",
+          "billing": "Naplata i plaćanja",
+          "privacy": "Privatnost / zahtev za podatke",
+          "press": "Mediji i press",
           "other": "Ostalo"
         },
         "errors": {

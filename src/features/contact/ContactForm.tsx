@@ -6,21 +6,13 @@ import {
   submitContactAction,
   type ContactActionState,
 } from "@/features/contact/actions";
+import { CONTACT_TOPICS } from "@/features/contact/topics";
 import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 
 const initialState: ContactActionState = { ok: false };
 
 const fieldClass =
   "auth-field w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground outline-none";
-
-const TOPICS = [
-  "support",
-  "billing",
-  "privacy",
-  "security",
-  "business",
-  "other",
-] as const;
 
 export function ContactForm() {
   const t = useTranslations("legal.contact.form");
@@ -84,10 +76,13 @@ export function ContactForm() {
           id="contact-topic"
           name="topic"
           required
-          defaultValue="support"
+          defaultValue=""
           className={fieldClass}
         >
-          {TOPICS.map((topic) => (
+          <option value="" disabled>
+            {t("topicPlaceholder")}
+          </option>
+          {CONTACT_TOPICS.map((topic) => (
             <option key={topic} value={topic}>
               {t(`topics.${topic}`)}
             </option>

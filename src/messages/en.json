@@ -547,7 +547,8 @@
       "form": {
         "name": "Name",
         "email": "Email",
-        "topic": "Topic",
+        "topic": "Inquiry type",
+        "topicPlaceholder": "Select an inquiry type…",
         "message": "Message",
         "messagePlaceholder": "How can we help? Include your account email and any vehicle or invoice details if relevant.",
         "company": "Company",
@@ -555,11 +556,12 @@
         "sending": "Sending…",
         "success": "Thanks — your message is on its way. We will reply soon.",
         "topics": {
-          "support": "Account & product support",
-          "billing": "Billing",
-          "privacy": "Privacy",
-          "security": "Security",
-          "business": "Business / workshop",
+          "general": "General question",
+          "service": "Problem with the service",
+          "partnership": "Business partnership",
+          "billing": "Billing & payments",
+          "privacy": "Privacy / data request",
+          "press": "Press & media",
           "other": "Other"
         },
         "errors": {
