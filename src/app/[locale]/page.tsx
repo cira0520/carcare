@@ -4,6 +4,7 @@ import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { LandingDeepDive } from "@/components/landing/LandingDeepDive";
+import { PartnersMarquee } from "@/components/landing/PartnersMarquee";
 import { ProductDemo } from "@/components/landing/ProductDemo";
 import { SmartInsights } from "@/components/landing/SmartInsights";
 import { WhyItMatters } from "@/components/landing/WhyItMatters";
@@ -135,6 +136,7 @@ export default async function LandingPage({ params }: PageProps) {
       <SiteHeader />
       <main>
         <Hero />
+        <PartnersMarquee />
         <LandingDeepDive />
         <WhyItMatters />
         <Features />

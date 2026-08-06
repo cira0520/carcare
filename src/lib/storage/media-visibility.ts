@@ -3,9 +3,10 @@ import { keyFromStoredUrl } from "./s3";
 /**
  * Storage keys that may be served without authentication.
  * Vehicle photos appear on public surfaces (passport, marketplace listings);
- * everything else (documents, service receipts) is owner-only.
+ * partner logos appear on the landing marquee. Everything else (documents,
+ * service receipts) is owner-only.
  */
-const PUBLIC_KEY_PREFIXES = ["vehicles/"] as const;
+const PUBLIC_KEY_PREFIXES = ["vehicles/", "partners/"] as const;
 
 /** Filename charset excludes LIKE wildcards so keys are safe in suffix matches. */
 const SAFE_KEY = /^[a-z]+\/[A-Za-z0-9.-]+$/;

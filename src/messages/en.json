@@ -458,6 +458,10 @@
     ],
     "honestyNote": "Counters show plan capacity, not claimed users. Send real stats (vehicles tracked, records, satisfaction) and we will put those on the homepage."
   },
+  "partners": {
+    "eyebrow": "Friends & partners",
+    "aria": "Project partners and collaborators"
+  },
   "legal": {
     "about": {
       "eyebrow": "Company",
@@ -2533,6 +2537,7 @@
       "ai": "AI",
       "communications": "Comms",
       "cms": "CMS",
+      "partners": "Partners",
       "support": "Support",
       "audit": "Audit",
       "system": "System",
@@ -2614,6 +2619,28 @@
       "colVisitors": "Visitors",
       "colViews": "Views",
       "emptyMetrics": "No data yet for this period."
+    },
+    "partnersTitle": "Partners & logos",
+    "partnersSubtitle": "Manage collaborator logos shown in the scrolling strip on the homepage.",
+    "partnersForm": {
+      "addTitle": "Add partner",
+      "addHint": "Upload a logo (PNG, JPG, or WebP). Logos scroll left-to-right on the landing page.",
+      "name": "Display name",
+      "href": "Website URL",
+      "hrefHint": "Optional. Opens in a new tab when visitors click the logo.",
+      "logo": "Logo file",
+      "logoHint": "Transparent PNG works best. Max 2 MB.",
+      "sortOrder": "Sort order",
+      "enabled": "Show on homepage",
+      "add": "Add partner",
+      "listTitle": "Current partners",
+      "empty": "No partners yet. Add the first logo above.",
+      "save": "Save changes",
+      "delete": "Remove",
+      "replaceLogo": "Replace logo (optional)",
+      "saved": "Partners updated.",
+      "errorMissing": "Name and logo are required.",
+      "errorUpload": "Could not upload that image. Use PNG, JPG, or WebP under 2 MB."
     }
   },
   "whyItMatters": {

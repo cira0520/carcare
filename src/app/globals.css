@@ -1382,6 +1382,80 @@ details[open] .faq-toggle {
   transform: rotate(45deg);
 }
 
+/* Partner / collaborator logo marquee (landing) */
+@keyframes partners-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partners-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: partners-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.partners-marquee:hover .partners-marquee-track {
+  animation-play-state: paused;
+}
+
+.partners-marquee-logo {
+  opacity: 0.72;
+  filter: grayscale(1);
+  transition:
+    opacity var(--motion-base, 200ms) ease,
+    filter var(--motion-base, 200ms) ease,
+    transform var(--motion-base, 200ms) ease;
+}
+
+.partners-marquee-item:hover .partners-marquee-logo {
+  opacity: 1;
+  filter: grayscale(0);
+  transform: translateY(-1px);
+}
+
+.partners-marquee-fade {
+  background: linear-gradient(
+    90deg,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 0%, transparent) 100%
+  );
+}
+
+.partners-marquee-fade-right {
+  background: linear-gradient(
+    270deg,
+    var(--background) 0%,
+    color-mix(in oklab, var(--background) 0%, transparent) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-marquee-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    row-gap: 0.5rem;
+  }
+
+  .partners-marquee-dup {
+    display: none;
+  }
+
+  .partners-marquee-logo {
+    filter: none;
+    opacity: 0.9;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :where(button, [role="button"], a[href], summary),
   .nav-chip,

@@ -457,6 +457,10 @@
     ],
     "honestyNote": "Brojači pokazuju kapacitet plana, ne izmišljen broj korisnika. Pošalji stvarne statistike (vozila, zapisi, zadovoljstvo) i stavićemo ih na početnu."
   },
+  "partners": {
+    "eyebrow": "Prijatelji i partneri",
+    "aria": "Partneri i saradnici projekta"
+  },
   "legal": {
     "about": {
       "eyebrow": "Kompanija",
@@ -2532,6 +2536,7 @@
       "ai": "AI",
       "communications": "Komunikacije",
       "cms": "CMS",
+      "partners": "Partneri",
       "support": "Podrška",
       "audit": "Audit",
       "system": "Sistem",
@@ -2613,6 +2618,28 @@
       "colVisitors": "Posetioci",
       "colViews": "Pregledi",
       "emptyMetrics": "Još nema podataka za ovaj period."
+    },
+    "partnersTitle": "Partneri i logoi",
+    "partnersSubtitle": "Upravljajte logotipima saradnika koji se prikazuju u traci koja klizi na početnoj strani.",
+    "partnersForm": {
+      "addTitle": "Dodaj partnera",
+      "addHint": "Otpremite logo (PNG, JPG ili WebP). Logoi klize levo–desno na početnoj strani.",
+      "name": "Naziv",
+      "href": "Link ka sajtu",
+      "hrefHint": "Opciono. Otvara se u novom tabu kada posetilac klikne na logo.",
+      "logo": "Fajl logoa",
+      "logoHint": "Najbolje radi providni PNG. Maks. 2 MB.",
+      "sortOrder": "Redosled",
+      "enabled": "Prikaži na početnoj",
+      "add": "Dodaj partnera",
+      "listTitle": "Trenutni partneri",
+      "empty": "Još nema partnera. Dodajte prvi logo iznad.",
+      "save": "Sačuvaj izmene",
+      "delete": "Ukloni",
+      "replaceLogo": "Zameni logo (opciono)",
+      "saved": "Partneri su ažurirani.",
+      "errorMissing": "Naziv i logo su obavezni.",
+      "errorUpload": "Otpremanje nije uspelo. Koristite PNG, JPG ili WebP do 2 MB."
     }
   },
   "whyItMatters": {

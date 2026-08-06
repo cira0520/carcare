@@ -12,6 +12,7 @@ export type AdminNavItem = {
     | "ai"
     | "communications"
     | "cms"
+    | "partners"
     | "support"
     | "audit"
     | "system"
@@ -91,6 +92,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         href: "/admin/cms",
         labelKey: "cms",
         iconKey: "cms",
+        permission: "cms:read",
+      },
+      {
+        href: "/admin/partners",
+        labelKey: "partners",
+        iconKey: "partners",
         permission: "cms:read",
       },
       {

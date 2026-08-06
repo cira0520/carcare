@@ -457,6 +457,10 @@
     ],
     "honestyNote": "Zähler zeigen Plan-Kapazität, keine behaupteten Nutzerzahlen. Senden Sie echte Stats (Fahrzeuge, Einträge, Zufriedenheit) — dann kommen sie auf die Homepage."
   },
+  "partners": {
+    "eyebrow": "Freunde & Partner",
+    "aria": "Projektpartner und Mitwirkende"
+  },
   "legal": {
     "about": {
       "eyebrow": "Unternehmen",
@@ -2513,6 +2517,7 @@
       "ai": "AI",
       "communications": "Komm.",
       "cms": "CMS",
+      "partners": "Partner",
       "support": "Support",
       "audit": "Audit",
       "system": "System",
@@ -2594,6 +2599,28 @@
       "colVisitors": "Besucher",
       "colViews": "Aufrufe",
       "emptyMetrics": "Noch keine Daten für diesen Zeitraum."
+    },
+    "partnersTitle": "Partner & Logos",
+    "partnersSubtitle": "Verwalten Sie Logos von Partnern, die im Laufband auf der Startseite erscheinen.",
+    "partnersForm": {
+      "addTitle": "Partner hinzufügen",
+      "addHint": "Logo hochladen (PNG, JPG oder WebP). Logos scrollen auf der Startseite von links nach rechts.",
+      "name": "Anzeigename",
+      "href": "Webseite",
+      "hrefHint": "Optional. Öffnet in einem neuen Tab beim Klick auf das Logo.",
+      "logo": "Logo-Datei",
+      "logoHint": "Transparentes PNG eignet sich am besten. Max. 2 MB.",
+      "sortOrder": "Reihenfolge",
+      "enabled": "Auf der Startseite anzeigen",
+      "add": "Partner hinzufügen",
+      "listTitle": "Aktuelle Partner",
+      "empty": "Noch keine Partner. Fügen Sie oben das erste Logo hinzu.",
+      "save": "Änderungen speichern",
+      "delete": "Entfernen",
+      "replaceLogo": "Logo ersetzen (optional)",
+      "saved": "Partner aktualisiert.",
+      "errorMissing": "Name und Logo sind erforderlich.",
+      "errorUpload": "Upload fehlgeschlagen. PNG, JPG oder WebP unter 2 MB verwenden."
     }
   },
   "whyItMatters": {

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { isUserPlan } from "@/features/billing/plans";
 import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
 import { saveAiConfig } from "@/features/advisor/ai-config";
@@ -10,6 +11,17 @@ import {
 } from "@/features/billing/crypto-wallet-options";
 import { saveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
 import { saveStripeConfig } from "@/features/billing/stripe-config";
+import {
+  deletePartnerLogo,
+  savePartnerLogo,
+} from "@/features/landing/partner-logo";
+import {
+  getPartnersConfig,
+  newPartnerId,
+  PARTNERS_SETTINGS_KEY,
+  savePartnersConfig,
+} from "@/features/landing/partners";
+import { routing } from "@/i18n/routing";
 import { writeAuditLog } from "./audit";
 import { getAdminSessionUser, requestMeta } from "./auth/session";
 import { can } from "./rbac";
@@ -22,6 +34,12 @@ import {
 import { updateWorkshopAdmin } from "./workshops";
 import type { WorkshopPlan } from "@/lib/db/schema/workshop";
 import { WORKSHOP_PLANS } from "@/lib/db/schema/workshop";
+
+function revalidateLandingPartners() {
+  for (const locale of routing.locales) {
+    revalidatePath(`/${locale}`);
+  }
+}
 
 export async function adminUpdateUserAction(formData: FormData) {
   const admin = await getAdminSessionUser();
@@ -439,4 +457,162 @@ export async function adminUpdateStripeConfigAction(formData: FormData) {
     ip: meta.ip,
   });
   redirect(`/${locale}/admin/billing?stripe=1`);
+}
+
+export async function adminAddPartnerAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "cms:write")) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+  const name = String(formData.get("name") || "").trim();
+  const href = String(formData.get("href") || "").trim();
+  const enabled =
+    formData.get("enabled") === "1" || formData.get("enabled") === "on";
+  const sortRaw = Number(formData.get("sortOrder") || "0");
+  const logo = formData.get("logo");
+
+  if (!name || !(logo instanceof File) || logo.size === 0) {
+    redirect(`/${locale}/admin/partners?error=missing`);
+  }
+
+  let logoUrl: string;
+  try {
+    logoUrl = await savePartnerLogo(logo);
+  } catch {
+    redirect(`/${locale}/admin/partners?error=upload`);
+  }
+
+  const config = await getPartnersConfig();
+  const maxSort = config.items.reduce(
+    (max, item) => Math.max(max, item.sortOrder),
+    -1,
+  );
+  const sortOrder = Number.isFinite(sortRaw) ? Math.round(sortRaw) : maxSort + 1;
+
+  await savePartnersConfig({
+    adminId: admin.id,
+    items: [
+      ...config.items,
+      {
+        id: newPartnerId(),
+        name,
+        logoUrl,
+        href: href || null,
+        sortOrder,
+        enabled,
+      },
+    ],
+  });
+
+  const meta = await requestMeta();
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "landing.partners_add",
+    entityType: "platform_settings",
+    entityId: PARTNERS_SETTINGS_KEY,
+    meta: { name, enabled, sortOrder },
+    ip: meta.ip,
+  });
+  revalidateLandingPartners();
+  redirect(`/${locale}/admin/partners?saved=1`);
+}
+
+export async function adminUpdatePartnerAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "cms:write")) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+  const id = String(formData.get("id") || "").trim();
+  const name = String(formData.get("name") || "").trim();
+  const href = String(formData.get("href") || "").trim();
+  const enabled =
+    formData.get("enabled") === "1" || formData.get("enabled") === "on";
+  const sortRaw = Number(formData.get("sortOrder") || "0");
+  const logo = formData.get("logo");
+
+  if (!id || !name) {
+    redirect(`/${locale}/admin/partners?error=missing`);
+  }
+
+  const config = await getPartnersConfig();
+  const current = config.items.find((item) => item.id === id);
+  if (!current) {
+    redirect(`/${locale}/admin/partners?error=missing`);
+  }
+
+  let logoUrl = current.logoUrl;
+  if (logo instanceof File && logo.size > 0) {
+    try {
+      logoUrl = await savePartnerLogo(logo);
+      if (current.logoUrl && current.logoUrl !== logoUrl) {
+        await deletePartnerLogo(current.logoUrl);
+      }
+    } catch {
+      redirect(`/${locale}/admin/partners?error=upload`);
+    }
+  }
+
+  await savePartnersConfig({
+    adminId: admin.id,
+    items: config.items.map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            name,
+            href: href || null,
+            enabled,
+            sortOrder: Number.isFinite(sortRaw)
+              ? Math.round(sortRaw)
+              : item.sortOrder,
+            logoUrl,
+          }
+        : item,
+    ),
+  });
+
+  const meta = await requestMeta();
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "landing.partners_update",
+    entityType: "platform_settings",
+    entityId: PARTNERS_SETTINGS_KEY,
+    meta: { id, name, enabled },
+    ip: meta.ip,
+  });
+  revalidateLandingPartners();
+  redirect(`/${locale}/admin/partners?saved=1`);
+}
+
+export async function adminDeletePartnerAction(formData: FormData) {
+  const admin = await getAdminSessionUser();
+  if (!admin || !can(admin.role, "cms:write")) {
+    throw new Error("forbidden");
+  }
+  const locale = String(formData.get("locale") || "en");
+  const id = String(formData.get("id") || "").trim();
+  const config = await getPartnersConfig();
+  const current = config.items.find((item) => item.id === id);
+  if (!current) {
+    redirect(`/${locale}/admin/partners?error=missing`);
+  }
+
+  await savePartnersConfig({
+    adminId: admin.id,
+    items: config.items.filter((item) => item.id !== id),
+  });
+  await deletePartnerLogo(current.logoUrl);
+
+  const meta = await requestMeta();
+  await writeAuditLog({
+    adminId: admin.id,
+    action: "landing.partners_delete",
+    entityType: "platform_settings",
+    entityId: PARTNERS_SETTINGS_KEY,
+    meta: { id, name: current.name },
+    ip: meta.ip,
+  });
+  revalidateLandingPartners();
+  redirect(`/${locale}/admin/partners?saved=1`);
 }
