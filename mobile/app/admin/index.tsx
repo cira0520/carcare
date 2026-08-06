@@ -9,10 +9,10 @@ import {
   View,
 } from "react-native";
 import { WebView } from "react-native-webview";
-import { useAuth } from "../src/auth/AuthContext";
-import { adminBootstrapUrl } from "../src/api/admin";
-import { getAdminToken, getApiBaseUrl } from "../src/api/client";
-import { colors, spacing, typography } from "../src/theme";
+import { useAuth } from "../../src/auth/AuthContext";
+import { adminBootstrapUrl } from "../../src/api/admin";
+import { getAdminToken, getApiBaseUrl } from "../../src/api/client";
+import { colors, spacing, typography } from "../../src/theme";
 
 export default function AdminPanelScreen() {
   const router = useRouter();

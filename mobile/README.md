@@ -51,6 +51,12 @@ Dark blue automotive UI aligned with the web app (`#070A10` canvas, `#3B82F6` ac
 | Profile | Plan, billing web link, **APK download** |
 | Auth | Bearer token via SecureStore (`/api/v1/auth/*`) |
 
+## Admin login (mobile)
+
+On the login screen, switch **User login** → **Admin login**. Same credentials as the web admin panel. If 2FA is enabled, enter the authenticator code on the next screen. The full admin UI loads in a WebView (users, billing, analytics, support, etc.).
+
+Requires the web API with `/api/v1/admin/*` routes deployed (`git pull` + rebuild `web` on VPS).
+
 ## Android APK (production)
 
 ```bash
