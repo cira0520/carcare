@@ -3,6 +3,7 @@ import Constants from "expo-constants";
 import { Platform } from "react-native";
 
 const TOKEN_KEY = "cc_mobile_token";
+const ADMIN_TOKEN_KEY = "cc_admin_mobile_token";
 
 function defaultApiUrl() {
   const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
@@ -30,6 +31,22 @@ export async function setToken(token: string | null): Promise<void> {
   await SecureStore.setItemAsync(TOKEN_KEY, token);
 }
 
+export async function getAdminToken(): Promise<string | null> {
+  return SecureStore.getItemAsync(ADMIN_TOKEN_KEY);
+}
+
+export async function setAdminToken(token: string | null): Promise<void> {
+  if (!token) {
+    await SecureStore.deleteItemAsync(ADMIN_TOKEN_KEY);
+    return;
+  }
+  await SecureStore.setItemAsync(ADMIN_TOKEN_KEY, token);
+}
+
+export async function clearAllTokens(): Promise<void> {
+  await Promise.all([setToken(null), setAdminToken(null)]);
+}
+
 export class ApiError extends Error {
   status: number;
   detail?: string;
@@ -44,7 +61,21 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit = {},
 ): Promise<T> {
-  const token = await getToken();
+  return apiFetchWithToken<T>(path, options, await getToken());
+}
+
+export async function adminApiFetch<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T> {
+  return apiFetchWithToken<T>(path, options, await getAdminToken());
+}
+
+async function apiFetchWithToken<T>(
+  path: string,
+  options: RequestInit,
+  token: string | null,
+): Promise<T> {
   const headers = new Headers(options.headers || {});
   const isFormData =
     typeof FormData !== "undefined" &&
@@ -64,13 +95,14 @@ export async function apiFetch<T>(
   const json = (await res.json().catch(() => ({}))) as {
     data?: T;
     title?: string;
+    message?: string;
     detail?: string;
     status?: number;
   };
 
   if (!res.ok) {
     throw new ApiError(
-      json.title || `HTTP ${res.status}`,
+      json.message || json.title || `HTTP ${res.status}`,
       res.status,
       json.detail,
     );
