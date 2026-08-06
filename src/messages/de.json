@@ -2620,7 +2620,7 @@
       "href": "Webseite",
       "hrefHint": "Optional. Öffnet in einem neuen Tab beim Klick auf das Logo.",
       "logo": "Logo-Datei",
-      "logoHint": "Am besten PNG mit transparentem Hintergrund. Logos mit schwarzem Kasten liegen auf einer weißen Platte und bleiben lesbar. Max. 2 MB.",
+      "logoHint": "Am besten PNG/WebP mit transparentem Hintergrund (kein schwarzer Kasten). Vollfarbige Logos, max. 2 MB.",
       "sortOrder": "Reihenfolge",
       "enabled": "Partner ist aktiv",
       "add": "Partner hinzufügen",

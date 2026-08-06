@@ -2639,7 +2639,7 @@
       "href": "Link ka sajtu",
       "hrefHint": "Opciono. Otvara se u novom tabu kada posetilac klikne na logo.",
       "logo": "Fajl logoa",
-      "logoHint": "Po mogućstvu koristite PNG sa providnom pozadinom. Logoi sa crnim okvirom idu na belu ploču da ostanu čitljivi. Maks. 2 MB.",
+      "logoHint": "Poželjno PNG/WebP sa providnom pozadinom (bez crnog kvadrata). Full color logo, maks. 2 MB.",
       "sortOrder": "Redosled",
       "enabled": "Partner je aktivan",
       "add": "Dodaj partnera",
