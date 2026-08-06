@@ -259,7 +259,7 @@ function DemoDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
       { label: t("dash.metricCosts"), value: profile.id === "free" ? "€746" : "€2,140", Icon: Wallet },
       { label: t("dash.metricDue"), value: "1", Icon: TriangleAlert },
     ],
-    [t, profile],
+    [t, profile, ent.maxVehicles],
   );
 
   return (
