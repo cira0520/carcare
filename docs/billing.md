@@ -21,16 +21,32 @@ subscriptions + billing_events  →  users.plan (entitlements)
 
 - **Entitlements** (AI limits, vehicles, PDF, …) still read `users.plan` via `plan-catalog` / `entitlements.ts`.
 - **Webhooks** are the source of truth — never activate plans from success URL redirects alone.
-- **Crypto + manual membership** are unchanged and take precedence while active.
+- **NOWPayments** (crypto invoices) auto-activates time-boxed Plus/Pro via IPN and takes precedence while unexpired.
+- **Admin manual membership** remains available as an override/fallback.
 
-## Switch providers
+## Switch card providers
 
 ```env
 PAYMENT_PROVIDER=lemonsqueezy   # or fastspring
 PAYMENT_MODE=test               # or production
 ```
 
-No application code change is required. Checkout/portal use the active adapter.
+No application code change is required for cards. Checkout/portal use the active adapter.
+
+## NOWPayments (crypto)
+
+```env
+NOWPAYMENTS_ENABLED=true
+NOWPAYMENTS_API_KEY=...
+NOWPAYMENTS_IPN_SECRET=...
+# Optional — lock currency (e.g. usdttrc20); empty = user picks on invoice
+NOWPAYMENTS_PAY_CURRENCY=usdttrc20
+# NOWPAYMENTS_SANDBOX=true   # use api-sandbox.nowpayments.io
+```
+
+Flow: Billing → Pay with crypto → create invoice → user pays → IPN (`finished` / `confirmed`) → `plan_source=nowpayments` + `plan_expires_at` (1 or 12 months).
+
+Dashboard IPN URL: `https://YOUR_DOMAIN/api/webhooks/nowpayments`
 
 ## Webhook URLs
 
@@ -38,12 +54,14 @@ No application code change is required. Checkout/portal use the active adapter.
 |-------------|-----|
 | Lemon Squeezy | `https://YOUR_DOMAIN/api/webhooks/lemonsqueezy` |
 | FastSpring    | `https://YOUR_DOMAIN/api/webhooks/fastspring` |
-| Legacy Lemon alias | `https://YOUR_DOMAIN/api/lemon/webhook` → forwards to the path above |
+| NOWPayments   | `https://YOUR_DOMAIN/api/webhooks/nowpayments` |
+| Legacy Lemon alias | `https://YOUR_DOMAIN/api/lemon/webhook` → forwards to the Lemon path above |
 
 ### Signature verification
 
 - **Lemon Squeezy:** HMAC-SHA256 hex of raw body vs `X-Signature` ([docs](https://docs.lemonsqueezy.com/help/webhooks)).
 - **FastSpring:** HMAC-SHA256 of raw body, base64, vs `X-FS-Signature` ([message security](https://developer.fastspring.com/reference/message-security)).
+- **NOWPayments:** HMAC-SHA512 of `JSON.stringify(body, Object.keys(body).sort())` vs `x-nowpayments-sig`.
 
 Invalid signatures are rejected. Events are stored in `billing_events` with a unique `(provider, event_id)` for idempotency.
 
@@ -92,11 +110,11 @@ Apply with your usual migrate script on the VPS.
 - Subscription totals and per-provider breakdown (from `subscriptions`)
 - Lemon Squeezy config form
 - Plan catalog (display prices / entitlements)
-- Crypto wallets
+- NOWPayments status (env-configured)
 
 ## Testing checklist
 
-For each provider:
+For each **card** provider:
 
 - [ ] Checkout creates a session/URL
 - [ ] Webhook with valid signature activates Plus/Pro
@@ -108,13 +126,20 @@ For each provider:
 - [ ] Invalid signature → 400
 - [ ] Switch `PAYMENT_PROVIDER` and repeat smoke checkout
 
+For **NOWPayments**:
+
+- [ ] Crypto panel visible when `NOWPAYMENTS_API_KEY` set
+- [ ] Invoice redirect works
+- [ ] IPN with `finished`/`confirmed` activates plan + expiry
+- [ ] Invalid `x-nowpayments-sig` → 400
+
 ## Production safety
 
 - Do not commit secrets.
 - Use HTTPS webhook endpoints.
 - Set `PAYMENT_MODE=production` only with live keys.
 - Keep checkout disabled until products + webhooks are verified.
-- Crypto/manual paths remain available as fallback.
+- Admin manual membership remains available as fallback.
 
 ## Remaining manual configuration
 

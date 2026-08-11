@@ -3,13 +3,22 @@ import { getDb } from "@/lib/db/client";
 import { users, type UserPlan } from "@/lib/db/schema/users";
 import { normalizeUserPlan } from "@/features/billing/plans";
 
-export type PlanSource = "free" | "manual" | "lemon" | "stripe";
+export type PlanSource = "free" | "manual" | "nowpayments" | "lemon" | "stripe" | "lemonsqueezy" | "fastspring";
 
 export type PlanMembershipRow = {
   plan: string | null;
   planExpiresAt: Date | null;
   planSource: string | null;
 };
+
+function isTimeBoxedSource(source: string | null | undefined): boolean {
+  return (
+    source === "manual" ||
+    source === "nowpayments" ||
+    source == null ||
+    source === ""
+  );
+}
 
 /** Add calendar months (handles month-end safely enough for membership). */
 export function addMonths(from: Date, months: number): Date {
@@ -30,15 +39,22 @@ export function isPlanExpired(expiresAt: Date | null | undefined): boolean {
 
 /**
  * Effective plan for entitlements.
- * Manual memberships with past planExpiresAt act as free even before cron runs.
- * Lemon (and legacy stripe) plans trust the column (webhook keeps it in sync).
+ * Time-boxed memberships (manual / NOWPayments) with past planExpiresAt act as free.
+ * Card providers trust the column (webhook keeps it in sync).
  */
 export function effectiveUserPlan(row: PlanMembershipRow): UserPlan {
   const plan = normalizeUserPlan(row.plan);
   if (plan === "free") return "free";
 
   const source = row.planSource;
-  if (source === "lemon" || source === "stripe") return plan;
+  if (
+    source === "lemon" ||
+    source === "stripe" ||
+    source === "lemonsqueezy" ||
+    source === "fastspring"
+  ) {
+    return plan;
+  }
 
   if (row.planExpiresAt && isPlanExpired(row.planExpiresAt)) {
     return "free";
@@ -53,8 +69,11 @@ export async function activateManualMembership(input: {
   months?: number;
   /** When true, extend from current expiry if still active; else from now. */
   extend?: boolean;
+  /** Defaults to manual; NOWPayments IPN uses nowpayments. */
+  source?: "manual" | "nowpayments";
 }): Promise<{ plan: UserPlan; planExpiresAt: Date }> {
   const months = Math.min(24, Math.max(1, Math.floor(input.months ?? 1)));
+  const source = input.source ?? "manual";
   const db = await getDb();
 
   const rows = await db
@@ -74,7 +93,7 @@ export async function activateManualMembership(input: {
   let base = now;
   if (
     input.extend !== false &&
-    current.planSource === "manual" &&
+    isTimeBoxedSource(current.planSource) &&
     current.planExpiresAt &&
     !isPlanExpired(current.planExpiresAt) &&
     normalizeUserPlan(current.plan) !== "free"
@@ -89,7 +108,7 @@ export async function activateManualMembership(input: {
     .set({
       plan: input.plan,
       planExpiresAt,
-      planSource: "manual",
+      planSource: source,
       updatedAt: now,
     })
     .where(eq(users.id, input.userId));
@@ -129,7 +148,11 @@ export async function expireDueManualPlans(): Promise<{ expired: number }> {
     .where(
       and(
         ne(users.plan, "free"),
-        or(eq(users.planSource, "manual"), sql`${users.planSource} is null`),
+        or(
+          eq(users.planSource, "manual"),
+          eq(users.planSource, "nowpayments"),
+          sql`${users.planSource} is null`,
+        ),
         isNotNull(users.planExpiresAt),
         lte(users.planExpiresAt, now),
       ),

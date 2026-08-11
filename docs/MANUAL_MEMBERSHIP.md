@@ -1,43 +1,42 @@
-# Manual / crypto membership (time-boxed Premium & Pro)
+# Manual / NOWPayments membership (time-boxed Plus & Pro)
 
-Kada korisnik plati van Stripe-a (crypto, banka), admin aktivira plan na određeni broj meseci. Ako ne produži uplatu, nalog se automatski vraća na **Free**.
+Kartice idu preko Lemon Squeezy / FastSpring. Crypto ide preko **NOWPayments** (invoice + IPN). Admin i dalje može ručno da aktivira plan (banka / izuzeci).
 
-## Tok
+## NOWPayments tok
 
-1. Korisnik plati (npr. crypto „Platio sam“ → mail na office@).
-2. Admin → **Users** → nalog → **Activate paid membership**
-   - Plan: Premium ili Pro
-   - Trajanje: 1–12 meseci (default 1)
-   - Ako već ima aktivnu ručnu članarinu, period se **produžava** od trenutnog datuma isteka.
-3. Cron (ili prvi pristup app-u) posle isteka → `plan = free`.
+1. Korisnik na `/app/billing` bira plan + period → **Pay with crypto**.
+2. Server kreira NOWPayments invoice (`order_id = cc:{userId}:{plan}:{interval}`).
+3. Korisnik plaća na NOWPayments stranici.
+4. IPN na `/api/webhooks/nowpayments` (status `finished` ili `confirmed`) aktivira plan:
+   - `plan_source = nowpayments`
+   - `plan_expires_at` = +1 mesec (monthly) ili +12 meseci (yearly)
+5. Cron / lazy expiry vraća nalog na Free kad istekne.
+
+## Ručni override (admin)
+
+1. Admin → **Users** → nalog → **Activate paid membership**
+2. Plan + trajanje 1–12 meseci; produžava se ako već postoji aktivna time-boxed članarina.
 
 ## Polja u bazi
 
 | Kolona | Značenje |
 |--------|----------|
 | `users.plan` | `free` / `premium` / `pro` |
-| `users.plan_expires_at` | Kraj ručne članarine (null = Stripe ili trajni override) |
-| `users.plan_source` | `free` \| `manual` \| `stripe` |
+| `users.plan_expires_at` | Kraj time-boxed članarine (null za card pretplate) |
+| `users.plan_source` | `free` \| `manual` \| `nowpayments` \| `lemon` / provider id |
 
 ## Automatsko vraćanje na Free
 
 1. **Cron:** `GET/POST /api/cron/expire-plans` + `Authorization: Bearer $CRON_SECRET`
-2. **Lazy:** entitlements/session čitaju *effective* plan — isteklo = free odmah, čak i pre cron-a
+2. **Lazy:** entitlements čitaju *effective* plan — isteklo = free odmah
 
-## Stripe
+## Env
 
-Aktivna Stripe pretplata postavlja `plan_source=stripe` i briše `plan_expires_at`.  
-Ako Stripe otkaže, a korisnik još ima važeću **manual** članarinu, manual plan ostaje.
-
-## Migracija (produkcija)
-
-```bash
-# na VPS / Postgres
-psql "$DATABASE_URL" -f drizzle/0017_manual_plan_expiry.sql
+```env
+NOWPAYMENTS_ENABLED=true
+NOWPAYMENTS_API_KEY=...
+NOWPAYMENTS_IPN_SECRET=...
+NOWPAYMENTS_PAY_CURRENCY=usdttrc20   # optional
 ```
 
-Cron primer (crontab, jednom dnevno):
-
-```bash
-0 4 * * * curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://carcaredigital.com/api/cron/expire-plans
-```
+IPN URL u NOWPayments dashboardu: `https://YOUR_DOMAIN/api/webhooks/nowpayments`

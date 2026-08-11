@@ -21,7 +21,7 @@ Locales: `en`, `sr`, `de`.
 | Database | PostgreSQL 16 + Drizzle ORM (PGlite for local dev) |
 | Auth | Built-in sessions (bcrypt + Postgres), TOTP 2FA for admins |
 | Storage | S3-compatible (MinIO locally, S3/R2 in production) |
-| Payments | Stripe (subscriptions) + manual/crypto activation |
+| Payments | Lemon Squeezy / FastSpring (cards) + NOWPayments (crypto) + admin manual activation |
 | AI | OpenAI-compatible provider, or the local RAG service in `services/ai-assistant` |
 | Analytics | Umami (self-hosted at `/umami`) |
 | Errors | Sentry |

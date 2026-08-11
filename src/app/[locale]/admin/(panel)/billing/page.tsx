@@ -5,14 +5,6 @@ import {
   resolveAllUserPlans,
   resolveAllWorkshopPlans,
 } from "@/features/billing/plan-catalog";
-import {
-  CRYPTO_WALLET_OPTIONS,
-  type CryptoWalletOptionId,
-} from "@/features/billing/crypto-wallet-options";
-import {
-  getStoredCryptoConfig,
-  resolveCryptoWalletConfig,
-} from "@/features/billing/crypto-wallet";
 import { resolveLemonConfig } from "@/features/billing/lemon-config";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import {
@@ -21,16 +13,19 @@ import {
   getPaymentMode,
 } from "@/features/billing/providers";
 import { resolveFastSpringConfig } from "@/features/billing/providers/fastspring-adapter";
+import {
+  isNowPaymentsEnabled,
+  resolveNowPaymentsConfig,
+} from "@/features/billing/nowpayments/config";
 import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { can } from "@/features/admin/rbac";
 import { AdminBillingCatalogForm } from "@/features/admin/AdminBillingCatalogForm";
-import { AdminCryptoWalletForm } from "@/features/admin/AdminCryptoWalletForm";
 import { AdminLemonConfigForm } from "@/features/admin/AdminLemonConfigForm";
 import { AdminPageHeader, AdminStatCard } from "@/features/admin/ui";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ saved?: string; crypto?: string; lemon?: string }>;
+  searchParams: Promise<{ saved?: string; lemon?: string }>;
 };
 
 export default async function AdminBillingPage({ params, searchParams }: Props) {
@@ -39,43 +34,21 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
   setRequestLocale(locale);
   await requireAdminPage(locale, "billing:read");
   const t = await getTranslations("admin");
-  const [
-    m,
-    b2c,
-    b2b,
-    admin,
-    cryptoResolved,
-    cryptoStored,
-    lemon,
-    priceCatalog,
-    subMetrics,
-  ] = await Promise.all([
-    getAdminDashboardMetrics(),
-    resolveAllUserPlans(),
-    resolveAllWorkshopPlans(),
-    getAdminSessionUser(),
-    resolveCryptoWalletConfig(),
-    getStoredCryptoConfig(),
-    resolveLemonConfig(),
-    resolvePublicPriceCatalog(),
-    getBillingOverviewMetrics().catch(() => null),
-  ]);
+  const [m, b2c, b2b, admin, lemon, priceCatalog, subMetrics] =
+    await Promise.all([
+      getAdminDashboardMetrics(),
+      resolveAllUserPlans(),
+      resolveAllWorkshopPlans(),
+      getAdminSessionUser(),
+      resolveLemonConfig(),
+      resolvePublicPriceCatalog(),
+      getBillingOverviewMetrics().catch(() => null),
+    ]);
   const canEdit = Boolean(admin && can(admin.role, "billing:write"));
   const activeProvider = getPaymentProvider();
   const paymentMode = getPaymentMode();
   const fs = resolveFastSpringConfig();
-
-  const walletDefaults: Partial<Record<CryptoWalletOptionId, string>> = {
-    ...(cryptoStored.wallets ?? {}),
-  };
-  for (const w of cryptoResolved.wallets) {
-    if (!walletDefaults[w.id]) walletDefaults[w.id] = w.address;
-  }
-
-  const optionLabels: Record<string, string> = {};
-  for (const opt of CRYPTO_WALLET_OPTIONS) {
-    optionLabels[opt.id] = t(`cryptoConfig.options.${opt.id}`);
-  }
+  const np = resolveNowPaymentsConfig();
 
   return (
     <div className="max-w-3xl">
@@ -106,8 +79,19 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
         </p>
         <p className="mt-1 text-xs">
           Webhooks: <code>/api/webhooks/lemonsqueezy</code>,{" "}
-          <code>/api/webhooks/fastspring</code>
-          {fs.username ? " · FastSpring API credentials present" : " · FastSpring not configured in env"}
+          <code>/api/webhooks/fastspring</code>,{" "}
+          <code>/api/webhooks/nowpayments</code>
+          {fs.username
+            ? " · FastSpring API credentials present"
+            : " · FastSpring not configured in env"}
+        </p>
+        <p className="mt-1 text-xs">
+          NOWPayments:{" "}
+          {isNowPaymentsEnabled()
+            ? np.configured
+              ? "enabled (API key + IPN secret)"
+              : "enabled but IPN secret missing"
+            : "disabled / missing API key"}
         </p>
       </div>
 
@@ -226,30 +210,6 @@ export default async function AdminBillingPage({ params, searchParams }: Props) 
       />
 
       <p className="mt-5 text-xs text-muted">{t("billingNote")}</p>
-
-      <AdminCryptoWalletForm
-        locale={locale}
-        canEdit={canEdit}
-        enabled={cryptoResolved.enabled}
-        contactEmail={cryptoResolved.contactEmail}
-        source={cryptoResolved.source}
-        wallets={walletDefaults}
-        saved={sp.crypto === "1"}
-        labels={{
-          title: t("cryptoConfig.title"),
-          hint: t("cryptoConfig.hint"),
-          enabled: t("cryptoConfig.enabled"),
-          contactEmail: t("cryptoConfig.contactEmail"),
-          address: t("cryptoConfig.address"),
-          save: t("cryptoConfig.save"),
-          saved: t("cryptoConfig.saved"),
-          status: t("cryptoConfig.status"),
-          sourceNone: t("cryptoConfig.sourceNone"),
-          sourceEnv: t("cryptoConfig.sourceEnv"),
-          sourceDb: t("cryptoConfig.sourceDb"),
-          optionLabels,
-        }}
-      />
     </div>
   );
 }

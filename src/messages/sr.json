@@ -1891,7 +1891,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsSoonHint": "Ovi Lemon Squeezy načini još nisu aktivni. Koristi crypto ispod ako je uključen, ili ostani na Free dok kartice ne krenu.",
+    "paymentMethodsSoonHint": "Plaćanje karticom još nije aktivno. Platite kriptovalutom ispod ako je NOWPayments uključen, ili ostanite na Free dok kartice ne krenu.",
     "devPlanTitle": "Dev promena plana",
     "devPlanHint": "Dostupno samo u development režimu dok Lemon Squeezy nije podešen.",
     "devPlanSave": "Primeni plan",
@@ -1921,44 +1921,29 @@
       "not_configured": "Lemon Squeezy nije konfigurisan na serveru.",
       "coming_soon": "Plaćanje karticom stiže uskoro.",
       "invalid_plan": "Neispravan plan.",
-      "price_missing": "Nedostaje Lemon Squeezy variant ID za izabrani plan i period naplate.",
+      "price_missing": "Nedostaje cena za izabrani plan i period naplate.",
       "checkout_failed": "Checkout nije uspeo. Pokušajte ponovo.",
       "portal_failed": "Portal za naplatu nije dostupan.",
-      "plan_limit_pdf": "PDF izveštaji zahtevaju Plus ili Pro."
+      "plan_limit_pdf": "PDF izveštaji zahtevaju Plus ili Pro.",
+      "crypto_not_configured": "Crypto plaćanja još nisu konfigurisana.",
+      "rate_limited": "Previše pokušaja. Pokušajte kasnije."
     },
     "crypto": {
-      "eyebrow": "Alternativno plaćanje",
-      "title": "Plati kriptovalutom",
-      "subtitle": "Pošalji iznos plana u stablecoinu na naš novčanik, pa nam javi transakciju da aktiviramo plan.",
-      "notReady": "Crypto plaćanje je skoro spremno. Novčanik još nije povezan — proveri uskoro ili nam piši da dogovorimo uplatu.",
+      "eyebrow": "Kripto",
+      "title": "Platite kriptovalutom",
+      "subtitle": "Checkout preko NOWPayments — izaberite coin, platite fakturu, a plan se aktivira automatski nakon potvrde.",
       "selectPlan": "Plan",
-      "selectAsset": "Token / mreža",
+      "selectInterval": "Period naplate",
+      "intervalMonthly": "Mesečno",
+      "intervalYearly": "Godišnje (−{discount}%)",
       "plans": {
-        "premium": "Plus — €{price} / mesec",
-        "pro": "Pro — €{price} / mesec"
+        "premium": "Plus — €{price}",
+        "pro": "Pro — €{price}"
       },
-      "sendExact": "Pošalji",
-      "amountFiat": "≈ €{price} u {asset}",
-      "network": "Mreža: {network}",
-      "volatileNote": "Za BTC / ETH / BNB pošalji trenutni tržišni ekvivalent cene plana. Stablecoini (USDT/USDC) treba da odgovaraju iznosu u eurima 1:1.",
-      "addressLabel": "Adresa novčanika",
-      "copy": "Kopiraj",
-      "copied": "Kopirano",
-      "memo": "U memo/napomenu transfera (ako postoji) upiši email naloga: {email}",
-      "manualNote": "Aktivacija je za sada ručna (obično u roku od jednog radnog dana nakon potvrde tx).",
-      "txHashLabel": "Hash transakcije (opciono)",
-      "txHashPlaceholder": "Nalepi tx id / hash ako ga imaš",
-      "notify": "Platio sam — obavesti office",
-      "notifySending": "Šaljem…",
-      "notifySent": "Obaveštenje poslato",
-      "notifySuccess": "Hvala — poslali smo email na {email}. Plan aktiviramo nakon potvrde uplate.",
-      "notifyErrors": {
-        "unauthorized": "Prijavite se ponovo.",
-        "rate_limited": "Previše obaveštenja. Pokušajte kasnije.",
-        "invalid_plan": "Neispravan plan.",
-        "not_ready": "Crypto plaćanja još nisu spremna.",
-        "send_failed": "Email nije poslat. Pokušajte ponovo ili pišite na office@carcaredigital.com."
-      }
+      "amountDue": "Iznos: €{price}",
+      "autoNote": "Nakon što mreža potvrdi uplatu, plan se aktivira automatski. Možete zatvoriti stranicu fakture i vratiti se ovde.",
+      "pay": "Nastavi na crypto checkout",
+      "redirecting": "Otvaranje checkout-a…"
     },
     "lemonReadyNotLive": "Lemon Squeezy je podešen. Uključite checkout u Admin → Naplata kada zahtev bude odobren.",
     "lemonNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ, store ID i variant ID-jeve."

@@ -1889,7 +1889,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Demnächst",
-    "paymentMethodsSoonHint": "Diese Lemon Squeezy-Methoden sind noch nicht aktiv. Nutzen Sie unten Krypto, falls aktiviert, oder bleiben Sie bei Free, bis Kartenzahlungen live gehen.",
+    "paymentMethodsSoonHint": "Kartenzahlungen sind noch nicht aktiv. Zahlen Sie unten per Krypto, wenn NOWPayments aktiviert ist, oder bleiben Sie bei Free, bis Kartenzahlungen live gehen.",
     "devPlanTitle": "Dev-Planwechsel",
     "devPlanHint": "Nur in der Entwicklung verfügbar, wenn Lemon Squeezy nicht konfiguriert ist.",
     "devPlanSave": "Plan anwenden",
@@ -1919,32 +1919,29 @@
       "not_configured": "Lemon Squeezy ist auf diesem Server nicht konfiguriert.",
       "coming_soon": "Kartenzahlungen kommen bald.",
       "invalid_plan": "Ungültiger Plan ausgewählt.",
-      "price_missing": "Die Lemon Squeezy variant ID für diesen Plan und dieses Abrechnungsintervall fehlt.",
+      "price_missing": "Der Preis für diesen Plan und dieses Abrechnungsintervall fehlt.",
       "checkout_failed": "Checkout konnte nicht gestartet werden. Bitte erneut versuchen.",
       "portal_failed": "Abrechnungsportal konnte nicht geöffnet werden.",
-      "plan_limit_pdf": "PDF-Berichte erfordern Plus oder Pro."
+      "plan_limit_pdf": "PDF-Berichte erfordern Plus oder Pro.",
+      "crypto_not_configured": "Krypto-Zahlungen sind noch nicht konfiguriert.",
+      "rate_limited": "Zu viele Versuche. Bitte später erneut versuchen."
     },
     "crypto": {
-      "eyebrow": "Alternative Zahlung",
+      "eyebrow": "Krypto",
       "title": "Mit Krypto bezahlen",
-      "subtitle": "Senden Sie den Planbetrag in Stablecoin an unser Wallet und mailen Sie uns danach die Transaktion, damit wir Ihren Plan freischalten können.",
-      "notReady": "Krypto-Checkout ist fast bereit. Das Empfangs-Wallet ist noch nicht verbunden — schauen Sie bald wieder vorbei oder schreiben Sie uns zur Zahlungsabsprache.",
+      "subtitle": "Checkout über NOWPayments — Coin wählen, Rechnung bezahlen; der Plan wird nach Bestätigung automatisch freigeschaltet.",
       "selectPlan": "Plan",
-      "selectAsset": "Token / Netzwerk",
+      "selectInterval": "Abrechnungszeitraum",
+      "intervalMonthly": "Monatlich",
+      "intervalYearly": "Jährlich (−{discount}%)",
       "plans": {
-        "premium": "Plus — €{price} / Monat",
-        "pro": "Pro — €{price} / Monat"
+        "premium": "Plus — €{price}",
+        "pro": "Pro — €{price}"
       },
-      "sendExact": "Senden",
-      "amountFiat": "≈ €{price} in {asset}",
-      "network": "Netzwerk: {network}",
-      "volatileNote": "Für BTC / ETH / BNB senden Sie das aktuelle Marktäquivalent des Planpreises. Stablecoins (USDT/USDC) sollten dem Euro-Betrag 1:1 entsprechen.",
-      "addressLabel": "Wallet-Adresse",
-      "copy": "Kopieren",
-      "copied": "Kopiert",
-      "memo": "In der Transfer-Notiz/Memo (falls verfügbar) Ihre Konto-E-Mail angeben: {email}",
-      "manualNote": "Die Freischaltung erfolgt vorerst manuell (meist innerhalb eines Werktags nach Bestätigung der Tx).",
-      "notify": "Ich habe bezahlt — E-Mail-Bestätigung"
+      "amountDue": "Fälliger Betrag: €{price}",
+      "autoNote": "Nach Netzwerkbestätigung wird Ihr Plan automatisch freigeschaltet. Sie können die Rechnungsseite schließen und hierher zurückkehren.",
+      "pay": "Weiter zum Krypto-Checkout",
+      "redirecting": "Checkout wird geöffnet…"
     },
     "lemonReadyNotLive": "Lemon Squeezy ist konfiguriert. Aktivieren Sie den Checkout unter Admin → Abrechnung, wenn der Antrag genehmigt ist.",
     "lemonNotConfigured": "Lemon Squeezy ist nicht konfiguriert. Fügen Sie Lemon-Squeezy-API-Schlüssel, Store-ID und Varianten-IDs hinzu, um den Checkout zu aktivieren."

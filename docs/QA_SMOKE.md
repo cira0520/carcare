@@ -99,7 +99,7 @@ Koristi svež nalog na `/{locale}/…` (`en` ili `sr`).
 ### Billing
 - [ ] Plan + usage
 - [ ] Stripe test kartica (ako live)
-- [ ] Crypto **Platio sam** → mail office@
+- [ ] Crypto NOWPayments checkout → IPN activates plan
 - [ ] PDF: free lock / premium radi
 
 ### Workshop

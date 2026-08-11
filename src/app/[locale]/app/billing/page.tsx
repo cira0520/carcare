@@ -3,14 +3,13 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { getBillingSummary } from "@/features/billing/service";
 import { BillingPanel } from "@/features/billing/BillingPanel";
-import { CryptoPayPanel } from "@/features/billing/CryptoPayPanel";
-import { resolveCryptoWalletConfig } from "@/features/billing/crypto-wallet";
+import { NowPaymentsPayPanel } from "@/features/billing/nowpayments/NowPaymentsPayPanel";
+import { isNowPaymentsEnabled } from "@/features/billing/nowpayments/config";
 import {
   isActiveProviderCheckoutLive,
   isActiveProviderConfigured,
   getPaymentProvider,
 } from "@/features/billing/providers";
-import { resolveUserPlanEntitlements } from "@/features/billing/plan-catalog";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import { DevPlanForm } from "@/features/billing/DevPlanForm";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -35,11 +34,13 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
 
   const t = await getTranslations("billing");
   const summary = await getBillingSummary(user.id);
-  const [lemonConfigured, lemonCheckoutLive, cryptoConfig] = await Promise.all([
-    isActiveProviderConfigured(),
-    isActiveProviderCheckoutLive(),
-    resolveCryptoWalletConfig(),
-  ]);
+  const [lemonConfigured, lemonCheckoutLive, cryptoEnabled, priceCatalog] =
+    await Promise.all([
+      isActiveProviderConfigured(),
+      isActiveProviderCheckoutLive(),
+      Promise.resolve(isNowPaymentsEnabled()),
+      resolvePublicPriceCatalog(),
+    ]);
   const provider = getPaymentProvider();
   void provider;
 
@@ -51,14 +52,17 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   const showDevPlan =
     process.env.NODE_ENV === "development" && !lemonCheckoutLive;
 
-  const [premiumEnt, proEnt, priceCatalog] = await Promise.all([
-    resolveUserPlanEntitlements("premium"),
-    resolveUserPlanEntitlements("pro"),
-    resolvePublicPriceCatalog(),
-  ]);
   const cryptoPrices = [
-    { plan: "premium" as const, priceEur: premiumEnt.priceEur ?? 4.99 },
-    { plan: "pro" as const, priceEur: proEnt.priceEur ?? 9.99 },
+    {
+      plan: "premium" as const,
+      monthlyEur: priceCatalog.b2c.premium.monthlyEur ?? 4.99,
+      yearlyEur: priceCatalog.b2c.premium.yearlyEur ?? 47.9,
+    },
+    {
+      plan: "pro" as const,
+      monthlyEur: priceCatalog.b2c.pro.monthlyEur ?? 9.99,
+      yearlyEur: priceCatalog.b2c.pro.yearlyEur ?? 95.9,
+    },
   ];
 
   return (
@@ -82,13 +86,13 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
         />
       </div>
 
-      {cryptoConfig.enabled ? (
+      {cryptoEnabled ? (
         <div className="mt-8 max-w-2xl">
-          <CryptoPayPanel
-            config={cryptoConfig}
-            userEmail={user.email}
+          <NowPaymentsPayPanel
+            locale={locale}
             prices={cryptoPrices}
             currentPlan={summary.plan}
+            yearlyDiscountPercent={priceCatalog.yearlyDiscountPercent}
           />
         </div>
       ) : null}

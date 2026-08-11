@@ -3,7 +3,6 @@ import { getDb } from "@/lib/db/client";
 import {
   billingEvents,
   subscriptions,
-  type BillingProvider,
   type SubscriptionStatus,
 } from "@/lib/db/schema/subscriptions";
 import { users, type UserPlan } from "@/lib/db/schema/users";
@@ -13,7 +12,7 @@ import { statusGrantsEntitlements } from "./status";
 import type { NormalizedSubscriptionUpdate } from "./types";
 
 export async function beginBillingEvent(input: {
-  provider: BillingProvider;
+  provider: string;
   eventId: string;
   eventType: string;
   userId?: string | null;
@@ -42,7 +41,7 @@ export async function beginBillingEvent(input: {
 }
 
 export async function finishBillingEvent(input: {
-  provider: BillingProvider;
+  provider: string;
   eventId: string;
   ok: boolean;
   errorMessage?: string | null;
@@ -147,16 +146,19 @@ async function applySubscriptionEntitlements(
 
   const keepManual =
     existing[0] &&
-    existing[0].planSource === "manual" &&
+    (existing[0].planSource === "manual" ||
+      existing[0].planSource === "nowpayments") &&
     effectiveUserPlan(existing[0]) !== "free" &&
     !statusGrantsEntitlements(update.status, {
       cancelAtPeriodEnd: update.cancelAtPeriodEnd,
       periodEnd: update.currentPeriodEnd,
     });
 
-  // If manual paid membership is active and provider sub is not granting, keep manual.
+  // If time-boxed paid membership is active and provider sub is not granting, keep it.
   if (
-    existing[0]?.planSource === "manual" &&
+    existing[0] &&
+    (existing[0].planSource === "manual" ||
+      existing[0].planSource === "nowpayments") &&
     effectiveUserPlan(existing[0]) !== "free" &&
     !statusGrantsEntitlements(update.status, {
       cancelAtPeriodEnd: update.cancelAtPeriodEnd,
