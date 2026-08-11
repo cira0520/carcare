@@ -8,6 +8,15 @@ import {
 
 export const runtime = "nodejs";
 
+/** Browser / health check — IPN only accepts POST. */
+export async function GET() {
+  return NextResponse.json({
+    ok: true,
+    provider: "nowpayments",
+    method: "POST only — use this URL as the IPN callback in the NOWPayments dashboard",
+  });
+}
+
 /**
  * NOWPayments IPN (Instant Payment Notification).
  * Signature: HMAC-SHA512 of sorted JSON body → x-nowpayments-sig
