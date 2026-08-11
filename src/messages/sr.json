@@ -284,7 +284,13 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Lemon Squeezy Checkout-a stižu uskoro — trenutno nisu aktivni. Crypto plaćanje je dostupno kad su novčanici podešeni.",
+    "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Lemon Squeezy Checkout-a stižu uskoro. Crypto je već aktivan preko NOWPayments — BTC, ETH, USDT i 300+ coinova.",
+    "cryptoPromo": {
+      "eyebrow": "Crypto plaćanje",
+      "title": "Platite kriptovalutom preko NOWPayments",
+      "body": "Nadogradite Plus ili Pro Bitcoinom, Ethereumom, USDT-om i 300+ coinova. Siguran invoice checkout — plan se aktivira automatski nakon potvrde.",
+      "cta": "Idi na naplatu →"
+    },
     "perMonth": "/mesec",
     "perYear": "/godina",
     "cta": "Izaberi plan",
@@ -1932,6 +1938,7 @@
       "eyebrow": "Kripto",
       "title": "Platite kriptovalutom",
       "subtitle": "Checkout preko NOWPayments — izaberite coin, platite fakturu, a plan se aktivira automatski nakon potvrde.",
+      "poweredBy": "Omogućio NOWPayments",
       "selectPlan": "Plan",
       "selectInterval": "Period naplate",
       "intervalMonthly": "Mesečno",

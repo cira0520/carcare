@@ -284,7 +284,13 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Demnächst",
-    "paymentMethodsHint": "Karte, Apple Pay, Google Pay und PayPal über Lemon Squeezy Checkout kommen bald — noch nicht aktiv. Krypto-Zahlung ist verfügbar, wenn Wallets konfiguriert sind.",
+    "paymentMethodsHint": "Karte, Apple Pay, Google Pay und PayPal über Lemon Squeezy Checkout kommen bald. Krypto ist jetzt live über NOWPayments — BTC, ETH, USDT und 300+ Coins.",
+    "cryptoPromo": {
+      "eyebrow": "Krypto-Zahlung",
+      "title": "Mit Krypto über NOWPayments bezahlen",
+      "body": "Upgraden Sie Plus oder Pro mit Bitcoin, Ethereum, USDT und 300+ Coins. Sicherer Invoice-Checkout — Ihr Plan wird nach Bestätigung automatisch freigeschaltet.",
+      "cta": "Zur Abrechnung →"
+    },
     "perMonth": "/Monat",
     "perYear": "/Jahr",
     "cta": "Plan wählen",
@@ -1930,6 +1936,7 @@
       "eyebrow": "Krypto",
       "title": "Mit Krypto bezahlen",
       "subtitle": "Checkout über NOWPayments — Coin wählen, Rechnung bezahlen; der Plan wird nach Bestätigung automatisch freigeschaltet.",
+      "poweredBy": "Powered by NOWPayments",
       "selectPlan": "Plan",
       "selectInterval": "Abrechnungszeitraum",
       "intervalMonthly": "Monatlich",
