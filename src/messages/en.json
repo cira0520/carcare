@@ -285,7 +285,13 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Coming soon",
-    "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Lemon Squeezy Checkout are coming soon — not active yet. Crypto payment is available when wallets are configured.",
+    "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Lemon Squeezy Checkout are coming soon. Crypto is live now via NOWPayments — pay with BTC, ETH, USDT and 300+ coins.",
+    "cryptoPromo": {
+      "eyebrow": "Crypto payments",
+      "title": "Pay with crypto via NOWPayments",
+      "body": "Upgrade Plus or Pro with Bitcoin, Ethereum, USDT and 300+ coins. Secure invoice checkout — your plan activates automatically after confirmation.",
+      "cta": "Go to billing →"
+    },
     "perMonth": "/month",
     "perYear": "/year",
     "cta": "Choose plan",
@@ -1933,6 +1939,7 @@
       "eyebrow": "Crypto",
       "title": "Pay with crypto",
       "subtitle": "Checkout via NOWPayments — pick a coin, pay the invoice, and your plan activates automatically after confirmation.",
+      "poweredBy": "Powered by NOWPayments",
       "selectPlan": "Plan",
       "selectInterval": "Billing period",
       "intervalMonthly": "Monthly",

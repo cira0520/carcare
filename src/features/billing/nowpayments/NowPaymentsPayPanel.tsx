@@ -36,10 +36,24 @@ export function NowPaymentsPayPanel({
     interval === "yearly" ? selected?.yearlyEur : selected?.monthlyEur;
 
   return (
-    <div className="rounded-xl border border-border/80 bg-surface p-5 shadow-[var(--shadow-soft)]">
-      <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
-        {t("eyebrow")}
-      </p>
+    <div className="rounded-xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-surface to-surface p-5 shadow-[var(--shadow-soft)]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold tracking-[0.16em] text-emerald-600 uppercase dark:text-emerald-400">
+          {t("eyebrow")}
+        </p>
+        <a
+          href="https://nowpayments.io"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-200"
+        >
+          <span
+            className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"
+            aria-hidden
+          />
+          {t("poweredBy")}
+        </a>
+      </div>
       <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
         {t("title")}
       </h2>

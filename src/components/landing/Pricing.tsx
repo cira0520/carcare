@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getSessionUser } from "@/lib/auth/session";
+import { NowPaymentsPromo } from "@/components/landing/NowPaymentsPromo";
 import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges";
 import { PricingCards } from "@/components/landing/PricingCards";
 import { Reveal } from "@/components/ui/Reveal";
@@ -92,8 +93,16 @@ export async function Pricing() {
         </Reveal>
 
         <Reveal delay={120}>
-          <PaymentMethodsBadges
+          <NowPaymentsPromo
             className="mt-12"
+            eyebrow={t("cryptoPromo.eyebrow")}
+            title={t("cryptoPromo.title")}
+            body={t("cryptoPromo.body")}
+            cta={t("cryptoPromo.cta")}
+            href="/app/billing"
+          />
+          <PaymentMethodsBadges
+            className="mt-8"
             label={t("paymentMethodsLabel")}
             methods={t.raw("paymentMethods") as string[]}
             badge={t("paymentMethodsSoon")}
