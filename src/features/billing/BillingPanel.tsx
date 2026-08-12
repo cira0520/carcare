@@ -125,12 +125,10 @@ export function BillingPanel({
           {lemonCheckoutLive ? t("checkoutHintLive") : t("checkoutHint")}
         </p>
 
-        {lemonCheckoutLive ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <LemonSqueezyBadge />
-            <NowPaymentsBadge />
-          </div>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-2">
+          <LemonSqueezyBadge />
+          <NowPaymentsBadge />
+        </div>
 
         <ul
           className="flex flex-wrap gap-2"

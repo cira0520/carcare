@@ -24,11 +24,20 @@ subscriptions + billing_events  →  users.plan (entitlements)
 - **NOWPayments** (crypto invoices) auto-activates time-boxed Plus/Pro via IPN and takes precedence while unexpired.
 - **Admin manual membership** remains available as an override/fallback.
 
+## Go-live (Lemon Squeezy approved)
+
+1. Confirm products/variants + webhook `https://YOUR_DOMAIN/api/webhooks/lemonsqueezy`
+2. Set API key, store ID, variant IDs (Admin → Billing or env)
+3. Enable **live checkout** (Admin toggle or `LEMON_SQUEEZY_CHECKOUT_ENABLED=true`)
+4. Set `PAYMENT_MODE=production` with live keys
+5. Landing/footer show official **Lemon Squeezy** + **NOWPayments** gateway badges
+
 ## Switch card providers
 
 ```env
 PAYMENT_PROVIDER=lemonsqueezy   # or fastspring
-PAYMENT_MODE=test               # or production
+PAYMENT_MODE=production
+LEMON_SQUEEZY_CHECKOUT_ENABLED=true
 ```
 
 No application code change is required for cards. Checkout/portal use the active adapter.
