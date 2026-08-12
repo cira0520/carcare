@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CarCare Digital — Your car's complete digital history",
-    "description": "Store maintenance, repairs, mileage and ownership records in one secure place. Raise resale value with a shareable digital passport.",
+    "title": "CarCare Digital — Your vehicle's digital passport",
+    "description": "The digital passport for your car: verified service history, mileage and ownership records in one place. Share proof of care when you sell, insure, or visit a workshop.",
     "ogImageAlt": "CarCare Digital — digital vehicle passport"
   },
   "nav": {
@@ -18,7 +18,7 @@
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "Like a health record — for your car",
+    "badge": "Digital vehicle passport",
     "headlineBefore": "Your car's complete digital history.",
     "headlineHighlight": "Forever.",
     "subhead": "Store maintenance, repairs, mileage and ownership records in one secure place.",
@@ -67,7 +67,7 @@
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
     },
-    "analogy": "Think of it as a medical chart for your vehicle — clear history when you service, insure, or sell."
+    "analogy": "A verified service and ownership history you control — ready to share when you service, insure, or sell."
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",
@@ -2699,7 +2699,7 @@
   "whyItMatters": {
     "eyebrow": "Why it matters",
     "title": "You are not buying storage. You are buying trust.",
-    "subtitle": "CarCare Digital helps you sell for more, prove maintenance, and stop forgetting the next service.",
+    "subtitle": "CarCare Digital is your vehicle's digital passport — sell with proof, prove maintenance, and never miss the next service.",
     "items": {
       "resale": {
         "title": "Higher price when you sell",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CarCare Digital — Die komplette digitale Historie Ihres Autos",
-    "description": "Speichern Sie Wartung, Reparaturen, Kilometerstand und Besitzdaten an einem sicheren Ort. Steigern Sie den Wiederverkaufswert mit einem teilbaren digitalen Fahrzeugpass.",
+    "title": "CarCare Digital — Der digitale Pass Ihres Fahrzeugs",
+    "description": "Der digitale Fahrzeugpass: verifizierte Servicehistorie, Kilometerstand und Besitzdaten an einem Ort. Teilen Sie den Nachweis guter Pflege beim Verkauf, bei der Versicherung oder in der Werkstatt.",
     "ogImageAlt": "CarCare Digital — digitaler Fahrzeugpass"
   },
   "nav": {
@@ -17,7 +17,7 @@
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "Wie eine Patientenakte — für Ihr Auto",
+    "badge": "Digitaler Fahrzeugpass",
     "headlineBefore": "Die komplette digitale Historie Ihres Autos.",
     "headlineHighlight": "Für immer.",
     "subhead": "Speichern Sie Wartung, Reparaturen, Kilometerstand und Besitzdaten an einem sicheren Ort.",
@@ -66,7 +66,7 @@
       "passport": "QR-Pass",
       "passportHint": "Verifizierte Historie mit einem Scan teilen"
     },
-    "analogy": "Stellen Sie es sich wie eine Patientenakte für Ihr Fahrzeug vor — klare Historie beim Service, bei der Versicherung oder beim Verkauf."
+    "analogy": "Eine verifizierte Service- und Besitzhistorie, die Sie kontrollieren — bereit zum Teilen beim Service, bei der Versicherung oder beim Verkauf."
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",
@@ -2690,7 +2690,7 @@
   "whyItMatters": {
     "eyebrow": "Warum es zählt",
     "title": "Sie kaufen keinen Speicher. Sie kaufen Vertrauen.",
-    "subtitle": "CarCare Digital hilft Ihnen, teurer zu verkaufen, Wartung nachzuweisen und den nächsten Service nicht zu vergessen.",
+    "subtitle": "CarCare Digital ist der digitale Pass Ihres Fahrzeugs — verkaufen Sie mit Nachweis, belegen Sie Wartung und verpassen Sie keinen Service.",
     "items": {
       "resale": {
         "title": "Höherer Preis beim Verkauf",

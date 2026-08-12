@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "CarCare Digital — Kompletna digitalna istorija auta",
-    "description": "Čuvajte servise, popravke, kilometražu i vlasništvo na jednom bezbednom mestu. Podignite cenu pri prodaji uz deljivi digitalni pasoš.",
+    "title": "CarCare Digital — Digitalni pasoš vašeg vozila",
+    "description": "Digitalni pasoš za auto: proverena istorija servisa, kilometraža i vlasništvo na jednom mestu. Podelite dokaz o održavanju kad prodajete, osiguravate ili idete u servis.",
     "ogImageAlt": "CarCare Digital — digitalni pasoš vozila"
   },
   "nav": {
@@ -17,7 +17,7 @@
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "Kao zdravstveni karton — za auto",
+    "badge": "Digitalni pasoš vozila",
     "headlineBefore": "Kompletna digitalna istorija auta.",
     "headlineHighlight": "Zauvek.",
     "subhead": "Čuvajte servise, popravke, kilometražu i podatke o vlasništvu na jednom bezbednom mestu.",
@@ -66,7 +66,7 @@
       "passport": "QR pasoš",
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
     },
-    "analogy": "Zamislite zdravstveni karton za vozilo — jasna istorija kad servisirate, osiguravate ili prodajete."
+    "analogy": "Proverena istorija servisa i vlasništva koju vi kontrolišete — spremna za deljenje kad servisirate, osiguravate ili prodajete."
   },
   "smartInsights": {
     "eyebrow": "AI asistent za vozilo",
@@ -2698,7 +2698,7 @@
   "whyItMatters": {
     "eyebrow": "Zašto je važno",
     "title": "Ne kupujete skladište. Kupujete poverenje.",
-    "subtitle": "CarCare Digital pomaže da prodate skuplje, dokažete održavanje i ne zaboravite sledeći servis.",
+    "subtitle": "CarCare Digital je digitalni pasoš vašeg vozila — prodajte uz dokaz, potvrdite održavanje i nikad ne propustite sledeći servis.",
     "items": {
       "resale": {
         "title": "Veća cena pri prodaji",
