@@ -1,20 +1,20 @@
 import { getTranslations } from "next-intl/server";
 import { getSessionUser } from "@/lib/auth/session";
-import { NowPaymentsPromo } from "@/components/landing/NowPaymentsPromo";
-import { PaymentGatewaysStrip } from "@/components/landing/PaymentGateways";
+import {
+  LemonSqueezyBadge,
+  NowPaymentsBadge,
+} from "@/components/landing/PaymentGateways";
 import { PricingCards } from "@/components/landing/PricingCards";
 import { Reveal } from "@/components/ui/Reveal";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import { isActiveProviderCheckoutLive } from "@/features/billing/providers";
-import { isNowPaymentsEnabled } from "@/features/billing/nowpayments/config";
 
 export async function Pricing() {
   const t = await getTranslations("pricing");
   const user = await getSessionUser();
-  const [catalog, lemonLive, cryptoLive] = await Promise.all([
+  const [catalog, lemonLive] = await Promise.all([
     resolvePublicPriceCatalog(),
     isActiveProviderCheckoutLive(),
-    Promise.resolve(isNowPaymentsEnabled()),
   ]);
 
   const plans = {
@@ -100,24 +100,29 @@ export async function Pricing() {
           </p>
         </Reveal>
 
-        <Reveal delay={120} className="mt-12 space-y-8">
-          <PaymentGatewaysStrip
-            title={t("gateways.title")}
-            lemonCaption={t("gateways.lemonCaption")}
-            cryptoCaption={t("gateways.cryptoCaption")}
-            methodsLabel={t("paymentMethodsLabel")}
-            methods={t.raw("paymentMethods") as string[]}
-            lemonLive={true}
-            cryptoLive={true}
-          />
-          <NowPaymentsPromo
-            eyebrow={t("cryptoPromo.eyebrow")}
-            title={t("cryptoPromo.title")}
-            body={t("cryptoPromo.body")}
-            cta={t("cryptoPromo.cta")}
-            href="/app/billing"
-          />
-          <p className="max-w-2xl text-sm leading-relaxed text-muted dark:text-white/45">
+        <Reveal delay={120} className="mt-10">
+          <p className="text-xs text-muted">{t("paymentMethodsLabel")}</p>
+          <ul
+            className="mt-2 flex flex-wrap gap-2"
+            aria-label={t("paymentMethodsLabel")}
+          >
+            {(t.raw("paymentMethods") as string[]).map((name) => (
+              <li
+                key={name}
+                className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground"
+              >
+                {name}
+              </li>
+            ))}
+            <li className="rounded-lg border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground">
+              Crypto
+            </li>
+          </ul>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <LemonSqueezyBadge />
+            <NowPaymentsBadge />
+          </div>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted dark:text-white/45">
             {lemonLive
               ? t("paymentMethodsHintLive")
               : t("paymentMethodsHint")}
