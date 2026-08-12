@@ -80,6 +80,9 @@ next-env.d.ts
 # local embedded database (PGlite)
 /data
 
+# host site backups (contain secrets)
+/backups/
+
 # uploaded files
 /public/uploads
 !/public/uploads/vehicles/
