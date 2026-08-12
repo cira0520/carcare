@@ -286,7 +286,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Coming soon",
-    "paymentMethodsHint": "Lemon Squeezy is our official card gateway. Enable live checkout in Admin → Billing after products and webhooks are set. Crypto is available via NOWPayments.",
+    "paymentMethodsHint": "Card payments via Lemon Squeezy are coming soon. Crypto is available now via NOWPayments.",
     "paymentMethodsHintLive": "Card, Apple Pay, Google Pay, and PayPal are processed securely by Lemon Squeezy. Prefer crypto? Pay with BTC, ETH, USDT and 300+ coins via NOWPayments.",
     "gateways": {
       "title": "Official payment gateways",
@@ -1918,7 +1918,7 @@
     "intervalYearlyPrice": "Yearly — €{price} (−{percent}%)",
     "manage": "Open Lemon Squeezy customer portal",
     "stripeNotConfigured": "Lemon Squeezy is not configured. Add Lemon Squeezy API key, store ID, and variant IDs to enable checkout.",
-    "checkoutHint": "Enable Lemon Squeezy live checkout in Admin → Billing to pay by card.",
+    "checkoutHint": "Card checkout is coming soon. You can upgrade with crypto below via NOWPayments.",
     "checkoutHintLive": "Upgrade opens Lemon Squeezy Checkout — pay with card, Apple Pay, Google Pay, or PayPal. Crypto is available below via NOWPayments.",
     "paymentMethodsLabel": "Card methods (Lemon Squeezy)",
     "paymentMethods": [
@@ -1928,7 +1928,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Not live yet",
-    "paymentMethodsSoonHint": "Card checkout is not live yet. Enable it in Admin → Billing (Lemon Squeezy), or pay with crypto below if NOWPayments is enabled.",
+    "paymentMethodsSoonHint": "Card, Apple Pay, Google Pay, and PayPal will be available shortly. Pay with crypto below in the meantime.",
     "devPlanTitle": "Dev plan switch",
     "devPlanHint": "Available only in development when Lemon Squeezy is not configured.",
     "devPlanSave": "Apply plan",
@@ -1983,8 +1983,8 @@
       "pay": "Continue to crypto checkout",
       "redirecting": "Opening checkout…"
     },
-    "lemonReadyNotLive": "Lemon Squeezy is configured. Enable live checkout in Admin → Billing to accept cards.",
-    "lemonNotConfigured": "Lemon Squeezy is not configured. Add Lemon Squeezy API key, store ID, and variant IDs to enable checkout."
+    "lemonReadyNotLive": "Card checkout is coming soon.",
+    "lemonNotConfigured": "Card checkout is temporarily unavailable. Use crypto below or contact us."
   },
   "workshop": {
     "badge": "Workshop portal",

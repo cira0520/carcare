@@ -285,7 +285,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsHint": "Lemon Squeezy je naš zvanični card gateway. Uključite live checkout u Admin → Naplata kad su proizvodi i webhook spremni. Crypto je dostupan preko NOWPayments.",
+    "paymentMethodsHint": "Plaćanje karticom preko Lemon Squeezy uskoro. Crypto je dostupan odmah preko NOWPayments.",
     "paymentMethodsHintLive": "Kartice, Apple Pay, Google Pay i PayPal obrađuje Lemon Squeezy. Za crypto — BTC, ETH, USDT i 300+ coinova preko NOWPayments.",
     "gateways": {
       "title": "Zvanični payment gateway-i",
@@ -1917,7 +1917,7 @@
     "intervalYearlyPrice": "Godišnje — €{price} (−{percent}%)",
     "manage": "Otvori Lemon Squeezy portal",
     "stripeNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ, store ID i variant ID-jeve.",
-    "checkoutHint": "Uključite Lemon Squeezy live checkout u Admin → Naplata da platite karticom.",
+    "checkoutHint": "Plaćanje karticom uskoro. Nadogradnju možete platiti crypto ispod preko NOWPayments.",
     "checkoutHintLive": "Upgrade otvara Lemon Squeezy Checkout — plati karticom, Apple Pay, Google Pay ili PayPal. Crypto je ispod preko NOWPayments.",
     "paymentMethodsLabel": "Kartice (Lemon Squeezy)",
     "paymentMethods": [
@@ -1927,7 +1927,7 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Još nije live",
-    "paymentMethodsSoonHint": "Plaćanje karticom još nije aktivno. Uključite ga u Admin → Naplata (Lemon Squeezy), ili platite crypto ispod ako je NOWPayments uključen.",
+    "paymentMethodsSoonHint": "Kartica, Apple Pay, Google Pay i PayPal biće uskoro dostupni. Do tada platite crypto ispod.",
     "devPlanTitle": "Dev promena plana",
     "devPlanHint": "Dostupno samo u development režimu dok Lemon Squeezy nije podešen.",
     "devPlanSave": "Primeni plan",
@@ -1982,8 +1982,8 @@
       "pay": "Nastavi na crypto checkout",
       "redirecting": "Otvaranje checkout-a…"
     },
-    "lemonReadyNotLive": "Lemon Squeezy je podešen. Uključite live checkout u Admin → Naplata da prihvatite kartice.",
-    "lemonNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte API ključ, store ID i variant ID-jeve u Admin → Naplata."
+    "lemonReadyNotLive": "Plaćanje karticom uskoro.",
+    "lemonNotConfigured": "Plaćanje karticom trenutno nije dostupno. Koristite crypto ispod ili nas kontaktirajte."
   },
   "workshop": {
     "badge": "Portal za servise",
