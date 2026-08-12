@@ -1,7 +1,9 @@
 /**
  * S3-compatible object storage (AWS S3 / Cloudflare R2 / MinIO).
- * Uploads return same-origin `/media/...` URLs served by the Next.js media route.
- * Falls back to local `public/uploads` when STORAGE_* is not configured.
+ * Uploads return same-origin `/media/...` URLs served by the Next.js media route
+ * (public prefixes) or `/api/files/...` (private). The bucket itself must stay
+ * private — never enable anonymous MinIO download.
+ * Falls back to local `data/uploads` (outside public/) when STORAGE_* is unset.
  */
 
 import {
@@ -13,6 +15,11 @@ import {
 import { mkdir, readFile, unlink, writeFile } from "fs/promises";
 import path from "path";
 import type { Readable } from "stream";
+
+/** Local disk fallback — NOT under public/, so Next cannot serve files statically. */
+function localUploadPath(key: string): string {
+  return path.join(process.cwd(), "data", "uploads", key);
+}
 
 export type StorageObjectRef = {
   bucket: string;
@@ -170,7 +177,7 @@ export async function uploadPublicObject(opts: {
     return mediaUrlForKey(opts.key);
   }
 
-  const fullPath = path.join(process.cwd(), "public", "uploads", opts.key);
+  const fullPath = localUploadPath(opts.key);
   await mkdir(path.dirname(fullPath), { recursive: true });
   await writeFile(fullPath, opts.body);
   return mediaUrlForKey(opts.key);
@@ -202,11 +209,18 @@ export async function getPublicObject(key: string): Promise<StoredObject | null>
   }
 
   try {
-    const fullPath = path.join(process.cwd(), "public", "uploads", safeKey);
+    const fullPath = localUploadPath(safeKey);
     const body = await readFile(fullPath);
     return { body, contentType: guessContentType(safeKey) };
   } catch {
-    return null;
+    // Legacy local path (pre-hardening); read-only fallback.
+    try {
+      const legacy = path.join(process.cwd(), "public", "uploads", safeKey);
+      const body = await readFile(legacy);
+      return { body, contentType: guessContentType(safeKey) };
+    } catch {
+      return null;
+    }
   }
 }
 
@@ -228,7 +242,7 @@ export async function deletePublicObject(url: string | null | undefined) {
   }
 
   try {
-    await unlink(path.join(process.cwd(), "public", "uploads", key));
+    await unlink(localUploadPath(key));
   } catch {
     // ignore missing file
   }

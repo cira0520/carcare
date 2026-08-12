@@ -123,7 +123,9 @@ Other top-level directories: `drizzle/` (SQL migrations), `e2e/` (Playwright), `
 Uploads are proxied by the app; the bucket is never public.
 
 - `/media/<key>` — public assets only (vehicle photos, used by the public passport and marketplace)
-- `/api/files/<key>` — documents and service attachments; requires a session and verifies the file belongs to a vehicle the caller owns
+- `/api/files/<key>` — documents and service attachments; requires a session (cookie or Bearer) and verifies the file belongs to a vehicle the caller owns
+- Object storage (MinIO) is private; public photos use `/media/vehicles|partners/...` only
+
 
 ## Environment
 

@@ -29,6 +29,17 @@ curl -sI 'https://carcaredigital.com/apk/carcare.apk' | head -5
 Confirm in `.env.production`: `CRON_SECRET`, database, MinIO, domain/ACME, optional Stripe / Ollama.  
 `NEXT_PUBLIC_APK_DOWNLOAD_URL=/apk/carcare.apk` (default) — dashboard and landing show **Download APK**.
 
+### Object storage (security)
+
+MinIO bucket must stay **private** (no anonymous download). Public photos go through `/media/vehicles|partners/...`; private PDFs through authenticated `/api/files/...`. After pull, recreate `minio-init` + `caddy` so anonymous access is cleared and `/files/*` proxy is gone:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d minio-init caddy
+# Optional explicit revoke if bucket was previously public:
+docker compose -f docker-compose.prod.yml --env-file .env.production run --rm minio-init \
+  /bin/sh -c 'mc alias set local http://minio:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD"; mc anonymous set none local/${STORAGE_BUCKET:-carcare-digital}'
+```
+
 ### Site analytics (Umami)
 
 Dashboard: **`https://carcaredigital.com/umami`**.

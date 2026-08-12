@@ -46,9 +46,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
 COPY --from=builder --chown=nextjs:nodejs /app/docker/web/entrypoint.sh ./entrypoint.sh
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/migrate-postgres.mjs ./scripts/migrate-postgres.mjs
 
-# Local-disk upload fallback (dev / when MinIO is unavailable)
-RUN mkdir -p ./public/uploads/vehicles ./public/uploads/documents ./public/uploads/services ./public/apk \
-  && chown -R nextjs:nodejs ./public \
+# Local-disk upload fallback (outside public/ — served only via /media and /api/files)
+RUN mkdir -p ./data/uploads/vehicles ./data/uploads/documents ./data/uploads/services ./public/apk \
+  && chown -R nextjs:nodejs ./public ./data \
   && chmod +x ./entrypoint.sh \
   && mkdir -p ./scripts \
   && chown -R nextjs:nodejs ./drizzle ./scripts ./entrypoint.sh

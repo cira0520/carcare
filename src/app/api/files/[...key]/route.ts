@@ -1,4 +1,4 @@
-import { getSessionUser } from "@/lib/auth/session";
+import { requireApiUser } from "@/lib/api/auth";
 import { userOwnsStoredFile } from "@/features/documents/access";
 import { isSafeStorageKey } from "@/lib/storage/media-visibility";
 import { getPublicObject } from "@/lib/storage/s3";
@@ -10,16 +10,16 @@ type RouteContext = {
 };
 
 /** Owner-only file delivery for vehicle documents and service attachments. */
-export async function GET(_request: Request, context: RouteContext) {
+export async function GET(request: Request, context: RouteContext) {
   const { key: parts } = await context.params;
   const key = parts?.join("/") ?? "";
   if (!isSafeStorageKey(key)) {
     return new Response("Not found", { status: 404 });
   }
 
-  const user = await getSessionUser();
+  const { user, error } = await requireApiUser(request);
   if (!user) {
-    return new Response("Unauthorized", { status: 401 });
+    return error ?? new Response("Unauthorized", { status: 401 });
   }
 
   if (!(await userOwnsStoredFile(user.id, key))) {
