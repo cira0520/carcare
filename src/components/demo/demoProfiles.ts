@@ -111,7 +111,7 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
     vehicleSlotsShown: 0,
     aiUsed: 186,
     storageUsedLabel: "4.8 GB",
-    workshopName: "Demo Auto Servis",
+    workshopName: "Demo Workshop",
     workshopPlanLabel: "Business",
     maxUsers: 2,
     aiMonthlyWorkshop: 100,

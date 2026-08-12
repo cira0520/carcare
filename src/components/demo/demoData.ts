@@ -33,11 +33,11 @@ export function mockVinDecode(vin: string): DemoVinResult | null {
     };
   }
 
-  if (normalized.startsWith("WF0") || normalized.startsWith("1FA")) {
+  if (normalized.startsWith("WVW") || normalized.startsWith("WVG")) {
     return {
-      make: "Ford",
-      model: "Focus",
-      year: 2016,
+      make: "Volkswagen",
+      model: "Golf",
+      year: 2018,
       fuel: "Petrol",
       transmission: "Manual",
       engine: "1.5 L",
@@ -83,7 +83,7 @@ export const DEMO_FUEL_LOGS = [
   },
   {
     id: "f3",
-    vehicle: "Ford Focus",
+    vehicle: "Volkswagen Golf",
     date: "02 Mar 2026",
     liters: 38.0,
     pricePerLiter: 1.59,

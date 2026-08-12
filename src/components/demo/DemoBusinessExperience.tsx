@@ -184,9 +184,9 @@ function BusinessDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 function BusinessList({ t, kind }: { t: DemoT; kind: "customers" | "vehicles" | "workOrders" }) {
   const rows =
     kind === "customers"
-      ? ["Marko Petrović", "Ana Jović", "Fleet Rent d.o.o."]
+      ? ["Alex Morgan", "Sam Rivera", "Fleet Rent Ltd"]
       : kind === "vehicles"
-        ? ["BMW 520d · WBAD…001", "Ford Focus · WF0D…001", "Škoda Octavia · TMB…442"]
+        ? ["BMW 520d · WBAD…001", "Volkswagen Golf · WVW…001", "Toyota Corolla · JTDB…442"]
         : ["WO-1042 · Oil service", "WO-1041 · Brakes", "WO-1039 · AC refill"];
 
   return (

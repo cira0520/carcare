@@ -712,7 +712,7 @@ function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const token = activeKey === "bmw" ? "demo-bmw" : "demo-focus";
   const qrSrc = `/api/demo/passport-qr?locale=${locale}&token=${token}`;
   const passportPath = passportPublicPath(token, locale);
-  const photoSrc = activeKey === "bmw" ? "/demo/bmw-520d.jpg" : "/demo/ford-focus.svg";
+  const photoSrc = activeKey === "bmw" ? "/demo/bmw-520d.jpg" : "/demo/vw-golf.svg";
 
   return (
     <div className="space-y-6">

@@ -57,7 +57,7 @@ function DashboardMock({
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-sm font-medium text-white">{labels.car}</p>
-              <p className="mt-0.5 text-xs text-white/45">2016 · 261,500 km</p>
+              <p className="mt-0.5 text-xs text-white/45">2018 · 98,400 km</p>
             </div>
             <span className="rounded-md bg-accent/20 px-2 py-1 text-[10px] font-semibold tracking-wide text-[#60a5fa] uppercase">
               {labels.status}

@@ -55,8 +55,8 @@
     },
     "preview": {
       "eyebrow": "Garage",
-      "vehicle": "Ford Focus",
-      "meta": "2016 · 261,500 km",
+      "vehicle": "Volkswagen Golf",
+      "meta": "2018 · 98,400 km",
       "statusGood": "Good",
       "lastService": "Last service",
       "lastServiceValue": "Oil + filters · 12 Mar",
@@ -136,7 +136,7 @@
       "metricVehicles": "Vehicles|2",
       "metricCosts": "YTD costs|€1,240",
       "metricDue": "Due soon|1",
-      "car": "Ford Focus",
+      "car": "Volkswagen Golf",
       "status": "Good"
     },
     "serviceBook": {
@@ -147,20 +147,20 @@
         {
           "date": "12 Mar",
           "work": "Oil + filters",
-          "shop": "Auto Servis Novi",
-          "km": "261,500 km"
+          "shop": "Northside Motors",
+          "km": "98,400 km"
         },
         {
           "date": "02 Nov",
           "work": "Brake pads front",
-          "shop": "Auto Servis Novi",
-          "km": "248,200 km"
+          "shop": "Northside Motors",
+          "km": "86,200 km"
         },
         {
           "date": "18 Jun",
-          "work": "Timing belt kit",
+          "work": "Major service",
           "shop": "Partner garage",
-          "km": "230,010 km"
+          "km": "74,010 km"
         }
       ]
     }
@@ -176,8 +176,8 @@
       "window": "Workshop desk",
       "today": "Today in the bay",
       "order": "Open work order",
-      "customer": "Marko · Ford Focus",
-      "plate": "BG-123-AB",
+      "customer": "Alex · VW Golf",
+      "plate": "AB-12-CDE",
       "status": "In progress",
       "next": "Up next · oil service · VW Golf"
     },
@@ -237,13 +237,13 @@
       {
         "date": "12 Mar",
         "work": "Oil + filters",
-        "shop": "Auto Servis Novi",
+        "shop": "Northside Motors",
         "km": "122,700 km"
       },
       {
         "date": "02 Nov",
         "work": "Brake pads front",
-        "shop": "Auto Servis Novi",
+        "shop": "Northside Motors",
         "km": "118,200 km"
       },
       {
@@ -850,8 +850,8 @@
         "service": "Oil + filters · 12 Mar"
       },
       "focus": {
-        "name": "Ford Focus",
-        "meta": "2016 · 61,700 km · Petrol",
+        "name": "Volkswagen Golf",
+        "meta": "2018 · 61,700 km · Petrol",
         "status": "Due soon",
         "service": "Brake check · due in 1,800 km"
       }
@@ -999,7 +999,7 @@
       "items": {
         "oil": "Oil service — BMW 520d",
         "oilWhen": "In ~1,800 km",
-        "reg": "Registration — Ford Focus",
+        "reg": "Registration — Volkswagen Golf",
         "regWhen": "14 Aug 2026"
       }
     },
@@ -1188,7 +1188,7 @@
     "driverAccountHint": "Free for drivers — add cars, keep history, and book workshops.",
     "pathDriverHint": "Add cars, keep service history, book workshops, and chat with mechanics.",
     "pathWorkshopHint": "For registered workshops — tax ID, company registration number, business address, phone, and email required.",
-    "contactPersonPlaceholder": "e.g. Marko Petrović",
+    "contactPersonPlaceholder": "e.g. Alex Morgan",
     "namePlaceholder": "Your full name",
     "optional": "optional",
     "emailPlaceholder": "you@email.com",
@@ -1773,7 +1773,7 @@
         "verifiedTitle": "Vehicle history verified",
         "verifiedBody": "6 service entries on record. 5 workshop-confirmed, 1 with receipt. No gaps in mileage. VIN matches registration data.",
         "documents": [
-          "Workshop invoices (Auto Servis Novi, BMW Partner)",
+          "Workshop invoices (Northside Motors, BMW Partner)",
           "Brake and major service photos",
           "Winter tire receipt (2024)",
           "Digital odometer readings at each visit"
@@ -1790,17 +1790,17 @@
       "focus": {
         "verifiedBadge": "CarCare Verified",
         "verifiedTitle": "Vehicle history verified",
-        "verifiedBody": "4 service entries with workshop confirmation or receipt. Timing belt replaced at 52,800 km. Current mileage 61,700 km.",
+        "verifiedBody": "4 service entries with workshop confirmation or receipt. Major service documented at 52,800 km. Current mileage 61,700 km.",
         "documents": [
-          "Timing belt service invoice (Ford Partner)",
+          "Major service invoice (VW Partner)",
           "Brake service workshop record",
           "Tire purchase receipt",
           "Latest inspection report"
         ],
         "recommendationVerdict": "Good value with transparent history",
-        "recommendationBody": "Ford Focus with documented timing belt replacement — a critical item for this engine. Next brake check due around 63,500 km. Suitable for a buyer who wants proof of care without premium pricing.",
+        "recommendationBody": "Volkswagen Golf with documented major service history — clear invoices attached. Next brake check due around 63,500 km. Suitable for a buyer who wants proof of care without premium pricing.",
         "highlights": [
-          "Timing belt documented at 52,800 km",
+          "Major service documented at 52,800 km",
           "Good trust score from mixed verification",
           "Low mileage for year (61,700 km)",
           "Recent inspection completed"
@@ -2720,14 +2720,14 @@
     }
   },
   "sampleReport": {
-    "metaTitle": "Sample vehicle report — Ford Focus 2016",
+    "metaTitle": "Sample vehicle report — Volkswagen Golf 2018",
     "metaDescription": "See a sample CarCare Digital vehicle report with ownership timeline and AI suggestions.",
     "badge": "Sample report",
     "eyebrow": "Product preview",
     "title": "Sample vehicle report",
     "subtitle": "This is what a buyer or workshop can understand in seconds — a clear digital history for one car.",
     "vehicle": {
-      "name": "Ford Focus 2016",
+      "name": "Volkswagen Golf 2018",
       "meta": "Petrol · Manual · 61,700 km",
       "vin": "VIN: ****1234",
       "status": "History ready"
@@ -2735,7 +2735,7 @@
     "timelineTitle": "Ownership & service timeline",
     "timeline": [
       {
-        "year": "2016",
+        "year": "2018",
         "event": "Purchased",
         "detail": "First owner record created"
       },
@@ -2746,8 +2746,8 @@
       },
       {
         "year": "2021",
-        "event": "Timing belt replaced",
-        "detail": "Belt kit + water pump · Partner garage"
+        "event": "Major service",
+        "detail": "Scheduled major service · Partner garage"
       },
       {
         "year": "2023",
@@ -2763,11 +2763,11 @@
     "ai": {
       "badge": "AI Vehicle Assistant · Plus",
       "title": "What the AI would highlight",
-      "intro": "Based on your mileage and service history, your Ford Focus may need attention on these items…",
+      "intro": "Based on your mileage and service history, your Volkswagen Golf may need attention on these items…",
       "items": [
         "Oil service window approaching (~1,800 km)",
         "Brake fluid due for a 2-year refresh check",
-        "Keep timing-belt proof attached for resale conversations"
+        "Keep major-service invoices attached for resale conversations"
       ],
       "premiumNote": "Full AI assistant unlocks on Plus — grounded in the records you keep."
     },

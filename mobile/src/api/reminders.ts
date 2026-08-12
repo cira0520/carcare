@@ -43,7 +43,7 @@ export async function listReminders(vehicleId?: string) {
         id: "demo-rem-2",
         vehicleId: "demo-focus",
         vehicleMake: "Ford",
-        vehicleModel: "Focus",
+        vehicleModel: "Golf",
         type: "registration",
         title: "Registration renewal",
         triggerMode: "date",

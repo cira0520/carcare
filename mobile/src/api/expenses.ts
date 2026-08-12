@@ -46,7 +46,7 @@ export async function listExpenses(vehicleId?: string) {
         id: "demo-exp-3",
         vehicleId: "demo-focus",
         vehicleMake: "Ford",
-        vehicleModel: "Focus",
+        vehicleModel: "Golf",
         spentAt: "2026-02-01",
         category: "insurance",
         amount: 420,

@@ -54,8 +54,8 @@
     },
     "preview": {
       "eyebrow": "Garaža",
-      "vehicle": "Ford Focus",
-      "meta": "2016 · 261.500 km",
+      "vehicle": "Volkswagen Golf",
+      "meta": "2018 · 98.400 km",
       "statusGood": "U redu",
       "lastService": "Poslednji servis",
       "lastServiceValue": "Ulje + filteri · 12. mar",
@@ -135,7 +135,7 @@
       "metricVehicles": "Vozila|2",
       "metricCosts": "Troškovi YTD|€1,240",
       "metricDue": "Uskoro|1",
-      "car": "Ford Focus",
+      "car": "Volkswagen Golf",
       "status": "U redu"
     },
     "serviceBook": {
@@ -146,20 +146,20 @@
         {
           "date": "12. mar",
           "work": "Ulje + filteri",
-          "shop": "Auto Servis Novi",
-          "km": "261.500 km"
+          "shop": "Northside Motors",
+          "km": "98.400 km"
         },
         {
           "date": "02. nov",
           "work": "Pločice napred",
-          "shop": "Auto Servis Novi",
-          "km": "248.200 km"
+          "shop": "Northside Motors",
+          "km": "86.200 km"
         },
         {
           "date": "18. jun",
-          "work": "Kit zupčastog kaiša",
+          "work": "Veći servis",
           "shop": "Partnerski servis",
-          "km": "230.010 km"
+          "km": "74.010 km"
         }
       ]
     }
@@ -175,8 +175,8 @@
       "window": "Pult servisa",
       "today": "Danas u boksu",
       "order": "Otvoren radni nalog",
-      "customer": "Marko · Ford Focus",
-      "plate": "BG-123-AB",
+      "customer": "Alex · VW Golf",
+      "plate": "AB-12-CDE",
       "status": "U radu",
       "next": "Sledeće · mali servis · VW Golf"
     },
@@ -236,13 +236,13 @@
       {
         "date": "12. mar",
         "work": "Ulje + filteri",
-        "shop": "Auto Servis Novi",
+        "shop": "Northside Motors",
         "km": "122.700 km"
       },
       {
         "date": "02. nov",
         "work": "Prednje pločice",
-        "shop": "Auto Servis Novi",
+        "shop": "Northside Motors",
         "km": "118.200 km"
       },
       {
@@ -849,8 +849,8 @@
         "service": "Ulje + filteri · 12. mar"
       },
       "focus": {
-        "name": "Ford Focus",
-        "meta": "2016 · 61.700 km · Benzin",
+        "name": "Volkswagen Golf",
+        "meta": "2018 · 61.700 km · Benzin",
         "status": "Uskoro",
         "service": "Provera kočnica · za 1.800 km"
       }
@@ -998,7 +998,7 @@
       "items": {
         "oil": "Servis ulja — BMW 520d",
         "oilWhen": "Za ~1.800 km",
-        "reg": "Registracija — Ford Focus",
+        "reg": "Registracija — Volkswagen Golf",
         "regWhen": "14. avg 2026"
       }
     },
@@ -1187,7 +1187,7 @@
     "driverAccountHint": "Besplatno za vozače — dodajte automobile, istoriju i zakazivanje.",
     "pathDriverHint": "Dodajte automobile, pratite servis, zakazujte termine i pišite majstorima.",
     "pathWorkshopHint": "Za registrovane servise — potrebni su PIB, matični broj, adresa firme, poslovni telefon i email.",
-    "contactPersonPlaceholder": "npr. Marko Petrović",
+    "contactPersonPlaceholder": "npr. Alex Morgan",
     "namePlaceholder": "Ime i prezime",
     "optional": "opciono",
     "emailPlaceholder": "vas@email.com",
@@ -1772,7 +1772,7 @@
         "verifiedTitle": "Istorija vozila verifikovana",
         "verifiedBody": "6 servisnih unosa. 5 potvrđeno od servisa, 1 sa računom. Bez praznina u kilometraži. VIN se poklapa sa registracijom.",
         "documents": [
-          "Računi servisa (Auto Servis Novi, BMW Partner)",
+          "Računi servisa (Northside Motors, BMW Partner)",
           "Fotografije kočnica i velikog servisa",
           "Račun za zimske gume (2024)",
           "Digitalna očitavanja km na svakoj poseti"
@@ -1789,17 +1789,17 @@
       "focus": {
         "verifiedBadge": "CarCare Verified",
         "verifiedTitle": "Istorija vozila verifikovana",
-        "verifiedBody": "4 servisna unosa sa potvrdom servisa ili računom. Zupčasti kaiš zamenjen na 52.800 km. Trenutna km 61.700.",
+        "verifiedBody": "4 servisna unosa sa potvrdom servisa ili računom. Veći servis dokumentovan na 52.800 km. Trenutna km 61.700.",
         "documents": [
-          "Račun za zupčasti kaiš (Ford Partner)",
+          "Račun većeg servisa (VW Partner)",
           "Zapis servisa kočnica",
           "Račun za gume",
           "Poslednji tehnički pregled"
         ],
         "recommendationVerdict": "Dobra vrednost sa proverenom istorijom",
-        "recommendationBody": "Ford Focus sa dokumentovanom zamenom zupčastog kaiša — ključna stavka za ovaj motor. Sledeća provera kočnica oko 63.500 km. Pogodan za kupca koji traži dokaz o održavanju.",
+        "recommendationBody": "Volkswagen Golf sa dokumentovanom istorijom većeg servisa — jasni računi u prilogu. Sledeća provera kočnica oko 63.500 km. Pogodan za kupca koji traži dokaz o održavanju.",
         "highlights": [
-          "Zupčasti kaiš dokumentovan na 52.800 km",
+          "Veći servis dokumentovan na 52.800 km",
           "Dobar trust skor",
           "Niska km za godište (61.700 km)",
           "Skorašnji tehnički pregled završen"
@@ -2719,14 +2719,14 @@
     }
   },
   "sampleReport": {
-    "metaTitle": "Primer izveštaja — Ford Focus 2016",
+    "metaTitle": "Primer izveštaja — Volkswagen Golf 2018",
     "metaDescription": "Pogledajte primer CarCare Digital izveštaja sa hronologijom i AI predlozima.",
     "badge": "Primer izveštaja",
     "eyebrow": "Pregled proizvoda",
     "title": "Primer izveštaja vozila",
     "subtitle": "Ovo kupac ili servis razume za par sekundi — jasna digitalna istorija jednog auta.",
     "vehicle": {
-      "name": "Ford Focus 2016",
+      "name": "Volkswagen Golf 2018",
       "meta": "Benzin · Manuelni · 61.700 km",
       "vin": "VIN: ****1234",
       "status": "Istorija spremna"
@@ -2734,7 +2734,7 @@
     "timelineTitle": "Hronologija vlasništva i servisa",
     "timeline": [
       {
-        "year": "2016",
+        "year": "2018",
         "event": "Kupljeno",
         "detail": "Kreiran zapis prvog vlasnika"
       },
@@ -2745,8 +2745,8 @@
       },
       {
         "year": "2021",
-        "event": "Zamenjen zupčasti kaiš",
-        "detail": "Kaiš + pumpa · Partner garage"
+        "event": "Veći servis",
+        "detail": "Planirani veći servis · Partner garage"
       },
       {
         "year": "2023",
@@ -2762,7 +2762,7 @@
     "ai": {
       "badge": "AI asistent · Plus",
       "title": "Šta bi AI istakao",
-      "intro": "Na osnovu kilometraže i istorije servisa, vašem Ford Focusu može trebati pažnja na ovim stavkama…",
+      "intro": "Na osnovu kilometraže i istorije servisa, vašem Volkswagen Golfu može trebati pažnja na ovim stavkama…",
       "items": [
         "Prozor za servis ulja (~1.800 km)",
         "Provera kočione tečnosti na 2 godine",

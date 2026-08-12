@@ -54,8 +54,8 @@
     },
     "preview": {
       "eyebrow": "Garage",
-      "vehicle": "Ford Focus",
-      "meta": "2016 · 261.500 km",
+      "vehicle": "Volkswagen Golf",
+      "meta": "2018 · 98.400 km",
       "statusGood": "Gut",
       "lastService": "Letzter Service",
       "lastServiceValue": "Öl + Filter · 12. Mär",
@@ -135,7 +135,7 @@
       "metricVehicles": "Fahrzeuge|2",
       "metricCosts": "Kosten YTD|€1.240",
       "metricDue": "Bald fällig|1",
-      "car": "Ford Focus",
+      "car": "Volkswagen Golf",
       "status": "Gut"
     },
     "serviceBook": {
@@ -146,20 +146,20 @@
         {
           "date": "12. Mär",
           "work": "Öl + Filter",
-          "shop": "Auto Servis Novi",
-          "km": "261.500 km"
+          "shop": "Northside Motors",
+          "km": "98.400 km"
         },
         {
           "date": "02. Nov",
           "work": "Bremsbeläge vorne",
-          "shop": "Auto Servis Novi",
-          "km": "248.200 km"
+          "shop": "Northside Motors",
+          "km": "86.200 km"
         },
         {
           "date": "18. Jun",
-          "work": "Zahnriemen-Satz",
+          "work": "Große Wartung",
           "shop": "Partnerwerkstatt",
-          "km": "230.010 km"
+          "km": "74.010 km"
         }
       ]
     }
@@ -175,8 +175,8 @@
       "window": "Werkstatt-Schreibtisch",
       "today": "Heute in der Werkstatt",
       "order": "Offener Auftrag",
-      "customer": "Marko · Ford Focus",
-      "plate": "BG-123-AB",
+      "customer": "Alex · VW Golf",
+      "plate": "AB-12-CDE",
       "status": "In Bearbeitung",
       "next": "Als Nächstes · Ölservice · VW Golf"
     },
@@ -236,13 +236,13 @@
       {
         "date": "12. Mär",
         "work": "Öl + Filter",
-        "shop": "Auto Servis Novi",
+        "shop": "Northside Motors",
         "km": "122.700 km"
       },
       {
         "date": "02. Nov",
         "work": "Bremsbeläge vorne",
-        "shop": "Auto Servis Novi",
+        "shop": "Northside Motors",
         "km": "118.200 km"
       },
       {
@@ -848,8 +848,8 @@
         "service": "Öl + Filter · 12. Mär"
       },
       "focus": {
-        "name": "Ford Focus",
-        "meta": "2016 · 61.700 km · Benzin",
+        "name": "Volkswagen Golf",
+        "meta": "2018 · 61.700 km · Benzin",
         "status": "Bald fällig",
         "service": "Bremsenprüfung · fällig in 1.800 km"
       }
@@ -997,7 +997,7 @@
       "items": {
         "oil": "Ölservice — BMW 520d",
         "oilWhen": "In ca. 1.800 km",
-        "reg": "Zulassung — Ford Focus",
+        "reg": "Zulassung — Volkswagen Golf",
         "regWhen": "14. Aug 2026"
       }
     },
@@ -1186,7 +1186,7 @@
     "driverAccountHint": "Kostenlos für Fahrer — Autos, Historie und Werkstatttermine.",
     "pathDriverHint": "Autos hinzufügen, Servicehistorie führen, Werkstätten buchen und chatten.",
     "pathWorkshopHint": "Für registrierte Werkstätten — Steuernummer, Handelsregisternummer, Geschäftsadresse, Telefon und E-Mail erforderlich.",
-    "contactPersonPlaceholder": "z. B. Marko Petrović",
+    "contactPersonPlaceholder": "z. B. Alex Morgan",
     "namePlaceholder": "Vollständiger Name",
     "optional": "optional",
     "emailPlaceholder": "sie@email.com",
@@ -1770,7 +1770,7 @@
         "verifiedTitle": "Fahrzeughistorie verifiziert",
         "verifiedBody": "6 Serviceeinträge. 5 werkstattbestätigt, 1 mit Beleg. Keine Lücken in der Kilometerstandshistorie. FIN stimmt mit Zulassung überein.",
         "documents": [
-          "Werkstattrechnungen (Auto Servis Novi, BMW Partner)",
+          "Werkstattrechnungen (Northside Motors, BMW Partner)",
           "Bremsen- und Inspektionsfotos",
           "Winterreifen-Beleg (2024)",
           "Digitale km-Stand-Messungen bei jedem Besuch"
@@ -1787,17 +1787,17 @@
       "focus": {
         "verifiedBadge": "CarCare Verified",
         "verifiedTitle": "Fahrzeughistorie verifiziert",
-        "verifiedBody": "4 Serviceeinträge mit Werkstatt- oder Belegnachweis. Zahnriemen bei 52.800 km erneuert. Aktuell 61.700 km.",
+        "verifiedBody": "4 Serviceeinträge mit Werkstatt- oder Belegnachweis. Große Wartung bei 52.800 km dokumentiert. Aktuell 61.700 km.",
         "documents": [
-          "Zahnriemen-Rechnung (Ford Partner)",
+          "Rechnung große Wartung (VW Partner)",
           "Bremsen-Werkstatteintrag",
           "Reifenbeleg",
           "Aktueller Inspektionsbericht"
         ],
         "recommendationVerdict": "Gutes Preis-Leistungs-Verhältnis",
-        "recommendationBody": "Ford Focus mit dokumentiertem Zahnriemenwechsel — wichtig für diesen Motor. Nächste Bremsenkontrolle ca. 63.500 km. Für Käufer mit Wunsch nach nachweisbarer Pflege.",
+        "recommendationBody": "Volkswagen Golf mit dokumentierter großer Wartung — Belege beigefügt. Nächste Bremsenkontrolle ca. 63.500 km. Für Käufer mit Wunsch nach nachweisbarer Pflege.",
         "highlights": [
-          "Zahnriemen bei 52.800 km dokumentiert",
+          "Große Wartung bei 52.800 km dokumentiert",
           "Guter Trust-Score",
           "Niedrige km für das Baujahr (61.700 km)",
           "Aktuelle Inspektion abgeschlossen"
@@ -2711,14 +2711,14 @@
     }
   },
   "sampleReport": {
-    "metaTitle": "Beispiel-Fahrzeugbericht — Ford Focus 2016",
+    "metaTitle": "Beispiel-Fahrzeugbericht — Volkswagen Golf 2018",
     "metaDescription": "Sehen Sie einen Beispiel-Fahrzeugbericht von CarCare Digital mit Besitz-Timeline und AI-Vorschlägen.",
     "badge": "Beispielbericht",
     "eyebrow": "Produktvorschau",
     "title": "Beispiel-Fahrzeugbericht",
     "subtitle": "Das versteht ein Käufer oder eine Werkstatt in Sekunden — eine klare digitale Historie für ein Auto.",
     "vehicle": {
-      "name": "Ford Focus 2016",
+      "name": "Volkswagen Golf 2018",
       "meta": "Benzin · Manuell · 61.700 km",
       "vin": "VIN: ****1234",
       "status": "Historie bereit"
@@ -2726,7 +2726,7 @@
     "timelineTitle": "Besitz- & Service-Timeline",
     "timeline": [
       {
-        "year": "2016",
+        "year": "2018",
         "event": "Gekauft",
         "detail": "Erster Besitzereintrag angelegt"
       },
@@ -2737,7 +2737,7 @@
       },
       {
         "year": "2021",
-        "event": "Zahnriemen gewechselt",
+        "event": "Große Wartung",
         "detail": "Riemensatz + Wasserpumpe · Partnerwerkstatt"
       },
       {
@@ -2754,11 +2754,11 @@
     "ai": {
       "badge": "AI Vehicle Assistant · Plus",
       "title": "Was die AI hervorheben würde",
-      "intro": "Basierend auf Ihrem Kilometerstand und Ihrer Servicehistorie könnte Ihr Ford Focus bei diesen Punkten Aufmerksamkeit brauchen…",
+      "intro": "Basierend auf Ihrem Kilometerstand und Ihrer Servicehistorie könnte Ihr Volkswagen Golf bei diesen Punkten Aufmerksamkeit brauchen…",
       "items": [
         "Ölservice-Fenster nähert sich (ca. 1.800 km)",
         "Bremsflüssigkeit zur 2-Jahres-Prüfung fällig",
-        "Zahnriemen-Nachweis für Verkaufsgespräche bereithalten"
+        "Belege der großen Wartung für Verkaufsgespräche bereithalten"
       ],
       "premiumNote": "Der volle AI-Assistent wird mit Plus freigeschaltet — fundiert auf den Einträgen, die Sie führen."
     },
