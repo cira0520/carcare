@@ -78,7 +78,7 @@ curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
 | 10 | PDF export | Free locked; Plus+ works |
 | 11 | Admin: activate manual Plus/Pro for N months | User shows paid-until / `plan_expires_at` |
 | 12 | Workshop onboarding + public `/s/{slug}` | Public workshop page |
-| 13 | Landing `/en`, `/sr`, `/de` | Free / Plus €4.99 / Pro / Business; DE header one line |
+| 13 | Landing `/en`, `/sr`, `/de` | Free / Plus €5.99 / Pro €14.99 / Business €49.99 / Enterprise contact; DE header one line |
 
 ---
 

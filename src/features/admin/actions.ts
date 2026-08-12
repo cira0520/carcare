@@ -43,6 +43,18 @@ function revalidateLandingPartners() {
   }
 }
 
+/** After admin price catalog changes — keep landing / billing / demo in sync. */
+function revalidatePublicPrices() {
+  for (const locale of routing.locales) {
+    revalidatePath(`/${locale}`);
+    revalidatePath(`/${locale}/demo`);
+    revalidatePath(`/${locale}/app/billing`);
+    revalidatePath(`/${locale}/workshop/billing`);
+    revalidatePath(`/${locale}/admin/billing`);
+  }
+  revalidatePath("/api/v1/plans/prices");
+}
+
 export async function adminUpdateUserAction(formData: FormData) {
   const admin = await getAdminSessionUser();
   if (!admin || !can(admin.role, "users:write")) {
@@ -318,6 +330,7 @@ export async function adminUpdatePlanCatalogAction(formData: FormData) {
     meta: { b2c, b2b, yearlyDiscountPercent: formData.get("yearlyDiscountPercent") },
     ip: meta.ip,
   });
+  revalidatePublicPrices();
   redirect(`/${locale}/admin/billing?saved=1`);
 }
 

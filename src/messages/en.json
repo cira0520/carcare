@@ -169,7 +169,7 @@
     "eyebrow": "For workshops · B2B",
     "title": "A digital desk for your bay — not another paper folder",
     "subtitle": "Work orders, customer vehicles, and reminders in one workshop portal. Give owners a clean digital trail after every visit.",
-    "b2bNote": "Business starts at €29.99/month for workshops, dealers, rental companies, and fleets — team seats, vehicles, customers, and work orders.",
+    "b2bNote": "Business starts at €{price}/month for workshops, dealers, rental companies, and fleets — team seats, vehicles, customers, and work orders.",
     "primaryCta": "Start workshop account",
     "secondaryCta": "Talk to us about B2B",
     "desk": {
@@ -267,7 +267,7 @@
   "pricing": {
     "eyebrow": "Pricing",
     "title": "A plan for every driver and professional",
-    "subtitle": "Free to try, Plus for most drivers, Pro for enthusiasts and families, Business for workshops and fleets.",
+    "subtitle": "Free to try, Plus for most drivers, Pro for power users, Business for workshops, Enterprise for custom fleets.",
     "billingMonthly": "Monthly",
     "billingYearly": "Yearly",
     "saveBadge": "Save 20%",
@@ -277,6 +277,7 @@
     "intervalAnnual": "Annual",
     "savePercent": "Save {percent}% when you pay for the full year upfront.",
     "equivMonthly": "≈ €{price}/month billed yearly",
+    "contactPrice": "Contact us",
     "paymentMethodsLabel": "Card methods via Lemon Squeezy",
     "paymentMethods": [
       "Card",
@@ -304,6 +305,7 @@
     "ctaFree": "Get started",
     "ctaManage": "Manage billing",
     "ctaBusiness": "Start Business",
+    "ctaEnterprise": "Contact us",
     "featured": "Most popular",
     "plans": {
       "free": {
@@ -320,8 +322,8 @@
       },
       "premium": {
         "name": "Plus",
-        "price": "4.99",
-        "yearly": "€49.99 yearly",
+        "price": "5.99",
+        "yearly": "€57.50 yearly",
         "description": "The best fit for most drivers.",
         "features": [
           "3 vehicles",
@@ -334,8 +336,8 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "9.99",
-        "yearly": "€99.99 yearly",
+        "price": "14.99",
+        "yearly": "€143.90 yearly",
         "description": "For multiple vehicles and advanced analysis.",
         "features": [
           "Unlimited vehicles",
@@ -348,7 +350,7 @@
       },
       "business": {
         "name": "Business",
-        "price": "29.99+",
+        "price": "49.99",
         "description": "For workshops, dealers, rental companies, and fleets.",
         "features": [
           "Multiple employees",
@@ -356,6 +358,18 @@
           "Business AI quotas",
           "Business statistics",
           "Higher tiers: API and multi-location"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "custom",
+        "description": "Custom fleets, multi-branch ops, and dedicated support.",
+        "features": [
+          "Custom seats and AI quotas",
+          "Multi-location & API access",
+          "Dedicated onboarding",
+          "Priority support",
+          "Custom contracts"
         ]
       }
     },
@@ -2423,7 +2437,7 @@
       "price": "Price € / mo",
       "yearlyPreview": "Yearly (auto)",
       "yearlyDiscount": "Yearly prepaid discount",
-      "yearlyDiscountHint": "Applied as monthly × 12 × (1 − %). Updates landing, demo, and billing automatically. Default 20%.",
+      "yearlyDiscountHint": "Applied as monthly × 12 × (1 − %). Updates landing, demo, billing, and workshops. Public Business card uses B2B starter price. Default 20%.",
       "maxVehicles": "Max vehicles",
       "maxUsers": "Max users",
       "aiMonthly": "AI / month",

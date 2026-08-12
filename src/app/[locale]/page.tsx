@@ -19,6 +19,7 @@ import { SiteHeader } from "@/components/landing/SiteHeader";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
+import { DEFAULT_PLAN_PRICES } from "@/features/billing/public-prices-types";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -101,19 +102,21 @@ async function JsonLd({ locale }: { locale: AppLocale }) {
       {
         "@type": "Offer",
         name: "Plus",
-        price: String(catalog.b2c.premium.monthlyEur ?? 4.99),
+        price: String(catalog.b2c.premium.monthlyEur ?? DEFAULT_PLAN_PRICES.premium),
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
         name: "Pro",
-        price: String(catalog.b2c.pro.monthlyEur ?? 9.99),
+        price: String(catalog.b2c.pro.monthlyEur ?? DEFAULT_PLAN_PRICES.pro),
         priceCurrency: "EUR",
       },
       {
         "@type": "Offer",
         name: "Business",
-        price: String(catalog.b2b.business.monthlyEur ?? 29.99),
+        price: String(
+          catalog.b2b.starter.monthlyEur ?? DEFAULT_PLAN_PRICES.business,
+        ),
         priceCurrency: "EUR",
       },
     ],

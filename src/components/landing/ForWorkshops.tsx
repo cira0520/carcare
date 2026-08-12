@@ -2,6 +2,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ClipboardList, Users, TrendingUp, CalendarDays } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { formatEur, resolvePublicPriceCatalog } from "@/features/billing/public-prices";
+import { DEFAULT_PLAN_PRICES } from "@/features/billing/public-prices-types";
 
 const POINTS = [
   { key: "crm", Icon: ClipboardList },
@@ -66,8 +68,13 @@ function WorkshopDeskMock({
 }
 
 export async function ForWorkshops() {
-  const t = await getTranslations("forWorkshops");
-
+  const [t, catalog] = await Promise.all([
+    getTranslations("forWorkshops"),
+    resolvePublicPriceCatalog(),
+  ]);
+  const businessFrom = formatEur(
+    catalog.b2b.starter.monthlyEur ?? DEFAULT_PLAN_PRICES.business,
+  );
   return (
     <section
       id="for-workshops"
@@ -88,7 +95,7 @@ export async function ForWorkshops() {
             {t("subtitle")}
           </p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-hero-ink/60">
-            {t("b2bNote")}
+            {t("b2bNote", { price: businessFrom })}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/register?intent=workshop" className="btn-primary">

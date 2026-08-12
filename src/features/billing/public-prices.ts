@@ -9,6 +9,7 @@ import type {
 } from "@/features/billing/public-prices-types";
 
 export type { PublicPlanPrice, PublicPriceCatalog } from "@/features/billing/public-prices-types";
+export { DEFAULT_PLAN_PRICES } from "@/features/billing/public-prices-types";
 
 export const DEFAULT_YEARLY_DISCOUNT_PERCENT = 20;
 

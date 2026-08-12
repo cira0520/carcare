@@ -4,14 +4,17 @@ import { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import type { PublicPriceCatalog } from "@/features/billing/public-prices-types";
+import {
+  DEFAULT_PLAN_PRICES,
+  type PublicPriceCatalog,
+} from "@/features/billing/public-prices-types";
 
 function formatEur(amount: number | null | undefined): string {
   if (amount == null) return "—";
   return amount.toFixed(2);
 }
 
-type PlanKey = "free" | "premium" | "pro" | "business";
+type PlanKey = "free" | "premium" | "pro" | "business" | "enterprise";
 
 type PricingCardsProps = {
   catalog: PublicPriceCatalog;
@@ -27,8 +30,10 @@ type PricingCardsProps = {
     cta: string;
     ctaFree: string;
     ctaBusiness: string;
+    ctaEnterprise: string;
     ctaManage: string;
     annualNote: string;
+    contactPrice: string;
     plans: Record<
       PlanKey,
       { name: string; description: string; features: string[] }
@@ -43,15 +48,26 @@ function displayForPlan(
 ) {
   if (key === "free") {
     return {
+      mode: "amount" as const,
       primary: "0",
       suffixKey: "perMonth" as const,
       secondary: null as string | null,
     };
   }
+  if (key === "enterprise") {
+    return {
+      mode: "contact" as const,
+      primary: null,
+      suffixKey: "perMonth" as const,
+      secondary: null,
+    };
+  }
   if (key === "business") {
-    const p = catalog.b2b.business;
+    // Landing “Business” = B2B starter (admin: b2b starter price).
+    const p = catalog.b2b.starter;
     if (interval === "yearly" && p.yearlyEur != null) {
       return {
+        mode: "amount" as const,
         primary: formatEur(p.yearlyEur),
         suffixKey: "perYear" as const,
         secondary: p.yearlyEffectiveMonthlyEur
@@ -60,15 +76,18 @@ function displayForPlan(
       };
     }
     return {
-      primary:
-        p.monthlyEur != null ? formatEur(p.monthlyEur) : "29.99+",
+      mode: "amount" as const,
+      primary: formatEur(p.monthlyEur ?? DEFAULT_PLAN_PRICES.business),
       suffixKey: "perMonth" as const,
       secondary: null,
     };
   }
   const p = key === "premium" ? catalog.b2c.premium : catalog.b2c.pro;
+  const fallback =
+    key === "premium" ? DEFAULT_PLAN_PRICES.premium : DEFAULT_PLAN_PRICES.pro;
   if (interval === "yearly" && p.yearlyEur != null) {
     return {
+      mode: "amount" as const,
       primary: formatEur(p.yearlyEur),
       suffixKey: "perYear" as const,
       secondary: p.yearlyEffectiveMonthlyEur
@@ -77,7 +96,8 @@ function displayForPlan(
     };
   }
   return {
-    primary: formatEur(p.monthlyEur),
+    mode: "amount" as const,
+    primary: formatEur(p.monthlyEur ?? fallback),
     suffixKey: "perMonth" as const,
     secondary: null,
   };
@@ -86,7 +106,13 @@ function displayForPlan(
 export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
   const [interval, setInterval] = useState<"monthly" | "yearly">("monthly");
   const discount = catalog.yearlyDiscountPercent;
-  const planKeys: PlanKey[] = ["free", "premium", "pro", "business"];
+  const planKeys: PlanKey[] = [
+    "free",
+    "premium",
+    "pro",
+    "business",
+    "enterprise",
+  ];
 
   return (
     <>
@@ -129,23 +155,25 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 xl:grid-cols-5">
         {planKeys.map((key, index) => {
           const featured = key === "premium";
           const features = labels.plans[key].features;
           const price = displayForPlan(key, catalog, interval);
           const href =
-            key === "business"
-              ? signedIn
-                ? "/workshop/onboarding"
-                : "/register?intent=workshop"
-              : key === "free"
+            key === "enterprise"
+              ? "/contact"
+              : key === "business"
                 ? signedIn
-                  ? "/app/vehicles"
-                  : "/register?intent=driver"
-                : signedIn
-                  ? "/app/billing"
-                  : "/register?intent=driver";
+                  ? "/workshop/onboarding"
+                  : "/register?intent=workshop"
+                : key === "free"
+                  ? signedIn
+                    ? "/app/vehicles"
+                    : "/register?intent=driver"
+                  : signedIn
+                    ? "/app/billing"
+                    : "/register?intent=driver";
 
           return (
             <Reveal
@@ -164,7 +192,9 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
                 </span>
               ) : null}
 
-              {interval === "yearly" && key !== "free" ? (
+              {interval === "yearly" &&
+              key !== "free" &&
+              key !== "enterprise" ? (
                 <span className="mb-2 inline-flex w-fit rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold tracking-wide text-emerald-600 uppercase dark:text-emerald-400">
                   −{discount}%
                 </span>
@@ -177,19 +207,29 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
                 {labels.plans[key].description}
               </p>
 
-              <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
-                  €{price.primary}
-                </span>
-                <span className="text-sm text-muted dark:text-white/45">
-                  {price.suffixKey === "perYear" ? labels.perYear : labels.perMonth}
-                </span>
-              </p>
-              {price.secondary ? (
-                <p className="mt-2 text-sm font-medium text-accent dark:text-sky-200/90">
-                  {labels.equivMonthly.replace("{price}", price.secondary)}
+              {price.mode === "contact" ? (
+                <p className="mt-8 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight md:text-3xl">
+                  {labels.contactPrice}
                 </p>
-              ) : null}
+              ) : (
+                <>
+                  <p className="mt-8 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight">
+                      €{price.primary}
+                    </span>
+                    <span className="text-sm text-muted dark:text-white/45">
+                      {price.suffixKey === "perYear"
+                        ? labels.perYear
+                        : labels.perMonth}
+                    </span>
+                  </p>
+                  {price.secondary ? (
+                    <p className="mt-2 text-sm font-medium text-accent dark:text-sky-200/90">
+                      {labels.equivMonthly.replace("{price}", price.secondary)}
+                    </p>
+                  ) : null}
+                </>
+              )}
 
               <ul className="mt-8 flex flex-1 flex-col gap-3 text-sm text-foreground/80 dark:text-white/70">
                 {features.map((feature) => (
@@ -211,13 +251,15 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
                     : "w-full border border-border bg-surface text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
                 }`}
               >
-                {key === "business"
-                  ? labels.ctaBusiness
-                  : key === "free"
-                    ? labels.ctaFree
-                    : signedIn
-                      ? labels.ctaManage
-                      : labels.cta}
+                {key === "enterprise"
+                  ? labels.ctaEnterprise
+                  : key === "business"
+                    ? labels.ctaBusiness
+                    : key === "free"
+                      ? labels.ctaFree
+                      : signedIn
+                        ? labels.ctaManage
+                        : labels.cta}
               </Link>
             </Reveal>
           );

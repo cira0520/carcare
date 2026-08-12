@@ -10,7 +10,11 @@ import {
   isActiveProviderConfigured,
   getPaymentProvider,
 } from "@/features/billing/providers";
-import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
+import {
+  resolvePublicPriceCatalog,
+  yearlyPriceFromMonthly,
+} from "@/features/billing/public-prices";
+import { DEFAULT_PLAN_PRICES } from "@/features/billing/public-prices-types";
 import { DevPlanForm } from "@/features/billing/DevPlanForm";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -52,16 +56,30 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
   const showDevPlan =
     process.env.NODE_ENV === "development" && !lemonCheckoutLive;
 
+  const discount = priceCatalog.yearlyDiscountPercent;
+  const premiumMonthly =
+    priceCatalog.b2c.premium.monthlyEur ?? DEFAULT_PLAN_PRICES.premium;
+  const proMonthly =
+    priceCatalog.b2c.pro.monthlyEur ?? DEFAULT_PLAN_PRICES.pro;
+  const premiumYearly =
+    priceCatalog.b2c.premium.yearlyEur ??
+    yearlyPriceFromMonthly(premiumMonthly, discount) ??
+    premiumMonthly * 12;
+  const proYearly =
+    priceCatalog.b2c.pro.yearlyEur ??
+    yearlyPriceFromMonthly(proMonthly, discount) ??
+    proMonthly * 12;
+
   const cryptoPrices = [
     {
       plan: "premium" as const,
-      monthlyEur: priceCatalog.b2c.premium.monthlyEur ?? 4.99,
-      yearlyEur: priceCatalog.b2c.premium.yearlyEur ?? 47.9,
+      monthlyEur: premiumMonthly,
+      yearlyEur: premiumYearly,
     },
     {
       plan: "pro" as const,
-      monthlyEur: priceCatalog.b2c.pro.monthlyEur ?? 9.99,
-      yearlyEur: priceCatalog.b2c.pro.yearlyEur ?? 95.9,
+      monthlyEur: proMonthly,
+      yearlyEur: proYearly,
     },
   ];
 
@@ -77,11 +95,11 @@ export default async function BillingPage({ params, searchParams }: PageProps) {
           lemonCheckoutLive={lemonCheckoutLive}
           flash={flash}
           planPrices={{
-            premiumMonthly: priceCatalog.b2c.premium.monthlyEur ?? 4.99,
-            premiumYearly: priceCatalog.b2c.premium.yearlyEur ?? 47.9,
-            proMonthly: priceCatalog.b2c.pro.monthlyEur ?? 9.99,
-            proYearly: priceCatalog.b2c.pro.yearlyEur ?? 95.9,
-            yearlyDiscountPercent: priceCatalog.yearlyDiscountPercent,
+            premiumMonthly,
+            premiumYearly,
+            proMonthly,
+            proYearly,
+            yearlyDiscountPercent: discount,
           }}
         />
       </div>

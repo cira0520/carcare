@@ -168,7 +168,7 @@
     "eyebrow": "Za servise · B2B",
     "title": "Digitalni pult za boks — ne još jedna fascikla papira",
     "subtitle": "Radni nalozi, vozila klijenata i podsetnici u jednom portal-u. Vlasniku ostavi čistu digitalnu istoriju posle svake posete.",
-    "b2bNote": "Business od €29.99 mesečno za servise, auto-placeve, rent-a-car i flote — više zaposlenih, vozila, klijenti i radni nalozi.",
+    "b2bNote": "Business od €{price} mesečno za servise, auto-placeve, rent-a-car i flote — više zaposlenih, vozila, klijenti i radni nalozi.",
     "primaryCta": "Otvori nalog za servis",
     "secondaryCta": "Pričajmo o B2B saradnji",
     "desk": {
@@ -266,7 +266,7 @@
   "pricing": {
     "eyebrow": "Cene",
     "title": "Plan za svakog vozača i profesionalca",
-    "subtitle": "Free za probu, Plus za većinu vozača, Pro za entuzijaste i porodice, Business za servise i flote.",
+    "subtitle": "Free za probu, Plus za većinu vozača, Pro za napredne korisnike, Business za servise, Enterprise za custom flote.",
     "billingMonthly": "Mesečno",
     "billingYearly": "Godišnje",
     "saveBadge": "Uštedi 20%",
@@ -276,6 +276,7 @@
     "intervalAnnual": "Godišnje",
     "savePercent": "Uštedite {percent}% kad platite celu godinu unapred.",
     "equivMonthly": "≈ €{price}/mesec pri godišnjoj naplati",
+    "contactPrice": "Kontaktirajte nas",
     "paymentMethodsLabel": "Kartice preko Lemon Squeezy",
     "paymentMethods": [
       "Kartica",
@@ -303,6 +304,7 @@
     "ctaFree": "Započni",
     "ctaManage": "Upravljaj pretplatom",
     "ctaBusiness": "Pokreni Business",
+    "ctaEnterprise": "Kontaktirajte nas",
     "featured": "Najpopularniji",
     "plans": {
       "free": {
@@ -319,8 +321,8 @@
       },
       "premium": {
         "name": "Plus",
-        "price": "4.99",
-        "yearly": "€49.99 godišnje",
+        "price": "5.99",
+        "yearly": "€57.50 godišnje",
         "description": "Najbolji izbor za većinu vozača.",
         "features": [
           "3 vozila",
@@ -333,8 +335,8 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "9.99",
-        "yearly": "€99.99 godišnje",
+        "price": "14.99",
+        "yearly": "€143.90 godišnje",
         "description": "Za više vozila i naprednu analizu.",
         "features": [
           "Neograničen broj vozila",
@@ -347,7 +349,7 @@
       },
       "business": {
         "name": "Business",
-        "price": "29.99+",
+        "price": "49.99",
         "description": "Za servise, auto-placeve, rent-a-car i flote.",
         "features": [
           "Više zaposlenih",
@@ -355,6 +357,18 @@
           "Business AI kvote",
           "Statistika poslovanja",
           "Viši nivoi: API i više lokacija"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "custom",
+        "description": "Custom flote, više lokacija i posvećena podrška.",
+        "features": [
+          "Prilagođeni sedišta i AI kvote",
+          "Više lokacija i API pristup",
+          "Posvećeno onboarding",
+          "Prioritetna podrška",
+          "Custom ugovori"
         ]
       }
     },
@@ -2422,7 +2436,7 @@
       "price": "Cena € / mes",
       "yearlyPreview": "Godišnje (auto)",
       "yearlyDiscount": "Popust za godišnju uplatu",
-      "yearlyDiscountHint": "Računa se kao mesečna × 12 × (1 − %). Automatski ažurira landing, demo i billing. Podrazumevano 20%.",
+      "yearlyDiscountHint": "Računa se kao mesečna × 12 × (1 − %). Automatski ažurira landing, demo, billing i workshop. Javna Business kartica koristi B2B starter cenu. Podrazumevano 20%.",
       "maxVehicles": "Max vozila",
       "maxUsers": "Max korisnika",
       "aiMonthly": "AI / mesec",

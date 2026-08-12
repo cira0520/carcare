@@ -168,7 +168,7 @@
     "eyebrow": "Für Werkstätten · B2B",
     "title": "Ein digitaler Schreibtisch für Ihre Hebebühne — kein weiterer Papierordner",
     "subtitle": "Aufträge, Kundenfahrzeuge und Erinnerungen in einem Werkstattportal. Geben Sie Besitzern nach jedem Besuch eine saubere digitale Spur.",
-    "b2bNote": "Business startet ab €29,99/Monat für Werkstätten, Händler, Vermieter und Flotten — Teamplätze, Fahrzeuge, Kunden und Aufträge.",
+    "b2bNote": "Business startet ab €{price}/Monat für Werkstätten, Händler, Vermieter und Flotten — Teamplätze, Fahrzeuge, Kunden und Aufträge.",
     "primaryCta": "Werkstattkonto starten",
     "secondaryCta": "Mit uns über B2B sprechen",
     "desk": {
@@ -266,7 +266,7 @@
   "pricing": {
     "eyebrow": "Preise",
     "title": "Ein Plan für jeden Fahrer und Profi",
-    "subtitle": "Kostenlos zum Ausprobieren, Plus für die meisten Fahrer, Pro für Enthusiasten und Familien, Business für Werkstätten und Flotten.",
+    "subtitle": "Kostenlos zum Ausprobieren, Plus für die meisten Fahrer, Pro für Power-User, Business für Werkstätten, Enterprise für individuelle Flotten.",
     "billingMonthly": "Monatlich",
     "billingYearly": "Jährlich",
     "saveBadge": "20 % sparen",
@@ -276,6 +276,7 @@
     "intervalAnnual": "Jährlich",
     "savePercent": "Sparen Sie {percent}%, wenn Sie das ganze Jahr im Voraus zahlen.",
     "equivMonthly": "≈ €{price}/Monat bei jährlicher Abrechnung",
+    "contactPrice": "Kontaktieren Sie uns",
     "paymentMethodsLabel": "Karten über Lemon Squeezy",
     "paymentMethods": [
       "Karte",
@@ -303,6 +304,7 @@
     "ctaFree": "Jetzt starten",
     "ctaManage": "Abrechnung verwalten",
     "ctaBusiness": "Business starten",
+    "ctaEnterprise": "Kontaktieren Sie uns",
     "featured": "Beliebteste Wahl",
     "plans": {
       "free": {
@@ -319,8 +321,8 @@
       },
       "premium": {
         "name": "Plus",
-        "price": "4.99",
-        "yearly": "€49,99 jährlich",
+        "price": "5.99",
+        "yearly": "€57,50 jährlich",
         "description": "Die beste Wahl für die meisten Fahrer.",
         "features": [
           "3 Fahrzeuge",
@@ -333,8 +335,8 @@
       },
       "pro": {
         "name": "Pro",
-        "price": "9.99",
-        "yearly": "€99,99 jährlich",
+        "price": "14.99",
+        "yearly": "€143,90 jährlich",
         "description": "Für mehrere Fahrzeuge und erweiterte Analyse.",
         "features": [
           "Unbegrenzte Fahrzeuge",
@@ -347,7 +349,7 @@
       },
       "business": {
         "name": "Business",
-        "price": "29.99+",
+        "price": "49.99",
         "description": "Für Werkstätten, Händler, Vermieter und Flotten.",
         "features": [
           "Mehrere Mitarbeiter",
@@ -355,6 +357,18 @@
           "Business-AI-Kontingente",
           "Business-Statistiken",
           "Höhere Stufen: API und Mehrstandort"
+        ]
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "price": "custom",
+        "description": "Individuelle Flotten, Mehrstandort und dedizierter Support.",
+        "features": [
+          "Individuelle Plätze und AI-Kontingente",
+          "Mehrstandort & API-Zugang",
+          "Dediziertes Onboarding",
+          "Priority-Support",
+          "Individuelle Verträge"
         ]
       }
     },
@@ -2419,7 +2433,7 @@
       "price": "Preis € / Mo",
       "yearlyPreview": "Jährlich (auto)",
       "yearlyDiscount": "Jährlicher Vorauszahlungsrabatt",
-      "yearlyDiscountHint": "Berechnet als Monatlich × 12 × (1 − %). Aktualisiert Landing, Demo und Billing automatisch. Standard 20 %.",
+      "yearlyDiscountHint": "Berechnet als Monatlich × 12 × (1 − %). Aktualisiert Landing, Demo, Billing und Werkstätten. Die öffentliche Business-Karte nutzt den B2B-Starterpreis. Standard 20 %.",
       "maxVehicles": "Max. Fahrzeuge",
       "maxUsers": "Max. Nutzer",
       "aiMonthly": "AI / Monat",

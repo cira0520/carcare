@@ -55,7 +55,7 @@ const ENT: Record<"free" | "premium" | "pro", DemoEntitlements> = {
     marketplaceAi: true,
     marketplaceCertifiedBadge: false,
     aiAdvanced: true,
-    priceEur: 4.99,
+    priceEur: 5.99,
   },
   pro: {
     maxVehicles: 999,
@@ -66,7 +66,7 @@ const ENT: Record<"free" | "premium" | "pro", DemoEntitlements> = {
     marketplaceAi: true,
     marketplaceCertifiedBadge: true,
     aiAdvanced: true,
-    priceEur: 9.99,
+    priceEur: 14.99,
   },
 };
 
@@ -104,7 +104,7 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
     kind: "business",
     planKey: null,
     displayName: "Business",
-    priceEur: "99.99",
+    priceEur: "49.99",
     email: "demo-workshop@carcaredigital.com",
     userName: "Demo Workshop",
     entitlements: null,
@@ -113,8 +113,8 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
     storageUsedLabel: "4.8 GB",
     workshopName: "Demo Auto Servis",
     workshopPlanLabel: "Business",
-    maxUsers: null,
-    aiMonthlyWorkshop: 5000,
+    maxUsers: 2,
+    aiMonthlyWorkshop: 100,
   },
 };
 
@@ -162,8 +162,8 @@ export function applyDemoPrices(
 
   return {
     free: withPrice(DEMO_PROFILES.free, free ?? 0),
-    plus: withPrice(DEMO_PROFILES.plus, plus ?? 4.99),
-    pro: withPrice(DEMO_PROFILES.pro, pro ?? 9.99),
+    plus: withPrice(DEMO_PROFILES.plus, plus ?? 5.99),
+    pro: withPrice(DEMO_PROFILES.pro, pro ?? 14.99),
     business: {
       ...DEMO_PROFILES.business,
       priceEur:

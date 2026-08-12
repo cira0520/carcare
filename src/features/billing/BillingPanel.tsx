@@ -10,6 +10,7 @@ import {
   LemonSqueezyBadge,
   NowPaymentsBadge,
 } from "@/components/landing/PaymentGateways";
+import { DEFAULT_PLAN_PRICES } from "@/features/billing/public-prices-types";
 
 type BillingPanelProps = {
   locale: string;
@@ -46,11 +47,16 @@ export function BillingPanel({
   planPrices,
 }: BillingPanelProps) {
   const t = useTranslations("billing");
-  const premiumMonthly = planPrices?.premiumMonthly ?? 4.99;
-  const premiumYearly = planPrices?.premiumYearly ?? 47.9;
-  const proMonthly = planPrices?.proMonthly ?? 9.99;
-  const proYearly = planPrices?.proYearly ?? 95.9;
   const discount = planPrices?.yearlyDiscountPercent ?? 20;
+  const premiumMonthly =
+    planPrices?.premiumMonthly ?? DEFAULT_PLAN_PRICES.premium;
+  const proMonthly = planPrices?.proMonthly ?? DEFAULT_PLAN_PRICES.pro;
+  const premiumYearly =
+    planPrices?.premiumYearly ??
+    Math.round(premiumMonthly * 12 * (1 - discount / 100) * 100) / 100;
+  const proYearly =
+    planPrices?.proYearly ??
+    Math.round(proMonthly * 12 * (1 - discount / 100) * 100) / 100;
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
