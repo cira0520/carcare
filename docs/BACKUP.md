@@ -82,13 +82,65 @@ sudo crontab -e
 30 3 * * * cd /opt/carcare && ./scripts/backup-site.sh >> /var/log/carcare-backup.log 2>&1
 ```
 
-Optional offsite (another VPS / NAS):
+**Do not** commit `backups/` or `.env.production` to git.
+
+## 2b. Google Drive (rclone) — recommended offsite
+
+Archives include `.env.production` (secrets). Use a **private** Drive folder you alone can access. Prefer a dedicated Google account if possible.
+
+### One-time setup on the VPS
+
+```bash
+# Install rclone
+curl https://rclone.org/install.sh | sudo bash
+
+# Interactive config (headless VPS: use "auto config = n" and finish OAuth on your laptop)
+rclone config
+# n) New remote
+# name> gdrive
+# Storage> drive   (Google Drive)
+# client_id>       (leave blank unless you created your own OAuth client)
+# client_secret>
+# scope> 1         (Full access)
+# root_folder_id>  (blank)
+# service_account> (blank)
+# Edit advanced? n
+# Use auto config? n
+#   → rclone prints a URL: open it on your PC, log into Google, paste the token back
+# Configure as Shared Drive? n
+# Keep this "gdrive"? y
+# q) Quit
+```
+
+Create a folder in Drive (e.g. `CarCare/backups`), then test:
+
+```bash
+rclone mkdir gdrive:CarCare/backups
+rclone lsd gdrive:CarCare
+cd /opt/carcare
+RCLONE_REMOTE=gdrive:CarCare/backups ./scripts/backup-site.sh
+rclone ls gdrive:CarCare/backups
+```
+
+### Daily cron (local backup + upload to Drive)
+
+```cron
+30 3 * * * cd /opt/carcare && RCLONE_REMOTE=gdrive:CarCare/backups ./scripts/backup-site.sh >> /var/log/carcare-backup.log 2>&1
+```
+
+Env knobs:
+
+| Variable | Default | Meaning |
+|----------|---------|---------|
+| `RCLONE_REMOTE` | (empty) | If set, upload `carcare_site_*.tar.gz` there |
+| `RCLONE_PURGE_OLD` | `1` | Delete remote archives older than `KEEP_DAYS` |
+| `KEEP_DAYS` | `14` | Local + remote retention |
+
+### Alternative: another VPS / NAS
 
 ```cron
 45 3 * * * rsync -avz -e ssh /opt/carcare/backups/site/ user@backup-host:/backups/carcare/
 ```
-
-**Do not** commit `backups/` or `.env.production` to git.
 
 ## 3. What is *not* in the site tarball
 

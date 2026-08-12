@@ -93,9 +93,37 @@ if [[ "${KEEP_UNPACKED:-0}" != "1" ]]; then
   rm -rf "${OUT}"
 fi
 
-# Retention
+# Retention (local)
 find "${DEST_ROOT}" -maxdepth 1 -type f -name 'carcare_site_*.tar.gz' -mtime "+${KEEP_DAYS}" -delete 2>/dev/null || true
 find "${DEST_ROOT}" -maxdepth 1 -mindepth 1 -type d -mtime "+${KEEP_DAYS}" -exec rm -rf {} + 2>/dev/null || true
 
+# --- 6) Optional offsite: Google Drive / S3 / etc via rclone ---
+# Example: RCLONE_REMOTE="gdrive:CarCare/backups" ./scripts/backup-site.sh
+if [[ -n "${RCLONE_REMOTE:-}" ]]; then
+  if ! command -v rclone >/dev/null 2>&1; then
+    echo "[site-backup] ERROR: RCLONE_REMOTE is set but rclone is not installed" >&2
+    echo "[site-backup] Install: curl https://rclone.org/install.sh | sudo bash" >&2
+    exit 1
+  fi
+  echo "[site-backup] uploading to ${RCLONE_REMOTE} …"
+  # Copy only archives (contains .env — treat Drive folder as private)
+  rclone copy "${DEST_ROOT}" "${RCLONE_REMOTE}" \
+    --include "carcare_site_*.tar.gz" \
+    --transfers 2 \
+    --checkers 4 \
+    --log-level INFO
+  # Optional remote retention (delete Drive files older than KEEP_DAYS)
+  if [[ "${RCLONE_PURGE_OLD:-1}" = "1" ]]; then
+    rclone delete "${RCLONE_REMOTE}" \
+      --include "carcare_site_*.tar.gz" \
+      --min-age "${KEEP_DAYS}d" \
+      --rmdirs || true
+  fi
+  echo "[site-backup] rclone upload ok"
+fi
+
 echo "[site-backup] done (keep ${KEEP_DAYS} days under ${DEST_ROOT})"
-echo "[site-backup] offsite tip: rsync -avz ${DEST_ROOT}/ user@backup-host:/backups/carcare/"
+if [[ -z "${RCLONE_REMOTE:-}" ]]; then
+  echo "[site-backup] offsite: set RCLONE_REMOTE=gdrive:CarCare/backups (see docs/BACKUP.md)"
+  echo "[site-backup] or: rsync -avz ${DEST_ROOT}/ user@backup-host:/backups/carcare/"
+fi
