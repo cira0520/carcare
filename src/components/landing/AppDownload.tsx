@@ -1,122 +1,37 @@
 import { getTranslations } from "next-intl/server";
 import { getAppDownloadLinks } from "@/lib/app-downloads";
 
-/** Official black Google Play badge lockup. */
+/** Official black Google Play badge (Get it on Google Play). */
 function GooglePlayBadge({ className = "" }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 155 46"
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/stores/google-play-badge.svg"
+      alt="Get it on Google Play"
       width={155}
       height={46}
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Get it on Google Play"
-    >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="153.5"
-        height="44.5"
-        rx="8"
-        fill="#000"
-        stroke="#fff"
-        strokeWidth="1.5"
-      />
-      {/* Multicolor Play mark */}
-      <g transform="translate(14 10)">
-        <path
-          fill="#00A0FF"
-          d="M1.05.55C.55.85.2 1.4.2 2.05v19.9c0 .65.35 1.2.85 1.5L13.1 12 1.05.55z"
-        />
-        <path
-          fill="#FFD500"
-          d="M18.55 8.85 15.2 6.95 1.05.55l12.05 11.45 5.45-3.15z"
-        />
-        <path
-          fill="#FF3A44"
-          d="M1.05 23.45 15.2 17.05l3.35-1.9-5.45-3.15L1.05 23.45z"
-        />
-        <path
-          fill="#00F076"
-          d="M18.55 15.15c.7-.4.7-1.45 0-1.85l-3.35-1.9-3.35 3.15 3.35 3.15 3.35-2.55z"
-        />
-      </g>
-      <text
-        x="50"
-        y="17.5"
-        fill="#fff"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="8"
-        fontWeight="500"
-        letterSpacing="0.55"
-      >
-        GET IT ON
-      </text>
-      <text
-        x="50"
-        y="33"
-        fill="#fff"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="16.5"
-        fontWeight="600"
-      >
-        Google Play
-      </text>
-    </svg>
+      className={`h-[46px] w-auto ${className}`.trim()}
+      decoding="async"
+    />
   );
 }
 
-/** Official black App Store badge lockup. */
+/** Official black App Store badge (Download on the App Store). */
 function AppStoreBadge({ className = "" }: { className?: string }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 155 46"
-      width={155}
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/images/stores/app-store-badge.svg"
+      alt="Download on the App Store"
+      width={138}
       height={46}
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Download on the App Store"
-    >
-      <rect
-        x="0.75"
-        y="0.75"
-        width="153.5"
-        height="44.5"
-        rx="8"
-        fill="#000"
-        stroke="#fff"
-        strokeWidth="1.5"
-      />
-      <path
-        fill="#fff"
-        d="M30.4 22.9c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.1-3 .9-3.7.9-.8 0-2-.8-3.3-.8-1.7 0-3.3 1-4.1 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.3 2.5 1.3-.1 1.8-.8 3.4-.8s2 .8 3.4.8c1.4 0 2.3-1.1 3.2-2.2.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.7-1-2.7-4zM27.8 14.8c.7-.9 1.2-2.1 1.1-3.4-1.1.1-2.4.8-3.2 1.7-.7.8-1.3 2.1-1.1 3.3 1.2.1 2.3-.6 3.2-1.6z"
-      />
-      <text
-        x="46"
-        y="17.5"
-        fill="#fff"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="8.5"
-        fontWeight="400"
-      >
-        Download on the
-      </text>
-      <text
-        x="46"
-        y="33"
-        fill="#fff"
-        fontFamily="Arial, Helvetica, sans-serif"
-        fontSize="17"
-        fontWeight="600"
-      >
-        App Store
-      </text>
-    </svg>
+      className={`h-[46px] w-auto ${className}`.trim()}
+      decoding="async"
+    />
   );
 }
 
+/** Matching black APK download badge (not a store brand mark). */
 function ApkBadge({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -135,8 +50,8 @@ function ApkBadge({ className = "" }: { className?: string }) {
         height="44.5"
         rx="8"
         fill="#000"
-        stroke="#fff"
-        strokeWidth="1.5"
+        stroke="#A6A6A6"
+        strokeWidth="1"
       />
       <g
         fill="none"
@@ -184,7 +99,7 @@ type BadgeLinkProps = {
 
 function BadgeLink({ href, ready, label, children }: BadgeLinkProps) {
   const className =
-    "inline-block shrink-0 transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+    "inline-flex h-[46px] shrink-0 items-center transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
   if (!ready) {
     return (
