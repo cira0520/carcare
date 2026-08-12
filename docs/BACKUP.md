@@ -26,7 +26,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production logs --tail
 Manual dump:
 
 ```bash
-docker compose -f docker-compose.prod.yml --env-file .env.production run --rm backup /scripts/backup-postgres.sh
+docker compose -f docker-compose.prod.yml --env-file .env.production run --rm --entrypoint /usr/local/bin/backup-postgres.sh backup
 ```
 
 List dumps:
