@@ -277,7 +277,7 @@
     "intervalAnnual": "Annual",
     "savePercent": "Save {percent}% when you pay for the full year upfront.",
     "equivMonthly": "≈ €{price}/month billed yearly",
-    "paymentMethodsLabel": "Accepted at checkout",
+    "paymentMethodsLabel": "Card methods via Lemon Squeezy",
     "paymentMethods": [
       "Card",
       "Apple Pay",
@@ -285,7 +285,13 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Coming soon",
-    "paymentMethodsHint": "Card, Apple Pay, Google Pay, and PayPal via Lemon Squeezy Checkout are coming soon. Crypto is live now via NOWPayments — pay with BTC, ETH, USDT and 300+ coins.",
+    "paymentMethodsHint": "Lemon Squeezy is our official card gateway. Enable live checkout in Admin → Billing after products and webhooks are set. Crypto is available via NOWPayments.",
+    "paymentMethodsHintLive": "Card, Apple Pay, Google Pay, and PayPal are processed securely by Lemon Squeezy. Prefer crypto? Pay with BTC, ETH, USDT and 300+ coins via NOWPayments.",
+    "gateways": {
+      "title": "Official payment gateways",
+      "lemonCaption": "Cards, Apple Pay, Google Pay & PayPal — tax-ready checkout for SaaS.",
+      "cryptoCaption": "Bitcoin, Ethereum, USDT and 300+ coins — automatic plan activation."
+    },
     "cryptoPromo": {
       "eyebrow": "Crypto payments",
       "title": "Pay with crypto via NOWPayments",
@@ -382,7 +388,17 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "refund": "Refund policy",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "paymentsTitle": "Payments",
+    "paymentsLemon": "Official card gateway — Cards, Apple Pay, Google Pay, PayPal.",
+    "paymentsCrypto": "Official crypto gateway — BTC, ETH, USDT and 300+ coins.",
+    "paymentsMethods": "Card methods",
+    "paymentMethods": [
+      "Card",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ]
   },
   "download": {
     "eyebrow": "Mobile",
@@ -1888,17 +1904,17 @@
     "intervalYearlyPrice": "Yearly — €{price} (−{percent}%)",
     "manage": "Open Lemon Squeezy customer portal",
     "stripeNotConfigured": "Lemon Squeezy is not configured. Add Lemon Squeezy API key, store ID, and variant IDs to enable checkout.",
-    "checkoutHint": "Card checkout (including Apple Pay, Google Pay, and PayPal) is coming soon.",
-    "checkoutHintLive": "Upgrade opens Lemon Squeezy Checkout — pay with card, Apple Pay, Google Pay, or PayPal.",
-    "paymentMethodsLabel": "Payment methods",
+    "checkoutHint": "Enable Lemon Squeezy live checkout in Admin → Billing to pay by card.",
+    "checkoutHintLive": "Upgrade opens Lemon Squeezy Checkout — pay with card, Apple Pay, Google Pay, or PayPal. Crypto is available below via NOWPayments.",
+    "paymentMethodsLabel": "Card methods (Lemon Squeezy)",
     "paymentMethods": [
       "Card",
       "Apple Pay",
       "Google Pay",
       "PayPal"
     ],
-    "paymentMethodsSoon": "Coming soon",
-    "paymentMethodsSoonHint": "Card checkout is not live yet. Pay with crypto below if NOWPayments is enabled, or stay on Free until card payments go live.",
+    "paymentMethodsSoon": "Not live yet",
+    "paymentMethodsSoonHint": "Card checkout is not live yet. Enable it in Admin → Billing (Lemon Squeezy), or pay with crypto below if NOWPayments is enabled.",
     "devPlanTitle": "Dev plan switch",
     "devPlanHint": "Available only in development when Lemon Squeezy is not configured.",
     "devPlanSave": "Apply plan",
@@ -1953,7 +1969,7 @@
       "pay": "Continue to crypto checkout",
       "redirecting": "Opening checkout…"
     },
-    "lemonReadyNotLive": "Lemon Squeezy is configured. Turn on checkout in Admin → Billing when your application is approved.",
+    "lemonReadyNotLive": "Lemon Squeezy is configured. Enable live checkout in Admin → Billing to accept cards.",
     "lemonNotConfigured": "Lemon Squeezy is not configured. Add Lemon Squeezy API key, store ID, and variant IDs to enable checkout."
   },
   "workshop": {
@@ -2642,7 +2658,7 @@
     },
     "lemonConfig": {
       "title": "Lemon Squeezy (cards)",
-      "hint": "API key, store ID, webhook secret, and variant IDs. Webhook URL: /api/lemon/webhook. Checkout stays off until you enable it below — crypto and manual membership stay available.",
+      "hint": "API key, store ID, webhook secret, and variant IDs. Webhook URL: /api/webhooks/lemonsqueezy. After Lemon Squeezy approves your store, enable live checkout below.",
       "apiKey": "API key",
       "apiKeyPlaceholder": "Leave blank to keep the current key",
       "clearApiKey": "Clear stored API key (fall back to env)",
@@ -2650,7 +2666,7 @@
       "webhookSecret": "Webhook signing secret",
       "webhookSecretPlaceholder": "Leave blank to keep the current secret",
       "clearWebhookSecret": "Clear stored webhook secret",
-      "checkoutEnabled": "Enable live Lemon Squeezy checkout (Card / Apple Pay / etc. via Lemon)",
+      "checkoutEnabled": "Enable live Lemon Squeezy checkout (Card / Apple Pay / Google Pay / PayPal)",
       "variantPremium": "Plus monthly variant ID",
       "variantPremiumYearly": "Plus yearly variant ID",
       "variantPro": "Pro monthly variant ID",

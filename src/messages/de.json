@@ -276,7 +276,7 @@
     "intervalAnnual": "Jährlich",
     "savePercent": "Sparen Sie {percent}%, wenn Sie das ganze Jahr im Voraus zahlen.",
     "equivMonthly": "≈ €{price}/Monat bei jährlicher Abrechnung",
-    "paymentMethodsLabel": "Akzeptiert beim Checkout",
+    "paymentMethodsLabel": "Karten über Lemon Squeezy",
     "paymentMethods": [
       "Karte",
       "Apple Pay",
@@ -284,7 +284,13 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Demnächst",
-    "paymentMethodsHint": "Karte, Apple Pay, Google Pay und PayPal über Lemon Squeezy Checkout kommen bald. Krypto ist jetzt live über NOWPayments — BTC, ETH, USDT und 300+ Coins.",
+    "paymentMethodsHint": "Lemon Squeezy ist unser offizielles Karten-Gateway. Aktivieren Sie den Live-Checkout unter Admin → Abrechnung, wenn Produkte und Webhooks bereit sind. Krypto läuft über NOWPayments.",
+    "paymentMethodsHintLive": "Karten, Apple Pay, Google Pay und PayPal werden sicher über Lemon Squeezy abgewickelt. Für Krypto: BTC, ETH, USDT und 300+ Coins über NOWPayments.",
+    "gateways": {
+      "title": "Offizielle Payment Gateways",
+      "lemonCaption": "Karten, Apple Pay, Google Pay & PayPal — steuerfertiger SaaS-Checkout.",
+      "cryptoCaption": "Bitcoin, Ethereum, USDT und 300+ Coins — automatische Planfreischaltung."
+    },
     "cryptoPromo": {
       "eyebrow": "Krypto-Zahlung",
       "title": "Mit Krypto über NOWPayments bezahlen",
@@ -381,7 +387,17 @@
     "privacy": "Datenschutz",
     "terms": "AGB",
     "refund": "Rückerstattungsrichtlinie",
-    "rights": "Alle Rechte vorbehalten."
+    "rights": "Alle Rechte vorbehalten.",
+    "paymentsTitle": "Zahlungen",
+    "paymentsLemon": "Offizielles Karten-Gateway — Karten, Apple Pay, Google Pay, PayPal.",
+    "paymentsCrypto": "Offizielles Krypto-Gateway — BTC, ETH, USDT und 300+ Coins.",
+    "paymentsMethods": "Kartenmethoden",
+    "paymentMethods": [
+      "Karte",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ]
   },
   "download": {
     "eyebrow": "Mobil",
@@ -1885,17 +1901,17 @@
     "intervalYearlyPrice": "Jährlich — €{price} (−{percent}%)",
     "manage": "Lemon-Squeezy-Kundenportal öffnen",
     "stripeNotConfigured": "Lemon Squeezy ist nicht konfiguriert. Fügen Sie Lemon-Squeezy-API-Schlüssel, Store-ID und Varianten-IDs hinzu, um den Checkout zu aktivieren.",
-    "checkoutHint": "Karten-Checkout (einschließlich Apple Pay, Google Pay und PayPal) kommt bald.",
-    "checkoutHintLive": "Upgrade öffnet Lemon Squeezy Checkout — zahlen Sie mit Karte, Apple Pay, Google Pay oder PayPal.",
-    "paymentMethodsLabel": "Zahlungsmethoden",
+    "checkoutHint": "Karten-Checkout in Admin → Abrechnung (Lemon Squeezy) freischalten.",
+    "checkoutHintLive": "Upgrade öffnet Lemon Squeezy Checkout — Karte, Apple Pay, Google Pay oder PayPal. Krypto unten über NOWPayments.",
+    "paymentMethodsLabel": "Kartenmethoden (Lemon Squeezy)",
     "paymentMethods": [
       "Karte",
       "Apple Pay",
       "Google Pay",
       "PayPal"
     ],
-    "paymentMethodsSoon": "Demnächst",
-    "paymentMethodsSoonHint": "Kartenzahlungen sind noch nicht aktiv. Zahlen Sie unten per Krypto, wenn NOWPayments aktiviert ist, oder bleiben Sie bei Free, bis Kartenzahlungen live gehen.",
+    "paymentMethodsSoon": "Noch nicht live",
+    "paymentMethodsSoonHint": "Karten-Checkout ist noch nicht aktiv. Aktivieren Sie ihn unter Admin → Abrechnung (Lemon Squeezy), oder zahlen Sie unten per Krypto, wenn NOWPayments aktiviert ist.",
     "devPlanTitle": "Dev-Planwechsel",
     "devPlanHint": "Nur in der Entwicklung verfügbar, wenn Lemon Squeezy nicht konfiguriert ist.",
     "devPlanSave": "Plan anwenden",
@@ -1950,7 +1966,7 @@
       "pay": "Weiter zum Krypto-Checkout",
       "redirecting": "Checkout wird geöffnet…"
     },
-    "lemonReadyNotLive": "Lemon Squeezy ist konfiguriert. Aktivieren Sie den Checkout unter Admin → Abrechnung, wenn der Antrag genehmigt ist.",
+    "lemonReadyNotLive": "Lemon Squeezy ist konfiguriert. Aktivieren Sie den Live-Checkout unter Admin → Abrechnung.",
     "lemonNotConfigured": "Lemon Squeezy ist nicht konfiguriert. Fügen Sie Lemon-Squeezy-API-Schlüssel, Store-ID und Varianten-IDs hinzu, um den Checkout zu aktivieren."
   },
   "workshop": {

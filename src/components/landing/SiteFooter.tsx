@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { PartnersFooterStrip } from "./PartnersFooterStrip";
+import { PaymentGatewaysStrip } from "./PaymentGateways";
 
 export async function SiteFooter() {
   const [t, locale] = await Promise.all([
@@ -108,6 +109,19 @@ export async function SiteFooter() {
       </div>
 
       <PartnersFooterStrip />
+
+      <div className="relative mx-auto max-w-6xl px-5 py-8 md:px-8">
+        <PaymentGatewaysStrip
+          tone="dark"
+          title={t("paymentsTitle")}
+          lemonCaption={t("paymentsLemon")}
+          cryptoCaption={t("paymentsCrypto")}
+          methodsLabel={t("paymentsMethods")}
+          methods={t.raw("paymentMethods") as string[]}
+          lemonLive
+          cryptoLive
+        />
+      </div>
 
       <div className="relative border-t border-border dark:border-white/10">
         <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted dark:text-hero-ink/55 md:px-8">

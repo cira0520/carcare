@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
-import { isActiveProviderConfigured } from "@/features/billing/providers";
+import { isActiveProviderConfigured, isActiveProviderCheckoutLive } from "@/features/billing/providers";
 import { requireWorkshopPermission } from "../access";
 import { isB2bPaidPlan, WORKSHOP_PLANS, type B2bPaidPlan } from "../plans";
 import {
@@ -36,6 +36,9 @@ export async function createWorkshopCheckoutAction(
 
   if (!(await isActiveProviderConfigured())) {
     redirect(`/${locale}/workshop/billing?error=not_configured`);
+  }
+  if (!(await isActiveProviderCheckoutLive())) {
+    redirect(`/${locale}/workshop/billing?error=coming_soon`);
   }
   if (!isB2bPaidPlan(plan)) {
     redirect(`/${locale}/workshop/billing?error=invalid_plan`);

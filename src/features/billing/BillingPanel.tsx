@@ -6,6 +6,10 @@ import {
   createPortalAction,
 } from "@/features/billing/actions";
 import type { BillingSummary } from "@/features/billing/service";
+import {
+  LemonSqueezyBadge,
+  NowPaymentsBadge,
+} from "@/components/landing/PaymentGateways";
 
 type BillingPanelProps = {
   locale: string;
@@ -120,6 +124,14 @@ export function BillingPanel({
         <p className="text-sm text-muted">
           {lemonCheckoutLive ? t("checkoutHintLive") : t("checkoutHint")}
         </p>
+
+        {lemonCheckoutLive ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <LemonSqueezyBadge />
+            <NowPaymentsBadge />
+          </div>
+        ) : null}
+
         <ul
           className="flex flex-wrap gap-2"
           aria-label={t("paymentMethodsLabel")}

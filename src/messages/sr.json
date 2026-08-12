@@ -276,7 +276,7 @@
     "intervalAnnual": "Godišnje",
     "savePercent": "Uštedite {percent}% kad platite celu godinu unapred.",
     "equivMonthly": "≈ €{price}/mesec pri godišnjoj naplati",
-    "paymentMethodsLabel": "Prihvaćeno pri plaćanju",
+    "paymentMethodsLabel": "Kartice preko Lemon Squeezy",
     "paymentMethods": [
       "Kartica",
       "Apple Pay",
@@ -284,7 +284,13 @@
       "PayPal"
     ],
     "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsHint": "Kartica, Apple Pay, Google Pay i PayPal preko Lemon Squeezy Checkout-a stižu uskoro. Crypto je već aktivan preko NOWPayments — BTC, ETH, USDT i 300+ coinova.",
+    "paymentMethodsHint": "Lemon Squeezy je naš zvanični card gateway. Uključite live checkout u Admin → Naplata kad su proizvodi i webhook spremni. Crypto je dostupan preko NOWPayments.",
+    "paymentMethodsHintLive": "Kartice, Apple Pay, Google Pay i PayPal obrađuje Lemon Squeezy. Za crypto — BTC, ETH, USDT i 300+ coinova preko NOWPayments.",
+    "gateways": {
+      "title": "Zvanični payment gateway-i",
+      "lemonCaption": "Kartice, Apple Pay, Google Pay i PayPal — checkout spreman za SaaS i poreze.",
+      "cryptoCaption": "Bitcoin, Ethereum, USDT i 300+ coinova — automatska aktivacija plana."
+    },
     "cryptoPromo": {
       "eyebrow": "Crypto plaćanje",
       "title": "Platite kriptovalutom preko NOWPayments",
@@ -381,7 +387,17 @@
     "privacy": "Privatnost",
     "terms": "Uslovi",
     "refund": "Politika povraćaja",
-    "rights": "Sva prava zadržana."
+    "rights": "Sva prava zadržana.",
+    "paymentsTitle": "Plaćanja",
+    "paymentsLemon": "Zvanični card gateway — kartice, Apple Pay, Google Pay, PayPal.",
+    "paymentsCrypto": "Zvanični crypto gateway — BTC, ETH, USDT i 300+ coinova.",
+    "paymentsMethods": "Kartice",
+    "paymentMethods": [
+      "Kartica",
+      "Apple Pay",
+      "Google Pay",
+      "PayPal"
+    ]
   },
   "download": {
     "eyebrow": "Mobilna",
@@ -1887,17 +1903,17 @@
     "intervalYearlyPrice": "Godišnje — €{price} (−{percent}%)",
     "manage": "Otvori Lemon Squeezy portal",
     "stripeNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ, store ID i variant ID-jeve.",
-    "checkoutHint": "Plaćanje karticom (uključujući Apple Pay, Google Pay i PayPal) stiže uskoro.",
-    "checkoutHintLive": "Upgrade otvara Lemon Squeezy Checkout — plati karticom, Apple Pay, Google Pay ili PayPal.",
-    "paymentMethodsLabel": "Načini plaćanja",
+    "checkoutHint": "Uključite Lemon Squeezy live checkout u Admin → Naplata da platite karticom.",
+    "checkoutHintLive": "Upgrade otvara Lemon Squeezy Checkout — plati karticom, Apple Pay, Google Pay ili PayPal. Crypto je ispod preko NOWPayments.",
+    "paymentMethodsLabel": "Kartice (Lemon Squeezy)",
     "paymentMethods": [
       "Kartica",
       "Apple Pay",
       "Google Pay",
       "PayPal"
     ],
-    "paymentMethodsSoon": "Uskoro",
-    "paymentMethodsSoonHint": "Plaćanje karticom još nije aktivno. Platite kriptovalutom ispod ako je NOWPayments uključen, ili ostanite na Free dok kartice ne krenu.",
+    "paymentMethodsSoon": "Još nije live",
+    "paymentMethodsSoonHint": "Plaćanje karticom još nije aktivno. Uključite ga u Admin → Naplata (Lemon Squeezy), ili platite crypto ispod ako je NOWPayments uključen.",
     "devPlanTitle": "Dev promena plana",
     "devPlanHint": "Dostupno samo u development režimu dok Lemon Squeezy nije podešen.",
     "devPlanSave": "Primeni plan",
@@ -1952,8 +1968,8 @@
       "pay": "Nastavi na crypto checkout",
       "redirecting": "Otvaranje checkout-a…"
     },
-    "lemonReadyNotLive": "Lemon Squeezy je podešen. Uključite checkout u Admin → Naplata kada zahtev bude odobren.",
-    "lemonNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte Lemon Squeezy API ključ, store ID i variant ID-jeve."
+    "lemonReadyNotLive": "Lemon Squeezy je podešen. Uključite live checkout u Admin → Naplata da prihvatite kartice.",
+    "lemonNotConfigured": "Lemon Squeezy nije konfigurisan. Dodajte API ključ, store ID i variant ID-jeve u Admin → Naplata."
   },
   "workshop": {
     "badge": "Portal za servise",

@@ -1,15 +1,21 @@
 import { getTranslations } from "next-intl/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { NowPaymentsPromo } from "@/components/landing/NowPaymentsPromo";
-import { PaymentMethodsBadges } from "@/components/landing/PaymentMethodsBadges";
+import { PaymentGatewaysStrip } from "@/components/landing/PaymentGateways";
 import { PricingCards } from "@/components/landing/PricingCards";
 import { Reveal } from "@/components/ui/Reveal";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
+import { isActiveProviderCheckoutLive } from "@/features/billing/providers";
+import { isNowPaymentsEnabled } from "@/features/billing/nowpayments/config";
 
 export async function Pricing() {
   const t = await getTranslations("pricing");
   const user = await getSessionUser();
-  const catalog = await resolvePublicPriceCatalog();
+  const [catalog, lemonLive, cryptoLive] = await Promise.all([
+    resolvePublicPriceCatalog(),
+    isActiveProviderCheckoutLive(),
+    Promise.resolve(isNowPaymentsEnabled()),
+  ]);
 
   const plans = {
     free: {
@@ -76,7 +82,9 @@ export async function Pricing() {
           <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold">
             {t("addOns.title")}
           </h3>
-          <p className="mt-2 text-sm text-muted dark:text-white/55">{t("addOns.subtitle")}</p>
+          <p className="mt-2 text-sm text-muted dark:text-white/55">
+            {t("addOns.subtitle")}
+          </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {(t.raw("addOns.items") as string[]).map((item) => (
               <div
@@ -92,23 +100,27 @@ export async function Pricing() {
           </p>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={120} className="mt-12 space-y-8">
+          <PaymentGatewaysStrip
+            title={t("gateways.title")}
+            lemonCaption={t("gateways.lemonCaption")}
+            cryptoCaption={t("gateways.cryptoCaption")}
+            methodsLabel={t("paymentMethodsLabel")}
+            methods={t.raw("paymentMethods") as string[]}
+            lemonLive={true}
+            cryptoLive={true}
+          />
           <NowPaymentsPromo
-            className="mt-12"
             eyebrow={t("cryptoPromo.eyebrow")}
             title={t("cryptoPromo.title")}
             body={t("cryptoPromo.body")}
             cta={t("cryptoPromo.cta")}
             href="/app/billing"
           />
-          <PaymentMethodsBadges
-            className="mt-8"
-            label={t("paymentMethodsLabel")}
-            methods={t.raw("paymentMethods") as string[]}
-            badge={t("paymentMethodsSoon")}
-          />
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted dark:text-white/45">
-            {t("paymentMethodsHint")}
+          <p className="max-w-2xl text-sm leading-relaxed text-muted dark:text-white/45">
+            {lemonLive
+              ? t("paymentMethodsHintLive")
+              : t("paymentMethodsHint")}
           </p>
         </Reveal>
       </div>
