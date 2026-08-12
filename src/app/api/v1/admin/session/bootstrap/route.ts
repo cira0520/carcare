@@ -19,16 +19,22 @@ function resolveLocale(value: string | null): string {
   return routing.defaultLocale;
 }
 
+function tokenFromRequest(request: Request): string | null {
+  const fromHeader = bearerToken(request);
+  if (fromHeader) return fromHeader;
+  // Android WebView often drops custom Authorization headers — allow one-shot query token.
+  const url = new URL(request.url);
+  const fromQuery =
+    url.searchParams.get("access_token") || url.searchParams.get("token");
+  return fromQuery?.trim() || null;
+}
+
 /**
- * Mobile WebView entry: validate Bearer token, set httpOnly admin cookie,
- * then land on the web admin panel.
- *
- * Uses a 200 HTML handoff (not 302) so Android WebView reliably stores
- * Set-Cookie before navigating — custom Authorization headers are often
- * dropped on redirects.
+ * Mobile WebView entry: validate admin token, set httpOnly cookie, open panel.
+ * Accepts Authorization Bearer **or** `?access_token=` (WebView-safe).
  */
 export async function GET(request: Request) {
-  const token = bearerToken(request);
+  const token = tokenFromRequest(request);
   if (!token) {
     return jsonError("unauthorized", 401, "Missing admin token");
   }

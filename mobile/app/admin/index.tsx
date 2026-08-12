@@ -33,7 +33,7 @@ export default function AdminPanelScreen() {
     return "en";
   }, [admin]);
 
-  const bootstrapUrl = adminBootstrapUrl(locale);
+  const bootstrapUrl = adminBootstrapUrl(locale, token);
 
   const onSignOut = useCallback(async () => {
     Alert.alert("Sign out", "Leave the admin panel?", [
@@ -62,7 +62,7 @@ export default function AdminPanelScreen() {
       <View style={styles.center}>
         <Text style={styles.errorTitle}>Admin session missing</Text>
         <Text style={styles.errorBody}>
-          Sign in again with Admin login on the previous screen.
+          Sign in again (long-press CarCare Digital on the login screen).
         </Text>
         <Pressable
           onPress={() => router.replace("/login")}
@@ -88,10 +88,7 @@ export default function AdminPanelScreen() {
         </Pressable>
       </View>
       <WebView
-        source={{
-          uri: bootstrapUrl,
-          headers: { Authorization: `Bearer ${token}` },
-        }}
+        source={{ uri: bootstrapUrl }}
         sharedCookiesEnabled
         thirdPartyCookiesEnabled
         domStorageEnabled
@@ -122,7 +119,7 @@ export default function AdminPanelScreen() {
         onError={() => {
           Alert.alert(
             "Connection error",
-            `Could not load admin panel at ${getApiBaseUrl()}. Check API URL and network.`,
+            `Could not load admin panel at ${getApiBaseUrl()}.`,
           );
         }}
         style={styles.webview}
