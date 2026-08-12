@@ -22,7 +22,7 @@ import { colors, radii, shadows, spacing, typography } from "../src/theme";
 
 type AccountKind = "user" | "admin";
 
-const APP_BUILD = "1.0.5";
+const APP_BUILD = "1.0.6";
 
 export default function LoginScreen() {
   const router = useRouter();
