@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -12,7 +12,7 @@ import { WebView } from "react-native-webview";
 import { useAuth } from "../../src/auth/AuthContext";
 import { adminBootstrapUrl } from "../../src/api/admin";
 import { getAdminToken, getApiBaseUrl } from "../../src/api/client";
-import { colors, spacing, typography } from "../../src/theme";
+import { colors, spacing } from "../../src/theme";
 
 export default function AdminPanelScreen() {
   const router = useRouter();
@@ -27,7 +27,13 @@ export default function AdminPanelScreen() {
     })();
   }, []);
 
-  const bootstrapUrl = adminBootstrapUrl("sr");
+  const locale = useMemo(() => {
+    const raw = (admin as { locale?: string } | null)?.locale;
+    if (raw === "en" || raw === "de" || raw === "sr") return raw;
+    return "en";
+  }, [admin]);
+
+  const bootstrapUrl = adminBootstrapUrl(locale);
 
   const onSignOut = useCallback(async () => {
     Alert.alert("Sign out", "Leave the admin panel?", [
@@ -43,10 +49,27 @@ export default function AdminPanelScreen() {
     ]);
   }, [router, signOut]);
 
-  if (!ready || !token) {
+  if (!ready) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={colors.accent} size="large" />
+      </View>
+    );
+  }
+
+  if (!token) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.errorTitle}>Admin session missing</Text>
+        <Text style={styles.errorBody}>
+          Sign in again with Admin login on the previous screen.
+        </Text>
+        <Pressable
+          onPress={() => router.replace("/login")}
+          style={styles.signOut}
+        >
+          <Text style={styles.signOutText}>Back to login</Text>
+        </Pressable>
       </View>
     );
   }
@@ -57,7 +80,7 @@ export default function AdminPanelScreen() {
         <View style={styles.toolbarText}>
           <Text style={styles.toolbarTitle}>Admin panel</Text>
           <Text style={styles.toolbarMeta} numberOfLines={1}>
-            {admin?.email}
+            {admin?.email ?? "Platform admin"}
           </Text>
         </View>
         <Pressable onPress={onSignOut} style={styles.signOut}>
@@ -74,11 +97,28 @@ export default function AdminPanelScreen() {
         domStorageEnabled
         javaScriptEnabled
         startInLoadingState
+        setSupportMultipleWindows={false}
         renderLoading={() => (
           <View style={styles.center}>
             <ActivityIndicator color={colors.accent} size="large" />
           </View>
         )}
+        onHttpError={(e) => {
+          if (e.nativeEvent.statusCode === 401) {
+            Alert.alert(
+              "Session expired",
+              "Admin login expired. Please sign in again.",
+              [
+                {
+                  text: "OK",
+                  onPress: () => {
+                    void signOut().then(() => router.replace("/login"));
+                  },
+                },
+              ],
+            );
+          }
+        }}
         onError={() => {
           Alert.alert(
             "Connection error",
@@ -98,6 +138,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: colors.bg,
+    padding: spacing.lg,
+    gap: 10,
+  },
+  errorTitle: { color: colors.text, fontWeight: "700", fontSize: 16 },
+  errorBody: {
+    color: colors.muted,
+    fontSize: 13,
+    textAlign: "center",
+    lineHeight: 18,
+    marginBottom: 8,
   },
   toolbar: {
     flexDirection: "row",

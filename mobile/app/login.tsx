@@ -107,8 +107,8 @@ export default function LoginScreen() {
           </Text>
           <Text style={styles.sub}>
             {accountKind === "admin"
-              ? "Full platform admin panel on your phone — users, billing, analytics, support, and more."
-              : "Your vehicle’s digital passport — track services, costs, and AI tips."}
+              ? "Full platform admin panel — users, billing, analytics, support."
+              : "Digital vehicle passport — services, costs, and AI tips."}
           </Text>
 
           <View style={styles.kindRow}>
@@ -247,7 +247,7 @@ export default function LoginScreen() {
           <Text style={styles.api}>
             API: {getApiBaseUrl()}
             {"\n"}
-            App v1.0.1 · User + Admin login
+            App v1.0.2 · User + Admin login
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>

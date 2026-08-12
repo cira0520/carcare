@@ -32,6 +32,7 @@ function AuthGate({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    // Allow admin 2FA + stay on login while unauthenticated
     if (!inLogin && !inAdminVerify) {
       router.replace("/login");
     }

@@ -1,8 +1,8 @@
 import { BrandLogo } from "@/components/landing/BrandLogo";
 
 type AuthShellProps = {
-  title: string;
-  subtitle: string;
+  title?: string;
+  subtitle?: string;
   children: React.ReactNode;
   /** Wider layout for multi-section company forms */
   wide?: boolean;
@@ -16,6 +16,8 @@ export async function AuthShell({
   wide = false,
   eyebrow,
 }: AuthShellProps) {
+  const showHeader = Boolean(eyebrow || title || subtitle);
+
   return (
     <div className="relative min-h-screen overflow-hidden app-shell-bg text-foreground">
       <div
@@ -37,20 +39,36 @@ export async function AuthShell({
         </div>
 
         <div className="auth-enter-delay-1 glass rounded-2xl p-6 shadow-[var(--shadow-soft)] md:p-8">
-          {eyebrow ? (
-            <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
-              {eyebrow}
-            </p>
+          {showHeader ? (
+            <>
+              {eyebrow ? (
+                <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
+                  {eyebrow}
+                </p>
+              ) : null}
+              {title ? (
+                <h1
+                  className={`font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground md:text-[1.7rem] ${
+                    eyebrow ? "mt-2" : ""
+                  }`}
+                >
+                  {title}
+                </h1>
+              ) : null}
+              {subtitle ? (
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {subtitle}
+                </p>
+              ) : null}
+            </>
           ) : null}
-          <h1
-            className={`font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground md:text-[1.7rem] ${
-              eyebrow ? "mt-2" : ""
-            }`}
+          <div
+            className={
+              showHeader ? "auth-enter-delay-2 mt-6" : "auth-enter-delay-2"
+            }
           >
-            {title}
-          </h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted">{subtitle}</p>
-          <div className="auth-enter-delay-2 mt-6">{children}</div>
+            {children}
+          </div>
         </div>
       </div>
     </div>
