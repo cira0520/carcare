@@ -33,7 +33,7 @@ export default function AdminPanelScreen() {
     return "en";
   }, [admin]);
 
-  const bootstrapUrl = adminBootstrapUrl(locale, token);
+  const bootstrapUrl = adminBootstrapUrl(locale, token ?? undefined);
 
   const onSignOut = useCallback(async () => {
     Alert.alert("Sign out", "Leave the admin panel?", [
