@@ -70,7 +70,9 @@ export default function VehiclesScreen() {
               {user?.name ? `Hello, ${user.name}` : "Your garage"}
             </Text>
             <Text style={styles.sub}>
-              Vehicles, costs, reminders, passport, and AI — aligned with the web app.
+              {isDemo
+                ? "Demo garage — explore freely, nothing is saved."
+                : "Your vehicles and digital passport."}
             </Text>
             <Button
               label="Add vehicle"
