@@ -53,9 +53,10 @@ export async function login(email: string, password: string): Promise<{
     };
   }
 
+  const session = result as { token: string; admin: MobileAdmin };
   await setToken(null);
-  await setAdminToken(result.token);
-  return { admin: result.admin };
+  await setAdminToken(session.token);
+  return { admin: session.admin };
 }
 
 export async function verify2fa(

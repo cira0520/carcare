@@ -7,9 +7,9 @@ import {
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { createVehicle } from "../../src/api/vehicles";
-import { Button, Field, Screen } from "../../src/ui";
-import { colors, spacing, typography } from "../../src/theme";
+import { createVehicle } from "../src/api/vehicles";
+import { Button, Field, Screen } from "../src/ui";
+import { colors, spacing, typography } from "../src/theme";
 
 export default function VehicleNewScreen() {
   const router = useRouter();

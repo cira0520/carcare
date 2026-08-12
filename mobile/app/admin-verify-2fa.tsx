@@ -11,9 +11,9 @@ import {
   View,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { useAuth } from "../../src/auth/AuthContext";
-import { Button, Field } from "../../src/ui";
-import { colors, radii, shadows, spacing, typography } from "../../src/theme";
+import { useAuth } from "../src/auth/AuthContext";
+import { Button, Field } from "../src/ui";
+import { colors, radii, shadows, spacing, typography } from "../src/theme";
 
 export default function AdminVerify2faScreen() {
   const router = useRouter();
