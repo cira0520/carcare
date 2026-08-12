@@ -25,8 +25,8 @@ export const WORKSHOP_ENTITLEMENTS: Record<WorkshopPlan, WorkshopEntitlements> =
       advancedStats: false,
       multiBranch: false,
       apiAccess: false,
-      // Business starts here; higher tiers scale by seats/capabilities.
-      priceEur: 29.99,
+      // Public “Business” entry price on landing / marketing.
+      priceEur: 49.99,
     },
     professional: {
       maxUsers: 10,
@@ -36,7 +36,7 @@ export const WORKSHOP_ENTITLEMENTS: Record<WorkshopPlan, WorkshopEntitlements> =
       advancedStats: true,
       multiBranch: false,
       apiAccess: false,
-      priceEur: 49.99,
+      priceEur: 79.99,
     },
     business: {
       maxUsers: null,
@@ -46,7 +46,7 @@ export const WORKSHOP_ENTITLEMENTS: Record<WorkshopPlan, WorkshopEntitlements> =
       advancedStats: true,
       multiBranch: true,
       apiAccess: true,
-      priceEur: 99.99,
+      priceEur: 129.99,
     },
     enterprise: {
       maxUsers: null,

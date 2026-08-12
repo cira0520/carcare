@@ -38,6 +38,11 @@ export async function Pricing() {
       description: t("plans.business.description"),
       features: t.raw("plans.business.features") as string[],
     },
+    enterprise: {
+      name: t("plans.enterprise.name"),
+      description: t("plans.enterprise.description"),
+      features: t.raw("plans.enterprise.features") as string[],
+    },
   };
 
   return (
@@ -72,8 +77,10 @@ export async function Pricing() {
             cta: t("cta"),
             ctaFree: t("ctaFree"),
             ctaBusiness: t("ctaBusiness"),
+            ctaEnterprise: t("ctaEnterprise"),
             ctaManage: t("ctaManage"),
             annualNote: t("annualNote"),
+            contactPrice: t("contactPrice"),
             plans,
           }}
         />

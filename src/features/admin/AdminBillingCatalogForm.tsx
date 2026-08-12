@@ -97,9 +97,11 @@ export function AdminBillingCatalogForm({
                 const e = b2c[plan];
                 const p = `b2c_${plan}`;
                 const yearly = yearlyPriceFromMonthly(e.priceEur, discount);
+                const planLabel =
+                  plan === "premium" ? "Plus (premium)" : plan === "pro" ? "Pro" : "Free";
                 return (
                   <tr key={plan}>
-                    <td className="px-3 py-2.5 font-medium capitalize">{plan}</td>
+                    <td className="px-3 py-2.5 font-medium">{planLabel}</td>
                     <td className="px-3 py-2.5">
                       <input
                         className={inputClass}
@@ -251,9 +253,17 @@ export function AdminBillingCatalogForm({
                 const e = b2b[plan];
                 const p = `b2b_${plan}`;
                 const yearly = yearlyPriceFromMonthly(e.priceEur, discount);
+                const planLabel =
+                  plan === "starter"
+                    ? "Business (starter)"
+                    : plan === "professional"
+                      ? "Professional"
+                      : plan === "business"
+                        ? "Scale (business)"
+                        : "Enterprise";
                 return (
                   <tr key={plan}>
-                    <td className="px-3 py-2.5 font-medium capitalize">{plan}</td>
+                    <td className="px-3 py-2.5 font-medium">{planLabel}</td>
                     <td className="px-3 py-2.5">
                       <input
                         className={inputClass}

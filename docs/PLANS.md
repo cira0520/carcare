@@ -6,9 +6,14 @@ feature count.
 | Audience | Plan | Monthly | Annual |
 |---|---|---:|---:|
 | Trial / occasional driver | Free | €0 | — |
-| Most private drivers | Plus | €4.99 | €49.99 |
-| Enthusiasts / families | Pro | €9.99 | €99.99 |
-| Workshops, dealers, rental, fleets | Business | from €29.99 | custom |
+| Most private drivers | Plus | €5.99 | −20% yearly |
+| Power users / families | Pro | €14.99 | −20% yearly |
+| Workshops, dealers, rental, fleets | Business | €49.99 | −20% yearly |
+| Large fleets / custom | Enterprise | Contact us | custom |
+
+List prices are defaults in code; **Admin → Billing** overrides are the live source
+for landing, demo, billing, and `/api/v1/plans/prices`. Public “Business” uses the
+B2B **starter** price.
 
 ## Compatibility
 
@@ -45,9 +50,9 @@ Create subscription variants in Lemon Squeezy:
 LEMON_SQUEEZY_API_KEY=
 LEMON_SQUEEZY_WEBHOOK_SECRET=
 LEMON_SQUEEZY_STORE_ID=
-LEMON_SQUEEZY_VARIANT_PREMIUM=          # Plus €4.99/month
+LEMON_SQUEEZY_VARIANT_PREMIUM=          # Plus €5.99/month
 LEMON_SQUEEZY_VARIANT_PREMIUM_YEARLY=   # Plus yearly
-LEMON_SQUEEZY_VARIANT_PRO=              # Pro €9.99/month
+LEMON_SQUEEZY_VARIANT_PRO=              # Pro €14.99/month
 LEMON_SQUEEZY_VARIANT_PRO_YEARLY=       # Pro yearly
 # Webhook URL: https://YOUR_DOMAIN/api/lemon/webhook
 ```

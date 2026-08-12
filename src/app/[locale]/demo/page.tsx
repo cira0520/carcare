@@ -31,7 +31,7 @@ export default async function DemoPage({ params }: PageProps) {
           free: catalog.b2c.free.monthlyEur,
           premium: catalog.b2c.premium.monthlyEur,
           pro: catalog.b2c.pro.monthlyEur,
-          business: catalog.b2b.business.monthlyEur,
+          business: catalog.b2b.starter.monthlyEur,
         }}
       />
     </div>
