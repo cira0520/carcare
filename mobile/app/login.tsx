@@ -23,6 +23,9 @@ import { getApiBaseUrl } from "../src/api/client";
 
 type AccountKind = "user" | "admin";
 
+/** Bump this on every APK so you can verify the installed build. */
+const APP_BUILD = "1.0.3-admin";
+
 export default function LoginScreen() {
   const router = useRouter();
   const { signIn, signUp, signInAdmin, enterDemo } = useAuth();
@@ -100,24 +103,29 @@ export default function LoginScreen() {
           <Text style={styles.badge}>CarCare Digital</Text>
           <Text style={styles.brand}>
             {accountKind === "admin"
-              ? "Admin sign in"
+              ? "Admin panel"
               : mode === "login"
                 ? "Welcome back"
                 : "Create account"}
           </Text>
           <Text style={styles.sub}>
             {accountKind === "admin"
-              ? "Full platform admin panel — users, billing, analytics, support."
+              ? "Platform admin — users, billing, analytics, support."
               : "Digital vehicle passport — services, costs, and AI tips."}
           </Text>
 
+          {/* High-visibility mode switch — do not remove */}
+          <Text style={styles.switchLabel}>Choose login type</Text>
           <View style={styles.kindRow}>
             <Pressable
               onPress={() => {
                 setAccountKind("user");
                 setMode("login");
               }}
-              style={[styles.kindChip, accountKind === "user" && styles.kindChipActive]}
+              style={[
+                styles.kindChip,
+                accountKind === "user" && styles.kindChipActiveUser,
+              ]}
             >
               <Text
                 style={[
@@ -125,24 +133,31 @@ export default function LoginScreen() {
                   accountKind === "user" && styles.kindChipTextActive,
                 ]}
               >
-                User login
+                User
               </Text>
+              <Text style={styles.kindChipHint}>Driver / workshop</Text>
             </Pressable>
             <Pressable
               onPress={() => {
                 setAccountKind("admin");
                 setMode("login");
               }}
-              style={[styles.kindChip, accountKind === "admin" && styles.kindChipActive]}
+              style={[
+                styles.kindChip,
+                styles.kindChipAdmin,
+                accountKind === "admin" && styles.kindChipActiveAdmin,
+              ]}
             >
               <Text
                 style={[
                   styles.kindChipText,
+                  styles.kindChipTextAdmin,
                   accountKind === "admin" && styles.kindChipTextActive,
                 ]}
               >
-                Admin login
+                ADMIN
               </Text>
+              <Text style={styles.kindChipHint}>Platform panel</Text>
             </Pressable>
           </View>
 
@@ -176,7 +191,7 @@ export default function LoginScreen() {
                 busy
                   ? "…"
                   : accountKind === "admin"
-                    ? "Sign in to admin"
+                    ? "Sign in to Admin panel"
                     : mode === "login"
                       ? "Sign in"
                       : "Create account"
@@ -198,7 +213,8 @@ export default function LoginScreen() {
               </Pressable>
             ) : (
               <Text style={styles.adminHint}>
-                Use the same admin credentials as on the website. 2FA is supported.
+                Use the same admin email/password as on the website
+                (carcaredigital.com/admin/login). 2FA supported.
               </Text>
             )}
 
@@ -240,6 +256,18 @@ export default function LoginScreen() {
                   onPress={onDemo}
                   disabled={busy}
                 />
+
+                <Pressable
+                  onPress={() => {
+                    setAccountKind("admin");
+                    setMode("login");
+                  }}
+                  style={styles.adminLinkWrap}
+                >
+                  <Text style={styles.adminLink}>
+                    Need the platform Admin panel? Tap here →
+                  </Text>
+                </Pressable>
               </>
             ) : null}
           </View>
@@ -247,7 +275,7 @@ export default function LoginScreen() {
           <Text style={styles.api}>
             API: {getApiBaseUrl()}
             {"\n"}
-            App v1.0.2 · User + Admin login
+            Build {APP_BUILD} · User + ADMIN panel
           </Text>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -276,33 +304,57 @@ const styles = StyleSheet.create({
     ...typography.meta,
     fontSize: 15,
     lineHeight: 22,
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
+  },
+  switchLabel: {
+    color: colors.text,
+    fontWeight: "700",
+    fontSize: 13,
+    marginBottom: 8,
+    letterSpacing: 0.2,
   },
   kindRow: {
     flexDirection: "row",
-    gap: 8,
-    marginBottom: spacing.md,
+    gap: 10,
+    marginBottom: spacing.lg,
   },
   kindChip: {
     flex: 1,
     borderRadius: radii.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingVertical: 10,
+    borderWidth: 2,
+    borderColor: colors.borderStrong,
+    paddingVertical: 12,
+    paddingHorizontal: 10,
     alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.03)",
+    backgroundColor: "rgba(255,255,255,0.04)",
   },
-  kindChipActive: {
+  kindChipAdmin: {
+    borderColor: "#F59E0B",
+  },
+  kindChipActiveUser: {
     borderColor: colors.accent,
     backgroundColor: colors.accentSoft,
   },
+  kindChipActiveAdmin: {
+    borderColor: "#F59E0B",
+    backgroundColor: "rgba(245,158,11,0.18)",
+  },
   kindChipText: {
     color: colors.muted,
-    fontWeight: "700",
-    fontSize: 13,
+    fontWeight: "800",
+    fontSize: 15,
+    letterSpacing: 0.4,
+  },
+  kindChipTextAdmin: {
+    color: "#FBBF24",
   },
   kindChipTextActive: {
     color: colors.text,
+  },
+  kindChipHint: {
+    color: colors.muted,
+    fontSize: 11,
+    marginTop: 4,
   },
   card: {
     backgroundColor: "rgba(14,20,32,0.88)",
@@ -323,6 +375,16 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: spacing.md,
     textAlign: "center",
+  },
+  adminLinkWrap: {
+    marginTop: spacing.lg,
+    paddingVertical: 10,
+  },
+  adminLink: {
+    color: "#FBBF24",
+    textAlign: "center",
+    fontWeight: "700",
+    fontSize: 13,
   },
   orRow: {
     flexDirection: "row",
