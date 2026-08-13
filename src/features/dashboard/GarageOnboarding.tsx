@@ -64,8 +64,8 @@ export function GarageOnboarding({
         </div>
 
         <ol className="flex flex-col gap-3" aria-label="Setup steps">
-          {steps.map((step, index) => {
-            const Icon = ICONS[index];
+          {safeSteps.map((step, index) => {
+            const Icon = ICONS[index] ?? Car;
             const isActive = active === index;
             return (
               <li key={step.title}>
