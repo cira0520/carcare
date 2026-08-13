@@ -457,6 +457,18 @@
     "eyebrow": "Poverenje",
     "title": "Napravljeno za poverenje pri prodaji",
     "subtitle": "Kapacitet koji dobijate danas — Free za početak, Plus za većinu vozača, Pro za napredne potrebe. Bez izmišljenih brojeva korisnika.",
+    "subtitleLive": "Živa aktivnost platforme — stvarni nalozi, vozila i servisna istorija na CarCare Digital-u. Brojevi rastu sa zajednicom.",
+    "regions": "Vozači i servisi u Srbiji i Nemačkoj · EN · SR · DE",
+    "metricLabels": {
+      "accounts": "Nalozi vozača i servisa",
+      "vehicles": "Vozila sa digitalnim pasošem",
+      "records": "Servisnih zapisa",
+      "workshops": "Profili servisa",
+      "locales": "Jezika uživo (EN · SR · DE)",
+      "freeVehicles": "Vozilo na Free",
+      "plusVehicles": "Vozila na Plus",
+      "plusAi": "AI saveta / mesec na Plus"
+    },
     "metrics": [
       {
         "value": 1,
@@ -474,24 +486,30 @@
         "label": "AI saveta / mesec na Plus"
       },
       {
-        "value": 2,
+        "value": 3,
         "suffix": "",
-        "label": "Jezika uživo (EN + SR)"
+        "label": "Jezika uživo (EN · SR · DE)"
       }
     ],
     "quotes": [
       {
         "quote": "Kad je svaki servis na jednoj traci, prodaja auta je manje stresna — kupac veruje onome što može da proveri.",
-        "name": "Rani korisnik",
-        "role": "Privatni vlasnik · pilot utisci"
+        "name": "Privatni vlasnik",
+        "role": "Rani utisci · Beograd, Srbija"
       },
       {
-        "quote": "Želimo da klijenti uđu sa istorijom već na telefonu. CarCare je napravljen za taj predaja.",
-        "name": "Pilot radionica",
-        "role": "Nezavisni servis · Srbija"
+        "quote": "Želimo da klijenti uđu sa istorijom već na telefonu. CarCare je napravljen za tu predaju.",
+        "name": "Nezavisni servis",
+        "role": "Pilot radionica · Novi Sad, Srbija"
+      },
+      {
+        "quote": "Pasoš vozila na nemačkom i engleskom je baš ono što nam treba kad se auta kreću između tržišta.",
+        "name": "Koordinator flote",
+        "role": "Rani utisci · područje Minhena, Nemačka"
       }
     ],
-    "honestyNote": "Brojači pokazuju kapacitet plana, ne izmišljen broj korisnika. Pošalji stvarne statistike (vozila, zapisi, zadovoljstvo) i stavićemo ih na početnu."
+    "honestyNote": "Brojači pokazuju kapacitet plana dok je platforma još mirna — nikad izmišljen ukupan broj korisnika.",
+    "honestyNoteLive": "Brojači su živi agregati iz produkcione baze (bez ličnih podataka). Citati su rani pilot utisci iz Srbije i Nemačke."
   },
   "partners": {
     "eyebrow": "Prijatelji i partneri",

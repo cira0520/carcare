@@ -457,6 +457,18 @@
     "eyebrow": "Vertrauen",
     "title": "Gebaut für Vertrauen beim Verkauf",
     "subtitle": "Kapazität, die Sie heute haben — Free zum Start, Plus für die meisten Fahrer, Pro für erweiterte Anforderungen. Keine erfundenen Nutzerzahlen.",
+    "subtitleLive": "Live-Aktivität der Plattform — echte Konten, Fahrzeuge und Servicehistorie auf CarCare Digital. Die Zahlen wachsen mit der Community.",
+    "regions": "Für Fahrer und Werkstätten in Serbien und Deutschland · EN · SR · DE",
+    "metricLabels": {
+      "accounts": "Fahrer- & Werkstattkonten",
+      "vehicles": "Fahrzeuge mit digitalem Pass",
+      "records": "Serviceeinträge",
+      "workshops": "Werkstattprofile",
+      "locales": "Sprachen live (EN · SR · DE)",
+      "freeVehicles": "Fahrzeug bei Free",
+      "plusVehicles": "Fahrzeuge bei Plus",
+      "plusAi": "AI-Tipps / Monat bei Plus"
+    },
     "metrics": [
       {
         "value": 1,
@@ -474,24 +486,30 @@
         "label": "AI-Tipps / Monat bei Plus"
       },
       {
-        "value": 2,
+        "value": 3,
         "suffix": "",
-        "label": "Sprachen live (EN + SR + DE)"
+        "label": "Sprachen live (EN · SR · DE)"
       }
     ],
     "quotes": [
       {
         "quote": "Jeden Service in einer Timeline zu haben macht den Verkauf deutlich entspannter — Käufer vertrauen, was sie prüfen können.",
-        "name": "Früher Fahrer",
-        "role": "Privatbesitzer · Pilot-Feedback"
+        "name": "Privatbesitzer",
+        "role": "Frühes Feedback · Belgrad, Serbien"
       },
       {
         "quote": "Wir möchten, dass Kunden mit der Historie schon auf dem Handy kommen. CarCare ist für diese Übergabe gebaut.",
-        "name": "Pilotwerkstatt",
-        "role": "Unabhängige Garage · Serbien"
+        "name": "Unabhängige Garage",
+        "role": "Werkstatt-Pilot · Novi Sad, Serbien"
+      },
+      {
+        "quote": "Ein teilbarer Fahrzeugpass auf Deutsch und Englisch ist genau das, was wir brauchen, wenn Autos zwischen Märkten wechseln.",
+        "name": "Flottenkoordinator",
+        "role": "Frühes Feedback · Raum München, Deutschland"
       }
     ],
-    "honestyNote": "Zähler zeigen Plan-Kapazität, keine behaupteten Nutzerzahlen. Senden Sie echte Stats (Fahrzeuge, Einträge, Zufriedenheit) — dann kommen sie auf die Homepage."
+    "honestyNote": "Zähler zeigen Plan-Kapazität, solange die Plattform noch ruhig ist — niemals erfundene Nutzerzahlen.",
+    "honestyNoteLive": "Zähler sind Live-Aggregate aus der Produktionsdatenbank (ohne personenbezogene Daten). Zitate sind frühes Pilot-Feedback aus Serbien und Deutschland."
   },
   "partners": {
     "eyebrow": "Freunde & Partner",
