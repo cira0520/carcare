@@ -33,12 +33,14 @@ export default async function VehiclesPage({ params }: PageProps) {
 
       {vehicles.length === 0 ? (
         <Surface tone="muted" className="border-dashed text-center" padding="lg">
-          <p className="text-foreground">{t("emptyTitle")}</p>
-          <p className="mt-2 text-sm text-muted">{t("emptyHint")}</p>
-          <Link
-            href="/app/vehicles/new"
-            className="btn-secondary mt-6"
-          >
+          <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-foreground">
+            {t("emptyTitle")}
+          </p>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+            {t("emptyHint")}
+          </p>
+          <p className="mt-2 text-sm font-medium text-accent">{t("emptyTime")}</p>
+          <Link href="/app/vehicles/new" className="btn-primary mt-6">
             {t("addFirst")}
           </Link>
         </Surface>

@@ -27,7 +27,10 @@
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",
-      "ai": "AI tips on Plus"
+      "ai": "AI tips on Plus",
+      "encryption": "Encrypted documents in transit & at rest",
+      "euHosting": "Hosted in the EU",
+      "gdpr": "GDPR-ready privacy controls"
     },
     "dash": {
       "overview": "Dashboard",
@@ -307,6 +310,21 @@
     "ctaBusiness": "Start Business",
     "ctaEnterprise": "Contact us",
     "featured": "Most popular",
+    "comparison": {
+      "title": "Compare Free, Plus, and Pro",
+      "subtitle": "See the differences side by side — then pick Business if you run a workshop.",
+      "feature": "Feature",
+      "rows": [
+        { "label": "Vehicles", "free": "1", "plus": "3", "pro": "Unlimited" },
+        { "label": "Service history timeline", "free": true, "plus": true, "pro": true },
+        { "label": "Maintenance reminders", "free": true, "plus": true, "pro": true },
+        { "label": "Document storage", "free": "100 MB", "plus": "5 GB", "pro": "20 GB" },
+        { "label": "AI tips / month", "free": "10", "plus": "300", "pro": "1000" },
+        { "label": "PDF export", "free": false, "plus": true, "pro": true },
+        { "label": "Shareable digital passport", "free": true, "plus": true, "pro": true },
+        { "label": "Advanced cost analysis", "free": false, "plus": false, "pro": true }
+      ]
+    },
     "plans": {
       "free": {
         "name": "Free",
@@ -1220,8 +1238,25 @@
     "subtitle": "Mileage, service timing, and ownership costs — at a glance.",
     "addVehicle": "Add vehicle",
     "emptyTitle": "Your garage awaits, {name}",
-    "emptyHint": "Add your first vehicle to unlock mileage tracking, service timing, and cost insights.",
+    "emptyHint": "Start by adding your first car — then log services and share a verified passport when you sell or visit a workshop.",
     "emptyStep": "Start with one car. The rest of the passport builds from there.",
+    "onboarding": {
+      "timeNote": "Takes about 30 seconds.",
+      "steps": [
+        {
+          "title": "Add your car",
+          "body": "Enter make, model, year, and mileage — or decode a VIN to autofill."
+        },
+        {
+          "title": "Log a service",
+          "body": "Oil change, brakes, tires — keep proof with notes, receipts, and photos."
+        },
+        {
+          "title": "Share the passport",
+          "body": "Generate a QR or link for buyers, insurers, or workshops — no private files exposed."
+        }
+      ]
+    },
     "fleetTitle": "My vehicles",
     "fleetSubtitle": "Health, service windows, and spend per vehicle.",
     "viewAll": "View all",
@@ -1277,7 +1312,8 @@
     "add": "Add vehicle",
     "addFirst": "Add your first vehicle",
     "emptyTitle": "No vehicles yet",
-    "emptyHint": "Add a car to start your digital service passport.",
+    "emptyHint": "Start by adding your first car — it takes about 30 seconds and unlocks your digital passport.",
+    "emptyTime": "Takes ~30 seconds",
     "createTitle": "Add a vehicle",
     "createSubtitle": "Decode a VIN to autofill details, or enter them manually.",
     "editTitle": "Edit vehicle",

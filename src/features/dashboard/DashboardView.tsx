@@ -14,6 +14,7 @@ import type {
 } from "./service";
 import { toBcp47 } from "@/lib/i18n/locale";
 import { DashboardMobileDownload } from "./DashboardMobileDownload";
+import { GarageOnboarding } from "./GarageOnboarding";
 
 type DashboardViewProps = {
   summary: DashboardSummary;
@@ -58,35 +59,23 @@ export async function DashboardView({
   const t = await getTranslations("dashboard");
 
   if (summary.vehicleCount === 0) {
+    const steps = t.raw("onboarding.steps") as {
+      title: string;
+      body: string;
+    }[];
+
     return (
-      <div className="panel-soft-diag overflow-hidden rounded-2xl border border-border/80 bg-surface text-foreground shadow-[var(--shadow-soft)]">
-        <div className="grid gap-8 px-6 py-12 md:grid-cols-[1.2fr_0.8fr] md:px-10 md:py-16">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-              {t("eyebrow")}
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-              {t("emptyTitle", { name: userName })}
-            </h1>
-            <p className="mt-4 max-w-md text-muted">{t("emptyHint")}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/app/vehicles/new" className="btn-primary">
-                {t("addVehicle")}
-              </Link>
-            </div>
-            <div className="mt-8">
-              <DashboardMobileDownload />
-            </div>
-          </div>
-          <div className="hidden items-end justify-end md:flex">
-            <div className="w-full max-w-xs border-l border-border pl-6">
-              <p className="font-[family-name:var(--font-display)] text-5xl font-semibold text-muted/30">
-                01
-              </p>
-              <p className="mt-2 text-sm text-muted">{t("emptyStep")}</p>
-            </div>
-          </div>
-        </div>
+      <div className="space-y-6">
+        <GarageOnboarding
+          name={userName}
+          eyebrow={t("eyebrow")}
+          title={t("emptyTitle")}
+          hint={t("emptyHint")}
+          cta={t("addVehicle")}
+          timeNote={t("onboarding.timeNote")}
+          steps={steps.slice(0, 3)}
+        />
+        <DashboardMobileDownload />
       </div>
     );
   }

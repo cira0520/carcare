@@ -4,6 +4,7 @@ import {
   LemonSqueezyBadge,
   NowPaymentsBadge,
 } from "@/components/landing/PaymentGateways";
+import { PricingComparisonTable } from "@/components/landing/PricingComparisonTable";
 import { PricingCards } from "@/components/landing/PricingCards";
 import { Reveal } from "@/components/ui/Reveal";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -83,6 +84,28 @@ export async function Pricing() {
             contactPrice: t("contactPrice"),
             plans,
           }}
+        />
+
+        <PricingComparisonTable
+          title={t("comparison.title")}
+          subtitle={t("comparison.subtitle")}
+          featureLabel={t("comparison.feature")}
+          freeName={t("plans.free.name")}
+          plusName={t("plans.premium.name")}
+          proName={t("plans.pro.name")}
+          rows={(
+            t.raw("comparison.rows") as {
+              label: string;
+              free: boolean | string;
+              plus: boolean | string;
+              pro: boolean | string;
+            }[]
+          ).map((row) => ({
+            label: row.label,
+            free: row.free,
+            plus: row.plus,
+            pro: row.pro,
+          }))}
         />
 
         <Reveal delay={100} className="landing-card mt-10 rounded-2xl p-6">

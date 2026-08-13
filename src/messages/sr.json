@@ -26,7 +26,10 @@
     "trust": {
       "passport": "Dokaz održavanja",
       "records": "Istorija za kupca",
-      "ai": "AI na Plus"
+      "ai": "AI na Plus",
+      "encryption": "Šifrovani dokumenti u prenosu i mirovanju",
+      "euHosting": "Hostovano u EU",
+      "gdpr": "GDPR kontrole privatnosti"
     },
     "dash": {
       "overview": "Dashboard",
@@ -306,6 +309,21 @@
     "ctaBusiness": "Pokreni Business",
     "ctaEnterprise": "Kontaktirajte nas",
     "featured": "Najpopularniji",
+    "comparison": {
+      "title": "Uporedite Free, Plus i Pro",
+      "subtitle": "Razlike na jednom mestu — Business ako vodite servis.",
+      "feature": "Funkcija",
+      "rows": [
+        { "label": "Vozila", "free": "1", "plus": "3", "pro": "Neograničeno" },
+        { "label": "Servisna istorija", "free": true, "plus": true, "pro": true },
+        { "label": "Podsetnici za održavanje", "free": true, "plus": true, "pro": true },
+        { "label": "Skladište dokumenata", "free": "100 MB", "plus": "5 GB", "pro": "20 GB" },
+        { "label": "AI saveti / mesec", "free": "10", "plus": "300", "pro": "1000" },
+        { "label": "PDF izvoz", "free": false, "plus": true, "pro": true },
+        { "label": "Deljivi digitalni pasoš", "free": true, "plus": true, "pro": true },
+        { "label": "Napredna analiza troškova", "free": false, "plus": false, "pro": true }
+      ]
+    },
     "plans": {
       "free": {
         "name": "Free",
@@ -1219,8 +1237,25 @@
     "subtitle": "Kilometraža, rokovi servisa i troškovi vlasništva — na jednom mestu.",
     "addVehicle": "Dodaj vozilo",
     "emptyTitle": "Vaša garaža čeka, {name}",
-    "emptyHint": "Dodajte prvo vozilo da otključate praćenje kilometraže, servisa i troškova.",
+    "emptyHint": "Počnite dodavanjem prvog auta — zatim beležite servise i podelite pasoš kad prodajete ili idete u radionicu.",
     "emptyStep": "Počnite sa jednim autom. Pasoš se gradi odavde.",
+    "onboarding": {
+      "timeNote": "Traje oko 30 sekundi.",
+      "steps": [
+        {
+          "title": "Dodajte auto",
+          "body": "Unesite marku, model, godinu i kilometražu — ili dekodirajte VIN za automatsko popunjavanje."
+        },
+        {
+          "title": "Zabeležite servis",
+          "body": "Ulje, kočnice, gume — čuvajte dokaz uz beleške, račune i fotografije."
+        },
+        {
+          "title": "Podelite pasoš",
+          "body": "Napravite QR ili link za kupce, osiguranje ili servis — bez izlaganja privatnih fajlova."
+        }
+      ]
+    },
     "fleetTitle": "Moja vozila",
     "fleetSubtitle": "Status, servisni prozor i troškovi po vozilu.",
     "viewAll": "Vidi sva",
@@ -1276,7 +1311,8 @@
     "add": "Dodaj vozilo",
     "addFirst": "Dodaj prvo vozilo",
     "emptyTitle": "Još nema vozila",
-    "emptyHint": "Dodajte automobil da pokrenete digitalni pasoš.",
+    "emptyHint": "Počnite dodavanjem prvog auta — traje oko 30 sekundi i otključava digitalni pasoš.",
+    "emptyTime": "Traje ~30 sekundi",
     "createTitle": "Dodaj vozilo",
     "createSubtitle": "Dekodirajte VIN da automatski popunite podatke, ili unesite ručno.",
     "editTitle": "Izmeni vozilo",

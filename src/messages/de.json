@@ -26,7 +26,10 @@
     "trust": {
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",
-      "ai": "AI-Tipps mit Plus"
+      "ai": "AI-Tipps mit Plus",
+      "encryption": "Verschlüsselte Dokumente in Transit & Ruhe",
+      "euHosting": "Hosting in der EU",
+      "gdpr": "DSGVO-konforme Privatsphäre"
     },
     "dash": {
       "overview": "Dashboard",
@@ -306,6 +309,21 @@
     "ctaBusiness": "Business starten",
     "ctaEnterprise": "Kontaktieren Sie uns",
     "featured": "Beliebteste Wahl",
+    "comparison": {
+      "title": "Free, Plus und Pro vergleichen",
+      "subtitle": "Unterschiede auf einen Blick — Business, wenn Sie eine Werkstatt betreiben.",
+      "feature": "Funktion",
+      "rows": [
+        { "label": "Fahrzeuge", "free": "1", "plus": "3", "pro": "Unbegrenzt" },
+        { "label": "Servicehistorie", "free": true, "plus": true, "pro": true },
+        { "label": "Wartungserinnerungen", "free": true, "plus": true, "pro": true },
+        { "label": "Dokumentspeicher", "free": "100 MB", "plus": "5 GB", "pro": "20 GB" },
+        { "label": "AI-Tipps / Monat", "free": "10", "plus": "300", "pro": "1000" },
+        { "label": "PDF-Export", "free": false, "plus": true, "pro": true },
+        { "label": "Teilbarer digitaler Pass", "free": true, "plus": true, "pro": true },
+        { "label": "Erweiterte Kostenanalyse", "free": false, "plus": false, "pro": true }
+      ]
+    },
     "plans": {
       "free": {
         "name": "Free",
@@ -1217,8 +1235,25 @@
     "subtitle": "Kilometerstand, Servicezeiten und Besitzkosten — auf einen Blick.",
     "addVehicle": "Fahrzeug hinzufügen",
     "emptyTitle": "Ihre Garage wartet, {name}",
-    "emptyHint": "Fügen Sie Ihr erstes Fahrzeug hinzu, um Kilometer-Tracking, Servicezeiten und Kosteneinblicke freizuschalten.",
+    "emptyHint": "Beginnen Sie mit dem ersten Auto — dann Services erfassen und den Pass teilen, wenn Sie verkaufen oder zur Werkstatt gehen.",
     "emptyStep": "Beginnen Sie mit einem Auto. Der Rest des Passes baut darauf auf.",
+    "onboarding": {
+      "timeNote": "Dauert etwa 30 Sekunden.",
+      "steps": [
+        {
+          "title": "Auto hinzufügen",
+          "body": "Marke, Modell, Jahr und Kilometerstand eingeben — oder VIN dekodieren zum Autofill."
+        },
+        {
+          "title": "Service erfassen",
+          "body": "Öl, Bremsen, Reifen — Nachweis mit Notizen, Belegen und Fotos behalten."
+        },
+        {
+          "title": "Pass teilen",
+          "body": "QR oder Link für Käufer, Versicherer oder Werkstätten — ohne private Dateien."
+        }
+      ]
+    },
     "fleetTitle": "Meine Fahrzeuge",
     "fleetSubtitle": "Zustand, Servicefenster und Ausgaben pro Fahrzeug.",
     "viewAll": "Alle anzeigen",
@@ -1274,7 +1309,8 @@
     "add": "Fahrzeug hinzufügen",
     "addFirst": "Erstes Fahrzeug hinzufügen",
     "emptyTitle": "Noch keine Fahrzeuge",
-    "emptyHint": "Fügen Sie ein Auto hinzu, um Ihren digitalen Servicepass zu starten.",
+    "emptyHint": "Beginnen Sie mit dem ersten Auto — dauert etwa 30 Sekunden und startet Ihren digitalen Pass.",
+    "emptyTime": "Dauert ~30 Sekunden",
     "createTitle": "Fahrzeug hinzufügen",
     "createSubtitle": "VIN dekodieren zum Autofill — oder Daten manuell eingeben.",
     "editTitle": "Fahrzeug bearbeiten",
