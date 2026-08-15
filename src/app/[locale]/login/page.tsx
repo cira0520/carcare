@@ -1,4 +1,4 @@
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthShell } from "@/components/auth/AuthShell";
 import { LoginExperience } from "@/components/auth/LoginExperience";
 import { ensureBootstrapAdmin } from "@/features/admin/auth/bootstrap";
@@ -12,12 +12,18 @@ export default async function LoginPage({ params, searchParams }: PageProps) {
   const { locale } = await params;
   const { next, kind } = await searchParams;
   setRequestLocale(locale);
+  const t = await getTranslations("auth");
   await ensureBootstrapAdmin();
 
   const initialKind = kind === "admin" ? "admin" : "user";
 
   return (
-    <AuthShell>
+    <AuthShell
+      split
+      brandHeadline={t("brandHeadline")}
+      brandBody={t("brandBody")}
+      brandPoints={[t("brandPoint1"), t("brandPoint2"), t("brandPoint3")]}
+    >
       <LoginExperience
         locale={locale}
         next={next}
