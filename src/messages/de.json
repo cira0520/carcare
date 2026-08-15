@@ -26,7 +26,10 @@
     "trust": {
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",
-      "ai": "AI-Tipps mit Plus"
+      "ai": "AI-Tipps mit Plus",
+      "encryption": "Verschlüsselte Dokumente in Transit & Ruhe",
+      "euHosting": "Hosting in der EU",
+      "gdpr": "DSGVO-konforme Privatsphäre"
     },
     "dash": {
       "overview": "Dashboard",
@@ -383,6 +386,61 @@
         "Hervorgehobenes Marketplace-Inserat"
       ],
       "note": "Diese Leistungen sind Roadmap-Punkte oder hängen von Partner-Integrationen ab; sie sind noch nicht in einem aktiven Abo enthalten oder berechnet."
+    },
+    "comparison": {
+      "title": "Free, Plus und Pro vergleichen",
+      "subtitle": "Unterschiede auf einen Blick — Business, wenn Sie eine Werkstatt betreiben.",
+      "feature": "Funktion",
+      "rows": [
+        {
+          "label": "Fahrzeuge",
+          "free": "1",
+          "plus": "3",
+          "pro": "Unbegrenzt"
+        },
+        {
+          "label": "Servicehistorie",
+          "free": true,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Wartungserinnerungen",
+          "free": true,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Dokumentspeicher",
+          "free": "100 MB",
+          "plus": "5 GB",
+          "pro": "20 GB"
+        },
+        {
+          "label": "AI-Tipps / Monat",
+          "free": "10",
+          "plus": "300",
+          "pro": "1000"
+        },
+        {
+          "label": "PDF-Export",
+          "free": false,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Teilbarer digitaler Pass",
+          "free": true,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Erweiterte Kostenanalyse",
+          "free": false,
+          "plus": false,
+          "pro": true
+        }
+      ]
     }
   },
   "footer": {
@@ -1314,7 +1372,24 @@
       "reasonGeneric": "Basierend auf dem letzten Serviceeintrag ist Wartungsaufmerksamkeit empfohlen.",
       "cta": "Fahrzeug öffnen"
     },
-    "healthBadge": "Zustand {score}"
+    "healthBadge": "Zustand {score}",
+    "onboarding": {
+      "timeNote": "Dauert etwa 30 Sekunden.",
+      "steps": [
+        {
+          "title": "Auto hinzufügen",
+          "body": "Marke, Modell, Jahr und Kilometerstand eingeben — oder VIN dekodieren zum Autofill."
+        },
+        {
+          "title": "Service erfassen",
+          "body": "Öl, Bremsen, Reifen — Nachweis mit Notizen, Belegen und Fotos behalten."
+        },
+        {
+          "title": "Pass teilen",
+          "body": "QR oder Link für Käufer, Versicherer oder Werkstätten — ohne private Dateien."
+        }
+      ]
+    }
   },
   "profile": {
     "title": "Ihr Profil",
@@ -1453,7 +1528,8 @@
       "analyzeDtcReason": "Für dieses Fahrzeug ist ein aktiver Diagnosecode hinterlegt.",
       "openAi": "KI öffnen"
     },
-    "intelligence": "Fahrzeug-Intelligenz"
+    "intelligence": "Fahrzeug-Intelligenz",
+    "emptyTime": "Dauert ~30 Sekunden"
   },
   "vehicleLinks": {
     "title": "Werkstatt-Historie",

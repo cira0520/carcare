@@ -27,7 +27,10 @@
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",
-      "ai": "AI tips on Plus"
+      "ai": "AI tips on Plus",
+      "encryption": "Encrypted documents in transit & at rest",
+      "euHosting": "Hosted in the EU",
+      "gdpr": "GDPR-ready privacy controls"
     },
     "dash": {
       "overview": "Dashboard",
@@ -384,6 +387,61 @@
         "Featured marketplace listing"
       ],
       "note": "These services are roadmap items or depend on partner integrations; they are not yet included in an active subscription or charged."
+    },
+    "comparison": {
+      "title": "Compare Free, Plus, and Pro",
+      "subtitle": "See the differences side by side — then pick Business if you run a workshop.",
+      "feature": "Feature",
+      "rows": [
+        {
+          "label": "Vehicles",
+          "free": "1",
+          "plus": "3",
+          "pro": "Unlimited"
+        },
+        {
+          "label": "Service history timeline",
+          "free": true,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Maintenance reminders",
+          "free": true,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Document storage",
+          "free": "100 MB",
+          "plus": "5 GB",
+          "pro": "20 GB"
+        },
+        {
+          "label": "AI tips / month",
+          "free": "10",
+          "plus": "300",
+          "pro": "1000"
+        },
+        {
+          "label": "PDF export",
+          "free": false,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Shareable digital passport",
+          "free": true,
+          "plus": true,
+          "pro": true
+        },
+        {
+          "label": "Advanced cost analysis",
+          "free": false,
+          "plus": false,
+          "pro": true
+        }
+      ]
     }
   },
   "footer": {
@@ -1317,7 +1375,24 @@
       "reasonGeneric": "Based on your last service record, maintenance attention is recommended.",
       "cta": "Open vehicle"
     },
-    "healthBadge": "Health {score}"
+    "healthBadge": "Health {score}",
+    "onboarding": {
+      "timeNote": "Takes about 30 seconds.",
+      "steps": [
+        {
+          "title": "Add your car",
+          "body": "Enter make, model, year, and mileage — or decode a VIN to autofill."
+        },
+        {
+          "title": "Log a service",
+          "body": "Oil change, brakes, tires — keep proof with notes, receipts, and photos."
+        },
+        {
+          "title": "Share the passport",
+          "body": "Generate a QR or link for buyers, insurers, or workshops — no private files exposed."
+        }
+      ]
+    }
   },
   "profile": {
     "title": "Your profile",
@@ -1456,7 +1531,8 @@
       "analyzeDtcReason": "An active diagnostic code is on file for this vehicle.",
       "openAi": "Open AI"
     },
-    "intelligence": "Vehicle Intelligence"
+    "intelligence": "Vehicle Intelligence",
+    "emptyTime": "Takes ~30 seconds"
   },
   "vehicleLinks": {
     "title": "Workshop history",

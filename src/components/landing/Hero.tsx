@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { HeroDashboard } from "./HeroDashboard";
-import { ShieldCheck, Database, Sparkles } from "lucide-react";
+import { ShieldCheck, Database, Sparkles, Lock, Server, Scale } from "lucide-react";
 
 export async function Hero() {
   const t = await getTranslations("hero");
@@ -69,6 +69,21 @@ export async function Hero() {
             <li className="inline-flex items-center gap-1.5">
               <Sparkles className="h-4 w-4 text-accent" strokeWidth={1.75} />
               {t("trust.ai")}
+            </li>
+          </ul>
+
+          <ul className="animate-rise-delay-3 mt-5 flex flex-wrap gap-2">
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
+              <Lock className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
+              {t("trust.encryption")}
+            </li>
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
+              <Server className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
+              {t("trust.euHosting")}
+            </li>
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
+              <Scale className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
+              {t("trust.gdpr")}
             </li>
           </ul>
         </div>
