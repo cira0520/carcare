@@ -2,7 +2,12 @@
 	email {$ACME_EMAIL}
 }
 
-{$DOMAIN:localhost} {
+# Apex + www (Cloudflare Full/strict needs a matching origin cert for www SNI)
+{$DOMAIN:localhost}, www.{$DOMAIN:localhost} {
+	# Canonical host: keep apex as primary URL
+	@www host www.{$DOMAIN:localhost}
+	redir @www https://{$DOMAIN:localhost}{uri} permanent
+
 	encode gzip zstd
 	header {
 		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
@@ -16,7 +21,6 @@
 		reverse_proxy umami:3000 {
 			header_up Host {host}
 			header_up X-Forwarded-Host {host}
-			header_up X-Forwarded-Proto {scheme}
 			header_up X-Real-IP {remote_host}
 		}
 	}
