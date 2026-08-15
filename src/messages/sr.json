@@ -2157,10 +2157,35 @@
       "amountDue": "Iznos: €{price}",
       "autoNote": "Nakon što mreža potvrdi uplatu, plan se aktivira automatski. Možete zatvoriti stranicu fakture i vratiti se ovde.",
       "pay": "Nastavi na crypto checkout",
-      "redirecting": "Otvaranje checkout-a…"
+      "redirecting": "Otvaranje checkout-a…",
+      "notReady": "Crypto plaćanje je skoro spremno. Novčanik još nije povezan — proveri uskoro ili nam piši da dogovorimo uplatu.",
+      "selectAsset": "Token / mreža",
+      "sendExact": "Pošalji",
+      "amountFiat": "≈ €{price} u {asset}",
+      "network": "Mreža: {network}",
+      "volatileNote": "Za BTC / ETH / BNB pošalji trenutni tržišni ekvivalent cene plana. Stablecoini (USDT/USDC) treba da odgovaraju iznosu u eurima 1:1.",
+      "addressLabel": "Adresa novčanika",
+      "copy": "Kopiraj",
+      "copied": "Kopirano",
+      "memo": "U memo/napomenu transfera (ako postoji) upiši email naloga: {email}",
+      "manualNote": "Aktivacija je za sada ručna (obično u roku od jednog radnog dana nakon potvrde tx).",
+      "txHashLabel": "Hash transakcije (opciono)",
+      "txHashPlaceholder": "Nalepi tx id / hash ako ga imaš",
+      "notify": "Platio sam — obavesti office",
+      "notifySending": "Šaljem…",
+      "notifySent": "Obaveštenje poslato",
+      "notifySuccess": "Hvala — poslali smo email na {email}. Plan aktiviramo nakon potvrde uplate.",
+      "notifyErrors": {
+        "unauthorized": "Prijavite se ponovo.",
+        "rate_limited": "Previše obaveštenja. Pokušajte kasnije.",
+        "invalid_plan": "Neispravan plan.",
+        "not_ready": "Crypto plaćanja još nisu spremna.",
+        "send_failed": "Email nije poslat. Pokušajte ponovo ili pišite na office@carcaredigital.com."
+      }
     },
     "lemonReadyNotLive": "Plaćanje karticom uskoro.",
-    "lemonNotConfigured": "Plaćanje karticom trenutno nije dostupno. Koristite crypto ispod ili nas kontaktirajte."
+    "lemonNotConfigured": "Plaćanje karticom trenutno nije dostupno. Koristite crypto ispod ili nas kontaktirajte.",
+    "stripeReadyNotLive": "Stripe ključevi postoje, ali javni checkout je još isključen (uključi u Admin → Billing → Stripe)."
   },
   "workshop": {
     "badge": "Portal za servise",
@@ -2871,6 +2896,32 @@
       "sourceDb": "Baza (admin)",
       "save": "Sačuvaj Lemon Squeezy",
       "saved": "Lemon Squeezy podešavanja sačuvana."
+    },
+    "stripeConfig": {
+      "title": "Stripe API ključevi",
+      "hint": "Nalepi ključeve iz Stripe Dashboard → Developers → API keys. Ostavi secret/webhook prazno da zadržiš postojeće. Price ID-jeve uzmi iz Products → Pricing (price_…).",
+      "secretKey": "Secret key (sk_test_… / sk_live_…)",
+      "secretKeyPlaceholder": "Nalepi novi secret key za zamenu…",
+      "clearSecretKey": "Obriši secret key iz baze (koristi env)",
+      "publishableKey": "Publishable key (pk_test_… / pk_live_…)",
+      "clearPublishableKey": "Obriši publishable key",
+      "webhookSecret": "Webhook signing secret (whsec_…)",
+      "webhookSecretPlaceholder": "Nalepi novi webhook secret za zamenu…",
+      "clearWebhookSecret": "Obriši webhook secret",
+      "checkoutEnabled": "Uključi javni Stripe checkout (sklanja Coming soon)",
+      "pricePremium": "Price ID — Plus mesečno (B2C)",
+      "pricePremiumYearly": "Price ID — Plus godišnje (B2C)",
+      "pricePro": "Price ID — Pro mesečno (B2C)",
+      "priceProYearly": "Price ID — Pro godišnje (B2C)",
+      "priceB2bStarter": "Price ID — B2B Starter",
+      "priceB2bPro": "Price ID — B2B Professional",
+      "priceB2bBusiness": "Price ID — B2B Business",
+      "status": "Aktivni izvor",
+      "sourceNone": "Nije podešeno",
+      "sourceEnv": "Environment varijabla",
+      "sourceDb": "Admin baza",
+      "save": "Sačuvaj Stripe podešavanja",
+      "saved": "Stripe podešavanja sačuvana."
     }
   },
   "whyItMatters": {

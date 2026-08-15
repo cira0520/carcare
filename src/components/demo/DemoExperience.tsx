@@ -14,27 +14,16 @@ import {
 } from "@/components/demo/demoData";
 import type { DemoProfile, DemoProfileId } from "@/components/demo/demoProfiles";
 import {
-  applyDemoPrices,
   getDemoProfile,
   marketplaceTierLabel,
 } from "@/components/demo/demoProfiles";
 import { DemoBusinessExperience } from "@/components/demo/DemoBusinessExperience";
-import { DemoMobileNav } from "@/components/demo/DemoMobileNav";
-import { OpenPassportLink } from "@/features/passport/OpenPassportLink";
-import { passportPublicPath } from "@/features/passport/token";
-import {
-  HistoryTrustMeter,
-  VerificationBadge,
-} from "@/features/service-book/VerificationBadge";
-import {
-  DEMO_VERIFIED_TRUST,
-} from "@/components/demo/demoTrustData";
-import { DemoTrustGuide } from "@/components/demo/DemoTrustGuide";
 import { DemoLocked } from "@/components/demo/DemoLocked";
 import {
   DemoProfilePicker,
   DemoProfileSwitcher,
 } from "@/components/demo/DemoProfilePicker";
+import { AppNavChip } from "@/components/ui/AppNavChip";
 import {
   LayoutDashboard,
   Car,
@@ -84,26 +73,13 @@ const NAV: { key: DemoTab; Icon: LucideIcon }[] = [
   { key: "profile", Icon: User },
 ];
 
-export function DemoExperience({
-  priceOverrides,
-}: {
-  priceOverrides?: {
-    free?: number | null;
-    premium?: number | null;
-    pro?: number | null;
-    business?: number | null;
-  };
-} = {}) {
+export function DemoExperience() {
   const t = useTranslations("demo");
   const [entered, setEntered] = useState(false);
   const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState<DemoTab>("dashboard");
   const [profileId, setProfileId] = useState<DemoProfileId>("pro");
-  const profiles = useMemo(
-    () => applyDemoPrices(priceOverrides ?? {}),
-    [priceOverrides],
-  );
-  const profile = profiles[profileId];
+  const profile = getDemoProfile(profileId);
 
   function enterDemo(e: React.FormEvent) {
     e.preventDefault();
@@ -140,11 +116,7 @@ export function DemoExperience({
             <p className="mt-2 text-sm text-muted">{t("loginSubtitle")}</p>
 
             <form onSubmit={enterDemo} className="mt-6 flex flex-col gap-4">
-              <DemoProfilePicker
-                value={profileId}
-                onChange={setProfileId}
-                profiles={profiles}
-              />
+              <DemoProfilePicker value={profileId} onChange={setProfileId} />
 
               <p className="rounded-lg border border-accent/25 bg-accent/10 px-3 py-2 text-xs text-foreground/90">
                 {t("hint")}
@@ -171,7 +143,6 @@ export function DemoExperience({
     return (
       <DemoBusinessExperience
         profile={profile}
-        profiles={profiles}
         onProfileChange={switchProfile}
         onExit={() => setEntered(false)}
       />
@@ -179,28 +150,24 @@ export function DemoExperience({
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden app-shell-bg text-foreground">
-      <div className="border-b border-accent/30 bg-accent/15 px-4 py-2 text-center text-xs sm:px-5 sm:text-sm md:px-8">
+    <div className="relative min-h-screen app-shell-bg text-foreground">
+      <div className="border-b border-accent/30 bg-accent/15 px-5 py-2.5 text-center text-sm md:px-8">
         <span className="font-medium text-accent">{t("bannerTitle")}</span>
-        <span className="mx-1.5 text-muted sm:mx-2">·</span>
+        <span className="mx-2 text-muted">·</span>
         <span className="text-muted">
           {t("profiles.viewingAs", { plan: profile.displayName })}
         </span>
       </div>
 
       <header className="sticky top-0 z-40 glass-nav">
-        <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
-          <div className="flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
             <BrandLogo variant="header" tone="onDark" />
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
                 {profile.displayName}
               </span>
-              <DemoProfileSwitcher
-                value={profileId}
-                onChange={switchProfile}
-                profiles={profiles}
-              />
+              <DemoProfileSwitcher value={profileId} onChange={switchProfile} />
               <button
                 type="button"
                 onClick={() => setEntered(false)}
@@ -211,19 +178,24 @@ export function DemoExperience({
               </button>
             </div>
           </div>
-          <DemoMobileNav
-            items={NAV}
-            active={tab}
-            onSelect={setTab}
-            labelFor={(key) => t(`nav.${key}`)}
-            ariaLabel={t("navLabel")}
-            menuLabel={t("navMenu")}
-            closeLabel={t("navClose")}
-          />
+          <nav
+            className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label={t("navLabel")}
+          >
+            {NAV.map(({ key, Icon }) => (
+              <AppNavChip
+                key={key}
+                label={t(`nav.${key}`)}
+                active={tab === key}
+                Icon={Icon}
+                onClick={() => setTab(key)}
+              />
+            ))}
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
+      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
         {tab === "dashboard" ? <DemoDashboard t={t} profile={profile} /> : null}
         {tab === "vehicles" ? <DemoVehicles t={t} profile={profile} /> : null}
         {tab === "expenses" ? <DemoExpenses t={t} /> : null}
@@ -231,16 +203,11 @@ export function DemoExperience({
         {tab === "reminders" ? <DemoReminders t={t} profile={profile} /> : null}
         {tab === "assistant" ? <DemoAssistant t={t} profile={profile} /> : null}
         {tab === "marketplace" ? <DemoMarketplace t={t} profile={profile} /> : null}
-        {tab === "passport" ? <DemoPassport t={t} profile={profile} /> : null}
+        {tab === "passport" ? <DemoPassport t={t} /> : null}
         {tab === "vin" ? <DemoVin t={t} profile={profile} /> : null}
         {tab === "billing" ? <DemoBilling t={t} profile={profile} /> : null}
         {tab === "profile" ? (
-          <DemoProfile
-            t={t}
-            profile={profile}
-            profiles={profiles}
-            onProfileChange={switchProfile}
-          />
+          <DemoProfile t={t} profile={profile} onProfileChange={switchProfile} />
         ) : null}
       </main>
     </div>
@@ -361,52 +328,26 @@ function DemoDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 
 function DemoVehicles({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const pdf = profile.entitlements!.pdfReports;
-  const ts = useTranslations("services");
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <header>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold">{t("nav.vehicles")}</h1>
         <p className="mt-1 text-sm text-muted">{t("vehicles.subtitle")}</p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">
         {visibleCars(profile).map(({ key, vin, locked }) => {
-          const isVerifiedDemo = key === "bmw";
           const inner = (
             <li className="hover-glow dash-card rounded-xl p-5">
-              <div className="flex flex-wrap items-start justify-between gap-2">
-                <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
-                  {t(`cars.${key}.name`)}
-                </p>
-                {isVerifiedDemo ? (
-                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
-                    <ShieldCheck className="h-3 w-3" aria-hidden />
-                    CarCare Verified
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
-                    <ShieldCheck className="h-3 w-3" aria-hidden />
-                    Verified
-                  </span>
-                )}
-              </div>
+              <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
+                {t(`cars.${key}.name`)}
+              </p>
               <p className="mt-1 text-sm text-muted">{t(`cars.${key}.meta`)}</p>
               {vin ? <p className="mt-2 font-mono text-xs text-muted">{vin}</p> : null}
               <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent">
                 <Wrench className="h-4 w-4" strokeWidth={1.75} />
                 {t(`cars.${key}.service`)}
               </p>
-              {isVerifiedDemo ? (
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <VerificationBadge
-                    status="workshop_confirmed"
-                    label={ts("verification.workshop_confirmed")}
-                  />
-                  <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-400">
-                    {ts("trust.levels.excellent")} · {DEMO_VERIFIED_TRUST.score}%
-                  </span>
-                </div>
-              ) : null}
               {pdf ? (
                 <button
                   type="button"
@@ -449,7 +390,6 @@ function DemoVehicles({ t, profile }: { t: DemoT; profile: DemoProfile }) {
           return <div key={key}>{inner}</div>;
         })}
       </ul>
-      <DemoTrustGuide sections={["compare", "verification"]} />
     </div>
   );
 }
@@ -629,236 +569,123 @@ function DemoMarketplace({ t, profile }: { t: DemoT; profile: DemoProfile }) {
   const showCertified = ent.marketplaceCertifiedBadge;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <header>
         <h1 className="text-2xl font-semibold">{t("nav.marketplace")}</h1>
         <p className="mt-1 text-sm text-muted">{t(`profiles.${profile.id}.marketplace`)}</p>
       </header>
 
-      <DemoTrustGuide sections={["marketplace", "compare", "verification"]} />
-
-      <section className="space-y-4 border-t border-border/60 pt-8">
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold">
-          {t("marketplace.yourListing")}
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div className="dash-card rounded-xl p-4">
-            <p className="text-xs text-muted">{t("marketplace.plan")}</p>
-            <p className="mt-1 text-lg font-semibold">{profile.displayName}</p>
-          </div>
-          <div className="dash-card rounded-xl p-4">
-            <p className="text-xs text-muted">{t("marketplace.maxTier")}</p>
-            <p className="mt-1 text-lg font-semibold text-accent">{tier}</p>
-          </div>
-          <div className="dash-card rounded-xl p-4">
-            <p className="text-xs text-muted">{t("marketplace.aiCopy")}</p>
-            <p className="mt-1 text-lg font-semibold">
-              {ent.marketplaceAi ? t("marketplace.included") : t("profiles.notIncluded")}
-            </p>
-          </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("marketplace.plan")}</p>
+          <p className="mt-1 text-lg font-semibold">{profile.displayName}</p>
         </div>
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("marketplace.maxTier")}</p>
+          <p className="mt-1 text-lg font-semibold text-accent">{tier}</p>
+        </div>
+        <div className="dash-card rounded-xl p-4">
+          <p className="text-xs text-muted">{t("marketplace.aiCopy")}</p>
+          <p className="mt-1 text-lg font-semibold">
+            {ent.marketplaceAi ? t("marketplace.included") : t("profiles.notIncluded")}
+          </p>
+        </div>
+      </div>
 
-        {showCertified ? (
+      {showCertified ? (
+        <div className="dash-card rounded-xl p-5">
+          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2 py-1 text-xs font-semibold text-emerald-300">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+            {t("marketplace.certifiedBadge")}
+          </span>
+          <p className="mt-3 text-xl font-semibold">{listing.title}</p>
+          <p className="text-2xl font-semibold text-accent">{listing.price}</p>
+          <p className="mt-4 text-sm text-muted">{listing.description}</p>
+        </div>
+      ) : (
+        <DemoLocked
+          title={t("profiles.lockedMarketplaceTitle")}
+          body={t("profiles.lockedMarketplaceBody")}
+          requiredPlan={ent.marketplaceMaxTrustTier === "basic" ? "plus" : "pro"}
+          planLabel={
+            ent.marketplaceMaxTrustTier === "basic"
+              ? t("profiles.requiresPlus")
+              : t("profiles.requiresPro")
+          }
+        >
           <div className="dash-card rounded-xl p-5">
-            <span className="inline-flex items-center gap-1 rounded-md border border-violet-500/40 bg-violet-500/15 px-2.5 py-1 text-xs font-semibold text-violet-300">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-              {t("marketplace.certifiedBadge")}
-            </span>
-            <p className="mt-3 text-xl font-semibold">{listing.title}</p>
-            <p className="text-2xl font-semibold text-accent">{listing.price}</p>
-            <p className="mt-4 text-sm text-muted">{listing.description}</p>
-            <p className="mt-3 text-xs text-muted">{t("marketplace.certifiedHint")}</p>
-          </div>
-        ) : ent.marketplaceMaxTrustTier === "verified" ? (
-          <div className="dash-card rounded-xl border border-sky-500/30 p-5">
-            <span className="inline-flex items-center gap-1 rounded-md border border-sky-500/40 bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-              CarCare Verified
-            </span>
-            <p className="mt-3 text-xl font-semibold">{listing.title}</p>
+            <p className="text-xl font-semibold">{listing.title}</p>
             <p className="text-muted">{listing.description}</p>
-            <p className="mt-3 text-xs text-muted">{t("marketplace.verifiedHint")}</p>
           </div>
-        ) : (
-          <DemoLocked
-            title={t("profiles.lockedMarketplaceTitle")}
-            body={t("profiles.lockedMarketplaceBody")}
-            requiredPlan="plus"
-            planLabel={t("profiles.requiresPlus")}
-          >
-            <div className="dash-card rounded-xl border border-zinc-500/30 p-5">
-              <span className="inline-flex rounded-md border border-zinc-500/40 bg-zinc-500/10 px-2.5 py-1 text-xs font-semibold text-zinc-400">
-                {t("marketplace.basicBadge")}
-              </span>
-              <p className="mt-3 text-xl font-semibold">{listing.title}</p>
-              <p className="text-muted">{listing.description}</p>
-              <p className="mt-3 text-xs text-amber-600 dark:text-amber-400">
-                {t("marketplace.basicHint")}
-              </p>
-            </div>
-          </DemoLocked>
-        )}
-      </section>
+        </DemoLocked>
+      )}
     </div>
   );
 }
 
-function DemoPassport({ t, profile }: { t: DemoT; profile: DemoProfile }) {
+function DemoPassport({ t }: { t: DemoT }) {
   const locale = useLocale();
-  const cars = visibleCars(profile);
-  const [vehicleKey, setVehicleKey] = useState<"bmw" | "focus">("bmw");
-  const selected = cars.find((c) => c.key === vehicleKey) ?? cars[0];
-  const activeKey = selected?.key ?? "bmw";
-  const token = activeKey === "bmw" ? "demo-bmw" : "demo-focus";
+  const token = "demo-bmw";
+  const publicPath = `/p/${token}`;
   const qrSrc = `/api/demo/passport-qr?locale=${locale}&token=${token}`;
-  const passportPath = passportPublicPath(token, locale);
-  const photoSrc = activeKey === "bmw" ? "/demo/bmw-520d.jpg" : "/demo/vw-golf.svg";
 
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-xl font-semibold sm:text-2xl">{t("nav.passport")}</h1>
+        <h1 className="text-2xl font-semibold">{t("nav.passport")}</h1>
         <p className="mt-1 text-sm text-muted">{t("passport.subtitle")}</p>
       </header>
-
-      <div className="flex flex-wrap gap-2">
-        {cars.map(({ key, locked }) => {
-          const label = t(`cars.${key}.name`);
-          if (locked) {
-            return (
-              <span
-                key={key}
-                className="inline-flex cursor-not-allowed items-center rounded-lg border border-border/60 px-3 py-2 text-sm text-muted opacity-60"
-              >
-                {label}
-              </span>
-            );
-          }
-          return (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setVehicleKey(key)}
-              className={`inline-flex rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                activeKey === key
-                  ? "border-accent bg-accent/15 text-foreground"
-                  : "border-border text-muted hover:border-accent/40"
-              }`}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,11rem)_1fr] lg:gap-6">
-        <div className="dash-card flex flex-col items-center rounded-xl p-4 sm:p-6">
-          <OpenPassportLink
-            token={token}
-            newTab
-            className="group flex flex-col items-center"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={qrSrc}
-              alt={t("passport.scanHint")}
-              width={160}
-              height={160}
-              className="w-full max-w-[10rem] rounded-lg border border-border bg-white p-2 transition group-hover:border-accent"
-            />
-            <p className="mt-3 text-center text-xs text-muted group-hover:text-accent">
-              {t("passport.openPreview")}
-            </p>
-          </OpenPassportLink>
+      <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
+        <div className="dash-card flex flex-col items-center rounded-xl p-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={qrSrc}
+            alt={t("passport.scanHint")}
+            width={160}
+            height={160}
+            className="rounded-lg border border-border bg-white p-2"
+          />
+          <p className="mt-3 text-center text-xs text-muted">{t("passport.scanHint")}</p>
         </div>
-
-        <div className="dash-card space-y-4 rounded-xl p-4 sm:p-5 text-sm">
-          <div className="overflow-hidden rounded-lg border border-border/80">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photoSrc}
-              alt={t(`cars.${activeKey}.name`)}
-              className="aspect-[16/10] w-full object-cover"
-            />
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              <ShieldCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              CarCare Verified
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-accent/15 px-2.5 py-1 text-xs font-semibold text-accent">
-              <FileText className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-              {t("passport.enabled")}
-            </span>
-          </div>
+        <div className="dash-card space-y-4 rounded-xl p-5 text-sm">
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
               {t("passport.vehicle")}
             </p>
-            <p className="mt-1 font-semibold">{t(`cars.${activeKey}.name`)}</p>
-            <p className="text-muted">{t(`cars.${activeKey}.meta`)}</p>
+            <p className="mt-1 font-semibold">{t("cars.bmw.name")}</p>
+            <p className="text-muted">{t("cars.bmw.meta")}</p>
           </div>
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
               {t("passport.publicUrl")}
             </p>
-            <OpenPassportLink
-              token={token}
-              newTab
-              className="mt-2 inline-flex text-sm font-semibold text-accent underline"
-            >
-              {t("passport.openPreview")}
-            </OpenPassportLink>
+            <p className="mt-1 break-all font-mono text-accent">
+              /{locale}/p/{token}
+            </p>
           </div>
+          <span className="inline-flex rounded-md bg-accent/15 px-2 py-1 text-xs font-semibold text-accent">
+            {t("passport.enabled")}
+          </span>
           <div>
             <p className="text-xs font-semibold tracking-wide text-muted uppercase">
               {t("passport.includes")}
             </p>
-            <ul className="mt-2 space-y-1.5 text-muted">
-              <li className="flex items-start gap-2">
-                <Wrench className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
-                {t("passport.itemHistory")}
-              </li>
-              <li className="flex items-start gap-2">
-                <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
-                {t("passport.itemDocs")}
-              </li>
-              <li className="flex items-start gap-2">
-                <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
-                {t("passport.itemScore")}
-              </li>
-              <li className="flex items-start gap-2">
-                <Gauge className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
-                {t("passport.itemRecommendation")}
-              </li>
+            <ul className="mt-2 space-y-1 text-muted">
+              <li>{t("passport.itemHistory")}</li>
+              <li>{t("passport.itemDocs")}</li>
+              <li>{t("passport.itemScore")}</li>
             </ul>
           </div>
-          <p className="text-sm leading-relaxed text-muted">{t(`passport.preview.${activeKey}`)}</p>
-          <OpenPassportLink
-            token={token}
-            newTab
-            className="btn-primary inline-flex w-full justify-center sm:w-fit"
+          <Link
+            href={publicPath}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary inline-flex w-fit"
           >
             {t("passport.openPreview")}
-          </OpenPassportLink>
+          </Link>
         </div>
       </div>
-
-      <section className="dash-card overflow-hidden rounded-xl">
-        <div className="border-b border-border/70 px-4 py-3 sm:px-5">
-          <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-            {t("passport.embeddedPreview")}
-          </p>
-        </div>
-        <iframe
-          title={t(`cars.${activeKey}.name`)}
-          src={passportPath}
-          className="h-[min(70vh,720px)] w-full border-0 bg-background"
-          loading="lazy"
-        />
-      </section>
-
-      <DemoTrustGuide sections={["compare", "verification"]} />
     </div>
   );
 }
@@ -955,12 +782,10 @@ function DemoBilling({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 function DemoProfile({
   t,
   profile,
-  profiles,
   onProfileChange,
 }: {
   t: DemoT;
   profile: DemoProfile;
-  profiles: Record<DemoProfileId, DemoProfile>;
   onProfileChange: (id: DemoProfileId) => void;
 }) {
   const ent = profile.entitlements!;
@@ -972,11 +797,7 @@ function DemoProfile({
         <p className="mt-1 text-sm text-muted">{t("profile.subtitle")}</p>
       </header>
 
-      <DemoProfilePicker
-        value={profile.id}
-        onChange={onProfileChange}
-        profiles={profiles}
-      />
+      <DemoProfilePicker value={profile.id} onChange={onProfileChange} />
 
       <div className="dash-card space-y-3 rounded-xl p-5 text-sm">
         <div className="flex justify-between">

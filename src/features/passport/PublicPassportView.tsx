@@ -15,19 +15,6 @@ import {
 import type { VerificationStatus } from "@/lib/db/schema/service-records";
 import { VERIFICATION_STATUSES } from "@/lib/db/schema/service-records";
 import { toBcp47 } from "@/lib/i18n/locale";
-import {
-  Calendar,
-  Camera,
-  Car,
-  Cog,
-  FileText,
-  Fuel,
-  Gauge,
-  Hash,
-  ShieldCheck,
-  Wrench,
-  Zap,
-} from "lucide-react";
 
 type PublicPassportViewProps = {
   passport: PublicPassport;
@@ -51,10 +38,6 @@ export async function PublicPassportView({
   isDemo = false,
 }: PublicPassportViewProps) {
   const t = await getTranslations("passport");
-  const demoKey = passport.demoVehicleKey;
-  const td = demoKey
-    ? await getTranslations({ locale, namespace: "passport.demo" })
-    : null;
   const tv = await getTranslations("vehicles");
   const ts = await getTranslations("services");
   const tr = await getTranslations("reminders");
@@ -69,37 +52,33 @@ export async function PublicPassportView({
     ]),
   ) as Record<VerificationStatus, string>;
 
-  const specs: { label: string; value: string; Icon: typeof Calendar }[] = [
-    { label: tv("fields.year"), value: String(vehicle.year), Icon: Calendar },
-    { label: tv("fields.engine"), value: vehicle.engine || "—", Icon: Cog },
+  const specs: { label: string; value: string }[] = [
+    { label: tv("fields.year"), value: String(vehicle.year) },
+    { label: tv("fields.engine"), value: vehicle.engine || "—" },
     {
       label: tv("fields.bodyType"),
       value: vehicle.bodyType
         ? tv(`bodyType.${vehicle.bodyType}`)
         : "—",
-      Icon: Car,
     },
-    { label: tv("fields.fuel"), value: tv(`fuel.${vehicle.fuel}`), Icon: Fuel },
+    { label: tv("fields.fuel"), value: tv(`fuel.${vehicle.fuel}`) },
     {
       label: tv("fields.transmission"),
       value: tv(`transmission.${vehicle.transmission}`),
-      Icon: Cog,
     },
     {
       label: tv("fields.powerHp"),
       value: vehicle.powerHp ? `${vehicle.powerHp} HP` : "—",
-      Icon: Zap,
     },
-    { label: tv("fields.vin"), value: vehicle.vinMasked || "—", Icon: Hash },
+    { label: tv("fields.vin"), value: vehicle.vinMasked || "—" },
     {
       label: tv("fields.currentKm"),
       value: `${vehicle.currentKm.toLocaleString(locale)} km`,
-      Icon: Gauge,
     },
   ];
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
+    <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-3.5 md:px-8">
           <BrandLogo variant="header" tone="onLight" />
@@ -109,55 +88,17 @@ export async function PublicPassportView({
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8 sm:px-5 md:px-8 md:py-10">
-        {isDemo && td && demoKey ? (
-          <div className="mb-8 space-y-4">
-            <div className="rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm">
-              <p className="font-semibold text-accent">{t("demoBannerTitle")}</p>
-              <p className="mt-1 text-muted">{t("demoBannerBody")}</p>
-              <Link
-                href="/demo"
-                className="mt-3 inline-flex text-sm font-medium text-accent underline"
-              >
-                {t("demoBannerCta")}
-              </Link>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="dash-card rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5">
-                <div className="flex items-start gap-3">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                    <ShieldCheck className="h-5 w-5" strokeWidth={2} aria-hidden />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold tracking-[0.14em] text-emerald-600 uppercase dark:text-emerald-400">
-                      {td(`${demoKey}.verifiedBadge`)}
-                    </p>
-                    <p className="mt-2 font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
-                      {td(`${demoKey}.verifiedTitle`)}
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
-                      {td(`${demoKey}.verifiedBody`)}
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="dash-card rounded-xl p-5">
-                <div className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-accent" strokeWidth={2} aria-hidden />
-                  <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-                    {td("documentsTitle")}
-                  </p>
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-muted">
-                  {(td.raw(`${demoKey}.documents`) as string[]).map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+      <main className="mx-auto max-w-5xl px-5 py-10 md:px-8">
+        {isDemo ? (
+          <div className="mb-8 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-foreground">
+            <p className="font-semibold text-accent">{t("demoBannerTitle")}</p>
+            <p className="mt-1 text-muted">{t("demoBannerBody")}</p>
+            <Link
+              href="/demo"
+              className="mt-3 inline-flex text-sm font-medium text-accent underline"
+            >
+              {t("demoBannerCta")}
+            </Link>
           </div>
         ) : null}
         <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
@@ -192,16 +133,13 @@ export async function PublicPassportView({
               {t("sections.basics")}
             </h2>
             <dl className="mt-4 divide-y divide-border dash-card rounded-xl">
-              {specs.map(({ label, value, Icon }) => (
+              {specs.map((row) => (
                 <div
-                  key={label}
-                  className="grid grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 text-sm sm:grid-cols-[10rem_1fr]"
+                  key={row.label}
+                  className="grid grid-cols-[8rem_1fr] gap-3 px-4 py-3 text-sm md:grid-cols-[10rem_1fr]"
                 >
-                  <dt className="flex items-center gap-2 text-muted">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-accent/80" strokeWidth={2} aria-hidden />
-                    {label}
-                  </dt>
-                  <dd className="font-medium text-foreground sm:col-start-2">{value}</dd>
+                  <dt className="text-muted">{row.label}</dt>
+                  <dd className="font-medium text-foreground">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -222,31 +160,6 @@ export async function PublicPassportView({
             legend={trustLegend}
           />
         </div>
-
-        {isDemo && td && demoKey ? (
-          <section className="mt-8 overflow-hidden rounded-xl border border-accent/25 bg-gradient-to-br from-accent/15 to-transparent p-6 md:p-7">
-            <p className="text-xs font-semibold tracking-[0.16em] text-accent uppercase">
-              {td("recommendationTitle")}
-            </p>
-            <p className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
-              {td(`${demoKey}.recommendationVerdict`)}
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              {td(`${demoKey}.recommendationBody`)}
-            </p>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-              {(td.raw(`${demoKey}.highlights`) as string[]).map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2 rounded-lg border border-border/80 bg-background/60 px-3 py-2.5 text-sm text-foreground"
-                >
-                  <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" strokeWidth={2} aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
 
         <section className="mt-12">
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-foreground">
@@ -328,26 +241,12 @@ export async function PublicPassportView({
                               )}
                             />
                           </div>
-                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-                            <span>{dateLabel}</span>
-                            {service.odometerKm != null ? (
-                              <span className="inline-flex items-center gap-1">
-                                <Gauge className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                                {service.odometerKm.toLocaleString(locale)} km
-                              </span>
-                            ) : null}
-                            {service.workshop ? (
-                              <span className="inline-flex items-center gap-1">
-                                <Wrench className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
-                                {service.workshop}
-                              </span>
-                            ) : null}
-                            {service.imageCount > 0 ? (
-                              <span className="inline-flex items-center gap-1 rounded bg-background px-1.5 py-0.5 text-xs">
-                                <Camera className="h-3 w-3" strokeWidth={2} aria-hidden />
-                                {t("photoCount", { count: service.imageCount })}
-                              </span>
-                            ) : null}
+                          <p className="mt-1 text-sm text-muted">
+                            {dateLabel}
+                            {service.odometerKm != null
+                              ? ` · ${service.odometerKm.toLocaleString(locale)} km`
+                              : ""}
+                            {service.workshop ? ` · ${service.workshop}` : ""}
                           </p>
                         </div>
                         {service.costTotal ? (

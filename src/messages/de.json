@@ -665,7 +665,8 @@
           "rate_limited": "Zu viele Nachrichten von dieser Verbindung. Bitte später erneut versuchen.",
           "send_failed": "Die Nachricht konnte gerade nicht gesendet werden. Schreiben Sie an office@carcaredigital.com oder versuchen Sie es in Kürze erneut."
         }
-      }
+      },
+      "title": "Kontakt"
     },
     "privacy": {
       "eyebrow": "Rechtliches",
@@ -2155,10 +2156,23 @@
       "amountDue": "Fälliger Betrag: €{price}",
       "autoNote": "Nach Netzwerkbestätigung wird Ihr Plan automatisch freigeschaltet. Sie können die Rechnungsseite schließen und hierher zurückkehren.",
       "pay": "Weiter zum Krypto-Checkout",
-      "redirecting": "Checkout wird geöffnet…"
+      "redirecting": "Checkout wird geöffnet…",
+      "notReady": "Krypto-Checkout ist fast bereit. Das Empfangs-Wallet ist noch nicht verbunden — schauen Sie bald wieder vorbei oder schreiben Sie uns zur Zahlungsabsprache.",
+      "selectAsset": "Token / Netzwerk",
+      "sendExact": "Senden",
+      "amountFiat": "≈ €{price} in {asset}",
+      "network": "Netzwerk: {network}",
+      "volatileNote": "Für BTC / ETH / BNB senden Sie das aktuelle Marktäquivalent des Planpreises. Stablecoins (USDT/USDC) sollten dem Euro-Betrag 1:1 entsprechen.",
+      "addressLabel": "Wallet-Adresse",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "memo": "In der Transfer-Notiz/Memo (falls verfügbar) Ihre Konto-E-Mail angeben: {email}",
+      "manualNote": "Die Freischaltung erfolgt vorerst manuell (meist innerhalb eines Werktags nach Bestätigung der Tx).",
+      "notify": "Ich habe bezahlt — E-Mail-Bestätigung"
     },
     "lemonReadyNotLive": "Kartenzahlung demnächst verfügbar.",
-    "lemonNotConfigured": "Kartenzahlung vorübergehend nicht verfügbar. Nutzen Sie Krypto unten oder kontaktieren Sie uns."
+    "lemonNotConfigured": "Kartenzahlung vorübergehend nicht verfügbar. Nutzen Sie Krypto unten oder kontaktieren Sie uns.",
+    "stripeReadyNotLive": "Stripe-Keys sind vorhanden, aber der öffentliche Checkout ist noch aus (aktivieren unter Admin → Abrechnung → Stripe)."
   },
   "workshop": {
     "badge": "Werkstattportal",
@@ -2863,6 +2877,32 @@
       "sourceDb": "Datenbank (Admin)",
       "save": "Lemon-Squeezy-Einstellungen speichern",
       "saved": "Lemon-Squeezy-Einstellungen gespeichert."
+    },
+    "stripeConfig": {
+      "title": "Stripe API-Keys",
+      "hint": "Keys aus Stripe Dashboard → Developers → API keys einfügen. Secret/Webhook leer lassen, um den aktuellen Wert zu behalten. Price-IDs kommen von Products → Pricing (price_…).",
+      "secretKey": "Secret Key (sk_test_… / sk_live_…)",
+      "secretKeyPlaceholder": "Neuen Secret Key zum Ersetzen einfügen…",
+      "clearSecretKey": "Datenbank-Secret-Key löschen (Fallback auf Env)",
+      "publishableKey": "Publishable Key (pk_test_… / pk_live_…)",
+      "clearPublishableKey": "Publishable Key löschen",
+      "webhookSecret": "Webhook-Signatur-Secret (whsec_…)",
+      "webhookSecretPlaceholder": "Neues Webhook-Secret zum Ersetzen einfügen…",
+      "clearWebhookSecret": "Webhook-Secret löschen",
+      "checkoutEnabled": "Öffentlichen Stripe-Checkout aktivieren (entfernt „Demnächst“)",
+      "pricePremium": "Price ID — Plus monatlich (B2C)",
+      "pricePremiumYearly": "Price ID — Plus jährlich (B2C)",
+      "pricePro": "Price ID — Pro monatlich (B2C)",
+      "priceProYearly": "Price ID — Pro jährlich (B2C)",
+      "priceB2bStarter": "Price ID — B2B Starter",
+      "priceB2bPro": "Price ID — B2B Professional",
+      "priceB2bBusiness": "Price ID — B2B Business",
+      "status": "Aktive Quelle",
+      "sourceNone": "Nicht konfiguriert",
+      "sourceEnv": "Umgebungsvariable",
+      "sourceDb": "Admin-Datenbank",
+      "save": "Stripe-Einstellungen speichern",
+      "saved": "Stripe-Einstellungen gespeichert."
     }
   },
   "whyItMatters": {

@@ -25,8 +25,6 @@ export type DemoProfileConfig = {
   displayName: string;
   priceLabel: string;
   hint: string;
-  /** Short one-liner for login demo picker */
-  tagline: string;
   vehicleSlots: number;
   aiUsed: number;
   aiLimit: number;
@@ -39,11 +37,10 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     id: "free",
     plan: "free",
     displayName: "Free",
-    priceLabel: "€0",
-    hint: "1 vehicle · 10 AI/mo",
-    tagline: "1 car · basic AI · start free",
+    priceLabel: "Free",
+    hint: "1 vehicle · 10 AI/mo · no PDF",
     vehicleSlots: 1,
-    aiUsed: 3,
+    aiUsed: 10,
     aiLimit: 10,
     pdfReports: false,
     isWorkshop: false,
@@ -52,10 +49,9 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     id: "plus",
     plan: "premium",
     displayName: "Plus",
-    priceLabel: "€5.99/mo",
-    hint: "3 vehicles · PDF reports",
-    tagline: "3 cars · PDF reports · more AI",
-    vehicleSlots: 3,
+    priceLabel: "€4.99/mo",
+    hint: "3 vehicles · 300 AI/mo · PDF",
+    vehicleSlots: 2,
     aiUsed: 48,
     aiLimit: 300,
     pdfReports: true,
@@ -65,10 +61,9 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     id: "pro",
     plan: "pro",
     displayName: "Pro",
-    priceLabel: "€14.99/mo",
-    hint: "Unlimited · full passport",
-    tagline: "Unlimited cars · full passport · max AI",
-    vehicleSlots: 99,
+    priceLabel: "€9.99/mo",
+    hint: "Unlimited vehicles · 1000 AI/mo",
+    vehicleSlots: 2,
     aiUsed: 24,
     aiLimit: 1000,
     pdfReports: true,
@@ -78,12 +73,11 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     id: "business",
     plan: "business",
     displayName: "Business",
-    priceLabel: "€49.99/mo",
-    hint: "Workshop portal",
-    tagline: "Workshop portal · team · work orders",
+    priceLabel: "€99.99/mo",
+    hint: "Workshop portal · team · work orders",
     vehicleSlots: 0,
-    aiUsed: 40,
-    aiLimit: 100,
+    aiUsed: 186,
+    aiLimit: 5000,
     pdfReports: true,
     isWorkshop: true,
   },
@@ -142,12 +136,12 @@ export const demoVehicles: Vehicle[] = [
   },
   {
     id: "demo-focus",
-    make: "Volkswagen",
-    model: "Golf",
-    year: 2018,
+    make: "Ford",
+    model: "Focus",
+    year: 2016,
     fuel: "Petrol",
     transmission: "Manual",
-    vin: "WVWZZZ1KZAW000001",
+    vin: "WF0DEMOFOCUS0001",
     currentKm: 61700,
     engine: "1.5",
   },
@@ -160,7 +154,7 @@ const servicesByVehicle: Record<string, ServiceRecord[]> = {
       type: "oil",
       servedAt: "2026-03-12",
       odometerKm: 122700,
-      workshop: "Northside Motors",
+      workshop: "Auto Servis Novi",
       notes: "Oil + filters",
       costTotal: "240",
       currency: "EUR",
@@ -170,7 +164,7 @@ const servicesByVehicle: Record<string, ServiceRecord[]> = {
       type: "brakes",
       servedAt: "2025-11-02",
       odometerKm: 118200,
-      workshop: "Northside Motors",
+      workshop: "Auto Servis Novi",
       notes: "Front pads",
       costTotal: "310",
       currency: "EUR",
@@ -259,9 +253,9 @@ export function mockDemoVinDecode(vin: string): DemoVinDecode | null {
 
   if (normalized.startsWith("WF0")) {
     return {
-      make: "Volkswagen",
-      model: "Golf",
-      year: 2018,
+      make: "Ford",
+      model: "Focus",
+      year: 2016,
       fuel: "Petrol",
       transmission: "Manual",
       engine: "1.5 L",
@@ -312,10 +306,6 @@ function demoPassportToken(vehicleId: string): string {
   return `demo-${vehicleId}`;
 }
 
-function passportPublicPath(token: string, locale: string) {
-  return `/${locale}/p/${token}`;
-}
-
 function demoWebBase(): string {
   return (
     process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") ||
@@ -323,10 +313,11 @@ function demoWebBase(): string {
   );
 }
 
-export function getDemoPassport(vehicleId: string, locale = "en"): PassportState {
+export function getDemoPassport(vehicleId: string): PassportState {
   const token = demoPassportToken(vehicleId);
+  const locale = "en";
   const base = demoWebBase();
-  const publicUrl = `${base}${passportPublicPath(token, locale)}`;
+  const publicUrl = `${base}/${locale}/p/${token}`;
 
   return {
     enabled: true,

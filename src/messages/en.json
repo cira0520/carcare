@@ -2158,10 +2158,35 @@
       "amountDue": "Amount due: €{price}",
       "autoNote": "After the network confirms your payment, your plan is activated automatically. You can close the invoice page and return here.",
       "pay": "Continue to crypto checkout",
-      "redirecting": "Opening checkout…"
+      "redirecting": "Opening checkout…",
+      "notReady": "Crypto checkout is almost ready. The receiving wallet is not connected yet — check back soon, or email us to arrange payment.",
+      "selectAsset": "Token / network",
+      "sendExact": "Send",
+      "amountFiat": "≈ €{price} in {asset}",
+      "network": "Network: {network}",
+      "volatileNote": "For BTC / ETH / BNB, send the current market equivalent of the plan price. Stablecoins (USDT/USDC) should match the euro amount 1:1.",
+      "addressLabel": "Wallet address",
+      "copy": "Copy",
+      "copied": "Copied",
+      "memo": "In the transfer memo/note (if available), include your account email: {email}",
+      "manualNote": "Activation is manual for now (usually within one business day after we confirm the tx).",
+      "txHashLabel": "Transaction hash (optional)",
+      "txHashPlaceholder": "Paste tx id / hash if you have it",
+      "notify": "I paid — notify office",
+      "notifySending": "Sending…",
+      "notifySent": "Notification sent",
+      "notifySuccess": "Thanks — we emailed {email}. We’ll activate your plan after we confirm the payment.",
+      "notifyErrors": {
+        "unauthorized": "Please sign in again.",
+        "rate_limited": "Too many notifications. Try again later.",
+        "invalid_plan": "Invalid plan.",
+        "not_ready": "Crypto payments are not ready yet.",
+        "send_failed": "Could not send the email. Try again or write to office@carcaredigital.com."
+      }
     },
     "lemonReadyNotLive": "Card checkout is coming soon.",
-    "lemonNotConfigured": "Card checkout is temporarily unavailable. Use crypto below or contact us."
+    "lemonNotConfigured": "Card checkout is temporarily unavailable. Use crypto below or contact us.",
+    "stripeReadyNotLive": "Stripe keys are present, but public checkout is still off (enable in Admin → Billing → Stripe)."
   },
   "workshop": {
     "badge": "Workshop portal",
@@ -2872,6 +2897,32 @@
       "sourceDb": "Database (admin)",
       "save": "Save Lemon Squeezy settings",
       "saved": "Lemon Squeezy settings saved."
+    },
+    "stripeConfig": {
+      "title": "Stripe API keys",
+      "hint": "Paste keys from Stripe Dashboard → Developers → API keys. Leave secret/webhook blank to keep the current value. Price IDs come from Products → Pricing (price_…).",
+      "secretKey": "Secret key (sk_test_… / sk_live_…)",
+      "secretKeyPlaceholder": "Paste new secret key to replace…",
+      "clearSecretKey": "Clear database secret key (fall back to env)",
+      "publishableKey": "Publishable key (pk_test_… / pk_live_…)",
+      "clearPublishableKey": "Clear publishable key",
+      "webhookSecret": "Webhook signing secret (whsec_…)",
+      "webhookSecretPlaceholder": "Paste new webhook secret to replace…",
+      "clearWebhookSecret": "Clear webhook secret",
+      "checkoutEnabled": "Enable public Stripe checkout (removes Coming soon)",
+      "pricePremium": "Price ID — Plus monthly (B2C)",
+      "pricePremiumYearly": "Price ID — Plus yearly (B2C)",
+      "pricePro": "Price ID — Pro monthly (B2C)",
+      "priceProYearly": "Price ID — Pro yearly (B2C)",
+      "priceB2bStarter": "Price ID — B2B Starter",
+      "priceB2bPro": "Price ID — B2B Professional",
+      "priceB2bBusiness": "Price ID — B2B Business",
+      "status": "Active source",
+      "sourceNone": "Not configured",
+      "sourceEnv": "Environment variable",
+      "sourceDb": "Admin database",
+      "save": "Save Stripe settings",
+      "saved": "Stripe settings saved."
     }
   },
   "whyItMatters": {
