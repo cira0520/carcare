@@ -1120,7 +1120,7 @@
   },
   "auth": {
     "loginTitle": "Welcome back",
-    "loginSubtitle": "Sign in to continue to CarCare Digital.",
+    "loginSubtitle": "Sign in to your vehicle dashboard.",
     "registerTitle": "Create your account",
     "registerSubtitle": "Choose how you want to use CarCare Digital.",
     "email": "Email",
@@ -1140,7 +1140,7 @@
     "errors": {
       "validation": "Please check the form and try again.",
       "email_taken": "An account with this email already exists.",
-      "invalid_credentials": "Invalid email or password.",
+      "invalid_credentials": "We couldn't sign you in. Please check your email and password and try again.",
       "rate_limited": "Too many attempts. Please wait a few minutes and try again.",
       "server": "Something went wrong. Please try again.",
       "unauthorized": "Please sign in again."
@@ -1195,11 +1195,18 @@
     "emailHint": "We'll use this to sign you in and send booking updates.",
     "workshopEmailHint": "Prefer a business email if you have one — you can set a public workshop email next.",
     "registerWorkshopSubmit": "Create account & continue",
-    "choosePathEyebrow": "Get started"
+    "choosePathEyebrow": "Get started",
+    "brandHeadline": "Your car.\nYour history.\nYour intelligence.",
+    "brandBody": "The digital vehicle passport that keeps maintenance, diagnostics, and AI assistance in one place.",
+    "brandPoint1": "Trusted service history with evidence",
+    "brandPoint2": "Health and integrity — clearly separated",
+    "brandPoint3": "AI that uses your real vehicle data",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "app": {
-    "dashboard": "Dashboard",
-    "vehicles": "Vehicles",
+    "dashboard": "Home",
+    "vehicles": "Garage",
     "expenses": "Expenses",
     "fuel": "Fuel",
     "reminders": "Reminders",
@@ -1212,18 +1219,23 @@
     "welcome": "Hello, {name}",
     "dashboardHint": "Manage your vehicles and keep a complete digital history.",
     "openProfile": "Edit profile",
-    "openVehicles": "My vehicles"
+    "openVehicles": "My vehicles",
+    "navHome": "Home",
+    "navGarage": "Garage",
+    "navAi": "AI",
+    "navCosts": "Costs",
+    "navMore": "More"
   },
   "dashboard": {
-    "eyebrow": "Garage overview",
+    "eyebrow": "My Garage",
     "title": "Welcome back, {name}",
     "subtitle": "Mileage, service timing, and ownership costs — at a glance.",
     "addVehicle": "Add vehicle",
     "emptyTitle": "Your garage awaits, {name}",
     "emptyHint": "Add your first vehicle to unlock mileage tracking, service timing, and cost insights.",
     "emptyStep": "Start with one car. The rest of the passport builds from there.",
-    "fleetTitle": "My vehicles",
-    "fleetSubtitle": "Health, service windows, and spend per vehicle.",
+    "fleetTitle": "Your Garage",
+    "fleetSubtitle": "Health, integrity signals, and what needs attention.",
     "viewAll": "View all",
     "none": "No records yet",
     "notScheduled": "Not scheduled",
@@ -1248,6 +1260,41 @@
       "title": "Get the Android app",
       "subtitle": "Install CarCare on your phone — same garage, passport, and AI as the web.",
       "apkCta": "Download APK"
+    },
+    "viewVehicle": "View vehicle",
+    "greeting": {
+      "morning": "Good morning, {name}.",
+      "afternoon": "Good afternoon, {name}.",
+      "evening": "Good evening, {name}."
+    },
+    "scores": {
+      "health": "Vehicle Health",
+      "integrity": "Vehicle Integrity",
+      "healthHint": "How healthy the vehicle appears from available maintenance data.",
+      "integrityHint": "How trustworthy and complete the history appears from verification evidence.",
+      "insufficientHealth": "Not enough service data yet — unknown, not a negative fact."
+    },
+    "levels": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "low": "Low",
+      "insufficient": "Insufficient data"
+    },
+    "why": "Why?",
+    "attention": {
+      "title": "Needs your attention",
+      "empty": "Nothing urgent right now.",
+      "overdueDesc": "Service window appears overdue based on your records.",
+      "dueSoonDesc": "Service is approaching based on your records."
+    },
+    "nextAction": {
+      "title": "Your next recommended action",
+      "overdueTitle": "Schedule service for {vehicle}",
+      "dueTitle": "Plan service for {vehicle}",
+      "reasonKm": "Records suggest the next service window is near {km} km.",
+      "reasonGeneric": "Based on your last service record, maintenance attention is recommended.",
+      "cta": "Open vehicle"
     }
   },
   "profile": {
@@ -1272,8 +1319,8 @@
     }
   },
   "vehicles": {
-    "title": "My vehicles",
-    "subtitle": "Your digital garage — add cars and keep their records.",
+    "title": "My Garage",
+    "subtitle": "Your personal vehicle collection and digital passports.",
     "add": "Add vehicle",
     "addFirst": "Add your first vehicle",
     "emptyTitle": "No vehicles yet",
@@ -1366,6 +1413,25 @@
       "invalid_image_type": "Photo must be JPEG, PNG or WebP.",
       "image_too_large": "Photo must be 5 MB or smaller.",
       "plan_limit_vehicles": "Vehicle limit reached for your plan. Upgrade in Billing."
+    },
+    "garageEyebrow": "My Garage",
+    "backToGarage": "Back to Garage",
+    "overview": {
+      "eyebrow": "Vehicle overview",
+      "ai": "AI",
+      "more": "More",
+      "dtcActive": "DTC",
+      "maintenance": "Maintenance",
+      "documents": "Documents",
+      "noDocuments": "No documents yet",
+      "noDocumentsHint": "Upload registration or invoices to strengthen your passport.",
+      "reminderDue": "A reminder needs attention.",
+      "serviceOverdue": "Log your next service",
+      "serviceSoon": "Service is approaching",
+      "serviceReason": "Based on the interval from your last recorded service — not a medical diagnosis.",
+      "analyzeDtc": "Analyze {code} with AI",
+      "analyzeDtcReason": "An active diagnostic code is on file for this vehicle.",
+      "openAi": "Open AI"
     }
   },
   "vehicleLinks": {
@@ -1865,7 +1931,11 @@
       "no_api_key": "AI is not configured (missing OPENAI_API_KEY).",
       "openai": "The AI service failed. Try again shortly.",
       "server": "Something went wrong. Try again."
-    }
+    },
+    "pageEyebrow": "CarCare AI",
+    "usingVehicle": "Using: {vehicle}",
+    "contextBadge": "Vehicle context",
+    "noVehiclesHint": "Add a vehicle so the assistant can use real service history and diagnostics."
   },
   "faults": {
     "title": "Faults & DTC codes",

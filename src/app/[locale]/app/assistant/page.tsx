@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
-import { Link } from "@/i18n/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { listVehiclesForUser } from "@/features/vehicles/service";
 import { getAdvisorPanelData } from "@/features/advisor/service";
@@ -9,7 +8,8 @@ import { VehiclePicker } from "@/features/advisor/VehiclePicker";
 import { listFaultsForVehicle } from "@/features/faults/service";
 import { FaultsPanel } from "@/features/faults/FaultsPanel";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Surface } from "@/components/ui/Surface";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Car, Sparkles } from "lucide-react";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -30,13 +30,17 @@ export default async function AssistantPage({ params, searchParams }: PageProps)
   if (vehicles.length === 0) {
     return (
       <div>
-        <PageHeader title={t("pageTitle")} subtitle={t("pageSubtitle")} />
-        <Surface tone="muted" className="border-dashed px-6 py-10 text-center">
-          <p className="text-sm text-muted">{t("noVehicles")}</p>
-          <Link href="/app/vehicles/new" className="btn-primary mt-4">
-            {t("addVehicle")}
-          </Link>
-        </Surface>
+        <PageHeader
+          eyebrow={t("pageEyebrow")}
+          title={t("pageTitle")}
+          subtitle={t("pageSubtitle")}
+        />
+        <EmptyState
+          icon={Car}
+          title={t("noVehicles")}
+          description={t("noVehiclesHint")}
+          action={{ href: "/app/vehicles/new", label: t("addVehicle") }}
+        />
       </div>
     );
   }
@@ -53,7 +57,19 @@ export default async function AssistantPage({ params, searchParams }: PageProps)
 
   return (
     <div>
-      <PageHeader title={t("pageTitle")} subtitle={t("pageSubtitle")} />
+      <PageHeader
+        eyebrow={t("pageEyebrow")}
+        title={t("pageTitle")}
+        subtitle={t("usingVehicle", {
+          vehicle: `${selected.make} ${selected.model} · ${selected.year}`,
+        })}
+        actions={
+          <span className="inline-flex items-center gap-1.5 rounded-xl border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-semibold text-accent">
+            <Sparkles className="h-3.5 w-3.5" strokeWidth={2} aria-hidden />
+            {t("contextBadge")}
+          </span>
+        }
+      />
 
       <div>
         <VehiclePicker

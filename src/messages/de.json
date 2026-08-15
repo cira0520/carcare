@@ -1118,7 +1118,7 @@
   },
   "auth": {
     "loginTitle": "Willkommen zurück",
-    "loginSubtitle": "Melden Sie sich an, um fortzufahren.",
+    "loginSubtitle": "Melden Sie sich in Ihrem Fahrzeug-Dashboard an.",
     "registerTitle": "Konto erstellen",
     "registerSubtitle": "Wählen Sie, wie Sie CarCare Digital nutzen möchten.",
     "email": "E-Mail",
@@ -1138,7 +1138,7 @@
     "errors": {
       "validation": "Bitte prüfen Sie das Formular und versuchen Sie es erneut.",
       "email_taken": "Ein Konto mit dieser E-Mail existiert bereits.",
-      "invalid_credentials": "Ungültige E-Mail-Adresse oder ungültiges Passwort.",
+      "invalid_credentials": "Anmeldung fehlgeschlagen. Bitte E-Mail und Passwort prüfen und erneut versuchen.",
       "rate_limited": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
       "server": "Etwas ist schiefgelaufen. Läuft die Datenbank?",
       "unauthorized": "Bitte melden Sie sich erneut an."
@@ -1193,11 +1193,18 @@
     "emailHint": "Für Anmeldung und Terminbenachrichtigungen.",
     "workshopEmailHint": "Geschäftliche E-Mail bevorzugt — öffentliche Werkstatt-E-Mail im nächsten Schritt.",
     "registerWorkshopSubmit": "Konto erstellen und weiter",
-    "choosePathEyebrow": "Loslegen"
+    "choosePathEyebrow": "Loslegen",
+    "brandHeadline": "Ihr Auto.\nIhre Historie.\nIhre Intelligenz.",
+    "brandBody": "Der digitale Fahrzeugpass für Wartung, Diagnose und KI-Assistenten an einem Ort.",
+    "brandPoint1": "Vertrauenswürdige Servicehistorie mit Nachweisen",
+    "brandPoint2": "Zustand und Integrität — klar getrennt",
+    "brandPoint3": "KI auf Basis Ihrer echten Fahrzeugdaten",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen"
   },
   "app": {
-    "dashboard": "Dashboard",
-    "vehicles": "Fahrzeuge",
+    "dashboard": "Start",
+    "vehicles": "Garage",
     "expenses": "Kosten",
     "fuel": "Tanken",
     "reminders": "Erinnerungen",
@@ -1209,18 +1216,23 @@
     "welcome": "Hallo, {name}",
     "dashboardHint": "Verwalten Sie Ihre Fahrzeuge und halten Sie eine vollständige digitale Historie.",
     "openProfile": "Profil bearbeiten",
-    "openVehicles": "Meine Fahrzeuge"
+    "openVehicles": "Meine Fahrzeuge",
+    "navHome": "Start",
+    "navGarage": "Garage",
+    "navAi": "KI",
+    "navCosts": "Kosten",
+    "navMore": "Mehr"
   },
   "dashboard": {
-    "eyebrow": "Garage im Überblick",
+    "eyebrow": "Meine Garage",
     "title": "Willkommen zurück, {name}",
     "subtitle": "Kilometerstand, Servicezeiten und Besitzkosten — auf einen Blick.",
     "addVehicle": "Fahrzeug hinzufügen",
     "emptyTitle": "Ihre Garage wartet, {name}",
     "emptyHint": "Fügen Sie Ihr erstes Fahrzeug hinzu, um Kilometer-Tracking, Servicezeiten und Kosteneinblicke freizuschalten.",
     "emptyStep": "Beginnen Sie mit einem Auto. Der Rest des Passes baut darauf auf.",
-    "fleetTitle": "Meine Fahrzeuge",
-    "fleetSubtitle": "Zustand, Servicefenster und Ausgaben pro Fahrzeug.",
+    "fleetTitle": "Ihre Garage",
+    "fleetSubtitle": "Zustand, Integritätssignale und was Aufmerksamkeit braucht.",
     "viewAll": "Alle anzeigen",
     "none": "Noch keine Einträge",
     "notScheduled": "Nicht geplant",
@@ -1245,6 +1257,41 @@
       "title": "Android-App holen",
       "subtitle": "Dieselbe Garage, Pass und KI wie im Web — direkt aufs Handy.",
       "apkCta": "APK herunterladen"
+    },
+    "viewVehicle": "Fahrzeug öffnen",
+    "greeting": {
+      "morning": "Guten Morgen, {name}.",
+      "afternoon": "Guten Tag, {name}.",
+      "evening": "Guten Abend, {name}."
+    },
+    "scores": {
+      "health": "Fahrzeugzustand",
+      "integrity": "Fahrzeugintegrität",
+      "healthHint": "Wie gesund das Fahrzeug anhand verfügbarer Wartungsdaten wirkt.",
+      "integrityHint": "Wie vertrauenswürdig und vollständig die Historie anhand der Nachweise wirkt.",
+      "insufficientHealth": "Noch nicht genug Servicedaten — unbekannt, keine Negativaussage."
+    },
+    "levels": {
+      "excellent": "Ausgezeichnet",
+      "good": "Gut",
+      "fair": "Mittel",
+      "low": "Niedrig",
+      "insufficient": "Unzureichende Daten"
+    },
+    "why": "Warum?",
+    "attention": {
+      "title": "Braucht Aufmerksamkeit",
+      "empty": "Derzeit nichts Dringendes.",
+      "overdueDesc": "Laut Aufzeichnung ist das Servicefenster überfällig.",
+      "dueSoonDesc": "Laut Aufzeichnung steht bald ein Service an."
+    },
+    "nextAction": {
+      "title": "Nächste empfohlene Aktion",
+      "overdueTitle": "Service für {vehicle} planen",
+      "dueTitle": "Service für {vehicle} vorbereiten",
+      "reasonKm": "Die Aufzeichnungen deuten auf ein Servicefenster bei ca. {km} km hin.",
+      "reasonGeneric": "Basierend auf dem letzten Serviceeintrag ist Wartungsaufmerksamkeit empfohlen.",
+      "cta": "Fahrzeug öffnen"
     }
   },
   "profile": {
@@ -1269,8 +1316,8 @@
     }
   },
   "vehicles": {
-    "title": "Meine Fahrzeuge",
-    "subtitle": "Ihre digitale Garage — Autos hinzufügen und deren Einträge führen.",
+    "title": "Meine Garage",
+    "subtitle": "Ihre Fahrzeugsammlung und digitalen Pässe.",
     "add": "Fahrzeug hinzufügen",
     "addFirst": "Erstes Fahrzeug hinzufügen",
     "emptyTitle": "Noch keine Fahrzeuge",
@@ -1363,6 +1410,25 @@
       "invalid_image_type": "Foto muss JPEG, PNG oder WebP sein.",
       "image_too_large": "Foto darf maximal 5 MB groß sein.",
       "plan_limit_vehicles": "Fahrzeuglimit Ihres Plans erreicht. Upgrade unter Abrechnung."
+    },
+    "garageEyebrow": "Meine Garage",
+    "backToGarage": "Zurück zur Garage",
+    "overview": {
+      "eyebrow": "Fahrzeugübersicht",
+      "ai": "KI",
+      "more": "Mehr",
+      "dtcActive": "DTC",
+      "maintenance": "Wartung",
+      "documents": "Dokumente",
+      "noDocuments": "Noch keine Dokumente",
+      "noDocumentsHint": "Laden Sie Zulassung oder Rechnungen hoch, um den Pass zu stärken.",
+      "reminderDue": "Eine Erinnerung braucht Aufmerksamkeit.",
+      "serviceOverdue": "Nächsten Service erfassen",
+      "serviceSoon": "Service steht bevor",
+      "serviceReason": "Basierend auf dem Intervall seit dem letzten Service — keine technische Diagnose.",
+      "analyzeDtc": "{code} mit KI analysieren",
+      "analyzeDtcReason": "Für dieses Fahrzeug ist ein aktiver Diagnosecode hinterlegt.",
+      "openAi": "KI öffnen"
     }
   },
   "vehicleLinks": {
@@ -1862,7 +1928,11 @@
       "no_api_key": "AI ist nicht konfiguriert (fehlender OPENAI_API_KEY).",
       "openai": "Der AI-Dienst ist fehlgeschlagen. Bitte gleich erneut versuchen.",
       "server": "Etwas ist schiefgelaufen. Bitte erneut versuchen."
-    }
+    },
+    "pageEyebrow": "CarCare KI",
+    "usingVehicle": "Nutzt: {vehicle}",
+    "contextBadge": "Fahrzeugkontext",
+    "noVehiclesHint": "Fügen Sie ein Fahrzeug hinzu, damit der Assistent echte Service- und Diagnosedaten nutzen kann."
   },
   "faults": {
     "title": "Fehler & DTC-Codes",
