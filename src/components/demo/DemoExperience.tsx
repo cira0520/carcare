@@ -14,6 +14,7 @@ import {
 } from "@/components/demo/demoData";
 import type { DemoProfile, DemoProfileId } from "@/components/demo/demoProfiles";
 import {
+  applyDemoPrices,
   getDemoProfile,
   marketplaceTierLabel,
 } from "@/components/demo/demoProfiles";
@@ -73,13 +74,26 @@ const NAV: { key: DemoTab; Icon: LucideIcon }[] = [
   { key: "profile", Icon: User },
 ];
 
-export function DemoExperience() {
+export function DemoExperience({
+  priceOverrides,
+}: {
+  priceOverrides?: {
+    free?: number | null;
+    premium?: number | null;
+    pro?: number | null;
+    business?: number | null;
+  };
+} = {}) {
   const t = useTranslations("demo");
   const [entered, setEntered] = useState(false);
   const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState<DemoTab>("dashboard");
   const [profileId, setProfileId] = useState<DemoProfileId>("pro");
-  const profile = getDemoProfile(profileId);
+  const profiles = useMemo(
+    () => applyDemoPrices(priceOverrides ?? {}),
+    [priceOverrides],
+  );
+  const profile = profiles[profileId];
 
   function enterDemo(e: React.FormEvent) {
     e.preventDefault();
