@@ -25,6 +25,8 @@ import {
   DemoProfileSwitcher,
 } from "@/components/demo/DemoProfilePicker";
 import { AppNavChip } from "@/components/ui/AppNavChip";
+import { Badge, type BadgeTone } from "@/components/ui/Badge";
+import { DemoAppBottomNav } from "@/components/demo/DemoAppBottomNav";
 import {
   LayoutDashboard,
   Car,
@@ -44,6 +46,7 @@ import {
   FileText,
   ShieldCheck,
   Download,
+  ArrowRight,
   type LucideIcon,
 } from "lucide-react";
 
@@ -85,6 +88,9 @@ export function DemoExperience({
   };
 } = {}) {
   const t = useTranslations("demo");
+  const td = useTranslations("dashboard");
+  const ta = useTranslations("app");
+  const locale = useLocale();
   const [entered, setEntered] = useState(false);
   const [pending, startTransition] = useTransition();
   const [tab, setTab] = useState<DemoTab>("dashboard");
@@ -174,7 +180,7 @@ export function DemoExperience({
       </div>
 
       <header className="sticky top-0 z-40 glass-nav">
-        <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <div className="mx-auto max-w-[var(--content-max)] px-5 md:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
             <BrandLogo variant="header" tone="onDark" />
             <div className="flex flex-wrap items-center gap-2">
@@ -193,7 +199,7 @@ export function DemoExperience({
             </div>
           </div>
           <nav
-            className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="app-nav-scroll hidden gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 md:flex lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             aria-label={t("navLabel")}
           >
             {NAV.map(({ key, Icon }) => (
@@ -209,9 +215,18 @@ export function DemoExperience({
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
-        {tab === "dashboard" ? <DemoDashboard t={t} profile={profile} /> : null}
-        {tab === "vehicles" ? <DemoVehicles t={t} profile={profile} /> : null}
+      <main className="app-shell-main mx-auto max-w-[var(--content-max)] px-5 py-8 pb-24 md:px-8 md:py-10 md:pb-10">
+        {tab === "dashboard" ? (
+          <DemoDashboard
+            t={t}
+            td={td}
+            locale={locale}
+            profile={profile}
+            onOpenVehicles={() => setTab("vehicles")}
+            onOpenReminders={() => setTab("reminders")}
+          />
+        ) : null}
+        {tab === "vehicles" ? <DemoVehicles t={t} td={td} locale={locale} profile={profile} /> : null}
         {tab === "expenses" ? <DemoExpenses t={t} /> : null}
         {tab === "fuel" ? <DemoFuel t={t} /> : null}
         {tab === "reminders" ? <DemoReminders t={t} profile={profile} /> : null}
@@ -224,6 +239,19 @@ export function DemoExperience({
           <DemoProfile t={t} profile={profile} onProfileChange={switchProfile} />
         ) : null}
       </main>
+
+      <DemoAppBottomNav
+        active={tab}
+        onSelect={(key) => setTab(key)}
+        ariaLabel={t("navLabel")}
+        labels={{
+          dashboard: ta("navHome"),
+          vehicles: ta("navGarage"),
+          assistant: ta("navAi"),
+          expenses: ta("navCosts"),
+          profile: ta("navMore"),
+        }}
+      />
     </div>
   );
 }
@@ -234,9 +262,27 @@ type DemoT = {
 };
 
 const ALL_CARS = [
-  { key: "bmw", vin: DEMO_VIN },
-  { key: "focus", vin: null as string | null },
-] as const;
+  {
+    key: "bmw" as const,
+    vin: DEMO_VIN,
+    year: 2019,
+    km: 124_500,
+    health: 86,
+    integrity: 78,
+    status: "good" as const,
+    statusTone: "success" as BadgeTone,
+  },
+  {
+    key: "focus" as const,
+    vin: null as string | null,
+    year: 2018,
+    km: 61_700,
+    health: 64,
+    integrity: 55,
+    status: "due_soon" as const,
+    statusTone: "warning" as BadgeTone,
+  },
+];
 
 function visibleCars(profile: DemoProfile) {
   return ALL_CARS.map((car, index) => ({
@@ -245,163 +291,381 @@ function visibleCars(profile: DemoProfile) {
   }));
 }
 
-function DemoDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
+type Td = {
+  (key: string): string;
+  (key: string, values: Record<string, string | number>): string;
+};
+
+function DemoDashboard({
+  t,
+  td,
+  locale,
+  profile,
+  onOpenVehicles,
+  onOpenReminders,
+}: {
+  t: DemoT;
+  td: Td;
+  locale: string;
+  profile: DemoProfile;
+  onOpenVehicles: () => void;
+  onOpenReminders: () => void;
+}) {
   const ent = profile.entitlements!;
   const cars = visibleCars(profile);
+  const dueCount = cars.filter((c) => !c.locked && c.status !== "good").length;
   const metrics = useMemo(
     () => [
       {
-        label: t("dash.metricVehicles"),
-        value: `${Math.min(profile.vehicleSlotsShown, ALL_CARS.length)} / ${ent.maxVehicles}`,
+        label: td("metrics.vehicles"),
+        value: `${Math.min(profile.vehicleSlotsShown, ALL_CARS.length)}`,
         Icon: Car,
       },
-      { label: t("dash.metricKm"), value: profile.id === "free" ? "124,500 km" : "186,200 km", Icon: Gauge },
-      { label: t("dash.metricCosts"), value: profile.id === "free" ? "€746" : "€2,140", Icon: Wallet },
-      { label: t("dash.metricDue"), value: "1", Icon: TriangleAlert },
+      {
+        label: td("metrics.mileage"),
+        value:
+          profile.id === "free"
+            ? "124,500 km"
+            : "186,200 km",
+        Icon: Gauge,
+      },
+      {
+        label: td("metrics.costs"),
+        value: profile.id === "free" ? "€746" : "€2,140",
+        Icon: Wallet,
+      },
+      {
+        label: td("metrics.attention"),
+        value: String(Math.max(dueCount, 1)),
+        Icon: TriangleAlert,
+      },
     ],
-    [t, profile, ent.maxVehicles],
+    [td, profile, ent.maxVehicles, dueCount],
   );
+
+  const attentionCar = cars.find((c) => !c.locked && c.status === "due_soon");
 
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-2xl bg-steel text-hero-ink shadow-[var(--shadow-soft)]">
-        <div className="absolute inset-0 mesh-bg-dark opacity-90" aria-hidden />
-        <div className="relative px-6 py-8 md:px-10 md:py-10">
-          <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-            {t("dash.eyebrow")}
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-semibold tracking-[0.18em] text-accent uppercase">
+            {td("eyebrow")}
           </p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
             {t("dash.greeting")}
           </h1>
-          <p className="mt-2 max-w-lg text-hero-ink/70">
+          <p className="mt-2 max-w-lg text-sm text-muted md:text-base">
             {t(`profiles.${profile.id}.dashboard`)}
           </p>
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold text-accent">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
             {t("profiles.viewingAs", { plan: profile.displayName })}
           </p>
-          <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/10 pt-8 lg:grid-cols-4 sm:gap-6">
-            {metrics.map(({ label, value, Icon }) => (
-              <div key={label} className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-accent">
-                  <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
-                </span>
-                <div>
-                  <p className="text-xs tracking-[0.14em] text-hero-ink/55 uppercase">{label}</p>
-                  <p className="mt-1.5 font-[family-name:var(--font-display)] text-2xl font-semibold">{value}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
+        <button type="button" onClick={onOpenVehicles} className="btn-primary">
+          {td("viewAll")}
+        </button>
+      </header>
+
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {metrics.map(({ label, value, Icon }) => (
+          <div key={label} className="dash-card rounded-2xl p-4 md:p-5">
+            <div className="flex items-start gap-3">
+              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-surface-elevated text-accent">
+                <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] tracking-[0.14em] text-muted uppercase">
+                  {label}
+                </p>
+                <p className="mt-1 truncate font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-foreground">
+                  {value}
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
       </section>
 
-      <section>
-        <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold">{t("dash.fleet")}</h2>
-        <ul className="mt-4 space-y-4">
-          {cars.map(({ key, vin, locked }) => {
-            const card = (
-              <li key={key} className="hover-glow dash-card overflow-hidden rounded-xl">
-                <div className="grid lg:grid-cols-[11rem_1fr]">
-                  <div className="flex min-h-[8rem] items-center justify-center bg-[linear-gradient(135deg,#1e3a5f_0%,#0f172a_100%)]">
-                    <Car className="h-10 w-10 text-accent/70" strokeWidth={1.5} />
-                  </div>
-                  <div className="p-5">
-                    <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
-                      {t(`cars.${key}.name`)}
+      {attentionCar ? (
+        <section className="relative overflow-hidden rounded-2xl border border-accent/25 bg-accent/5 p-5 md:p-6">
+          <p className="text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
+            {td("nextAction.title")}
+          </p>
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-foreground">
+            {td("nextAction.dueTitle", {
+              vehicle: t(`cars.${attentionCar.key}.name`),
+            })}
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+            {td("nextAction.reasonKm", { km: "1,800" })}
+          </p>
+          <button
+            type="button"
+            onClick={onOpenReminders}
+            className="btn-primary mt-5 inline-flex !py-2.5"
+          >
+            {td("nextAction.cta")}
+            <ArrowRight className="ml-1.5 h-4 w-4" strokeWidth={2} aria-hidden />
+          </button>
+        </section>
+      ) : null}
+
+      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <section>
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-foreground">
+                {td("fleetTitle")}
+              </h2>
+              <p className="mt-1 text-sm text-muted">{td("fleetSubtitle")}</p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenVehicles}
+              className="text-sm font-medium text-accent hover:text-accent-strong"
+            >
+              {td("viewAll")}
+            </button>
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {cars.map((car) => {
+              const card = (
+                <DemoVehicleCard
+                  name={t(`cars.${car.key}.name`)}
+                  year={car.year}
+                  km={car.km}
+                  locale={locale}
+                  statusLabel={td(`status.${car.status}`)}
+                  statusTone={car.statusTone}
+                  healthScore={car.health}
+                  integrityScore={car.integrity}
+                  healthLabel={td("scores.health")}
+                  integrityLabel={td("scores.integrity")}
+                  viewLabel={td("viewVehicle")}
+                  onOpen={onOpenVehicles}
+                />
+              );
+
+              if (car.locked) {
+                return (
+                  <li key={car.key}>
+                    <DemoLocked
+                      title={t("profiles.lockedVehicleTitle")}
+                      body={t("profiles.lockedVehicleBody", {
+                        plan: getDemoProfile("plus").displayName,
+                      })}
+                      requiredPlan="plus"
+                      planLabel={t("profiles.requiresPlus")}
+                    >
+                      {card}
+                    </DemoLocked>
+                  </li>
+                );
+              }
+
+              return <li key={car.key}>{card}</li>;
+            })}
+          </ul>
+        </section>
+
+        <section className="dash-card rounded-2xl p-5 md:p-6">
+          <h2 className="font-[family-name:var(--font-display)] text-base font-semibold tracking-tight text-foreground md:text-lg">
+            {td("attention.title")}
+          </h2>
+          {attentionCar ? (
+            <ul className="mt-4 space-y-2">
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenReminders}
+                  className="flex w-full items-start gap-3 rounded-xl border border-border/50 bg-background/40 px-3 py-3 text-left transition-colors hover:border-accent/35 hover:bg-surface-elevated"
+                >
+                  <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border/70 bg-surface text-foreground">
+                    <TriangleAlert className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-sm font-semibold text-foreground">
+                        {t(`cars.${attentionCar.key}.name`)}
+                      </p>
+                      <Badge tone="warning">{td("status.due_soon")}</Badge>
+                    </div>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                      {td("attention.dueSoonDesc")}
                     </p>
-                    <p className="mt-1 text-sm text-muted">{t(`cars.${key}.meta`)}</p>
-                    {vin ? <p className="mt-1 font-mono text-xs text-muted">{vin}</p> : null}
-                    <p className="mt-4 text-sm text-muted">
-                      {t("dash.lastService")}: {t(`cars.${key}.service`)}
-                    </p>
                   </div>
-                </div>
+                </button>
               </li>
-            );
-
-            if (!locked) return card;
-
-            return (
-              <DemoLocked
-                key={key}
-                title={t("profiles.lockedVehicleTitle")}
-                body={t("profiles.lockedVehicleBody", { plan: getDemoProfile("plus").displayName })}
-                requiredPlan="plus"
-                planLabel={t("profiles.requiresPlus")}
-              >
-                {card}
-              </DemoLocked>
-            );
-          })}
-        </ul>
-      </section>
+            </ul>
+          ) : (
+            <p className="mt-3 text-sm text-muted">{td("attention.empty")}</p>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
 
-function DemoVehicles({ t, profile }: { t: DemoT; profile: DemoProfile }) {
+function DemoVehicleCard({
+  name,
+  year,
+  km,
+  locale,
+  statusLabel,
+  statusTone,
+  healthScore,
+  integrityScore,
+  healthLabel,
+  integrityLabel,
+  viewLabel,
+  onOpen,
+}: {
+  name: string;
+  year: number;
+  km: number;
+  locale: string;
+  statusLabel: string;
+  statusTone: BadgeTone;
+  healthScore: number;
+  integrityScore: number;
+  healthLabel: string;
+  integrityLabel: string;
+  viewLabel: string;
+  onOpen: () => void;
+}) {
+  const initials = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join("");
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="hover-glow group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-border/80 bg-surface text-left shadow-[var(--shadow-card)] transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease-premium)] hover:border-accent/35"
+    >
+      <div className="aspect-[16/10] bg-background">
+        <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#1a2436_0%,#0e1420_100%)] text-sm text-muted">
+          <span className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-muted/40">
+            {initials}
+          </span>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="truncate font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-foreground">
+              {name}
+            </p>
+            <p className="mt-0.5 text-sm text-muted">
+              {year} · {km.toLocaleString(locale)} km
+            </p>
+          </div>
+          <Badge tone={statusTone}>{statusLabel}</Badge>
+        </div>
+        <div className="mt-auto grid grid-cols-2 gap-2 border-t border-border/60 pt-3">
+          <div>
+            <p className="text-[10px] tracking-[0.14em] text-muted uppercase">
+              {healthLabel}
+            </p>
+            <p className="mt-0.5 font-[family-name:var(--font-display)] text-xl font-semibold tabular-nums text-foreground">
+              {healthScore}
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] tracking-[0.14em] text-muted uppercase">
+              {integrityLabel}
+            </p>
+            <p className="mt-0.5 font-[family-name:var(--font-display)] text-xl font-semibold tabular-nums text-foreground">
+              {integrityScore}
+            </p>
+          </div>
+        </div>
+        <p className="text-sm font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100">
+          {viewLabel} →
+        </p>
+      </div>
+    </button>
+  );
+}
+
+function DemoVehicles({
+  t,
+  td,
+  locale,
+  profile,
+}: {
+  t: DemoT;
+  td: Td;
+  locale: string;
+  profile: DemoProfile;
+}) {
   const pdf = profile.entitlements!.pdfReports;
 
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold">{t("nav.vehicles")}</h1>
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold">
+          {t("nav.vehicles")}
+        </h1>
         <p className="mt-1 text-sm text-muted">{t("vehicles.subtitle")}</p>
       </header>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {visibleCars(profile).map(({ key, vin, locked }) => {
+        {visibleCars(profile).map((car) => {
           const inner = (
-            <li className="hover-glow dash-card rounded-xl p-5">
-              <p className="font-[family-name:var(--font-display)] text-lg font-semibold">
-                {t(`cars.${key}.name`)}
-              </p>
-              <p className="mt-1 text-sm text-muted">{t(`cars.${key}.meta`)}</p>
-              {vin ? <p className="mt-2 font-mono text-xs text-muted">{vin}</p> : null}
-              <p className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent">
-                <Wrench className="h-4 w-4" strokeWidth={1.75} />
-                {t(`cars.${key}.service`)}
-              </p>
+            <div className="space-y-3">
+              <DemoVehicleCard
+                name={t(`cars.${car.key}.name`)}
+                year={car.year}
+                km={car.km}
+                locale={locale}
+                statusLabel={td(`status.${car.status}`)}
+                statusTone={car.statusTone}
+                healthScore={car.health}
+                integrityScore={car.integrity}
+                healthLabel={td("scores.health")}
+                integrityLabel={td("scores.integrity")}
+                viewLabel={td("viewVehicle")}
+                onOpen={() => undefined}
+              />
               {pdf ? (
                 <button
                   type="button"
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-medium"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden />
                   {t("vehicles.pdfDownload")}
                 </button>
-              ) : null}
-            </li>
-          );
-
-          if (locked) {
-            return (
-              <DemoLocked
-                key={key}
-                title={t("profiles.lockedVehicleTitle")}
-                body={t("profiles.lockedVehicleBody", { plan: getDemoProfile("plus").displayName })}
-                requiredPlan="plus"
-                planLabel={t("profiles.requiresPlus")}
-              />
-            );
-          }
-
-          if (!pdf) {
-            return (
-              <div key={key}>
-                {inner}
+              ) : (
                 <DemoLocked
-                  className="mt-3"
                   title={t("profiles.lockedPdfTitle")}
                   body={t("profiles.lockedPdfBody")}
                   requiredPlan="plus"
                   planLabel={t("profiles.requiresPlus")}
                 />
-              </div>
+              )}
+            </div>
+          );
+
+          if (car.locked) {
+            return (
+              <li key={car.key}>
+                <DemoLocked
+                  title={t("profiles.lockedVehicleTitle")}
+                  body={t("profiles.lockedVehicleBody", {
+                    plan: getDemoProfile("plus").displayName,
+                  })}
+                  requiredPlan="plus"
+                  planLabel={t("profiles.requiresPlus")}
+                />
+              </li>
             );
           }
 
-          return <div key={key}>{inner}</div>;
+          return <li key={car.key}>{inner}</li>;
         })}
       </ul>
     </div>
