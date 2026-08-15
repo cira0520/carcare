@@ -55,7 +55,8 @@
       "lastServiceValue": "Ulje + filteri · 12. mar",
       "aiTitle": "AI asistent",
       "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis pre letnjih putovanja.",
-      "costsTrend": "Trend troškova"
+      "costsTrend": "Trend troškova",
+      "sampleBadge": "Primer"
     },
     "preview": {
       "eyebrow": "Garaža",
@@ -1363,6 +1364,7 @@
     "navGarage": "Garaža",
     "navAi": "AI",
     "navCosts": "Troškovi",
+    "navReports": "Izveštaji",
     "navMore": "Više",
     "notifications": "Obaveštenja",
     "reports": "Izveštaji"
@@ -1985,6 +1987,8 @@
     "openPublic": "Otvori stranicu",
     "regenerate": "Novi QR link",
     "regenerateHint": "Regenerisanje poništava prethodni link i QR kod.",
+    "revokeAccess": "Povuci pristup",
+    "revokeHint": "Povlačenje pristupa skida pasoš sa javnog prikaza — link i QR prestaju da rade.",
     "qrTitle": "QR kod",
     "qrAlt": "QR kod pasoša vozila",
     "qrHint": "Odštampajte ili podelite QR. Kupac skenira i otvara pasoš.",
@@ -3373,6 +3377,8 @@
     "centerTitle": "Centar notifikacija",
     "markAllRead": "Označi sve kao pročitano",
     "empty": "Još nema notifikacija.",
+    "emptyTitle": "Još nema notifikacija",
+    "emptyHint": "Podsetnici za servis, istek dokumenata i upozorenja o vozilu pojaviće se ovde.",
     "viewAll": "Podešavanja notifikacija",
     "enableTitle": "Uključi notifikacije",
     "enableBody": "Primajte važne podsetnike o vozilima bez otvaranja aplikacije.",

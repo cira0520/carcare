@@ -123,6 +123,11 @@ export default async function VehiclesPage({ params }: PageProps) {
                   }
                   healthLabel={td("scores.health")}
                   integrityLabel={td("scores.integrity")}
+                  attentionLine={
+                    status === "due_soon" || status === "overdue"
+                      ? td(`status.${status}`)
+                      : null
+                  }
                   noPhotoLabel={t("noPhoto")}
                   viewLabel={td("viewVehicle")}
                 />

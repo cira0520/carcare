@@ -49,7 +49,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     { href: "/app", label: t("navHome"), icon: "home" as const },
     { href: "/app/vehicles", label: t("navGarage"), icon: "garage" as const },
     { href: "/app/assistant", label: t("navAi"), icon: "ai" as const },
-    { href: "/app/expenses", label: t("navCosts"), icon: "costs" as const },
+    { href: "/app/reports", label: t("navReports"), icon: "reports" as const },
     { href: "/app/profile", label: t("navMore"), icon: "more" as const },
   ];
 

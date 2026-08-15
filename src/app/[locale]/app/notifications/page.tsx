@@ -1,7 +1,9 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { Bell } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Surface } from "@/components/ui/Surface";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { NotificationSettingsPanel } from "@/components/notifications/NotificationSettingsPanel";
 import { getSessionUser } from "@/lib/auth/session";
 import {
@@ -55,7 +57,12 @@ export default async function NotificationsPage({
           </Link>
         </div>
         {items.length === 0 ? (
-          <p className="text-sm text-muted">{t("empty")}</p>
+          <EmptyState
+            icon={Bell}
+            title={t("emptyTitle")}
+            description={t("emptyHint")}
+            className="border-0 bg-transparent py-10 shadow-none"
+          />
         ) : (
           <ul className="divide-y divide-border">
             {items.map((item: UserNotification) => (

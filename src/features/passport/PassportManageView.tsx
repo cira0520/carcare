@@ -59,7 +59,7 @@ export async function PassportManageView({
                   type="submit"
                   className="rounded border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100 dark:border-red-900 dark:bg-red-950/50 dark:text-red-300"
                 >
-                  {t("disable")}
+                  {t("revokeAccess")}
                 </button>
               </form>
             ) : (
@@ -111,6 +111,7 @@ export async function PassportManageView({
                 </form>
               </div>
               <p className="text-xs text-muted">{t("regenerateHint")}</p>
+              <p className="text-xs text-muted">{t("revokeHint")}</p>
             </div>
           ) : null}
         </section>

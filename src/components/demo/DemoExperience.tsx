@@ -171,11 +171,17 @@ export function DemoExperience({
   return (
     <div className="relative min-h-screen app-shell-bg text-foreground">
       <div className="border-b border-accent/30 bg-accent/15 px-5 py-2.5 text-center text-sm md:px-8">
-        <span className="font-medium text-accent">{t("bannerTitle")}</span>
+        <span className="inline-flex items-center gap-2 font-medium text-accent">
+          <span className="rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+            Demo
+          </span>
+          {t("bannerTitle")}
+        </span>
         <span className="mx-2 text-muted">·</span>
         <span className="text-muted">
           {t("profiles.viewingAs", { plan: profile.displayName })}
         </span>
+        <p className="mt-1 text-xs text-muted">{t("bannerBody")}</p>
       </div>
 
       <header className="sticky top-0 z-40 glass-nav">
@@ -247,7 +253,7 @@ export function DemoExperience({
           dashboard: ta("navHome"),
           vehicles: ta("navGarage"),
           assistant: ta("navAi"),
-          expenses: ta("navCosts"),
+          passport: ta("navReports"),
           profile: ta("navMore"),
         }}
       />

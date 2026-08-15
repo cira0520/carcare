@@ -56,7 +56,8 @@
       "lastServiceValue": "Oil + filters · 12 Mar",
       "aiTitle": "AI Assistant",
       "aiHint": "Next service due in ~1,800 km — book a small service before summer trips.",
-      "costsTrend": "Cost trend"
+      "costsTrend": "Cost trend",
+      "sampleBadge": "Sample"
     },
     "preview": {
       "eyebrow": "Garage",
@@ -1364,6 +1365,7 @@
     "navGarage": "Garage",
     "navAi": "AI",
     "navCosts": "Costs",
+    "navReports": "Reports",
     "navMore": "More",
     "notifications": "Alerts",
     "reports": "Reports"
@@ -1986,6 +1988,8 @@
     "openPublic": "Open page",
     "regenerate": "New QR link",
     "regenerateHint": "Regenerating invalidates the previous link and QR code.",
+    "revokeAccess": "Revoke access",
+    "revokeHint": "Revoke access unpublishes the passport so the public link and QR stop working.",
     "qrTitle": "QR code",
     "qrAlt": "Vehicle passport QR code",
     "qrHint": "Print or share this QR. A buyer scans it to open the passport.",
@@ -3374,6 +3378,8 @@
     "centerTitle": "Notification center",
     "markAllRead": "Mark all as read",
     "empty": "No notifications yet.",
+    "emptyTitle": "No notifications yet",
+    "emptyHint": "Service reminders, document expiry, and vehicle alerts will show up here.",
     "viewAll": "Notification settings",
     "enableTitle": "Enable notifications",
     "enableBody": "Get important reminders about your vehicles without opening the app.",

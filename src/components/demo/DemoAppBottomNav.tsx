@@ -4,7 +4,7 @@ import {
   LayoutDashboard,
   Car,
   Sparkles,
-  Wallet,
+  FileText,
   MoreHorizontal,
   type LucideIcon,
 } from "lucide-react";
@@ -13,14 +13,14 @@ export type DemoPrimaryTab =
   | "dashboard"
   | "vehicles"
   | "assistant"
-  | "expenses"
+  | "passport"
   | "profile";
 
 const ICONS: Record<DemoPrimaryTab, LucideIcon> = {
   dashboard: LayoutDashboard,
   vehicles: Car,
   assistant: Sparkles,
-  expenses: Wallet,
+  passport: FileText,
   profile: MoreHorizontal,
 };
 
@@ -42,7 +42,7 @@ export function DemoAppBottomNav({
     "dashboard",
     "vehicles",
     "assistant",
-    "expenses",
+    "passport",
     "profile",
   ];
 
@@ -57,9 +57,14 @@ export function DemoAppBottomNav({
           const isActive =
             active === key ||
             (key === "profile" &&
-              ["billing", "marketplace", "reminders", "passport", "vin", "fuel"].includes(
-                active,
-              ));
+              [
+                "billing",
+                "marketplace",
+                "reminders",
+                "vin",
+                "fuel",
+                "expenses",
+              ].includes(active));
           return (
             <li key={key} className="flex-1">
               <button

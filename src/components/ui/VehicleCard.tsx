@@ -16,6 +16,7 @@ export type VehicleCardProps = {
   integrityScore?: number | null;
   healthLabel?: string;
   integrityLabel?: string;
+  attentionLine?: string | null;
   noPhotoLabel: string;
   viewLabel?: string;
 };
@@ -35,6 +36,7 @@ export function VehicleCard({
   integrityScore,
   healthLabel = "Health",
   integrityLabel = "Integrity",
+  attentionLine,
   noPhotoLabel,
   viewLabel,
 }: VehicleCardProps) {
@@ -100,6 +102,12 @@ export function VehicleCard({
             ) : null}
           </div>
         )}
+
+        {attentionLine ? (
+          <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-100/90">
+            {attentionLine}
+          </p>
+        ) : null}
 
         {viewLabel ? (
           <p className="text-sm font-semibold text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
