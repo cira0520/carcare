@@ -19,15 +19,32 @@ export function TestimonialCarousel({
   ariaLabel,
 }: TestimonialCarouselProps) {
   const [index, setIndex] = useState(0);
+  const [fade, setFade] = useState(true);
   const total = quotes.length;
 
   useEffect(() => {
     if (total < 2) return;
+    let timeout = 0;
     const id = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % total);
+      setFade(false);
+      timeout = window.setTimeout(() => {
+        setIndex((prev) => (prev + 1) % total);
+        setFade(true);
+      }, 180);
     }, 5600);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      window.clearTimeout(timeout);
+    };
   }, [total]);
+
+  function goTo(next: number) {
+    setFade(false);
+    window.setTimeout(() => {
+      setIndex(next);
+      setFade(true);
+    }, 160);
+  }
 
   if (total === 0) return null;
 
@@ -41,7 +58,11 @@ export function TestimonialCarousel({
             <Star key={i} className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
           ))}
         </div>
-        <blockquote className="mt-4">
+        <blockquote
+          className={`mt-4 transition-all duration-300 ease-out ${
+            fade ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+          }`}
+        >
           <p className="text-base leading-relaxed text-foreground md:text-lg">
             “{q.quote}”
           </p>
@@ -65,7 +86,7 @@ export function TestimonialCarousel({
               <button
                 key={i}
                 type="button"
-                onClick={() => setIndex(i)}
+                onClick={() => goTo(i)}
                 className={`h-1.5 rounded-full transition-all ${
                   i === index ? "w-6 bg-accent" : "w-1.5 bg-border"
                 }`}
@@ -77,7 +98,7 @@ export function TestimonialCarousel({
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 text-muted hover:text-foreground"
-              onClick={() => setIndex((prev) => (prev - 1 + total) % total)}
+              onClick={() => goTo((index - 1 + total) % total)}
               aria-label="Previous"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.75} />
@@ -85,7 +106,7 @@ export function TestimonialCarousel({
             <button
               type="button"
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/80 text-muted hover:text-foreground"
-              onClick={() => setIndex((prev) => (prev + 1) % total)}
+              onClick={() => goTo((index + 1) % total)}
               aria-label="Next"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.75} />

@@ -105,7 +105,7 @@ export function ProductDemoInteractive({
 
       <div className="mt-5 overflow-hidden rounded-2xl border border-white/12 bg-[#0a1017] shadow-[0_30px_70px_-28px_rgba(0,0,0,0.7)]">
         <Chrome title={tabs[tab]} />
-        <div className="p-4 md:p-5">
+        <div key={tab} className="animate-rise p-4 md:p-5">
           {tab === "dashboard" ? (
             <div className="space-y-4">
               <div>

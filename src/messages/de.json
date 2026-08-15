@@ -18,11 +18,11 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitaler Fahrzeugpass",
-    "headlineBefore": "Die komplette digitale Historie Ihres Autos.",
-    "headlineHighlight": "Für immer.",
-    "subhead": "Speichern Sie Wartung, Reparaturen, Kilometerstand und Besitzdaten an einem sicheren Ort.",
-    "primaryCta": "Kostenlos starten",
-    "secondaryCta": "Beispiel-Fahrzeugbericht ansehen",
+    "headlineBefore": "Verkaufen mit Nachweis, den Käufer prüfen können.",
+    "headlineHighlight": "Dokumentiert.",
+    "subhead": "Eine vollständige digitale Servicehistorie stärkt das Preisgespräch — teilen Sie sofortigen Nachweis beim Inserat, Versicherer oder Werkstattbesuch.",
+    "primaryCta": "Digitalen Pass holen",
+    "secondaryCta": "Beispielbericht ansehen",
     "trust": {
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",
@@ -69,7 +69,7 @@
       "passport": "QR-Pass",
       "passportHint": "Verifizierte Historie mit einem Scan teilen"
     },
-    "analogy": "Eine verifizierte Service- und Besitzhistorie, die Sie kontrollieren — bereit zum Teilen beim Service, bei der Versicherung oder beim Verkauf.",
+    "analogy": "Sofortigen Wartungsnachweis teilen — private Dokumente bleiben privat.",
     "demoCta": "Interaktive Demo öffnen"
   },
   "smartInsights": {
@@ -170,7 +170,7 @@
     },
     "sampleLabel": "Interaktives Beispiel · Demo-Daten",
     "exploreHint": "Vollständige interaktive Demo öffnen",
-    "cta": "Kostenlosen digitalen Pass starten",
+    "cta": "Digitalen Pass holen",
     "openSample": "Beispielbericht ansehen",
     "tabs": {
       "dashboard": "Dashboard",
@@ -578,14 +578,44 @@
         "role": "Frühes Feedback · Belgrad, Serbien"
       },
       {
+        "quote": "Ich habe endlich aufgehört, WhatsApp-Fotos alter Rechnungen zu durchsuchen. Alles liegt beim Auto.",
+        "name": "Privatbesitzer",
+        "role": "Frühes Feedback · Novi Sad, Serbien"
+      },
+      {
+        "quote": "Ein Pass-Link vor der Besichtigung hat eine halbe Stunde „haben Sie die Papiere?“ gespart.",
+        "name": "Privatbesitzer",
+        "role": "Frühes Feedback · Umgebung Belgrad"
+      },
+      {
         "quote": "Wir möchten, dass Kunden mit der Historie schon auf dem Handy kommen. CarCare ist für diese Übergabe gebaut.",
         "name": "Unabhängige Garage",
         "role": "Werkstatt-Pilot · Novi Sad, Serbien"
       },
       {
+        "quote": "Nach dem Service bleibt eine saubere digitale Spur — weniger Rückrufe, was genau gemacht wurde.",
+        "name": "Werkstattinhaber",
+        "role": "Werkstatt-Pilot · Belgrad, Serbien"
+      },
+      {
+        "quote": "Erinnerungen bringen Autos zurück, ohne dass wir jedes Kennzeichen manuell hinterherlaufen.",
+        "name": "Serviceberater",
+        "role": "Werkstatt-Pilot · Serbien"
+      },
+      {
         "quote": "Ein teilbarer Fahrzeugpass auf Deutsch und Englisch ist genau das, was wir brauchen, wenn Autos zwischen Märkten wechseln.",
         "name": "Flottenkoordinator",
         "role": "Frühes Feedback · Raum München, Deutschland"
+      },
+      {
+        "quote": "Ein Ort für Kilometerstand und Werkstattnotizen schlägt einen Ordner, der nie mit dem Auto reist.",
+        "name": "Händler-Ops",
+        "role": "Frühes Feedback · Österreich / Deutschland-Korridor"
+      },
+      {
+        "quote": "Wir bewerten Einheiten schneller, wenn Belege und Timeline sichtbar sind — weniger Rätselraten bei lückenhaften Heften.",
+        "name": "Flottenleitung",
+        "role": "Frühes Feedback · Süddeutschland"
       }
     ],
     "honestyNote": "Zähler zeigen Plan-Kapazität, solange die Plattform noch ruhig ist — niemals erfundene Nutzerzahlen.",
@@ -3279,7 +3309,7 @@
     "dismiss": "Schließen"
   },
   "audienceFit": {
-    "eyebrow": "Für wen",
+    "eyebrow": "Ideal für",
     "title": "Ist CarCare das Richtige für Sie?",
     "subtitle": "Wählen Sie den passenden Weg — dann starten Sie kostenlos oder sprechen Sie mit uns.",
     "cards": [
@@ -3290,7 +3320,7 @@
           "Nachweis beim Verkauf oder Versicherer teilen",
           "Wartungserinnerungen nicht verpassen"
         ],
-        "cta": "Kostenlos starten",
+        "cta": "Digitalen Pass holen",
         "href": "/register?intent=driver"
       },
       {
@@ -3314,5 +3344,16 @@
         "href": "/contact"
       }
     ]
+  },
+  "resaleEstimator": {
+    "eyebrow": "Illustratives Szenario",
+    "title": "Was dokumentierte Historie beim Verkauf bedeuten kann",
+    "subtitle": "Einfaches Szenario-Tool — kein Preisangebot. Ergebnisse hängen von Markt, Zustand und Beweislage ab.",
+    "inputLabel": "Angenommener Fahrzeugwert…",
+    "withoutLabel": "Dünne / fehlende Historie (Szenario)",
+    "withLabel": "Dokumentierte Historie (Szenario)",
+    "diffLabel": "Illustrative Differenz",
+    "disclaimer": "Nur illustrativ — keine Bewertung und keine CarCare-Garantie. Keine erfundenen Marktpreise; der Regler zeigt eine hypothetische Dokumentationslücke.",
+    "cta": "Digitalen Pass holen"
   }
 }

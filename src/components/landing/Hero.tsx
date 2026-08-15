@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./BrandLogo";
 import { HeroDashboard } from "./HeroDashboard";
+import { HeroParallax } from "./HeroParallax";
 import { ShieldCheck, Database, Sparkles, Lock, Server, Scale } from "lucide-react";
 
 export async function Hero() {
@@ -95,19 +96,19 @@ export async function Hero() {
         </div>
 
         <div className="relative animate-rise-delay-2 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[32rem]">
-          <div className="pointer-events-none absolute inset-y-0 right-[-8%] w-[85%] opacity-70 sm:opacity-90">
+          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-4%] z-0 w-[92%] sm:right-[-8%] sm:w-[88%] lg:w-[85%]">
             <div className="animate-hero-media absolute inset-0">
               <Image
                 src="/images/hero-car-navy.png"
                 alt=""
                 fill
                 priority
-                sizes="(max-width: 1024px) 90vw, 640px"
-                className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.4)]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
+                className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.55)]"
               />
               <div className="hero-shine pointer-events-none absolute inset-0" aria-hidden />
             </div>
-          </div>
+          </HeroParallax>
           <div className="relative z-10 mx-auto w-full max-w-xl lg:ml-0 lg:mr-auto lg:max-w-none lg:translate-y-2">
             <HeroDashboard
               labels={{

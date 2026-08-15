@@ -53,7 +53,7 @@ export async function Features() {
               }`}
             >
               <span
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-accent/10 dark:bg-black/20 ${tone}`}
+                className={`feature-icon inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-accent/10 dark:bg-black/20 ${tone}`}
               >
                 <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
               </span>

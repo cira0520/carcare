@@ -66,6 +66,7 @@ export async function SocialProof() {
                   value={m.value}
                   prefix=""
                   suffix={m.suffix ?? ""}
+                  durationMs={1400}
                 />
               </p>
               <p className="mt-2 text-sm text-muted dark:text-white/55">
