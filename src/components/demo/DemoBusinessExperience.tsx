@@ -8,7 +8,7 @@ import type { DemoProfile, DemoProfileId } from "@/components/demo/demoProfiles"
 import {
   DemoProfileSwitcher,
 } from "@/components/demo/DemoProfilePicker";
-import { DemoMobileNav } from "@/components/demo/DemoMobileNav";
+import { AppNavChip } from "@/components/ui/AppNavChip";
 import {
   LayoutDashboard,
   Users,
@@ -46,14 +46,12 @@ const NAV: { key: BusinessTab; Icon: LucideIcon }[] = [
 
 type Props = {
   profile: DemoProfile;
-  profiles?: Record<DemoProfileId, DemoProfile>;
   onProfileChange: (id: DemoProfileId) => void;
   onExit: () => void;
 };
 
 export function DemoBusinessExperience({
   profile,
-  profiles,
   onProfileChange,
   onExit,
 }: Props) {
@@ -61,16 +59,16 @@ export function DemoBusinessExperience({
   const [tab, setTab] = useState<BusinessTab>("dashboard");
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden app-shell-bg text-foreground">
-      <div className="border-b border-accent/30 bg-accent/15 px-4 py-2 text-center text-xs sm:px-5 sm:text-sm md:px-8">
+    <div className="relative min-h-screen app-shell-bg text-foreground">
+      <div className="border-b border-accent/30 bg-accent/15 px-5 py-2.5 text-center text-sm md:px-8">
         <span className="font-medium text-accent">{t("bannerTitle")}</span>
         <span className="mx-2 text-muted">·</span>
         <span className="text-muted">{t("business.banner")}</span>
       </div>
 
       <header className="sticky top-0 z-40 glass-nav">
-        <div className="mx-auto max-w-6xl px-4 sm:px-5 md:px-8">
-          <div className="flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 py-3.5">
             <div className="flex items-center gap-3">
               <BrandLogo variant="header" tone="onDark" />
               <div className="hidden sm:block">
@@ -84,7 +82,6 @@ export function DemoBusinessExperience({
               <DemoProfileSwitcher
                 value={profile.id}
                 onChange={onProfileChange}
-                profiles={profiles}
               />
               <button
                 type="button"
@@ -96,19 +93,24 @@ export function DemoBusinessExperience({
               </button>
             </div>
           </div>
-          <DemoMobileNav
-            items={NAV}
-            active={tab}
-            onSelect={setTab}
-            labelFor={(key) => t(`business.nav.${key}`)}
-            ariaLabel={t("navLabel")}
-            menuLabel={t("navMenu")}
-            closeLabel={t("navClose")}
-          />
+          <nav
+            className="app-nav-scroll flex gap-1.5 overflow-x-auto border-t border-border/50 py-2.5 lg:gap-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            aria-label={t("navLabel")}
+          >
+            {NAV.map(({ key, Icon }) => (
+              <AppNavChip
+                key={key}
+                label={t(`business.nav.${key}`)}
+                active={tab === key}
+                Icon={Icon}
+                onClick={() => setTab(key)}
+              />
+            ))}
+          </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-5 sm:py-8 md:px-8 md:py-10">
+      <main className="mx-auto max-w-6xl px-5 py-10 md:px-8">
         {tab === "dashboard" ? (
           <BusinessDashboard t={t} profile={profile} />
         ) : null}
@@ -184,9 +186,9 @@ function BusinessDashboard({ t, profile }: { t: DemoT; profile: DemoProfile }) {
 function BusinessList({ t, kind }: { t: DemoT; kind: "customers" | "vehicles" | "workOrders" }) {
   const rows =
     kind === "customers"
-      ? ["Alex Morgan", "Sam Rivera", "Fleet Rent Ltd"]
+      ? ["Marko Petrović", "Ana Jović", "Fleet Rent d.o.o."]
       : kind === "vehicles"
-        ? ["BMW 520d · WBAD…001", "Volkswagen Golf · WVW…001", "Toyota Corolla · JTDB…442"]
+        ? ["BMW 520d · WBAD…001", "Ford Focus · WF0D…001", "Škoda Octavia · TMB…442"]
         : ["WO-1042 · Oil service", "WO-1041 · Brakes", "WO-1039 · AC refill"];
 
   return (
