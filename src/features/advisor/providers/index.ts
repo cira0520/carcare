@@ -197,6 +197,27 @@ export const trustProvider: ContextProvider = {
   },
 };
 
+export const vehicleTruthProvider: ContextProvider = {
+  id: "vehicle_truth",
+  async collect({ userId, vehicleId, advanced, locale }) {
+    if (!advanced) return null;
+    const { getVehicleTruthForUser, buildAiTruthContext } = await import(
+      "@/features/truth-engine"
+    );
+    const snap = await getVehicleTruthForUser(
+      userId,
+      vehicleId,
+      locale || "en",
+    );
+    if (!snap) return null;
+    return {
+      id: "vehicle_truth",
+      title: "VEHICLE TRUTH ENGINE",
+      body: buildAiTruthContext(snap),
+    };
+  },
+};
+
 /** Default provider chain used by askAdvisor. */
 export const defaultProviders: ContextProvider[] = [
   vehicleBasicsProvider,
@@ -205,5 +226,6 @@ export const defaultProviders: ContextProvider[] = [
   maintenanceProvider,
   expensesDocumentsProvider,
   trustProvider,
+  vehicleTruthProvider,
   ...futureProviders,
 ];

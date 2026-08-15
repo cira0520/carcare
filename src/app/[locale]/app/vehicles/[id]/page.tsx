@@ -37,6 +37,7 @@ import {
   integrityFromTrust,
 } from "@/features/vehicles/score-presentation";
 import { computeReminderUrgency } from "@/features/maintenance/status";
+import { getVehicleTruthForUser } from "@/features/truth-engine";
 
 type PageProps = {
   params: Promise<{ locale: string; id: string }>;

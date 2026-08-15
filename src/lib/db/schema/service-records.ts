@@ -40,6 +40,10 @@ export const serviceRecords = pgTable(
       .notNull()
       .default("owner"),
     verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    /** SHA-256 integrity hash for workshop-verified / locked records. */
+    contentHash: varchar("content_hash", { length: 64 }),
+    /** When set, silent edits are blocked — corrections go through audit. */
+    lockedAt: timestamp("locked_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
@@ -52,6 +56,10 @@ export const serviceRecords = pgTable(
     index("service_records_vehicle_date_idx").on(
       table.vehicleId,
       table.servedAt,
+    ),
+    index("service_records_verification_idx").on(
+      table.vehicleId,
+      table.verificationStatus,
     ),
   ],
 );

@@ -63,6 +63,8 @@ function loadSchemaSql() {
     "0022_vehicle_links.sql",
     "0023_vin_decoder.sql",
     "0024_session_idle.sql",
+    "0025_billing_subscriptions.sql",
+    "0026_vehicle_truth_engine.sql",
   ];
   return files
     .map((file) =>

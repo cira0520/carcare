@@ -3021,5 +3021,71 @@
     "adminNotFoundBody": "Ova sekcija ne postoji ili vaša admin rola nema pristup.",
     "adminNotFoundCta": "Vrati se na admin dashboard",
     "loading": "Učitavanje…"
+  },
+  "truthEngine": {
+    "open": "Truth Engine",
+    "cardHint": "Pouzdanost istorije, dokazi, konflikti i proverena istorija vozila.",
+    "back": "Nazad na vozilo",
+    "reportTitle": "Izveštaj o istinitosti vozila",
+    "reportIntro": "CarCare Digital procenjuje koliko istoriji ovog vozila možete verovati na osnovu dostupnih dokaza — to nije garancija da je vozilo mehanički ispravno.",
+    "recalculate": "Preračunaj",
+    "premiumHint": "Pitanja za prodavca i kontrolna lista dostupni su na Plus/Pro planovima. Osnovna analiza integriteta prikazana je ispod za sve korisnike.",
+    "integrity": {
+      "title": "Integritet vozila",
+      "hint": "Koliko je istorija i podaci o vozilu pouzdani i potpuni."
+    },
+    "health": {
+      "title": "Zdravlje vozila",
+      "hint": "Koliko vozilo deluje zdravo na osnovu dostupnih operativnih podataka. Odvojeno od integriteta."
+    },
+    "why": "Zašto?",
+    "whatWeKnow": "Šta znamo",
+    "missing": "Nedostajuće informacije",
+    "conflicts": "Konflikt podataka",
+    "timeline": "Vremenska linija vozila",
+    "viewReport": "Pogledaj izveštaj",
+    "sharePassport": "Podeli pasoš vozila",
+    "transferPassport": "Prenesi pasoš",
+    "carcareVerified": "CarCare Verified",
+    "purchase": {
+      "title": "Da li da kupim ovo auto?"
+    },
+    "levels": {
+      "excellent": "Odličan",
+      "good": "Dobar",
+      "fair": "Osrednji",
+      "low": "Nizak",
+      "insufficient": "Nedovoljno podataka"
+    },
+    "badges": {
+      "verified": "Potvrđeno",
+      "supported": "Podržano",
+      "user_reported": "Prijavljeno od korisnika",
+      "estimated": "Procenjeno",
+      "conflicted": "Konflikt",
+      "unknown": "Nepoznato"
+    },
+    "resolve": "Reši",
+    "ignore": "Ignoriši",
+    "noConflicts": "Nema detektovanih konflikata podataka.",
+    "noMissing": "Nema većih navedenih praznina.",
+    "evidenceScore": "Ocene dokaza servisa",
+    "sourcesConfirmed": "Potvrđeno od {count} izvora",
+    "sellerQuestions": "Pitanja za prodavca",
+    "noQuestions": "Nema generisanih pitanja.",
+    "inspectionChecklist": "Kontrolna lista pre kupovine",
+    "transfer": {
+      "title": "Prenos pasoša vozila",
+      "subtitle": "Prenesite istoriju vozila novom vlasniku bez prenosa privatnih podataka naloga.",
+      "privacy": "Istorijski verifikovani zapisi ostaju na vozilu. Email prethodnog vlasnika, naplata i privatne beleške se ne prenose.",
+      "includes": "Prenosi se: servisna istorija, kilometraža, DTC, verifikovani zapisi, izabrani dokumenti, dokazi integriteta.",
+      "excludes": "Ne prenosi se: email prethodnog vlasnika, privatne beleške, naplata, podaci naloga.",
+      "generate": "Generiši kod za prenos",
+      "expires": "Linkovi za prenos ističu posle 7 dana i mogu se otkazati.",
+      "acceptTitle": "Prihvati prenos",
+      "tokenLabel": "Kod za prenos",
+      "accept": "Prihvati pasoš",
+      "notOwner": "Niste vlasnik ovog vozila — koristite Prihvati sa kodom za prenos."
+    }
   }
 }

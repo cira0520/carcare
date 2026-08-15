@@ -346,6 +346,20 @@ export async function publishWorkshopRecord(
     .set({ publishedServiceRecordId: publishedId, updatedAt: new Date() })
     .where(eq(workshopServiceRecords.id, workshopServiceRecordId));
 
+  const { lockAndHashServiceRecord } = await import(
+    "@/features/truth-engine/service"
+  );
+  const linked = await db
+    .select({ vin: vehicles.vin })
+    .from(vehicles)
+    .where(eq(vehicles.id, row.linkedVehicleId))
+    .limit(1);
+  await lockAndHashServiceRecord({
+    vehicleId: row.linkedVehicleId,
+    serviceId: publishedId,
+    vin: linked[0]?.vin,
+  });
+
   return publishedId;
 }
 

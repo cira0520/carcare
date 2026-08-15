@@ -3022,5 +3022,71 @@
     "adminNotFoundBody": "This section does not exist, or your admin role does not have access to it.",
     "adminNotFoundCta": "Back to admin dashboard",
     "loading": "Loading…"
+  },
+  "truthEngine": {
+    "open": "Truth Engine",
+    "cardHint": "Vehicle Integrity Score, evidence, conflicts, and trusted history.",
+    "back": "Back to vehicle",
+    "reportTitle": "Vehicle Truth Report",
+    "reportIntro": "CarCare Digital evaluates how much of this vehicle's history you can trust based on available evidence — not a guarantee the car is mechanically sound.",
+    "recalculate": "Recalculate",
+    "premiumHint": "Seller questions and inspection checklist are available on Plus/Pro plans. Core integrity analysis is shown below for all users.",
+    "integrity": {
+      "title": "Vehicle Integrity",
+      "hint": "How trustworthy and complete the vehicle history/data appears."
+    },
+    "health": {
+      "title": "Vehicle Health",
+      "hint": "How healthy the vehicle appears from available operational data. Separate from integrity."
+    },
+    "why": "Why?",
+    "whatWeKnow": "What we know",
+    "missing": "Missing information",
+    "conflicts": "Data conflicts",
+    "timeline": "Vehicle timeline",
+    "viewReport": "View Vehicle Truth Report",
+    "sharePassport": "Share Vehicle Passport",
+    "transferPassport": "Transfer Passport",
+    "carcareVerified": "CarCare Verified",
+    "purchase": {
+      "title": "Should I buy this car?"
+    },
+    "levels": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "low": "Low",
+      "insufficient": "Insufficient data"
+    },
+    "badges": {
+      "verified": "Verified",
+      "supported": "Supported",
+      "user_reported": "User reported",
+      "estimated": "Estimated",
+      "conflicted": "Conflicted",
+      "unknown": "Unknown"
+    },
+    "resolve": "Resolve",
+    "ignore": "Ignore",
+    "noConflicts": "No data conflicts detected.",
+    "noMissing": "No major gaps listed.",
+    "evidenceScore": "Service evidence scores",
+    "sourcesConfirmed": "Confirmed by {count} sources",
+    "sellerQuestions": "Questions for the seller",
+    "noQuestions": "No specific questions generated.",
+    "inspectionChecklist": "Pre-purchase inspection checklist",
+    "transfer": {
+      "title": "Transfer Vehicle Passport",
+      "subtitle": "Move vehicle history to a new owner without transferring private account data.",
+      "privacy": "Historical verified records stay attached to the vehicle. Previous owner email, billing, and private notes do not transfer.",
+      "includes": "Transfers: service history, mileage, DTC, verified records, selected documents, integrity evidence.",
+      "excludes": "Does not transfer: previous owner email, private notes, billing, account information.",
+      "generate": "Generate transfer code",
+      "expires": "Transfer links expire after 7 days and can be cancelled.",
+      "acceptTitle": "Accept a transfer",
+      "tokenLabel": "Transfer code",
+      "accept": "Accept passport",
+      "notOwner": "You do not own this vehicle — use Accept with a transfer code."
+    }
   }
 }

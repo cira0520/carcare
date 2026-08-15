@@ -185,6 +185,20 @@ export async function createServiceRecord(
       .where(and(eq(vehicles.id, vehicleId), eq(vehicles.userId, userId)));
   }
 
+  if (verificationStatus === "workshop_confirmed") {
+    const { lockAndHashServiceRecord } = await import(
+      "@/features/truth-engine/service"
+    );
+    await lockAndHashServiceRecord({
+      vehicleId,
+      serviceId: record.id,
+      actorUserId: userId,
+      vin: vehicle.vin,
+    });
+    const refreshed = await getServiceForUser(userId, record.id);
+    if (refreshed) return refreshed;
+  }
+
   return record;
 }
 
@@ -196,6 +210,75 @@ export async function updateServiceRecord(
 ): Promise<ServiceRecord | null> {
   const existing = await getServiceForUser(userId, serviceId);
   if (!existing) return null;
+
+  // Verified / locked records must not be silently overwritten.
+  if (existing.lockedAt || existing.verificationStatus === "workshop_confirmed") {
+    const { appendTruthAuditEvent } = await import(
+      "@/features/truth-engine/audit"
+    );
+    const { getDb: getTruthDb } = await import("@/lib/db/client");
+    const { truthCorrectionRequests } = await import("@/lib/db/schema");
+    const tdb = await getTruthDb();
+    await tdb.insert(truthCorrectionRequests).values({
+      vehicleId: existing.vehicleId,
+      entityType: "service_record",
+      entityId: existing.id,
+      previousValue: {
+        servedAt: existing.servedAt,
+        odometerKm: existing.odometerKm,
+        title: existing.title,
+        verificationStatus: existing.verificationStatus,
+      },
+      proposedValue: {
+        servedAt: input.servedAt,
+        odometerKm: input.odometerKm,
+        type: input.type,
+        workshop: input.workshop,
+        notes: input.notes,
+      },
+      reason: "Owner requested correction of verified service record",
+      status: "pending",
+      requestedBy: userId,
+    });
+    await appendTruthAuditEvent({
+      vehicleId: existing.vehicleId,
+      eventType: "CORRECTION_REQUESTED",
+      entityType: "service_record",
+      entityId: existing.id,
+      actorUserId: userId,
+      previousValue: {
+        servedAt: existing.servedAt,
+        odometerKm: existing.odometerKm,
+      },
+      newValue: {
+        servedAt: input.servedAt,
+        odometerKm: input.odometerKm,
+      },
+      reason: "Verified record correction requested — original not overwritten",
+    });
+    // Allow attaching new evidence files without rewriting core fields
+    if (newFiles.length > 0) {
+      const db = await getDb();
+      await db.insert(serviceAttachments).values(
+        newFiles.map((file) => ({
+          serviceRecordId: serviceId,
+          kind: file.kind,
+          url: file.url,
+          fileName: file.fileName,
+          mime: file.mime,
+          sizeBytes: file.sizeBytes,
+        })),
+      );
+      await appendTruthAuditEvent({
+        vehicleId: existing.vehicleId,
+        eventType: "EVIDENCE_ATTACHED",
+        entityType: "service_record",
+        entityId: existing.id,
+        actorUserId: userId,
+      });
+    }
+    return existing;
+  }
 
   const db = await getDb();
   const title = defaultTitleForType(input.type);
@@ -278,6 +361,19 @@ export async function updateServiceRecord(
       );
   }
 
+  if (verificationStatus === "workshop_confirmed") {
+    const { lockAndHashServiceRecord } = await import(
+      "@/features/truth-engine/service"
+    );
+    await lockAndHashServiceRecord({
+      vehicleId: existing.vehicleId,
+      serviceId,
+      actorUserId: userId,
+      vin: vehicle?.vin,
+    });
+    return (await getServiceForUser(userId, serviceId)) ?? record;
+  }
+
   return record;
 }
 
@@ -326,5 +422,22 @@ export async function setServiceVerification(
     .where(eq(serviceRecords.id, serviceId))
     .returning();
 
-  return updated[0] ?? null;
+  const record = updated[0];
+  if (!record) return null;
+
+  if (finalStatus === "workshop_confirmed") {
+    const vehicle = await getVehicleForUser(userId, existing.vehicleId);
+    const { lockAndHashServiceRecord } = await import(
+      "@/features/truth-engine/service"
+    );
+    await lockAndHashServiceRecord({
+      vehicleId: existing.vehicleId,
+      serviceId,
+      actorUserId: userId,
+      vin: vehicle?.vin,
+    });
+    return (await getServiceForUser(userId, serviceId)) ?? record;
+  }
+
+  return record;
 }
