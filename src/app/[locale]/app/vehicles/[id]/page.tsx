@@ -87,9 +87,13 @@ export default async function VehicleDetailPage({ params }: PageProps) {
   const tr = await getTranslations("reminders");
   const tp = await getTranslations("passport");
   const td = await getTranslations("dashboard");
+  const tt = await getTranslations("truthEngine");
 
   const trust = computeHistoryTrust(
     services.map((s) => s.verificationStatus),
+  );
+  const truth = await getVehicleTruthForUser(user.id, id, locale).catch(
+    () => null,
   );
   const trustLegend = Object.fromEntries(
     VERIFICATION_STATUSES.map((status) => [
@@ -113,8 +117,18 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     }
   }
 
-  const health = healthScoreFromStatus(maintenanceStatus);
-  const integrity = integrityFromTrust(trust.score, trust.total);
+  const health = truth
+    ? {
+        score: truth.health.totalScore,
+        level: truth.health.level,
+      }
+    : healthScoreFromStatus(maintenanceStatus);
+  const integrity = truth
+    ? {
+        score: truth.integrity.totalScore,
+        level: truth.integrity.level,
+      }
+    : integrityFromTrust(trust.score, trust.total);
 
   const activeFaults = faults.filter((f) => f.status === "active");
   const urgentReminders = reminders.filter((r) => {
@@ -241,6 +255,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
               className="btn-outline !py-2.5"
             >
               {tp("open")}
+            </Link>
+            <Link
+              href={`/app/vehicles/${vehicle.id}/truth`}
+              className="btn-outline !py-2.5"
+            >
+              {tt("open")}
             </Link>
             <details className="relative">
               <summary className="btn-outline list-none !py-2.5 [&::-webkit-details-marker]:hidden">
