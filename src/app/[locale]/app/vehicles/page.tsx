@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { inArray } from "drizzle-orm";
 import { Link } from "@/i18n/navigation";
 import { Car } from "lucide-react";
 import { getSessionUser } from "@/lib/auth/session";
@@ -8,9 +9,17 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { VehicleCard } from "@/components/ui/VehicleCard";
 import { getDashboardSummary } from "@/features/dashboard/service";
+import {
+  trustMapFromServices,
+} from "@/features/dashboard/DashboardView";
 import { getDisplayCurrency } from "@/features/expenses/get-currency";
-import { healthScoreFromStatus } from "@/features/vehicles/score-presentation";
+import {
+  healthScoreFromStatus,
+  integrityFromTrust,
+} from "@/features/vehicles/score-presentation";
 import type { BadgeTone } from "@/components/ui/Badge";
+import { getDb } from "@/lib/db/client";
+import { serviceRecords } from "@/lib/db/schema";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -46,6 +55,26 @@ export default async function VehiclesPage({ params }: PageProps) {
     summary.vehicles.map((v) => [v.id, v.status]),
   );
 
+  let trustByVehicle: Record<string, { score: number; total: number }> = {};
+  if (vehicles.length > 0) {
+    const ids = vehicles.map((v) => v.id);
+    const db = await getDb();
+    const rows: { vehicleId: string; verificationStatus: string }[] = await db
+      .select({
+        vehicleId: serviceRecords.vehicleId,
+        verificationStatus: serviceRecords.verificationStatus,
+      })
+      .from(serviceRecords)
+      .where(inArray(serviceRecords.vehicleId, ids));
+
+    const byVehicle: Record<string, string[]> = {};
+    for (const id of ids) byVehicle[id] = [];
+    for (const row of rows) {
+      byVehicle[row.vehicleId]?.push(row.verificationStatus);
+    }
+    trustByVehicle = trustMapFromServices(byVehicle);
+  }
+
   return (
     <div>
       <PageHeader
@@ -71,6 +100,8 @@ export default async function VehiclesPage({ params }: PageProps) {
           {vehicles.map((vehicle) => {
             const status = statusById[vehicle.id] ?? "unknown";
             const health = healthScoreFromStatus(status);
+            const trust = trustByVehicle[vehicle.id] ?? { score: 0, total: 0 };
+            const integrity = integrityFromTrust(trust.score, trust.total);
             return (
               <li key={vehicle.id}>
                 <VehicleCard
@@ -86,6 +117,9 @@ export default async function VehiclesPage({ params }: PageProps) {
                   statusTone={statusTone(status)}
                   healthScore={
                     health.level === "insufficient" ? null : health.score
+                  }
+                  integrityScore={
+                    integrity.level === "insufficient" ? null : integrity.score
                   }
                   healthLabel={td("scores.health")}
                   integrityLabel={td("scores.integrity")}

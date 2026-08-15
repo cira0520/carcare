@@ -1285,7 +1285,9 @@
     "brandPoint2": "Health and integrity — clearly separated",
     "brandPoint3": "AI that uses your real vehicle data",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordUnavailable": "Password reset by email is not available yet. Contact support if you are locked out."
   },
   "app": {
     "dashboard": "Home",
@@ -1308,7 +1310,8 @@
     "navAi": "AI",
     "navCosts": "Costs",
     "navMore": "More",
-    "notifications": "Alerts"
+    "notifications": "Alerts",
+    "reports": "Reports"
   },
   "dashboard": {
     "eyebrow": "My Garage",
@@ -1421,7 +1424,17 @@
       "whatsapp": "WhatsApp",
       "viber": "Viber",
       "push": "Push"
-    }
+    },
+    "sections": {
+      "account": "Account",
+      "accountHint": "Name and sign-in email.",
+      "notifications": "Notifications",
+      "notificationsHint": "Reminder channels for maintenance alerts.",
+      "subscription": "Subscription",
+      "security": "Security",
+      "securityHint": "Password reset from email is not available yet — contact support if you need help."
+    },
+    "settingsEyebrow": "Settings"
   },
   "vehicles": {
     "title": "My Garage",
@@ -1674,7 +1687,12 @@
       "image_too_large": "Image must be 5 MB or smaller.",
       "pdf_too_large": "PDF must be 10 MB or smaller.",
       "plan_limit_storage": "Storage limit reached for your plan. Upgrade in Billing."
-    }
+    },
+    "vaultEyebrow": "CarCare Vault",
+    "vaultTitle": "Vehicle documents",
+    "vaultSubtitle": "Registration, receipts, inspections, and service books — organized by type.",
+    "categoryEmpty": "Nothing in this category yet.",
+    "allCategories": "All"
   },
   "expenses": {
     "eyebrow": "Expense tracking",
@@ -3336,5 +3354,72 @@
       "security": "Security notifications",
       "marketing": "Marketing"
     }
+  },
+  "vehicleNav": {
+    "aria": "Vehicle sections",
+    "overview": "Overview",
+    "timeline": "Timeline",
+    "health": "Health",
+    "diagnostics": "Diagnostics",
+    "more": "More",
+    "moreTitle": "More for this vehicle",
+    "passport": "Passport",
+    "documents": "Documents",
+    "truth": "Integrity",
+    "intelligence": "Intelligence",
+    "expenses": "Costs",
+    "reminders": "Reminders",
+    "transfer": "Transfer",
+    "report": "PDF report",
+    "edit": "Edit vehicle"
+  },
+  "reports": {
+    "eyebrow": "Reports",
+    "title": "Reports Center",
+    "subtitle": "Generate and download vehicle reports from your real garage data.",
+    "vehicleReport": "Vehicle Report",
+    "vehicleReportDesc": "Summary PDF for this vehicle — mileage, services, and costs.",
+    "integrityReport": "Integrity overview",
+    "integrityReportDesc": "Open the Vehicle Integrity / Truth report for evidence and scores.",
+    "passportReport": "Vehicle Passport",
+    "passportReportDesc": "Manage and share the digital passport link.",
+    "maintenanceReport": "Maintenance",
+    "maintenanceReportDesc": "Reminders and service timing for this vehicle.",
+    "view": "View",
+    "download": "Download PDF",
+    "pickVehicle": "Choose a vehicle",
+    "emptyTitle": "No vehicles yet",
+    "emptyHint": "Add a vehicle to unlock reports.",
+    "comingSoon": "Coming soon"
+  },
+  "healthPage": {
+    "eyebrow": "Vehicle Health",
+    "title": "Health",
+    "subtitle": "Maintenance and care signals based on your records — not a medical claim.",
+    "why": "Why this score?",
+    "insufficient": "Not enough service history yet to score health confidently.",
+    "openIntelligence": "Full intelligence hub",
+    "back": "Back to vehicle"
+  },
+  "timelinePage": {
+    "eyebrow": "Timeline",
+    "title": "Vehicle timeline",
+    "subtitle": "Service and care events in chronological order.",
+    "emptyTitle": "No timeline events yet",
+    "emptyHint": "Add a service record to start building this vehicle’s history.",
+    "addService": "Add service"
+  },
+  "diagnosticsPage": {
+    "eyebrow": "Diagnostics",
+    "title": "Diagnostics",
+    "subtitle": "Active and resolved issues from your vehicle records.",
+    "active": "Active issues",
+    "resolved": "Resolved",
+    "analyze": "Analyze with CarCare AI",
+    "emptyTitle": "No diagnostic issues",
+    "emptyHint": "When you log a DTC or fault, it will appear here with severity and AI analysis."
+  },
+  "toast": {
+    "dismiss": "Dismiss"
   }
 }

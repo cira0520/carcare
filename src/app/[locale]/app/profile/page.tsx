@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { ProfileForm } from "@/components/auth/ProfileForm";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Surface } from "@/components/ui/Surface";
 import { getSessionUser } from "@/lib/auth/session";
 import { getChannelProvider } from "@/features/communications/channels/registry";
 import { getDb } from "@/lib/db/client";
@@ -72,47 +71,47 @@ export default async function ProfilePage({ params }: PageProps) {
   const profile = (await loadProfile(sessionUser.id)) ?? sessionUser;
 
   return (
-    <div>
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
-      <Surface className="max-w-xl" tone="glass">
-        <ProfileForm
-          email={profile.email}
-          name={profile.name}
-          locale={profile.locale}
-          plan={"plan" in profile ? String(profile.plan) : sessionUser.plan}
-          phone={"phone" in profile ? profile.phone : null}
-          preferredReminderChannel={
-            "preferredReminderChannel" in profile
-              ? String(profile.preferredReminderChannel)
-              : "email"
-          }
-          notifyEmail={
-            "notifyEmail" in profile ? Boolean(profile.notifyEmail) : true
-          }
-          notifyWhatsapp={
-            "notifyWhatsapp" in profile
-              ? Boolean(profile.notifyWhatsapp)
-              : false
-          }
-          notifyViber={
-            "notifyViber" in profile ? Boolean(profile.notifyViber) : false
-          }
-          availableChannels={{
-            whatsapp: Boolean(
-              getChannelProvider("whatsapp")?.isConfigured(),
-            ),
-            viber: Boolean(getChannelProvider("viber")?.isConfigured()),
-          }}
-        />
-        <p className="mt-4 text-sm text-muted">
-          <a
-            href={`/${locale}/app/notifications`}
-            className="font-medium text-accent hover:underline"
-          >
-            {t("notifications")} →
-          </a>
-        </p>
-      </Surface>
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow={t("settingsEyebrow")}
+        title={t("title")}
+        subtitle={t("subtitle")}
+      />
+      <ProfileForm
+        email={profile.email}
+        name={profile.name}
+        locale={profile.locale}
+        plan={"plan" in profile ? String(profile.plan) : sessionUser.plan}
+        phone={"phone" in profile ? profile.phone : null}
+        preferredReminderChannel={
+          "preferredReminderChannel" in profile
+            ? String(profile.preferredReminderChannel)
+            : "email"
+        }
+        notifyEmail={
+          "notifyEmail" in profile ? Boolean(profile.notifyEmail) : true
+        }
+        notifyWhatsapp={
+          "notifyWhatsapp" in profile
+            ? Boolean(profile.notifyWhatsapp)
+            : false
+        }
+        notifyViber={
+          "notifyViber" in profile ? Boolean(profile.notifyViber) : false
+        }
+        availableChannels={{
+          whatsapp: Boolean(getChannelProvider("whatsapp")?.isConfigured()),
+          viber: Boolean(getChannelProvider("viber")?.isConfigured()),
+        }}
+      />
+      <p className="max-w-xl text-sm text-muted">
+        <a
+          href={`/${locale}/app/notifications`}
+          className="font-medium text-accent hover:underline"
+        >
+          {t("notifications")} →
+        </a>
+      </p>
     </div>
   );
 }

@@ -1284,7 +1284,9 @@
     "brandPoint2": "Zdravlje i integritet — jasno odvojeni",
     "brandPoint3": "AI koji koristi stvarne podatke o vozilu",
     "showPassword": "Prikaži lozinku",
-    "hidePassword": "Sakrij lozinku"
+    "hidePassword": "Sakrij lozinku",
+    "forgotPassword": "Zaboravljena lozinka?",
+    "forgotPasswordUnavailable": "Reset lozinke putem emaila još nije dostupan. Kontaktirajte podršku ako ste zaključani."
   },
   "app": {
     "dashboard": "Početna",
@@ -1307,7 +1309,8 @@
     "navAi": "AI",
     "navCosts": "Troškovi",
     "navMore": "Više",
-    "notifications": "Obaveštenja"
+    "notifications": "Obaveštenja",
+    "reports": "Izveštaji"
   },
   "dashboard": {
     "eyebrow": "Moja garaža",
@@ -1420,6 +1423,16 @@
       "whatsapp": "WhatsApp",
       "viber": "Viber",
       "push": "Push"
+    },
+    "settingsEyebrow": "Podešavanja",
+    "sections": {
+      "account": "Nalog",
+      "accountHint": "Ime i email za prijavu.",
+      "notifications": "Obaveštenja",
+      "notificationsHint": "Kanali za podsetnike o održavanju.",
+      "subscription": "Pretplata",
+      "security": "Bezbednost",
+      "securityHint": "Reset lozinke putem emaila još nije dostupan — kontaktirajte podršku ako ste zaključani."
     }
   },
   "vehicles": {
@@ -1673,7 +1686,12 @@
       "image_too_large": "Slika sme da ima najviše 5 MB.",
       "pdf_too_large": "PDF sme da ima najviše 10 MB.",
       "plan_limit_storage": "Dostigli ste limit skladišta. Nadogradite u Pretplati."
-    }
+    },
+    "vaultEyebrow": "CarCare Vault",
+    "vaultTitle": "Dokumenta vozila",
+    "vaultSubtitle": "Registracija, računi, pregledi i servisne knjižice — po tipu.",
+    "categoryEmpty": "Još ništa u ovoj kategoriji.",
+    "allCategories": "Sve"
   },
   "expenses": {
     "eyebrow": "Praćenje troškova",
@@ -3335,5 +3353,72 @@
       "security": "Bezbednosne notifikacije",
       "marketing": "Marketing"
     }
+  },
+  "vehicleNav": {
+    "aria": "Sekcije vozila",
+    "overview": "Pregled",
+    "timeline": "Vremenska linija",
+    "health": "Zdravlje",
+    "diagnostics": "Dijagnostika",
+    "more": "Više",
+    "moreTitle": "Više za ovo vozilo",
+    "passport": "Pasoš",
+    "documents": "Dokumenta",
+    "truth": "Integritet",
+    "intelligence": "Inteligencija",
+    "expenses": "Troškovi",
+    "reminders": "Podsetnici",
+    "transfer": "Prenos",
+    "report": "PDF izveštaj",
+    "edit": "Izmeni vozilo"
+  },
+  "reports": {
+    "eyebrow": "Izveštaji",
+    "title": "Centar izveštaja",
+    "subtitle": "Generišite i preuzmite izveštaje iz stvarnih podataka garaže.",
+    "vehicleReport": "Izveštaj o vozilu",
+    "vehicleReportDesc": "PDF sažetak — kilometraža, servisi i troškovi.",
+    "integrityReport": "Integritet",
+    "integrityReportDesc": "Otvorite izveštaj o integritetu / Vehicle Truth.",
+    "passportReport": "Pasoš vozila",
+    "passportReportDesc": "Upravljajte i delite digitalni pasoš.",
+    "maintenanceReport": "Održavanje",
+    "maintenanceReportDesc": "Podsetnici i servisni termini za ovo vozilo.",
+    "view": "Prikaži",
+    "download": "Preuzmi PDF",
+    "pickVehicle": "Izaberite vozilo",
+    "emptyTitle": "Još nema vozila",
+    "emptyHint": "Dodajte vozilo da otključate izveštaje.",
+    "comingSoon": "Uskoro"
+  },
+  "healthPage": {
+    "eyebrow": "Zdravlje vozila",
+    "title": "Zdravlje",
+    "subtitle": "Signali održavanja na osnovu vaših zapisa — nije medicinska tvrdnja.",
+    "why": "Zašto ovaj skor?",
+    "insufficient": "Još nema dovoljno servisne istorije za pouzdan skor.",
+    "openIntelligence": "Puni hub inteligencije",
+    "back": "Nazad na vozilo"
+  },
+  "timelinePage": {
+    "eyebrow": "Vremenska linija",
+    "title": "Vremenska linija vozila",
+    "subtitle": "Servisi i događaji hronološki.",
+    "emptyTitle": "Još nema događaja",
+    "emptyHint": "Dodajte servisni zapis da započnete istoriju.",
+    "addService": "Dodaj servis"
+  },
+  "diagnosticsPage": {
+    "eyebrow": "Dijagnostika",
+    "title": "Dijagnostika",
+    "subtitle": "Aktivni i rešeni problemi iz zapisa vozila.",
+    "active": "Aktivni problemi",
+    "resolved": "Rešeno",
+    "analyze": "Analiziraj uz CarCare AI",
+    "emptyTitle": "Nema dijagnostičkih problema",
+    "emptyHint": "Kada unesete DTC ili kvar, pojaviće se ovde."
+  },
+  "toast": {
+    "dismiss": "Zatvori"
   }
 }

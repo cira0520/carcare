@@ -12,6 +12,7 @@ import { IdleSessionGuard } from "@/components/auth/IdleSessionGuard";
 import { LogOut } from "lucide-react";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { EnablePushPrompt } from "@/components/notifications/EnablePushPrompt";
+import { AppProviders } from "@/components/ui/AppProviders";
 
 type AppLayoutProps = {
   children: React.ReactNode;
@@ -37,6 +38,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     { href: "/app/fuel", label: t("fuel"), iconKey: "fuel" },
     { href: "/app/reminders", label: t("reminders"), iconKey: "reminders" },
     { href: "/app/marketplace", label: t("marketplace"), iconKey: "marketplace" },
+    { href: "/app/reports", label: t("reports"), iconKey: "reports" },
     { href: "/app/billing", label: t("billing"), iconKey: "billing" },
     { href: "/workshop", label: t("workshop"), iconKey: "workshop" },
     { href: "/app/notifications", label: t("notifications"), iconKey: "reminders" },
@@ -52,6 +54,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   ];
 
   return (
+    <AppProviders>
     <div className="relative min-h-screen app-shell-bg text-foreground">
       <IdleSessionGuard />
       <EnablePushPrompt />
@@ -86,5 +89,6 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
       </main>
       <AppMobileNav items={mobileItems} />
     </div>
+    </AppProviders>
   );
 }

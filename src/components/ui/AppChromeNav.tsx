@@ -11,6 +11,7 @@ import {
   User,
   BadgeCheck,
   Fuel,
+  FileBarChart,
   type LucideIcon,
 } from "lucide-react";
 import { usePathname } from "@/i18n/navigation";
@@ -26,7 +27,8 @@ export type AppNavIconKey =
   | "billing"
   | "workshop"
   | "profile"
-  | "marketplace";
+  | "marketplace"
+  | "reports";
 
 const ICONS: Record<AppNavIconKey, LucideIcon> = {
   dashboard: LayoutDashboard,
@@ -39,6 +41,7 @@ const ICONS: Record<AppNavIconKey, LucideIcon> = {
   workshop: Wrench,
   profile: User,
   marketplace: BadgeCheck,
+  reports: FileBarChart,
 };
 
 function isActive(pathname: string, href: string) {

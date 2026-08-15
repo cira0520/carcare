@@ -1284,7 +1284,9 @@
     "brandPoint2": "Zustand und Integrität — klar getrennt",
     "brandPoint3": "KI auf Basis Ihrer echten Fahrzeugdaten",
     "showPassword": "Passwort anzeigen",
-    "hidePassword": "Passwort verbergen"
+    "hidePassword": "Passwort verbergen",
+    "forgotPassword": "Passwort vergessen?",
+    "forgotPasswordUnavailable": "Passwort-Reset per E-Mail ist noch nicht verfügbar. Kontaktieren Sie den Support, wenn Sie ausgesperrt sind."
   },
   "app": {
     "dashboard": "Start",
@@ -1306,7 +1308,8 @@
     "navAi": "KI",
     "navCosts": "Kosten",
     "navMore": "Mehr",
-    "notifications": "Meldungen"
+    "notifications": "Meldungen",
+    "reports": "Berichte"
   },
   "dashboard": {
     "eyebrow": "Meine Garage",
@@ -1419,6 +1422,16 @@
       "whatsapp": "WhatsApp",
       "viber": "Viber",
       "push": "Push"
+    },
+    "settingsEyebrow": "Einstellungen",
+    "sections": {
+      "account": "Konto",
+      "accountHint": "Name und Anmelde-E-Mail.",
+      "notifications": "Benachrichtigungen",
+      "notificationsHint": "Kanäle für Wartungserinnerungen.",
+      "subscription": "Abo",
+      "security": "Sicherheit",
+      "securityHint": "Passwort-Reset per E-Mail ist noch nicht verfügbar — kontaktieren Sie den Support bei Problemen."
     }
   },
   "vehicles": {
@@ -1672,7 +1685,12 @@
       "image_too_large": "Bild darf maximal 5 MB groß sein.",
       "pdf_too_large": "PDF darf maximal 10 MB groß sein.",
       "plan_limit_storage": "Speicherlimit Ihres Plans erreicht. Upgrade unter Abrechnung."
-    }
+    },
+    "vaultEyebrow": "CarCare Vault",
+    "vaultTitle": "Fahrzeugdokumente",
+    "vaultSubtitle": "Zulassung, Belege, Prüfungen und Servicehefte — nach Typ.",
+    "categoryEmpty": "In dieser Kategorie noch nichts.",
+    "allCategories": "Alle"
   },
   "expenses": {
     "eyebrow": "Kostenverfolgung",
@@ -3169,5 +3187,72 @@
       "security": "Sicherheitsmeldungen",
       "marketing": "Marketing"
     }
+  },
+  "vehicleNav": {
+    "aria": "Fahrzeugbereiche",
+    "overview": "Übersicht",
+    "timeline": "Zeitachse",
+    "health": "Gesundheit",
+    "diagnostics": "Diagnose",
+    "more": "Mehr",
+    "moreTitle": "Mehr zu diesem Fahrzeug",
+    "passport": "Pass",
+    "documents": "Dokumente",
+    "truth": "Integrität",
+    "intelligence": "Intelligenz",
+    "expenses": "Kosten",
+    "reminders": "Erinnerungen",
+    "transfer": "Übertragung",
+    "report": "PDF-Bericht",
+    "edit": "Fahrzeug bearbeiten"
+  },
+  "reports": {
+    "eyebrow": "Berichte",
+    "title": "Berichtszentrum",
+    "subtitle": "Berichte aus Ihren echten Garagendaten erzeugen und herunterladen.",
+    "vehicleReport": "Fahrzeugbericht",
+    "vehicleReportDesc": "PDF-Zusammenfassung — Laufleistung, Services und Kosten.",
+    "integrityReport": "Integrität",
+    "integrityReportDesc": "Fahrzeugintegrität / Truth-Bericht öffnen.",
+    "passportReport": "Fahrzeugpass",
+    "passportReportDesc": "Digitalen Pass verwalten und teilen.",
+    "maintenanceReport": "Wartung",
+    "maintenanceReportDesc": "Erinnerungen und Servicefenster für dieses Fahrzeug.",
+    "view": "Ansehen",
+    "download": "PDF herunterladen",
+    "pickVehicle": "Fahrzeug wählen",
+    "emptyTitle": "Noch keine Fahrzeuge",
+    "emptyHint": "Fügen Sie ein Fahrzeug hinzu, um Berichte freizuschalten.",
+    "comingSoon": "Demnächst"
+  },
+  "healthPage": {
+    "eyebrow": "Fahrzeuggesundheit",
+    "title": "Gesundheit",
+    "subtitle": "Wartungssignale aus Ihren Aufzeichnungen — keine medizinische Aussage.",
+    "why": "Warum dieser Score?",
+    "insufficient": "Noch zu wenig Servicehistorie für einen zuverlässigen Score.",
+    "openIntelligence": "Vollständiger Intelligence-Hub",
+    "back": "Zurück zum Fahrzeug"
+  },
+  "timelinePage": {
+    "eyebrow": "Zeitachse",
+    "title": "Fahrzeug-Zeitachse",
+    "subtitle": "Service- und Pflegeereignisse chronologisch.",
+    "emptyTitle": "Noch keine Ereignisse",
+    "emptyHint": "Fügen Sie einen Serviceeintrag hinzu, um die Historie zu starten.",
+    "addService": "Service hinzufügen"
+  },
+  "diagnosticsPage": {
+    "eyebrow": "Diagnose",
+    "title": "Diagnose",
+    "subtitle": "Aktive und gelöste Probleme aus Ihren Fahrzeugdaten.",
+    "active": "Aktive Probleme",
+    "resolved": "Gelöst",
+    "analyze": "Mit CarCare AI analysieren",
+    "emptyTitle": "Keine Diagnoseprobleme",
+    "emptyHint": "Wenn Sie einen DTC oder Fehler eintragen, erscheint er hier."
+  },
+  "toast": {
+    "dismiss": "Schließen"
   }
 }

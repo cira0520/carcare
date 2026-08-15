@@ -18,6 +18,9 @@ Shared CarCare Digital design-system components.
 | `AppChromeNav` | Desktop horizontal nav |
 | `AppMobileNav` | Mobile bottom nav |
 | `AppNavChip` | Nav chip |
-| `Reveal` / `CountUp` / `DrawChart` | Motion helpers |
+| `Toast` / `ToastProvider` / `useToast` | Success / warning / error / info toasts |
+| `Modal` | Accessible dialog shell |
+| `VehicleSubNav` | In-vehicle mobile secondary nav |
+| `AppProviders` | App client providers (toast) |
 
 Design tokens live in `src/app/globals.css` (`:root` CSS variables).

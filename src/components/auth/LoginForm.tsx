@@ -77,6 +77,10 @@ export function LoginForm({ next }: LoginFormProps) {
         className="mt-2"
       />
 
+      <p className="text-center text-xs text-muted" title={t("forgotPasswordUnavailable")}>
+        {t("forgotPassword")}
+      </p>
+
       <p className="text-center text-sm text-muted">
         {t("noAccount")}{" "}
         <Link

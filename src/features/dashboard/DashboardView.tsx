@@ -14,10 +14,10 @@ import type {
 } from "./service";
 import { toBcp47 } from "@/lib/i18n/locale";
 import { DashboardMobileDownload } from "./DashboardMobileDownload";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { VehicleCard } from "@/components/ui/VehicleCard";
 import { AttentionCenter } from "@/components/ui/AttentionCenter";
 import { NextBestAction } from "@/components/ui/NextBestAction";
+import { GarageOnboarding } from "@/features/dashboard/GarageOnboarding";
 import {
   healthScoreFromStatus,
   integrityFromTrust,
@@ -72,13 +72,20 @@ export async function DashboardView({
   const greet = t(`greeting.${greetingKey(hour)}`, { name: userName });
 
   if (summary.vehicleCount === 0) {
+    const steps = t.raw("onboarding.steps") as Array<{
+      title: string;
+      body: string;
+    }>;
     return (
       <div className="space-y-8">
-        <EmptyState
-          icon={Car}
-          title={t("emptyTitle", { name: userName })}
-          description={t("emptyHint")}
-          action={{ href: "/app/vehicles/new", label: t("addVehicle") }}
+        <GarageOnboarding
+          name={userName}
+          eyebrow={t("eyebrow")}
+          title={t("emptyTitle")}
+          hint={t("emptyHint")}
+          cta={t("addVehicle")}
+          timeNote={t("onboarding.timeNote")}
+          steps={steps}
         />
         <DashboardMobileDownload />
       </div>

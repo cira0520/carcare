@@ -27,6 +27,39 @@ export function PageSkeleton({ rows = 4 }: { rows?: number }) {
   );
 }
 
+export function VehicleCardSkeleton() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-border/80" role="status" aria-busy="true">
+      <span className="sr-only">Loading…</span>
+      <Skeleton className="aspect-[16/10] w-full rounded-none" />
+      <div className="space-y-3 p-4">
+        <Skeleton className="h-5 w-2/3" />
+        <Skeleton className="h-4 w-1/2" />
+        <div className="grid grid-cols-2 gap-2 pt-2">
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-10 w-full" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function ScoreCardSkeleton() {
+  return (
+    <div className="dash-card rounded-2xl p-5 md:p-6" role="status" aria-busy="true">
+      <span className="sr-only">Loading…</span>
+      <div className="flex justify-between gap-4">
+        <div className="space-y-3">
+          <Skeleton className="h-3 w-20" />
+          <Skeleton className="h-10 w-28" />
+          <Skeleton className="h-4 w-16" />
+        </div>
+        <Skeleton className="h-16 w-16 rounded-full md:h-20 md:w-20" />
+      </div>
+    </div>
+  );
+}
+
 /** Stat-card grid used by dashboards. */
 export function StatGridSkeleton({ cards = 4 }: { cards?: number }) {
   return (
