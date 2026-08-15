@@ -38,7 +38,6 @@ import {
   LogOut,
   Gauge,
   TriangleAlert,
-  Wrench,
   Fuel,
   Store,
   QrCode,
