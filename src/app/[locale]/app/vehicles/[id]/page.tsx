@@ -274,6 +274,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
                   {ts("add")}
                 </Link>
                 <Link
+                  href={`/app/vehicles/${vehicle.id}/intelligence`}
+                  className="block rounded-lg px-3 py-2 text-sm hover:bg-background"
+                >
+                  Intelligence
+                </Link>
+                <Link
                   href={`/app/vehicles/${vehicle.id}/expenses/new`}
                   className="block rounded-lg px-3 py-2 text-sm hover:bg-background"
                 >

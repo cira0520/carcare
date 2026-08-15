@@ -22,7 +22,7 @@ export default async function AppDashboardPage({ params }: PageProps) {
   if (!user) redirect(`/${locale}/login`);
 
   const displayCurrency = await getDisplayCurrency();
-  const summary = await getDashboardSummary(user.id, displayCurrency);
+  const summary = await getDashboardSummary(user.id, displayCurrency, locale);
   const displayName = user.name?.trim() || user.email.split("@")[0] || "Driver";
 
   let trustByVehicle: Record<string, { score: number; total: number }> = {};

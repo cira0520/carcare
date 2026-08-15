@@ -2,6 +2,8 @@ import { and, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import {
   serviceRecords,
+  vehicleFaults,
+  vehicleDocuments,
   vehicles,
   type Vehicle,
 } from "@/lib/db/schema";
@@ -9,6 +11,11 @@ import { sumExpensesByVehicle } from "@/features/expenses/service";
 import { convertAmount, isCurrency } from "@/features/expenses/currency";
 import type { CurrencyCode } from "@/lib/db/schema/expenses";
 import { toDisplayMediaUrl } from "@/lib/storage/s3";
+import { computeVehicleHealthScore } from "@/features/health/score";
+import {
+  observeServiceIntervalKm,
+  predictNextService,
+} from "@/features/maintenance/prediction";
 
 export type VehicleHealthStatus = "good" | "due_soon" | "overdue" | "unknown";
 
@@ -32,6 +39,10 @@ export type VehicleDashboardItem = {
   totalCosts: number;
   currency: string;
   status: VehicleHealthStatus;
+  healthScore: number | null;
+  healthStatus: string;
+  activeDtcCount: number;
+  passportEnabled: boolean;
 };
 
 export type DashboardSummary = {
@@ -40,6 +51,7 @@ export type DashboardSummary = {
   totalCosts: number;
   currency: string;
   statusCounts: Record<VehicleHealthStatus, number>;
+  averageHealthScore: number | null;
   vehicles: VehicleDashboardItem[];
 };
 
@@ -90,6 +102,7 @@ function computeStatus(input: {
 export async function getDashboardSummary(
   userId: string,
   displayCurrency: CurrencyCode = "EUR",
+  locale?: string,
 ): Promise<DashboardSummary> {
   const db = await getDb();
 
@@ -106,19 +119,40 @@ export async function getDashboardSummary(
       totalCosts: 0,
       currency: displayCurrency,
       statusCounts: { good: 0, due_soon: 0, overdue: 0, unknown: 0 },
+      averageHealthScore: null,
       vehicles: [],
     };
   }
 
   const ids = userVehicles.map((v) => v.id);
 
-  const allServices = await db
-    .select()
-    .from(serviceRecords)
-    .where(inArray(serviceRecords.vehicleId, ids))
-    .orderBy(desc(serviceRecords.servedAt));
+  const [allServices, expenseMapBase, faultRows, docCounts] = await Promise.all([
+    db
+      .select()
+      .from(serviceRecords)
+      .where(inArray(serviceRecords.vehicleId, ids))
+      .orderBy(desc(serviceRecords.servedAt)),
+    sumExpensesByVehicle(ids, displayCurrency),
+    db
+      .select({
+        vehicleId: vehicleFaults.vehicleId,
+        kind: vehicleFaults.kind,
+        status: vehicleFaults.status,
+        severity: vehicleFaults.severity,
+      })
+      .from(vehicleFaults)
+      .where(inArray(vehicleFaults.vehicleId, ids)),
+    db
+      .select({
+        vehicleId: vehicleDocuments.vehicleId,
+        c: sql<number>`count(*)::int`,
+      })
+      .from(vehicleDocuments)
+      .where(inArray(vehicleDocuments.vehicleId, ids))
+      .groupBy(vehicleDocuments.vehicleId),
+  ]);
 
-  const expenseMap = await sumExpensesByVehicle(ids, displayCurrency);
+  const expenseMap = expenseMapBase;
 
   const serviceCostRows = await db
     .select({
@@ -139,11 +173,29 @@ export async function getDashboardSummary(
     );
   }
 
-  const latestServiceByVehicle = new Map<string, (typeof allServices)[number]>();
+  const servicesByVehicle = new Map<string, typeof allServices>();
   for (const service of allServices) {
-    if (!latestServiceByVehicle.has(service.vehicleId)) {
-      latestServiceByVehicle.set(service.vehicleId, service);
-    }
+    const list = servicesByVehicle.get(service.vehicleId) ?? [];
+    list.push(service);
+    servicesByVehicle.set(service.vehicleId, list);
+  }
+
+  const docCountMap = new Map(
+    docCounts.map((r: { vehicleId: string; c: number }) => [r.vehicleId, r.c]),
+  );
+  const faultsByVehicle = new Map<
+    string,
+    Array<{
+      vehicleId: string;
+      kind: string;
+      status: string;
+      severity: string | null;
+    }>
+  >();
+  for (const f of faultRows) {
+    const list = faultsByVehicle.get(f.vehicleId) ?? [];
+    list.push(f);
+    faultsByVehicle.set(f.vehicleId, list);
   }
 
   const statusCounts: Record<VehicleHealthStatus, number> = {
@@ -153,8 +205,11 @@ export async function getDashboardSummary(
     unknown: 0,
   };
 
+  const healthScores: number[] = [];
+
   const items: VehicleDashboardItem[] = userVehicles.map((vehicle) => {
-    const last = latestServiceByVehicle.get(vehicle.id) ?? null;
+    const services = servicesByVehicle.get(vehicle.id) ?? [];
+    const last = services[0] ?? null;
     const lastDate = last ? new Date(last.servedAt) : null;
     const computed = computeStatus({
       currentKm: vehicle.currentKm,
@@ -163,7 +218,65 @@ export async function getDashboardSummary(
     });
     statusCounts[computed.status] += 1;
 
+    const observed = observeServiceIntervalKm(services);
+    const prediction = predictNextService({
+      locale,
+      currentKm: vehicle.currentKm,
+      lastServiceAt: last?.servedAt ?? null,
+      lastServiceKm: last?.odometerKm ?? null,
+      observedIntervalKm: observed,
+    });
+
+    const faults = faultsByVehicle.get(vehicle.id) ?? [];
+    const activeDtcs = faults.filter(
+      (f: { status: string; kind: string }) =>
+        f.status === "active" && f.kind === "dtc",
+    ).length;
+
+    const health = computeVehicleHealthScore({
+      locale,
+      currentKm: vehicle.currentKm,
+      year: vehicle.year,
+      services: services.map(
+        (s: (typeof services)[number]) => ({
+          type: s.type,
+          title: s.title,
+          servedAt: s.servedAt,
+          odometerKm: s.odometerKm,
+          verificationStatus: s.verificationStatus,
+        }),
+      ),
+      faults: faults.map(
+        (f: { kind: string; status: string; severity: string | null }) => ({
+          kind: f.kind,
+          status: f.status,
+          severity: f.severity,
+        }),
+      ),
+      documentsCount: Number(docCountMap.get(vehicle.id) ?? 0),
+      reminderAlerts:
+        prediction.status === "approaching" || prediction.status === "overdue"
+          ? 1
+          : 0,
+      daysSinceLastService: lastDate
+        ? daysBetween(lastDate, new Date())
+        : null,
+      kmSinceLastService:
+        last?.odometerKm != null
+          ? Math.max(0, vehicle.currentKm - last.odometerKm)
+          : null,
+    });
+
+    if (health.total != null) healthScores.push(health.total);
+
     const totalCosts = expenseMap.get(vehicle.id) ?? 0;
+    const nextDueKm =
+      prediction.estimatedDueKm ?? computed.nextDueKm;
+    const nextDueDate =
+      prediction.estimatedDueDate ??
+      (computed.nextDueDate
+        ? computed.nextDueDate.toISOString().slice(0, 10)
+        : null);
 
     return {
       id: vehicle.id,
@@ -179,16 +292,20 @@ export async function getDashboardSummary(
             odometerKm: last.odometerKm,
           }
         : null,
-      nextService: computed.nextDueDate
+      nextService: nextDueDate
         ? {
             label: "service_interval",
-            dueKm: computed.nextDueKm,
-            dueDate: computed.nextDueDate.toISOString().slice(0, 10),
+            dueKm: nextDueKm,
+            dueDate: nextDueDate,
           }
         : null,
       totalCosts,
       currency: displayCurrency,
       status: computed.status,
+      healthScore: health.total,
+      healthStatus: health.status,
+      activeDtcCount: activeDtcs,
+      passportEnabled: Boolean(vehicle.passportEnabled),
     };
   });
 
@@ -198,6 +315,12 @@ export async function getDashboardSummary(
     totalCosts: items.reduce((sum, v) => sum + v.totalCosts, 0),
     currency: displayCurrency,
     statusCounts,
+    averageHealthScore:
+      healthScores.length > 0
+        ? Math.round(
+            healthScores.reduce((a, b) => a + b, 0) / healthScores.length,
+          )
+        : null,
     vehicles: items,
   };
 }
