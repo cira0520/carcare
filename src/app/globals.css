@@ -542,10 +542,10 @@ textarea::placeholder {
 
 @keyframes hero-zoom {
   from {
-    transform: scale(1.08);
+    transform: scale(1.06) translateY(8px);
   }
   to {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -558,13 +558,30 @@ textarea::placeholder {
   }
 }
 
+/* Single animation — zoom+float must NOT split across two
+   animation names (both set `transform`, so the float never wins). */
+@keyframes hero-car-motion {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(1.05);
+  }
+  12% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -22px, 0) scale(1.015);
+  }
+  100% {
+    transform: translate3d(0, 10px, 0) scale(1.05);
+  }
+}
+
 @keyframes soft-float {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(-22px);
   }
 }
 
@@ -608,9 +625,9 @@ textarea::placeholder {
 }
 
 .animate-hero-media {
-  animation:
-    hero-zoom 6s ease-out both,
-    soft-float 4.5s ease-in-out 0.6s infinite;
+  will-change: transform;
+  transform-origin: 70% 55%;
+  animation: hero-car-motion 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
 @keyframes hero-shine-sweep {
@@ -633,12 +650,13 @@ textarea::placeholder {
 .hero-shine {
   background: linear-gradient(
     105deg,
-    transparent 30%,
-    color-mix(in oklab, white 42%, transparent) 48%,
-    transparent 66%
+    transparent 28%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 68%
   );
-  animation: hero-shine-sweep 6.5s ease-in-out 1.2s infinite;
+  animation: hero-shine-sweep 4.8s ease-in-out 0.8s infinite;
   mix-blend-mode: soft-light;
+  opacity: 0.85;
 }
 
 .animate-rule {

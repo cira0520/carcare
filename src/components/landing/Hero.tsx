@@ -96,7 +96,7 @@ export async function Hero() {
         </div>
 
         <div className="relative animate-rise-delay-2 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[32rem]">
-          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-8%] w-[85%] opacity-80 sm:opacity-95">
+          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-4%] z-0 w-[92%] sm:right-[-8%] sm:w-[88%] lg:w-[85%]">
             <div className="animate-hero-media absolute inset-0">
               <Image
                 src="/images/hero-car-navy.png"
@@ -104,7 +104,7 @@ export async function Hero() {
                 fill
                 priority
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 640px"
-                className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.45)]"
+                className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.55)]"
               />
               <div className="hero-shine pointer-events-none absolute inset-0" aria-hidden />
             </div>
