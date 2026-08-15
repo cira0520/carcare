@@ -149,6 +149,7 @@ Optional integrations degrade gracefully when unset: Stripe, OpenAI / local AI s
 | Marketplace | [docs/MARKETPLACE.md](docs/MARKETPLACE.md) |
 | Manual memberships | [docs/MANUAL_MEMBERSHIP.md](docs/MANUAL_MEMBERSHIP.md) |
 | QA smoke suite | [docs/QA_SMOKE.md](docs/QA_SMOKE.md) |
+| Vehicle Intelligence | [docs/VEHICLE_INTELLIGENCE.md](docs/VEHICLE_INTELLIGENCE.md) |
 | Mobile app | [mobile/README.md](mobile/README.md) |
 
 ## Deployment

@@ -1230,12 +1230,14 @@
       "vehicles": "Vozila",
       "mileage": "Ukupna kilometraža",
       "costs": "Ukupni troškovi",
-      "attention": "Zahtevaju pažnju"
+      "attention": "Zahtevaju pažnju",
+      "health": "Prosečno zdravlje"
     },
     "fields": {
       "lastService": "Poslednji servis",
       "nextService": "Sledeći servis",
-      "totalCosts": "Ukupni troškovi"
+      "totalCosts": "Ukupni troškovi",
+      "dtc": "DTC"
     },
     "status": {
       "good": "U redu",
@@ -1247,7 +1249,8 @@
       "title": "Preuzmi Android aplikaciju",
       "subtitle": "Ista garaža, pasoš i AI kao na webu — direktno na telefon.",
       "apkCta": "Preuzmi APK"
-    }
+    },
+    "healthBadge": "Zdravlje {score}"
   },
   "profile": {
     "title": "Vaš profil",
@@ -1365,7 +1368,8 @@
       "invalid_image_type": "Fotografija mora biti JPEG, PNG ili WebP.",
       "image_too_large": "Fotografija sme da ima najviše 5 MB.",
       "plan_limit_vehicles": "Dostigli ste limit vozila za vaš plan. Nadogradite u Pretplati."
-    }
+    },
+    "intelligence": "Inteligencija vozila"
   },
   "vehicleLinks": {
     "title": "Istorija iz radionice",
@@ -2933,5 +2937,71 @@
     "adminNotFoundBody": "Ova sekcija ne postoji ili vaša admin rola nema pristup.",
     "adminNotFoundCta": "Vrati se na admin dashboard",
     "loading": "Učitavanje…"
+  },
+  "vehicleIntelligence": {
+    "passportEyebrow": "Pasoš vozila",
+    "health": "Zdravlje vozila",
+    "healthStatus": {
+      "good": "Dobro",
+      "fair": "Prihvatljivo",
+      "attention": "Zahteva pažnju",
+      "critical": "Kritično",
+      "unknown": "Nepoznato"
+    },
+    "nextService": "Sledeći servis",
+    "overdue": "Kasni",
+    "unknown": "Nepoznato",
+    "confidence": {
+      "low": "Niska pouzdanost",
+      "medium": "Srednja pouzdanost",
+      "high": "Visoka pouzdanost"
+    },
+    "predictionStatus": {
+      "ok": "U roku",
+      "approaching": "Približava se",
+      "overdue": "Kasni",
+      "unknown": "Nepoznato"
+    },
+    "alerts": "Upozorenja",
+    "dtcCount": "{count, plural, one {# DTC} few {# DTC} other {# DTC}}",
+    "noDtc": "Nema aktivnih DTC",
+    "remindersDue": "{count, plural, =0 {Nema dospele podsetnike} one {# podsetnik} few {# podsetnika} other {# podsetnika}}",
+    "ownershipCost": "Trošak vlasništva",
+    "costPerKm": "{value} {currency}/km",
+    "basedOnRecords": "Na osnovu dostupnih zapisa",
+    "provenanceNote": "Ocene i procene se računaju iz vaših CarCare zapisa",
+    "source": {
+      "USER": "Izvor: korisnik",
+      "MIXED": "Izvor: korisnik + verifikovani servis",
+      "SYSTEM": "Izvor: CarCare sistem"
+    },
+    "healthBreakdown": "Raspored ocene",
+    "categories": {
+      "maintenance": "Održavanje",
+      "serviceHistory": "Istorija servisa",
+      "diagnostics": "Dijagnostika",
+      "documentation": "Dokumentacija",
+      "mileage": "Kilometraža"
+    },
+    "insufficient": "Nedovoljno podataka",
+    "predictionTitle": "Prediktivno održavanje",
+    "estimatedKm": "Procenjeni rok (km)",
+    "estimatedDate": "Procenjeni rok (datum)",
+    "confidenceLabel": "Pouzdanost",
+    "costTitle": "Analitika troškova",
+    "totalCost": "Ukupno",
+    "monthlyAvg": "Prosek / mesec",
+    "serviceCost": "Servis",
+    "fuelCost": "Gorivo",
+    "fuelAvg": "Prosečna potrošnja: {value} L/100 km",
+    "recentServices": "Nedavni servisi",
+    "noServices": "Još nema servisnih zapisa.",
+    "viewVehicle": "Otvori vozilo",
+    "activeIssues": "Aktivni problemi",
+    "noIssues": "Nema aktivnih problema.",
+    "dtcDisclaimer": "Uzroci DTC su moguća objašnjenja, ne potvrđene dijagnoze.",
+    "sharePassport": "Javni pasoš",
+    "downloadReport": "Preuzmi PDF izveštaj",
+    "addDocument": "Dodaj dokument"
   }
 }

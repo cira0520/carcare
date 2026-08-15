@@ -24,6 +24,8 @@ import { ExpensesPanel } from "@/features/expenses/ExpensesPanel";
 import { AdvisorPanel } from "@/features/advisor/AdvisorPanel";
 import { listRemindersForVehicle } from "@/features/maintenance/service";
 import { RemindersPanel } from "@/features/maintenance/RemindersPanel";
+import { listFaultsForVehicle } from "@/features/faults/service";
+import { FaultsPanel } from "@/features/faults/FaultsPanel";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 type PageProps = {
@@ -46,6 +48,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     listRemindersForVehicle(user.id, id),
     listPendingLinkRequestsForUser(user.id, id),
     listApprovedLinksForVehicle(user.id, id),
+    listFaultsForVehicle(user.id, id),
   ]);
   const services =
     settled[0].status === "fulfilled" ? settled[0].value : [];
@@ -59,6 +62,8 @@ export default async function VehicleDetailPage({ params }: PageProps) {
     settled[4].status === "fulfilled" ? settled[4].value : [];
   const approvedLinks =
     settled[5].status === "fulfilled" ? settled[5].value : [];
+  const faults =
+    settled[6].status === "fulfilled" ? settled[6].value : [];
   for (const result of settled) {
     if (result.status === "rejected") {
       console.error("vehicle detail panel failed", result.reason);
@@ -144,6 +149,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
                 className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
               >
                 {tr("add")}
+              </Link>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/intelligence`}
+                className="rounded-lg border border-accent/40 bg-accent/10 px-4 py-2.5 text-sm font-semibold text-accent hover:bg-accent/15"
+              >
+                {t("intelligence")}
               </Link>
               <Link
                 href={`/app/vehicles/${vehicle.id}/passport`}
@@ -259,6 +270,14 @@ export default async function VehicleDetailPage({ params }: PageProps) {
         reminders={reminders}
         locale={locale}
       />
+
+      <div className="mt-8">
+        <FaultsPanel
+          vehicleId={vehicle.id}
+          locale={locale}
+          faults={faults}
+        />
+      </div>
     </div>
   );
 }

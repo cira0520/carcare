@@ -1228,12 +1228,14 @@
       "vehicles": "Fahrzeuge",
       "mileage": "Gesamtkilometer",
       "costs": "Gesamtkosten",
-      "attention": "Brauchen Aufmerksamkeit"
+      "attention": "Brauchen Aufmerksamkeit",
+      "health": "Ø Zustand"
     },
     "fields": {
       "lastService": "Letzter Service",
       "nextService": "Nächster Service",
-      "totalCosts": "Gesamtkosten"
+      "totalCosts": "Gesamtkosten",
+      "dtc": "DTC"
     },
     "status": {
       "good": "Gut",
@@ -1245,7 +1247,8 @@
       "title": "Android-App holen",
       "subtitle": "Dieselbe Garage, Pass und KI wie im Web — direkt aufs Handy.",
       "apkCta": "APK herunterladen"
-    }
+    },
+    "healthBadge": "Zustand {score}"
   },
   "profile": {
     "title": "Ihr Profil",
@@ -1363,7 +1366,8 @@
       "invalid_image_type": "Foto muss JPEG, PNG oder WebP sein.",
       "image_too_large": "Foto darf maximal 5 MB groß sein.",
       "plan_limit_vehicles": "Fahrzeuglimit Ihres Plans erreicht. Upgrade unter Abrechnung."
-    }
+    },
+    "intelligence": "Fahrzeug-Intelligenz"
   },
   "vehicleLinks": {
     "title": "Werkstatt-Historie",
@@ -2778,5 +2782,71 @@
     "adminNotFoundBody": "Dieser Bereich existiert nicht oder Ihre Admin-Rolle hat keinen Zugriff.",
     "adminNotFoundCta": "Zum Admin-Dashboard",
     "loading": "Wird geladen…"
+  },
+  "vehicleIntelligence": {
+    "passportEyebrow": "Fahrzeugpass",
+    "health": "Fahrzeugzustand",
+    "healthStatus": {
+      "good": "Gut",
+      "fair": "Akzeptabel",
+      "attention": "Achtung",
+      "critical": "Kritisch",
+      "unknown": "Unbekannt"
+    },
+    "nextService": "Nächster Service",
+    "overdue": "Überfällig",
+    "unknown": "Unbekannt",
+    "confidence": {
+      "low": "Niedrige Konfidenz",
+      "medium": "Mittlere Konfidenz",
+      "high": "Hohe Konfidenz"
+    },
+    "predictionStatus": {
+      "ok": "Im Plan",
+      "approaching": "Bald fällig",
+      "overdue": "Überfällig",
+      "unknown": "Unbekannt"
+    },
+    "alerts": "Hinweise",
+    "dtcCount": "{count, plural, one {# DTC} other {# DTCs}}",
+    "noDtc": "Keine aktiven DTCs",
+    "remindersDue": "{count, plural, =0 {Keine fälligen Erinnerungen} one {# Erinnerung} other {# Erinnerungen}}",
+    "ownershipCost": "Besitzkosten",
+    "costPerKm": "{value} {currency}/km",
+    "basedOnRecords": "Basierend auf vorhandenen Daten",
+    "provenanceNote": "Scores und Schätzungen stammen aus Ihren CarCare-Daten",
+    "source": {
+      "USER": "Quelle: Nutzer",
+      "MIXED": "Quelle: Nutzer + Werkstatt",
+      "SYSTEM": "Quelle: CarCare-System"
+    },
+    "healthBreakdown": "Score-Aufschlüsselung",
+    "categories": {
+      "maintenance": "Wartung",
+      "serviceHistory": "Servicehistorie",
+      "diagnostics": "Diagnose",
+      "documentation": "Dokumente",
+      "mileage": "Kilometerstand"
+    },
+    "insufficient": "Unzureichende Daten",
+    "predictionTitle": "Vorausschauende Wartung",
+    "estimatedKm": "Geschätzt fällig (km)",
+    "estimatedDate": "Geschätzt fällig (Datum)",
+    "confidenceLabel": "Konfidenz",
+    "costTitle": "Kostenanalyse",
+    "totalCost": "Gesamt",
+    "monthlyAvg": "Monatsdurchschnitt",
+    "serviceCost": "Service",
+    "fuelCost": "Kraftstoff",
+    "fuelAvg": "Ø Verbrauch: {value} L/100 km",
+    "recentServices": "Letzte Services",
+    "noServices": "Noch keine Serviceeinträge.",
+    "viewVehicle": "Fahrzeug öffnen",
+    "activeIssues": "Aktive Probleme",
+    "noIssues": "Keine aktiven Probleme.",
+    "dtcDisclaimer": "DTC-Ursachen sind mögliche Erklärungen, keine bestätigte Diagnose.",
+    "sharePassport": "Öffentlicher Pass",
+    "downloadReport": "PDF-Bericht laden",
+    "addDocument": "Dokument hinzufügen"
   }
 }

@@ -1231,12 +1231,14 @@
       "vehicles": "Vehicles",
       "mileage": "Combined mileage",
       "costs": "Total costs",
-      "attention": "Need attention"
+      "attention": "Need attention",
+      "health": "Avg health"
     },
     "fields": {
       "lastService": "Last service",
       "nextService": "Next service",
-      "totalCosts": "Total costs"
+      "totalCosts": "Total costs",
+      "dtc": "DTC"
     },
     "status": {
       "good": "Good",
@@ -1248,7 +1250,8 @@
       "title": "Get the Android app",
       "subtitle": "Install CarCare on your phone — same garage, passport, and AI as the web.",
       "apkCta": "Download APK"
-    }
+    },
+    "healthBadge": "Health {score}"
   },
   "profile": {
     "title": "Your profile",
@@ -1366,7 +1369,8 @@
       "invalid_image_type": "Photo must be JPEG, PNG or WebP.",
       "image_too_large": "Photo must be 5 MB or smaller.",
       "plan_limit_vehicles": "Vehicle limit reached for your plan. Upgrade in Billing."
-    }
+    },
+    "intelligence": "Vehicle Intelligence"
   },
   "vehicleLinks": {
     "title": "Workshop history",
@@ -2934,5 +2938,71 @@
     "adminNotFoundBody": "This section does not exist, or your admin role does not have access to it.",
     "adminNotFoundCta": "Back to admin dashboard",
     "loading": "Loading…"
+  },
+  "vehicleIntelligence": {
+    "passportEyebrow": "Vehicle Passport",
+    "health": "Vehicle Health",
+    "healthStatus": {
+      "good": "Good",
+      "fair": "Fair",
+      "attention": "Needs attention",
+      "critical": "Critical",
+      "unknown": "Unknown"
+    },
+    "nextService": "Next service",
+    "overdue": "Overdue",
+    "unknown": "Unknown",
+    "confidence": {
+      "low": "Low confidence",
+      "medium": "Medium confidence",
+      "high": "High confidence"
+    },
+    "predictionStatus": {
+      "ok": "On track",
+      "approaching": "Approaching",
+      "overdue": "Overdue",
+      "unknown": "Unknown"
+    },
+    "alerts": "Alerts",
+    "dtcCount": "{count, plural, one {# DTC} other {# DTCs}}",
+    "noDtc": "No active DTC",
+    "remindersDue": "{count, plural, =0 {No due reminders} one {# reminder due} other {# reminders due}}",
+    "ownershipCost": "Ownership cost",
+    "costPerKm": "{value} {currency}/km",
+    "basedOnRecords": "Based on available records",
+    "provenanceNote": "Scores and estimates are computed from your CarCare records",
+    "source": {
+      "USER": "Source: user-provided",
+      "MIXED": "Source: user + workshop-verified",
+      "SYSTEM": "Source: CarCare system"
+    },
+    "healthBreakdown": "Health breakdown",
+    "categories": {
+      "maintenance": "Maintenance",
+      "serviceHistory": "Service history",
+      "diagnostics": "Diagnostics",
+      "documentation": "Documentation",
+      "mileage": "Mileage"
+    },
+    "insufficient": "Insufficient data",
+    "predictionTitle": "Predictive maintenance",
+    "estimatedKm": "Estimated due (km)",
+    "estimatedDate": "Estimated due (date)",
+    "confidenceLabel": "Confidence",
+    "costTitle": "Cost analytics",
+    "totalCost": "Total",
+    "monthlyAvg": "Monthly avg",
+    "serviceCost": "Service",
+    "fuelCost": "Fuel",
+    "fuelAvg": "Avg consumption: {value} L/100 km",
+    "recentServices": "Recent services",
+    "noServices": "No service records yet.",
+    "viewVehicle": "Open vehicle",
+    "activeIssues": "Active issues",
+    "noIssues": "No active issues logged.",
+    "dtcDisclaimer": "DTC causes are possible explanations, not confirmed diagnoses.",
+    "sharePassport": "Public passport",
+    "downloadReport": "Download PDF report",
+    "addDocument": "Add document"
   }
 }

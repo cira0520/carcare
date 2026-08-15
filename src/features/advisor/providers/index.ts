@@ -6,6 +6,11 @@ import { listDocumentsForVehicle } from "@/features/documents/service";
 import { listFaultsForVehicle } from "@/features/faults/service";
 import { computeHistoryTrust } from "@/features/service-book/verification";
 import { maskVin } from "@/features/passport/token";
+import { getVehicleHealthScore } from "@/features/health/service";
+import {
+  observeServiceIntervalKm,
+  predictNextService,
+} from "@/features/maintenance/prediction";
 import type { ContextProvider } from "./types";
 import { futureProviders } from "./future";
 
@@ -181,6 +186,46 @@ export const expensesDocumentsProvider: ContextProvider = {
   },
 };
 
+export const healthIntelligenceProvider: ContextProvider = {
+  id: "health_intelligence",
+  async collect({ userId, vehicleId }) {
+    const [health, services, vehicle] = await Promise.all([
+      getVehicleHealthScore(userId, vehicleId),
+      listServicesForVehicle(userId, vehicleId),
+      getVehicleForUser(userId, vehicleId),
+    ]);
+    if (!vehicle || !health) return null;
+    const last = services[0] ?? null;
+    const prediction = predictNextService({
+      currentKm: vehicle.currentKm,
+      lastServiceAt: last?.servedAt ?? null,
+      lastServiceKm: last?.odometerKm ?? null,
+      observedIntervalKm: observeServiceIntervalKm(services),
+    });
+    const lines = [
+      `HEALTH SCORE: ${health.total ?? "insufficient"} / status=${health.status}`,
+      `SUMMARY: ${health.summary}`,
+      "CATEGORY SCORES (insufficient means not enough data — do NOT treat as perfect):",
+      ...health.categories.map(
+        (c) =>
+          `- ${c.id}: ${c.insufficient ? "insufficient_data" : c.score}${c.notes[0] ? ` | ${c.notes[0]}` : ""}`,
+      ),
+      "",
+      "ESTIMATED NEXT SERVICE (system estimate, not a guaranteed failure date):",
+      `- status=${prediction.status} confidence=${prediction.confidence}`,
+      `- dueKm=${prediction.estimatedDueKm ?? "—"} dueDate=${prediction.estimatedDueDate ?? "—"}`,
+      `- ${prediction.reason}`,
+      "",
+      "When answering: distinguish known records vs estimates. Never invent mileage, repairs, or DTC. For safety issues advise professional inspection.",
+    ];
+    return {
+      id: "health_intelligence",
+      title: "VEHICLE HEALTH & PREDICTION",
+      body: lines.join("\n"),
+    };
+  },
+};
+
 export const trustProvider: ContextProvider = {
   id: "trust",
   async collect({ userId, vehicleId, advanced }) {
@@ -204,6 +249,7 @@ export const defaultProviders: ContextProvider[] = [
   faultsProvider,
   maintenanceProvider,
   expensesDocumentsProvider,
+  healthIntelligenceProvider,
   trustProvider,
   ...futureProviders,
 ];

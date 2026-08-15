@@ -5,6 +5,7 @@ import {
   Gauge,
   Wallet,
   TriangleAlert,
+  Activity,
   type LucideIcon,
 } from "lucide-react";
 import type {
@@ -115,7 +116,7 @@ export async function DashboardView({
             </Link>
           </div>
 
-          <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-2 lg:grid-cols-5">
             <Metric
               label={t("metrics.vehicles")}
               value={String(summary.vehicleCount)}
@@ -137,6 +138,15 @@ export async function DashboardView({
                 summary.statusCounts.due_soon + summary.statusCounts.overdue,
               )}
               Icon={TriangleAlert}
+            />
+            <Metric
+              label={t("metrics.health")}
+              value={
+                summary.averageHealthScore != null
+                  ? `${summary.averageHealthScore}`
+                  : "—"
+              }
+              Icon={Activity}
             />
           </div>
         </div>
@@ -212,7 +222,7 @@ async function VehicleDashRow({
   return (
     <li>
       <Link
-        href={`/app/vehicles/${vehicle.id}`}
+        href={`/app/vehicles/${vehicle.id}/intelligence`}
         className="hover-glow group grid overflow-hidden rounded-xl border border-border/80 bg-surface shadow-[var(--shadow-soft)] lg:grid-cols-[11rem_1fr]"
       >
         <div className="aspect-[16/10] bg-background lg:aspect-auto lg:min-h-[9.5rem]">
@@ -244,11 +254,13 @@ async function VehicleDashRow({
             <span
               className={`rounded px-2.5 py-1 text-xs font-semibold tracking-wide uppercase ${statusTone(vehicle.status)}`}
             >
-              {t(`status.${vehicle.status}`)}
+              {vehicle.healthScore != null
+                ? t("healthBadge", { score: vehicle.healthScore })
+                : t(`status.${vehicle.status}`)}
             </span>
           </div>
 
-          <div className="grid gap-4 border-t border-border/80 pt-4 sm:grid-cols-3">
+          <div className="grid gap-4 border-t border-border/80 pt-4 sm:grid-cols-4">
             <DashCell
               label={t("fields.lastService")}
               value={
@@ -270,6 +282,14 @@ async function VehicleDashRow({
                       .filter(Boolean)
                       .join(" · ")
                   : t("notScheduled")
+              }
+            />
+            <DashCell
+              label={t("fields.dtc")}
+              value={
+                vehicle.activeDtcCount > 0
+                  ? String(vehicle.activeDtcCount)
+                  : t("none")
               }
             />
             <DashCell
