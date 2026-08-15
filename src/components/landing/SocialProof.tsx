@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { DrawChart } from "@/components/ui/DrawChart";
+import { TestimonialCarousel } from "@/components/landing/TestimonialCarousel";
 import {
   buildLandingMetricCards,
   getLandingPublicMetrics,
@@ -77,36 +78,12 @@ export async function SocialProof() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {quotes.map((q, i) => (
-            <Reveal
-              key={`${q.name}-${i}`}
-              as="article"
-              delay={i * 80}
-              className="hover-glow landing-card rounded-2xl p-6"
-            >
-              <blockquote>
-                <p className="text-base leading-relaxed text-foreground">
-                  “{q.quote}”
-                </p>
-                <footer className="mt-5 flex items-center gap-3">
-                  <span
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 font-[family-name:var(--font-display)] text-sm font-semibold text-accent"
-                    aria-hidden
-                  >
-                    {q.name.slice(0, 1)}
-                  </span>
-                  <span className="text-sm text-muted">
-                    <span className="block font-medium text-foreground">
-                      {q.name}
-                    </span>
-                    {q.role}
-                  </span>
-                </footer>
-              </blockquote>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal delay={100}>
+          <TestimonialCarousel
+            quotes={quotes}
+            ariaLabel={t("carouselLabel")}
+          />
+        </Reveal>
 
         <Reveal delay={120}>
           <p className="mt-8 text-sm text-muted">

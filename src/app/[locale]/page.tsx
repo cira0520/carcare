@@ -16,6 +16,7 @@ import { SocialProof } from "@/components/landing/SocialProof";
 import { AppDownloadSection } from "@/components/landing/AppDownload";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
+import { AudienceFit } from "@/components/landing/AudienceFit";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -141,6 +142,7 @@ export default async function LandingPage({ params }: PageProps) {
       <main>
         <Hero />
         <PartnersMarquee />
+        <AudienceFit />
         <LandingDeepDive />
         <PartnersVinSlot />
         <WhyItMatters />

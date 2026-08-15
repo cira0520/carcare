@@ -601,6 +601,34 @@ textarea::placeholder {
     soft-float 7s ease-in-out 1s infinite;
 }
 
+@keyframes hero-shine-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.35;
+  }
+  45% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(160%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.hero-shine {
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in oklab, white 28%, transparent) 50%,
+    transparent 65%
+  );
+  animation: hero-shine-sweep 9s ease-in-out 2s infinite;
+  mix-blend-mode: soft-light;
+}
+
 .animate-rule {
   transform-origin: left;
   animation: fade-line 0.5s var(--ease-premium) 180ms both;
@@ -634,6 +662,7 @@ textarea::placeholder {
   .animate-rise-delay-2,
   .animate-rise-delay-3,
   .animate-hero-media,
+  .hero-shine,
   .animate-rule,
   .animate-status-pulse,
   .auth-enter,

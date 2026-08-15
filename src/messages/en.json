@@ -70,7 +70,8 @@
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
     },
-    "analogy": "A verified service and ownership history you control — ready to share when you service, insure, or sell."
+    "analogy": "A verified service and ownership history you control — ready to share when you service, insure, or sell.",
+    "demoCta": "Try interactive demo"
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",
@@ -140,7 +141,8 @@
       "metricCosts": "YTD costs|€1,240",
       "metricDue": "Due soon|1",
       "car": "Volkswagen Golf",
-      "status": "Good"
+      "status": "Good",
+      "carMeta": "2018 · 98,400 km"
     },
     "serviceBook": {
       "caption": "Digital service book",
@@ -166,6 +168,26 @@
           "km": "74,010 km"
         }
       ]
+    },
+    "sampleLabel": "Interactive sample · demo data",
+    "exploreHint": "Open the full interactive demo",
+    "cta": "Get your free digital passport",
+    "openSample": "View sample vehicle report",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "timeline": "Timeline",
+      "passport": "Passport",
+      "ai": "AI tips"
+    },
+    "passport": {
+      "heading": "Shareable Vehicle Passport",
+      "body": "A buyer-ready link and QR for verified history — private files stay private.",
+      "share": "Tap QR in the real app to copy or share"
+    },
+    "ai": {
+      "heading": "CarCare AI",
+      "tip": "Based on your mileage, an oil service window may be approaching.",
+      "detail": "Tips use your vehicle records when available — not generic internet advice. Expand for more context in the real assistant."
     }
   },
   "forWorkshops": {
@@ -568,7 +590,8 @@
       }
     ],
     "honestyNote": "Counters show plan capacity when the platform is still quiet — never invented user totals.",
-    "honestyNoteLive": "Counters are live aggregates from the production database (no personal data). Quotes are early pilot feedback from Serbia and Germany."
+    "honestyNoteLive": "Counters are live aggregates from the production database (no personal data). Quotes are early pilot feedback from Serbia and Germany.",
+    "carouselLabel": "Pilot feedback"
   },
   "partners": {
     "eyebrow": "Friends & partners",
@@ -3421,5 +3444,42 @@
   },
   "toast": {
     "dismiss": "Dismiss"
+  },
+  "audienceFit": {
+    "eyebrow": "Who it is for",
+    "title": "Is CarCare right for you?",
+    "subtitle": "Pick the path that matches how you use vehicles — then start free or talk to us.",
+    "cards": [
+      {
+        "title": "Private car owner",
+        "points": [
+          "Track service history and mileage",
+          "Share proof when you sell or insure",
+          "Never miss a maintenance reminder"
+        ],
+        "cta": "Start free",
+        "href": "/register?intent=driver"
+      },
+      {
+        "title": "Workshop owner",
+        "points": [
+          "Digitize service records after every visit",
+          "Keep customers on a clean digital trail",
+          "Reminders that bring cars back"
+        ],
+        "cta": "Start Business",
+        "href": "/register?intent=workshop"
+      },
+      {
+        "title": "Fleet & dealers",
+        "points": [
+          "Monitor multiple vehicles in one place",
+          "Evidence-backed history for each unit",
+          "Talk to us about Business / Enterprise"
+        ],
+        "cta": "Contact us",
+        "href": "/contact"
+      }
+    ]
   }
 }

@@ -42,22 +42,28 @@ export async function Hero() {
             {t("analogy")}
           </p>
 
-          <div className="animate-rise-delay-3 mt-8 flex flex-wrap items-center gap-3">
+          <div className="animate-rise-delay-3 mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
-              href="/register?intent=workshop"
-              className="btn-primary px-6 py-3.5"
+              href="/register?intent=driver"
+              className="btn-primary w-full px-6 py-3.5 sm:w-auto"
             >
               {t("primaryCta")}
             </Link>
             <Link
+              href="/demo"
+              className="btn-ghost w-full border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
+            >
+              {t("demoCta")}
+            </Link>
+            <Link
               href="/sample"
-              className="btn-ghost border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
+              className="text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:text-left"
             >
               {t("secondaryCta")}
             </Link>
           </div>
 
-          <ul className="animate-rise-delay-3 mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted dark:text-muted dark:text-white/55">
+          <ul className="animate-rise-delay-3 mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted dark:text-white/55">
             <li className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={1.75} />
               {t("trust.passport")}
@@ -72,7 +78,7 @@ export async function Hero() {
             </li>
           </ul>
 
-          <ul className="animate-rise-delay-3 mt-5 flex flex-wrap gap-2">
+          <ul className="animate-rise-delay-3 mt-5 hidden flex-wrap gap-2 sm:flex">
             <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
               <Lock className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
               {t("trust.encryption")}
@@ -88,16 +94,19 @@ export async function Hero() {
           </ul>
         </div>
 
-        <div className="relative animate-rise-delay-2 min-h-[26rem] lg:min-h-[32rem]">
+        <div className="relative animate-rise-delay-2 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[32rem]">
           <div className="pointer-events-none absolute inset-y-0 right-[-8%] w-[85%] opacity-70 sm:opacity-90">
-            <Image
-              src="/images/hero-car-navy.png"
-              alt=""
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 640px"
-              className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.4)]"
-            />
+            <div className="animate-hero-media absolute inset-0">
+              <Image
+                src="/images/hero-car-navy.png"
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 640px"
+                className="object-contain object-right drop-shadow-[0_40px_90px_rgba(37,99,235,0.4)]"
+              />
+              <div className="hero-shine pointer-events-none absolute inset-0" aria-hidden />
+            </div>
           </div>
           <div className="relative z-10 mx-auto w-full max-w-xl lg:ml-0 lg:mr-auto lg:max-w-none lg:translate-y-2">
             <HeroDashboard

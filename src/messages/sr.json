@@ -69,7 +69,8 @@
       "passport": "QR pasoš",
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
     },
-    "analogy": "Proverena istorija servisa i vlasništva koju vi kontrolišete — spremna za deljenje kad servisirate, osiguravate ili prodajete."
+    "analogy": "Proverena istorija servisa i vlasništva koju vi kontrolišete — spremna za deljenje kad servisirate, osiguravate ili prodajete.",
+    "demoCta": "Isprobaj interaktivni demo"
   },
   "smartInsights": {
     "eyebrow": "AI asistent za vozilo",
@@ -139,7 +140,8 @@
       "metricCosts": "Troškovi YTD|€1,240",
       "metricDue": "Uskoro|1",
       "car": "Volkswagen Golf",
-      "status": "U redu"
+      "status": "U redu",
+      "carMeta": "2018 · 98.400 km"
     },
     "serviceBook": {
       "caption": "Digitalna servisna knjižica",
@@ -165,6 +167,26 @@
           "km": "74.010 km"
         }
       ]
+    },
+    "sampleLabel": "Interaktivni primer · demo podaci",
+    "exploreHint": "Otvori puni interaktivni demo",
+    "cta": "Uzmi besplatni digitalni pasoš",
+    "openSample": "Pogledaj primer izveštaja",
+    "tabs": {
+      "dashboard": "Kontrolna tabla",
+      "timeline": "Vremenska linija",
+      "passport": "Pasoš",
+      "ai": "AI saveti"
+    },
+    "passport": {
+      "heading": "Pasoš vozila za deljenje",
+      "body": "Link i QR sa proverenom istorijom — privatni fajlovi ostaju privatni.",
+      "share": "U pravoj aplikaciji dodirni QR da kopiraš ili podeliš"
+    },
+    "ai": {
+      "heading": "CarCare AI",
+      "tip": "Na osnovu kilometraže, prozor za zamenu ulja može biti blizu.",
+      "detail": "Saveti koriste zapise o tvom vozilu kad postoje — ne generičke internet savete."
     }
   },
   "forWorkshops": {
@@ -567,7 +589,8 @@
       }
     ],
     "honestyNote": "Brojači pokazuju kapacitet plana dok je platforma još mirna — nikad izmišljen ukupan broj korisnika.",
-    "honestyNoteLive": "Brojači su živi agregati iz produkcione baze (bez ličnih podataka). Citati su rani pilot utisci iz Srbije i Nemačke."
+    "honestyNoteLive": "Brojači su živi agregati iz produkcione baze (bez ličnih podataka). Citati su rani pilot utisci iz Srbije i Nemačke.",
+    "carouselLabel": "Povratne informacije iz pilota"
   },
   "partners": {
     "eyebrow": "Prijatelji i partneri",
@@ -3420,5 +3443,42 @@
   },
   "toast": {
     "dismiss": "Zatvori"
+  },
+  "audienceFit": {
+    "eyebrow": "Za koga je",
+    "title": "Da li je CarCare za tebe?",
+    "subtitle": "Izaberi put koji odgovara načinu na koji koristiš vozila — pa kreni besplatno ili nam piši.",
+    "cards": [
+      {
+        "title": "Privatni vozač",
+        "points": [
+          "Prati servise i kilometražu",
+          "Podeli dokaz pri prodaji ili osiguranju",
+          "Ne propusti podsetnik za održavanje"
+        ],
+        "cta": "Kreni besplatno",
+        "href": "/register?intent=driver"
+      },
+      {
+        "title": "Vlasnik radionice",
+        "points": [
+          "Digitalizuj servisne zapise posle svake posete",
+          "Ostavi vlasniku čist digitalni trag",
+          "Podsetnici koji vraćaju automobile"
+        ],
+        "cta": "Business nalog",
+        "href": "/register?intent=workshop"
+      },
+      {
+        "title": "Flote i dilers",
+        "points": [
+          "Prati više vozila na jednom mestu",
+          "Istorija sa dokazima za svaku jedinicu",
+          "Razgovaraj o Business / Enterprise"
+        ],
+        "cta": "Kontaktiraj nas",
+        "href": "/contact"
+      }
+    ]
   }
 }

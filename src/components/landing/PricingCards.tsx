@@ -245,10 +245,10 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
 
               <Link
                 href={href}
-                className={`mt-10 inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                className={`mt-10 inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition ${
                   featured
                     ? "btn-primary w-full"
-                    : "w-full border border-border bg-surface text-foreground hover:border-accent/40 hover:bg-accent/5 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.07]"
+                    : "btn-ghost w-full"
                 }`}
               >
                 {key === "enterprise"
