@@ -11,6 +11,7 @@ export type AdminNavItem = {
     | "billing"
     | "ai"
     | "communications"
+    | "notifications"
     | "cms"
     | "partners"
     | "support"
@@ -86,6 +87,12 @@ export const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
         href: "/admin/communications",
         labelKey: "communications",
         iconKey: "communications",
+        permission: "comms:read",
+      },
+      {
+        href: "/admin/notifications",
+        labelKey: "notifications",
+        iconKey: "notifications",
         permission: "comms:read",
       },
       {

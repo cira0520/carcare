@@ -1242,7 +1242,8 @@
     "navGarage": "Garage",
     "navAi": "AI",
     "navCosts": "Costs",
-    "navMore": "More"
+    "navMore": "More",
+    "notifications": "Alerts"
   },
   "dashboard": {
     "eyebrow": "My Garage",
@@ -1336,7 +1337,8 @@
     "channels": {
       "email": "Email",
       "whatsapp": "WhatsApp",
-      "viber": "Viber"
+      "viber": "Viber",
+      "push": "Push"
     }
   },
   "vehicles": {
@@ -2656,7 +2658,8 @@
       "audit": "Audit",
       "system": "System",
       "settings": "Settings",
-      "analytics": "Site analytics"
+      "analytics": "Site analytics",
+      "notifications": "Notifications"
     },
     "col": {
       "name": "Name",
@@ -3158,5 +3161,46 @@
     "sharePassport": "Public passport",
     "downloadReport": "Download PDF report",
     "addDocument": "Add document"
+  },
+  "notifications": {
+    "bellLabel": "Notifications",
+    "centerTitle": "Notification center",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications yet.",
+    "viewAll": "Notification settings",
+    "enableTitle": "Enable notifications",
+    "enableBody": "Get important reminders about your vehicles without opening the app.",
+    "benefitService": "Service and oil-change reminders",
+    "benefitRegistration": "Registration expiry reminders",
+    "benefitVehicle": "Vehicle alerts and DTC analysis",
+    "benefitBilling": "Subscription status updates",
+    "enableCta": "Enable notifications",
+    "enabling": "Enabling…",
+    "notNow": "Not now",
+    "enabled": "Notifications enabled",
+    "blocked": "Notifications are blocked in your browser. You can enable them in browser settings.",
+    "unsupported": "This browser does not support Web Push notifications.",
+    "enableFailed": "Could not enable notifications. Try again.",
+    "pageTitle": "Notifications",
+    "pageSubtitle": "Push preferences and recent alerts",
+    "pushMaster": "Push notifications",
+    "categories": "Categories",
+    "devices": "{count, plural, =0 {No devices connected} one {# device connected} other {# devices connected}}",
+    "sendTest": "Send test notification",
+    "testSent": "Test notification sent.",
+    "testFailed": "Test notification failed.",
+    "prefsSaved": "Preferences saved.",
+    "loading": "Loading…",
+    "notConfigured": "Web Push is not configured on this server yet.",
+    "unread": "Unread",
+    "pref": {
+      "service": "Service reminders",
+      "registration": "Registration reminders",
+      "vehicle": "Vehicle alerts",
+      "dtc": "DTC / AI analysis",
+      "billing": "Subscription & billing",
+      "security": "Security notifications",
+      "marketing": "Marketing"
+    }
   }
 }

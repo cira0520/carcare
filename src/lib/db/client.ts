@@ -65,6 +65,7 @@ function loadSchemaSql() {
     "0024_session_idle.sql",
     "0025_billing_subscriptions.sql",
     "0026_vehicle_truth_engine.sql",
+    "0027_web_push.sql",
   ];
   return files
     .map((file) =>

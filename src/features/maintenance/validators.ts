@@ -18,6 +18,7 @@ export const reminderInputSchema = z
     notifyEmail: z.boolean().default(true),
     notifyWhatsapp: z.boolean().default(false),
     notifyViber: z.boolean().default(false),
+    notifyPush: z.boolean().default(true),
     note: z.string().trim().max(2000).optional().or(z.literal("")),
   })
   .superRefine((data, ctx) => {
@@ -39,7 +40,12 @@ export const reminderInputSchema = z
         });
       }
     }
-    if (!data.notifyEmail && !data.notifyWhatsapp && !data.notifyViber) {
+    if (
+      !data.notifyEmail &&
+      !data.notifyWhatsapp &&
+      !data.notifyViber &&
+      !data.notifyPush
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["notifyEmail"],

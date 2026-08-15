@@ -1239,7 +1239,8 @@
     "navGarage": "Garage",
     "navAi": "KI",
     "navCosts": "Kosten",
-    "navMore": "Mehr"
+    "navMore": "Mehr",
+    "notifications": "Meldungen"
   },
   "dashboard": {
     "eyebrow": "Meine Garage",
@@ -1333,7 +1334,8 @@
     "channels": {
       "email": "E-Mail",
       "whatsapp": "WhatsApp",
-      "viber": "Viber"
+      "viber": "Viber",
+      "push": "Push"
     }
   },
   "vehicles": {
@@ -2647,7 +2649,8 @@
       "audit": "Audit",
       "system": "System",
       "settings": "Einstellungen",
-      "analytics": "Website-Analytik"
+      "analytics": "Website-Analytik",
+      "notifications": "Benachrichtigungen"
     },
     "col": {
       "name": "Name",
@@ -3002,5 +3005,46 @@
     "sharePassport": "Öffentlicher Pass",
     "downloadReport": "PDF-Bericht laden",
     "addDocument": "Dokument hinzufügen"
+  },
+  "notifications": {
+    "bellLabel": "Benachrichtigungen",
+    "centerTitle": "Benachrichtigungszentrale",
+    "markAllRead": "Alle als gelesen markieren",
+    "empty": "Noch keine Benachrichtigungen.",
+    "viewAll": "Benachrichtigungseinstellungen",
+    "enableTitle": "Benachrichtigungen aktivieren",
+    "enableBody": "Erhalten Sie wichtige Fahrzeugerinnerungen, ohne die App zu öffnen.",
+    "benefitService": "Service- und Ölwechsel-Erinnerungen",
+    "benefitRegistration": "Erinnerungen zur Zulassung",
+    "benefitVehicle": "Fahrzeugwarnungen und DTC-Analyse",
+    "benefitBilling": "Abo-Status",
+    "enableCta": "Benachrichtigungen aktivieren",
+    "enabling": "Wird aktiviert…",
+    "notNow": "Nicht jetzt",
+    "enabled": "Benachrichtigungen aktiviert",
+    "blocked": "Benachrichtigungen sind im Browser blockiert. Sie können sie in den Browsereinstellungen aktivieren.",
+    "unsupported": "Dieser Browser unterstützt keine Web-Push-Benachrichtigungen.",
+    "enableFailed": "Benachrichtigungen konnten nicht aktiviert werden. Bitte erneut versuchen.",
+    "pageTitle": "Benachrichtigungen",
+    "pageSubtitle": "Push-Einstellungen und aktuelle Hinweise",
+    "pushMaster": "Push-Benachrichtigungen",
+    "categories": "Kategorien",
+    "devices": "{count, plural, =0 {Keine Geräte verbunden} one {# Gerät verbunden} other {# Geräte verbunden}}",
+    "sendTest": "Testbenachrichtigung senden",
+    "testSent": "Testbenachrichtigung gesendet.",
+    "testFailed": "Testbenachrichtigung fehlgeschlagen.",
+    "prefsSaved": "Einstellungen gespeichert.",
+    "loading": "Laden…",
+    "notConfigured": "Web Push ist auf diesem Server noch nicht konfiguriert.",
+    "unread": "Ungelesen",
+    "pref": {
+      "service": "Service-Erinnerungen",
+      "registration": "Zulassungserinnerungen",
+      "vehicle": "Fahrzeugwarnungen",
+      "dtc": "DTC / KI-Analyse",
+      "billing": "Abo & Abrechnung",
+      "security": "Sicherheitsmeldungen",
+      "marketing": "Marketing"
+    }
   }
 }

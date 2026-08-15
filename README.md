@@ -151,6 +151,7 @@ Optional integrations degrade gracefully when unset: Stripe, OpenAI / local AI s
 | QA smoke suite | [docs/QA_SMOKE.md](docs/QA_SMOKE.md) |
 | Backups | [docs/BACKUP.md](docs/BACKUP.md) |
 | Premium UI | [docs/PREMIUM_UI.md](docs/PREMIUM_UI.md) |
+| Web Push | [docs/WEB_PUSH.md](docs/WEB_PUSH.md) |
 | Vehicle Intelligence | [docs/VEHICLE_INTELLIGENCE.md](docs/VEHICLE_INTELLIGENCE.md) |
 | Vehicle Truth Engine | [docs/VEHICLE_TRUTH_ENGINE.md](docs/VEHICLE_TRUTH_ENGINE.md) |
 | Mobile app | [mobile/README.md](mobile/README.md) |

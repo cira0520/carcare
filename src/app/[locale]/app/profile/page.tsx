@@ -104,6 +104,14 @@ export default async function ProfilePage({ params }: PageProps) {
             viber: Boolean(getChannelProvider("viber")?.isConfigured()),
           }}
         />
+        <p className="mt-4 text-sm text-muted">
+          <a
+            href={`/${locale}/app/notifications`}
+            className="font-medium text-accent hover:underline"
+          >
+            {t("notifications")} →
+          </a>
+        </p>
       </Surface>
     </div>
   );

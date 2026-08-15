@@ -19,5 +19,6 @@ export const REMINDER_NOTIFY_CHANNELS = [
   "email",
   "whatsapp",
   "viber",
+  "push",
 ] as const;
 export type ReminderNotifyChannel = (typeof REMINDER_NOTIFY_CHANNELS)[number];

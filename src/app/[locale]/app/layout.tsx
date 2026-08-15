@@ -10,6 +10,8 @@ import { logoutAction } from "@/lib/auth/actions";
 import { getSessionUser } from "@/lib/auth/session";
 import { IdleSessionGuard } from "@/components/auth/IdleSessionGuard";
 import { LogOut } from "lucide-react";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { EnablePushPrompt } from "@/components/notifications/EnablePushPrompt";
 
 type AppLayoutProps = {
   children: React.ReactNode;
@@ -37,6 +39,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     { href: "/app/marketplace", label: t("marketplace"), iconKey: "marketplace" },
     { href: "/app/billing", label: t("billing"), iconKey: "billing" },
     { href: "/workshop", label: t("workshop"), iconKey: "workshop" },
+    { href: "/app/notifications", label: t("notifications"), iconKey: "reminders" },
     { href: "/app/profile", label: t("profile"), iconKey: "profile" },
   ];
 
@@ -51,6 +54,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   return (
     <div className="relative min-h-screen app-shell-bg text-foreground">
       <IdleSessionGuard />
+      <EnablePushPrompt />
       <div
         className="pointer-events-none absolute -right-16 top-0 -z-10 h-72 w-72 rounded-full bg-accent/12 blur-[90px]"
         aria-hidden
@@ -60,6 +64,7 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
           <div className="flex items-center justify-between gap-4 py-3.5">
             <BrandLogo variant="header" tone="onDark" />
             <div className="flex items-center gap-2">
+              <NotificationBell />
               <form action={logoutAction}>
                 <button
                   type="submit"
