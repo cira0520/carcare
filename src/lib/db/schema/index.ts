@@ -15,3 +15,4 @@ export * from "./communications";
 export * from "./admin";
 export * from "./marketplace";
 export * from "./subscriptions";
+export * from "./push-notifications";

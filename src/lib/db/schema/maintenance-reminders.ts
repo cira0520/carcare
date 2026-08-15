@@ -44,6 +44,7 @@ export const maintenanceReminders = pgTable(
     notifyEmail: boolean("notify_email").notNull().default(true),
     notifyWhatsapp: boolean("notify_whatsapp").notNull().default(false),
     notifyViber: boolean("notify_viber").notNull().default(false),
+    notifyPush: boolean("notify_push").notNull().default(true),
     lastEmailSentAt: timestamp("last_email_sent_at", { withTimezone: true }),
     lastNotifiedAt: timestamp("last_notified_at", { withTimezone: true }),
     status: varchar("status", { length: 20 }).notNull().default("active"),

@@ -24,6 +24,7 @@ Locales: `en`, `sr`, `de`.
 | Payments | Lemon Squeezy / FastSpring (cards) + NOWPayments (crypto) + admin manual activation |
 | AI | OpenAI-compatible provider, or the local RAG service in `services/ai-assistant` |
 | Analytics | Umami (self-hosted at `/umami`) |
+| Push | Browser Web Push (VAPID) — see `docs/WEB_PUSH.md` |
 | Errors | Sentry |
 | Mobile | React Native / Expo (`mobile/`) |
 
@@ -149,6 +150,7 @@ Optional integrations degrade gracefully when unset: Stripe, OpenAI / local AI s
 | Marketplace | [docs/MARKETPLACE.md](docs/MARKETPLACE.md) |
 | Manual memberships | [docs/MANUAL_MEMBERSHIP.md](docs/MANUAL_MEMBERSHIP.md) |
 | QA smoke suite | [docs/QA_SMOKE.md](docs/QA_SMOKE.md) |
+| Web Push notifications | [docs/WEB_PUSH.md](docs/WEB_PUSH.md) |
 | Mobile app | [mobile/README.md](mobile/README.md) |
 
 ## Deployment

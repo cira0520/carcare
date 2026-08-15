@@ -22,30 +22,29 @@ function daysUntil(dueDate: string) {
   return Math.round((due.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
 }
 
-export function reminderHasAnyChannel(
-  reminder: Pick<
-    MaintenanceReminder,
-    "emailEnabled" | "notifyEmail" | "notifyWhatsapp" | "notifyViber"
-  >,
-): boolean {
+type ReminderChannelFlags = Pick<
+  MaintenanceReminder,
+  "emailEnabled" | "notifyEmail" | "notifyWhatsapp" | "notifyViber"
+> & { notifyPush?: boolean | null };
+
+export function reminderHasAnyChannel(reminder: ReminderChannelFlags): boolean {
   return (
     reminder.notifyEmail ||
     reminder.emailEnabled ||
     reminder.notifyWhatsapp ||
-    reminder.notifyViber
+    reminder.notifyViber ||
+    reminder.notifyPush !== false
   );
 }
 
 export function enabledReminderChannels(
-  reminder: Pick<
-    MaintenanceReminder,
-    "emailEnabled" | "notifyEmail" | "notifyWhatsapp" | "notifyViber"
-  >,
+  reminder: ReminderChannelFlags,
 ): ReminderNotifyChannel[] {
   const channels: ReminderNotifyChannel[] = [];
   if (reminder.notifyEmail || reminder.emailEnabled) channels.push("email");
   if (reminder.notifyWhatsapp) channels.push("whatsapp");
   if (reminder.notifyViber) channels.push("viber");
+  if (reminder.notifyPush !== false) channels.push("push");
   return channels;
 }
 
@@ -132,18 +131,24 @@ export function daysUntilDue(dueDate: string | null): number | null {
   return daysUntil(dueDate);
 }
 
-/** Prefer user's preferred channel, then regional order: Viber → WhatsApp → email. */
+/** Prefer user's preferred channel, then push, then regional messaging order. */
 export function orderNotifyChannels(
   enabled: ReminderNotifyChannel[],
   preferred?: string | null,
 ): ReminderNotifyChannel[] {
-  const priority: ReminderNotifyChannel[] = ["viber", "whatsapp", "email"];
+  const priority: ReminderNotifyChannel[] = [
+    "push",
+    "viber",
+    "whatsapp",
+    "email",
+  ];
   const set = new Set(enabled);
   const ordered: ReminderNotifyChannel[] = [];
   if (
     preferred === "email" ||
     preferred === "whatsapp" ||
-    preferred === "viber"
+    preferred === "viber" ||
+    preferred === "push"
   ) {
     if (set.has(preferred)) ordered.push(preferred);
   }

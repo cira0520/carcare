@@ -7,7 +7,9 @@ import {
   timestamp,
   uniqueIndex,
   boolean,
+  jsonb,
 } from "drizzle-orm/pg-core";
+import type { PushPreferences } from "./push-notifications";
 
 export const USER_PLANS = ["free", "premium", "pro"] as const;
 export type UserPlan = (typeof USER_PLANS)[number];
@@ -39,6 +41,10 @@ export const users = pgTable(
     notifyEmail: boolean("notify_email").notNull().default(true),
     notifyWhatsapp: boolean("notify_whatsapp").notNull().default(false),
     notifyViber: boolean("notify_viber").notNull().default(false),
+    /** Master switch for browser Web Push (requires active device subscriptions). */
+    notifyPush: boolean("notify_push").notNull().default(true),
+    /** Category preferences for push / in-app alerts. */
+    pushPreferences: jsonb("push_preferences").$type<PushPreferences>(),
     lastActiveAt: timestamp("last_active_at", { withTimezone: true }),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     stripeCustomerId: varchar("stripe_customer_id", { length: 255 }),

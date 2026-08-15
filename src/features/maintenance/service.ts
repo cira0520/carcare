@@ -15,11 +15,14 @@ import { getChannelProvider } from "@/features/communications/channels/registry"
 import type { ReminderInput } from "./validators";
 import {
   computeReminderUrgency,
+  daysUntilDue,
   enabledReminderChannels,
   orderNotifyChannels,
   shouldSendReminderNotification,
   type ReminderUrgency,
 } from "./status";
+import { sendNotificationToUser } from "@/features/push/send";
+import type { PushNotificationType } from "@/lib/db/schema/push-notifications";
 
 export type ReminderWithVehicle = MaintenanceReminder & {
   vehicleMake: string;
@@ -33,6 +36,7 @@ export type ReminderNotifyCandidate = {
   vehicleMake: string;
   vehicleModel: string;
   currentKm: number;
+  userId: string;
   userEmail: string;
   userPhone: string | null;
   userLocale: string;
@@ -50,6 +54,7 @@ function channelFlags(input: ReminderInput) {
     notifyEmail: input.notifyEmail,
     notifyWhatsapp: input.notifyWhatsapp,
     notifyViber: input.notifyViber,
+    notifyPush: input.notifyPush ?? true,
     emailEnabled: input.notifyEmail,
   };
 }
@@ -98,6 +103,7 @@ function withChannelDefaults(row: ReminderLegacyRow): MaintenanceReminder {
     notifyEmail: row.emailEnabled,
     notifyWhatsapp: false,
     notifyViber: false,
+    notifyPush: true,
     lastNotifiedAt: null,
   };
 }
@@ -447,6 +453,7 @@ function resolveAddress(
   channel: ReminderNotifyChannel,
   candidate: ReminderNotifyCandidate,
 ): string | null {
+  if (channel === "push") return candidate.userId;
   if (channel === "email") return candidate.userEmail || null;
   const phone = candidate.userPhone?.trim();
   if (!phone) return null;
@@ -462,6 +469,7 @@ export async function listDueNotifyCandidates(): Promise<
     vehicleMake: string;
     vehicleModel: string;
     currentKm: number;
+    userId: string;
     userEmail: string;
     userPhone: string | null;
     userLocale: string;
@@ -477,6 +485,7 @@ export async function listDueNotifyCandidates(): Promise<
         vehicleMake: vehicles.make,
         vehicleModel: vehicles.model,
         currentKm: vehicles.currentKm,
+        userId: users.id,
         userEmail: users.email,
         userPhone: users.phone,
         userLocale: users.locale,
@@ -495,6 +504,7 @@ export async function listDueNotifyCandidates(): Promise<
             eq(maintenanceReminders.emailEnabled, true),
             eq(maintenanceReminders.notifyWhatsapp, true),
             eq(maintenanceReminders.notifyViber, true),
+            eq(maintenanceReminders.notifyPush, true),
           ),
         ),
       );
@@ -509,6 +519,7 @@ export async function listDueNotifyCandidates(): Promise<
         vehicleMake: vehicles.make,
         vehicleModel: vehicles.model,
         currentKm: vehicles.currentKm,
+        userId: users.id,
         userEmail: users.email,
         userLocale: users.locale,
         userName: users.name,
@@ -527,6 +538,7 @@ export async function listDueNotifyCandidates(): Promise<
         vehicleMake: string;
         vehicleModel: string;
         currentKm: number;
+        userId: string;
         userEmail: string;
         userLocale: string;
         userName: string | null;
@@ -537,6 +549,7 @@ export async function listDueNotifyCandidates(): Promise<
       vehicleMake: r.vehicleMake,
       vehicleModel: r.vehicleModel,
       currentKm: r.currentKm,
+      userId: r.userId,
       userEmail: r.userEmail,
       userPhone: null,
       userLocale: r.userLocale,
@@ -554,6 +567,7 @@ export async function listDueNotifyCandidates(): Promise<
       vehicleMake: row.vehicleMake,
       vehicleModel: row.vehicleModel,
       currentKm: row.currentKm,
+      userId: row.userId,
       userEmail: row.userEmail,
       userPhone: row.userPhone,
       userLocale: row.userLocale,
@@ -597,7 +611,70 @@ export async function processReminderNotifications(options?: {
     let anySkipped = false;
     let allFailed = true;
 
+    // Web Push runs in addition to messaging channels (email/WhatsApp/Viber).
+    if (channels.includes("push")) {
+      const urgency = computeReminderUrgency(
+        candidate.reminder,
+        candidate.currentKm,
+      );
+      const type: PushNotificationType =
+        candidate.reminder.type === "registration"
+          ? "REGISTRATION_REMINDER"
+          : candidate.reminder.triggerMode === "mileage"
+            ? "MILEAGE_REMINDER"
+            : "SERVICE_REMINDER";
+      const days = daysUntilDue(candidate.reminder.dueDate);
+      const milestone =
+        days == null
+          ? urgency === "overdue"
+            ? "overdue"
+            : `km-${candidate.reminder.dueKm ?? "x"}`
+          : days <= 0
+            ? "d0"
+            : days <= 1
+              ? "d1"
+              : days <= 3
+                ? "d3"
+                : days <= 7
+                  ? "d7"
+                  : days <= 14
+                    ? "d14"
+                    : days <= 30
+                      ? "d30"
+                      : `d${days}`;
+      const dueKey =
+        candidate.reminder.dueDate ||
+        (candidate.reminder.dueKm != null
+          ? `km${candidate.reminder.dueKm}`
+          : "na");
+
+      const pushResult = await sendNotificationToUser({
+        userId: candidate.userId,
+        type,
+        title: content.subject,
+        body: content.text.slice(0, 280),
+        url: `/${candidate.userLocale || "en"}/app/reminders`,
+        locale: candidate.userLocale,
+        dedupeKey: `reminder:${candidate.reminder.id}:${dueKey}:${milestone}`,
+        metadata: {
+          reminderId: candidate.reminder.id,
+          vehicleId: candidate.reminder.vehicleId,
+        },
+      });
+
+      if (pushResult.pushed > 0 || pushResult.notificationId) {
+        allFailed = false;
+        delivered = true;
+        sent += 1;
+      } else if (pushResult.skipped) {
+        anySkipped = true;
+        allFailed = false;
+      }
+    }
+
     for (const channel of channels) {
+      if (channel === "push") continue;
+
       const to = resolveAddress(channel, candidate);
       if (!to) continue;
 

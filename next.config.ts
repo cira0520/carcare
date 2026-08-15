@@ -10,7 +10,7 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    value: "camera=(), microphone=(), geolocation=(), notifications=(self)",
   },
   {
     key: "Strict-Transport-Security",
@@ -24,7 +24,9 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io",
+      "connect-src 'self' https://*.sentry.io https://*.ingest.sentry.io https://fcm.googleapis.com https://*.googleapis.com https://*.push.services.mozilla.com https://updates.push.services.mozilla.com https://*.notify.windows.com https://wns2-*.notify.windows.com https://web.push.apple.com",
+      "worker-src 'self'",
+      "manifest-src 'self'",
       "frame-ancestors 'self'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -37,7 +39,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Keep PGlite outside the Next bundle — bundling breaks NodeFS paths
   // ("Received an instance of URL") and kills local auth/DB.
-  serverExternalPackages: ["@electric-sql/pglite"],
+  serverExternalPackages: ["@electric-sql/pglite", "web-push"],
   experimental: {
     serverActions: {
       bodySizeLimit: "8mb",

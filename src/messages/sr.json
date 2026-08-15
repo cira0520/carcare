@@ -1267,7 +1267,8 @@
     "channels": {
       "email": "Email",
       "whatsapp": "WhatsApp",
-      "viber": "Viber"
+      "viber": "Viber",
+      "push": "Push"
     }
   },
   "vehicles": {
@@ -2563,7 +2564,8 @@
       "audit": "Audit",
       "system": "Sistem",
       "settings": "Podešavanja",
-      "analytics": "Analitika sajta"
+      "analytics": "Analitika sajta",
+      "notifications": "Notifikacije"
     },
     "col": {
       "name": "Ime",
@@ -2933,5 +2935,46 @@
     "adminNotFoundBody": "Ova sekcija ne postoji ili vaša admin rola nema pristup.",
     "adminNotFoundCta": "Vrati se na admin dashboard",
     "loading": "Učitavanje…"
+  },
+  "notifications": {
+    "bellLabel": "Notifikacije",
+    "centerTitle": "Centar notifikacija",
+    "markAllRead": "Označi sve kao pročitano",
+    "empty": "Još nema notifikacija.",
+    "viewAll": "Podešavanja notifikacija",
+    "enableTitle": "Uključi notifikacije",
+    "enableBody": "Primajte važne podsetnike o vozilima bez otvaranja aplikacije.",
+    "benefitService": "Podsetnici za servis i zamenu ulja",
+    "benefitRegistration": "Podsetnici za registraciju",
+    "benefitVehicle": "Upozorenja o vozilu i DTC analizi",
+    "benefitBilling": "Status pretplate",
+    "enableCta": "Uključi notifikacije",
+    "enabling": "Uključivanje…",
+    "notNow": "Ne sada",
+    "enabled": "Notifikacije su uključene",
+    "blocked": "Notifikacije su blokirane u pregledaču. Možete ih uključiti u podešavanjima pregledača.",
+    "unsupported": "Ovaj pregledač ne podržava Web Push notifikacije.",
+    "enableFailed": "Nije moguće uključiti notifikacije. Pokušajte ponovo.",
+    "pageTitle": "Notifikacije",
+    "pageSubtitle": "Push podešavanja i nedavna obaveštenja",
+    "pushMaster": "Push notifikacije",
+    "categories": "Kategorije",
+    "devices": "{count, plural, =0 {Nema povezanih uređaja} one {# povezan uređaj} few {# povezana uređaja} other {# povezanih uređaja}}",
+    "sendTest": "Pošalji test notifikaciju",
+    "testSent": "Test notifikacija je poslata.",
+    "testFailed": "Slanje test notifikacije nije uspelo.",
+    "prefsSaved": "Podešavanja sačuvana.",
+    "loading": "Učitavanje…",
+    "notConfigured": "Web Push još nije konfigurisan na serveru.",
+    "unread": "Nepročitano",
+    "pref": {
+      "service": "Podsetnici za servis",
+      "registration": "Podsetnici za registraciju",
+      "vehicle": "Upozorenja o vozilu",
+      "dtc": "DTC / AI analiza",
+      "billing": "Pretplata i naplata",
+      "security": "Bezbednosne notifikacije",
+      "marketing": "Marketing"
+    }
   }
 }

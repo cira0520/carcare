@@ -62,9 +62,10 @@ See `docs/ANALYTICS.md` for troubleshooting.
 curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
   https://carcaredigital.com/api/cron/expire-plans
 
-# Maintenance reminders
+# Maintenance reminders (email / WhatsApp / Viber / Web Push)
 curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
   https://carcaredigital.com/api/cron/maintenance-reminders
+# Web Push uses the same job — see docs/WEB_PUSH.md
 
 # Workshop communications (if used)
 curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
