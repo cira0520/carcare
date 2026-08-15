@@ -562,16 +562,16 @@ textarea::placeholder {
    animation names (both set `transform`, so the float never wins). */
 @keyframes hero-car-motion {
   0% {
-    transform: translate3d(0, 10px, 0) scale(1.05);
+    transform: translate3d(0, 12px, 0) scale(1.05);
   }
   12% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(0, -22px, 0) scale(1.015);
+    transform: translate3d(0, -28px, 0) scale(1.02);
   }
   100% {
-    transform: translate3d(0, 10px, 0) scale(1.05);
+    transform: translate3d(0, 12px, 0) scale(1.05);
   }
 }
 

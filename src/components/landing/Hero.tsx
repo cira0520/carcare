@@ -42,6 +42,15 @@ export async function Hero() {
           <p className="animate-rise-delay-2 mt-3 max-w-md text-sm font-medium text-accent/90 dark:text-sky-200/90">
             {t("analogy")}
           </p>
+          <p className="animate-rise-delay-2 mt-3 max-w-md text-xs leading-relaxed text-muted dark:text-white/45">
+            {t("benefitNote")}{" "}
+            <a
+              href="#resale-estimate"
+              className="font-semibold text-accent underline-offset-2 hover:underline"
+            >
+              {t("benefitNoteCta")}
+            </a>
+          </p>
 
           <div className="animate-rise-delay-3 mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
