@@ -71,6 +71,20 @@ curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
   https://carcaredigital.com/api/cron/communications
 ```
 
+### Backups (DB + full site)
+
+See **`docs/BACKUP.md`**.
+
+```bash
+# Ensure Postgres dump container is up (daily 03:00 by default)
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d backup
+
+# Full site snapshot (DB + .env + MinIO + data/) — add to host crontab
+chmod +x scripts/backup-site.sh
+./scripts/backup-site.sh
+# crontab: 30 3 * * * cd /opt/carcare && ./scripts/backup-site.sh >> /var/log/carcare-backup.log 2>&1
+```
+
 ---
 
 ## 1. Smoke path (must pass)
