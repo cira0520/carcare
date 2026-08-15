@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Alert,
   KeyboardAvoidingView,
@@ -19,9 +19,10 @@ import {
 } from "../src/demo/data";
 import { Button, Field } from "../src/ui";
 import { colors, radii, shadows, spacing, typography } from "../src/theme";
-import { getApiBaseUrl } from "../src/api/client";
 
 type AccountKind = "user" | "admin";
+
+const APP_BUILD = "1.0.6";
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -33,6 +34,26 @@ export default function LoginScreen() {
   const [mode, setMode] = useState<"login" | "register">("login");
   const [busy, setBusy] = useState(false);
   const [demoProfile, setDemoProfile] = useState<DemoProfileId>("pro");
+  const brandTaps = useRef(0);
+  const brandTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function revealAdmin() {
+    setAccountKind("admin");
+    setMode("login");
+    brandTaps.current = 0;
+  }
+
+  function onBrandPress() {
+    // Hidden admin entry: tap brand 5× quickly
+    brandTaps.current += 1;
+    if (brandTapTimer.current) clearTimeout(brandTapTimer.current);
+    brandTapTimer.current = setTimeout(() => {
+      brandTaps.current = 0;
+    }, 1400);
+    if (brandTaps.current >= 5) {
+      revealAdmin();
+    }
+  }
 
   async function onSubmit() {
     setBusy(true);
@@ -73,6 +94,9 @@ export default function LoginScreen() {
     }
   }
 
+  const selected = DEMO_PROFILES[demoProfile];
+  const isAdmin = accountKind === "admin";
+
   return (
     <View style={styles.root}>
       <LinearGradient
@@ -80,8 +104,8 @@ export default function LoginScreen() {
         style={StyleSheet.absoluteFill}
       />
       <LinearGradient
-        colors={["rgba(37,99,235,0.35)", "transparent", "rgba(99,102,241,0.18)"]}
-        locations={[0, 0.5, 1]}
+        colors={["rgba(37,99,235,0.28)", "transparent", "rgba(56,189,248,0.08)"]}
+        locations={[0, 0.55, 1]}
         start={{ x: 1, y: 0 }}
         end={{ x: 0, y: 1 }}
         style={StyleSheet.absoluteFill}
@@ -97,57 +121,28 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.badge}>CarCare Digital</Text>
+          <Pressable onPress={onBrandPress} onLongPress={revealAdmin}>
+            <Text style={styles.badge}>CarCare Digital</Text>
+          </Pressable>
           <Text style={styles.brand}>
-            {accountKind === "admin"
-              ? "Admin sign in"
+            {isAdmin
+              ? "Admin"
               : mode === "login"
                 ? "Welcome back"
                 : "Create account"}
           </Text>
           <Text style={styles.sub}>
-            {accountKind === "admin"
-              ? "Full platform admin panel on your phone — users, billing, analytics, support, and more."
-              : "Your vehicle’s digital passport — track services, costs, and AI tips."}
+            {isAdmin
+              ? "Platform credentials"
+              : "Your vehicle’s digital passport."}
           </Text>
 
-          <View style={styles.kindRow}>
-            <Pressable
-              onPress={() => {
-                setAccountKind("user");
-                setMode("login");
-              }}
-              style={[styles.kindChip, accountKind === "user" && styles.kindChipActive]}
-            >
-              <Text
-                style={[
-                  styles.kindChipText,
-                  accountKind === "user" && styles.kindChipTextActive,
-                ]}
-              >
-                User login
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                setAccountKind("admin");
-                setMode("login");
-              }}
-              style={[styles.kindChip, accountKind === "admin" && styles.kindChipActive]}
-            >
-              <Text
-                style={[
-                  styles.kindChipText,
-                  accountKind === "admin" && styles.kindChipTextActive,
-                ]}
-              >
-                Admin login
-              </Text>
-            </Pressable>
-          </View>
-
           <View style={[styles.card, shadows.soft]}>
-            {accountKind === "user" && mode === "register" ? (
+            {isAdmin ? (
+              <Text style={styles.adminBanner}>Admin session</Text>
+            ) : null}
+
+            {!isAdmin && mode === "register" ? (
               <Field
                 label="Name"
                 placeholder="Name"
@@ -157,7 +152,7 @@ export default function LoginScreen() {
             ) : null}
             <Field
               label="Email"
-              placeholder="Email"
+              placeholder="you@email.com"
               autoCapitalize="none"
               keyboardType="email-address"
               value={email}
@@ -175,8 +170,8 @@ export default function LoginScreen() {
               label={
                 busy
                   ? "…"
-                  : accountKind === "admin"
-                    ? "Sign in to admin"
+                  : isAdmin
+                    ? "Sign in"
                     : mode === "login"
                       ? "Sign in"
                       : "Create account"
@@ -185,7 +180,14 @@ export default function LoginScreen() {
               disabled={busy}
             />
 
-            {accountKind === "user" ? (
+            {isAdmin ? (
+              <Pressable
+                onPress={() => setAccountKind("user")}
+                style={styles.switchWrap}
+              >
+                <Text style={styles.switch}>Back to user login</Text>
+              </Pressable>
+            ) : (
               <Pressable
                 onPress={() => setMode(mode === "login" ? "register" : "login")}
                 style={styles.switchWrap}
@@ -196,59 +198,56 @@ export default function LoginScreen() {
                     : "Have an account? Sign in"}
                 </Text>
               </Pressable>
-            ) : (
-              <Text style={styles.adminHint}>
-                Use the same admin credentials as on the website. 2FA is supported.
-              </Text>
             )}
-
-            {accountKind === "user" ? (
-              <>
-                <View style={styles.orRow}>
-                  <View style={styles.orLine} />
-                  <Text style={styles.orText}>or try demo</Text>
-                  <View style={styles.orLine} />
-                </View>
-
-                <Text style={styles.demoTitle}>Pick a plan profile</Text>
-                <Text style={styles.demoSub}>
-                  Compare Free, Plus, Pro, and Business before you subscribe.
-                </Text>
-                <View style={styles.demoGrid}>
-                  {DEMO_PROFILE_ORDER.map((id) => {
-                    const profile = DEMO_PROFILES[id];
-                    const selected = demoProfile === id;
-                    return (
-                      <Pressable
-                        key={id}
-                        onPress={() => setDemoProfile(id)}
-                        style={[styles.demoCard, selected && styles.demoCardActive]}
-                      >
-                        <Text style={styles.demoCardTitle}>{profile.displayName}</Text>
-                        <Text style={styles.demoCardPrice}>{profile.priceLabel}</Text>
-                        <Text style={styles.demoCardHint}>{profile.hint}</Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-
-                <Button
-                  label={
-                    busy ? "…" : `Enter ${DEMO_PROFILES[demoProfile].displayName} demo`
-                  }
-                  variant="ghost"
-                  onPress={onDemo}
-                  disabled={busy}
-                />
-              </>
-            ) : null}
           </View>
 
-          <Text style={styles.api}>
-            API: {getApiBaseUrl()}
-            {"\n"}
-            App v1.0.1 · User + Admin login
-          </Text>
+          {!isAdmin ? (
+            <View style={styles.demoBlock}>
+              <Text style={styles.demoHeading}>Try a demo</Text>
+              <Text style={styles.demoSub}>
+                One tap — sample garage for that plan.
+              </Text>
+
+              <View style={styles.pillRow}>
+                {DEMO_PROFILE_ORDER.map((id) => {
+                  const active = demoProfile === id;
+                  return (
+                    <Pressable
+                      key={id}
+                      onPress={() => setDemoProfile(id)}
+                      style={[styles.pill, active && styles.pillActive]}
+                    >
+                      <Text
+                        style={[styles.pillText, active && styles.pillTextActive]}
+                      >
+                        {DEMO_PROFILES[id].displayName}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <View style={styles.demoSummary}>
+                <Text style={styles.demoSummaryTitle}>
+                  {selected.displayName}
+                  <Text style={styles.demoSummaryPrice}>
+                    {"  "}
+                    {selected.priceLabel}
+                  </Text>
+                </Text>
+                <Text style={styles.demoSummaryHint}>{selected.tagline}</Text>
+              </View>
+
+              <Button
+                label={busy ? "…" : `Enter ${selected.displayName} demo`}
+                variant="ghost"
+                onPress={onDemo}
+                disabled={busy}
+              />
+            </View>
+          ) : null}
+
+          <Text style={styles.build}>v{APP_BUILD}</Text>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
@@ -261,8 +260,8 @@ const styles = StyleSheet.create({
   scroll: {
     flexGrow: 1,
     justifyContent: "center",
-    padding: spacing.lg,
-    paddingBottom: spacing.xl,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.xl,
   },
   badge: {
     ...typography.label,
@@ -270,7 +269,7 @@ const styles = StyleSheet.create({
   },
   brand: {
     ...typography.brand,
-    marginBottom: 8,
+    marginBottom: 6,
   },
   sub: {
     ...typography.meta,
@@ -278,38 +277,20 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginBottom: spacing.lg,
   },
-  kindRow: {
-    flexDirection: "row",
-    gap: 8,
-    marginBottom: spacing.md,
-  },
-  kindChip: {
-    flex: 1,
-    borderRadius: radii.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingVertical: 10,
-    alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.03)",
-  },
-  kindChipActive: {
-    borderColor: colors.accent,
-    backgroundColor: colors.accentSoft,
-  },
-  kindChipText: {
-    color: colors.muted,
-    fontWeight: "700",
-    fontSize: 13,
-  },
-  kindChipTextActive: {
-    color: colors.text,
-  },
   card: {
-    backgroundColor: "rgba(14,20,32,0.88)",
+    backgroundColor: "rgba(14,20,32,0.9)",
     borderRadius: radii.xl,
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.1)",
     padding: spacing.lg,
+  },
+  adminBanner: {
+    color: colors.muted,
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.8,
+    textTransform: "uppercase",
+    marginBottom: 12,
   },
   switchWrap: { marginTop: spacing.md },
   switch: {
@@ -317,57 +298,70 @@ const styles = StyleSheet.create({
     textAlign: "center",
     fontWeight: "600",
   },
-  adminHint: {
-    color: colors.muted,
-    fontSize: 12,
-    lineHeight: 18,
-    marginTop: spacing.md,
-    textAlign: "center",
+  demoBlock: {
+    marginTop: spacing.lg,
+    paddingTop: spacing.md,
   },
-  orRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    marginVertical: spacing.md,
-  },
-  orLine: { flex: 1, height: 1, backgroundColor: colors.border },
-  orText: { color: colors.muted, fontSize: 12 },
-  demoTitle: {
+  demoHeading: {
     color: colors.text,
     fontWeight: "700",
-    fontSize: 14,
+    fontSize: 16,
     marginBottom: 4,
   },
   demoSub: {
     color: colors.muted,
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
-    marginBottom: 12,
+    marginBottom: 14,
   },
-  demoGrid: {
+  pillRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 8,
     marginBottom: 14,
   },
-  demoCard: {
-    width: "48%",
-    flexGrow: 1,
-    borderRadius: radii.md,
+  pill: {
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 999,
     borderWidth: 1,
     borderColor: colors.border,
-    padding: 10,
     backgroundColor: "rgba(255,255,255,0.03)",
   },
-  demoCardActive: {
+  pillActive: {
     borderColor: colors.accent,
     backgroundColor: colors.accentSoft,
   },
-  demoCardTitle: { color: colors.text, fontWeight: "700", fontSize: 13 },
-  demoCardPrice: { color: colors.accent, fontSize: 11, marginTop: 2 },
-  demoCardHint: { color: colors.muted, fontSize: 10, lineHeight: 14, marginTop: 4 },
-  api: {
+  pillText: {
     color: colors.muted,
+    fontWeight: "700",
+    fontSize: 13,
+  },
+  pillTextActive: {
+    color: colors.text,
+  },
+  demoSummary: {
+    marginBottom: 14,
+    paddingVertical: 4,
+  },
+  demoSummaryTitle: {
+    color: colors.text,
+    fontWeight: "700",
+    fontSize: 15,
+  },
+  demoSummaryPrice: {
+    color: colors.accent,
+    fontWeight: "600",
+    fontSize: 14,
+  },
+  demoSummaryHint: {
+    color: colors.muted,
+    fontSize: 13,
+    lineHeight: 18,
+    marginTop: 4,
+  },
+  build: {
+    color: "rgba(147,160,180,0.55)",
     fontSize: 11,
     textAlign: "center",
     marginTop: spacing.lg,

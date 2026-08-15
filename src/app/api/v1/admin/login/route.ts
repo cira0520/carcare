@@ -45,7 +45,13 @@ export async function POST(request: Request) {
           : result.error === "invalid_credentials"
             ? 401
             : 400;
-      return jsonError(result.error, status, "Admin login failed");
+      const message =
+        result.error === "rate_limited"
+          ? "Too many attempts. Wait a few minutes and try again."
+          : result.error === "invalid_credentials"
+            ? "Wrong email or password. Use a platform admin account — not a driver/workshop login."
+            : "Admin login failed";
+      return jsonError(result.error, status, message);
     }
 
     const admin = await getAdminSessionUserFromToken(result.token);

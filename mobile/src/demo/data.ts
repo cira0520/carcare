@@ -25,6 +25,8 @@ export type DemoProfileConfig = {
   displayName: string;
   priceLabel: string;
   hint: string;
+  /** Short one-liner for login demo picker */
+  tagline: string;
   vehicleSlots: number;
   aiUsed: number;
   aiLimit: number;
@@ -37,10 +39,11 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     id: "free",
     plan: "free",
     displayName: "Free",
-    priceLabel: "Free",
-    hint: "1 vehicle · 10 AI/mo · no PDF",
+    priceLabel: "€0",
+    hint: "1 vehicle · 10 AI/mo",
+    tagline: "1 car · basic AI · start free",
     vehicleSlots: 1,
-    aiUsed: 10,
+    aiUsed: 3,
     aiLimit: 10,
     pdfReports: false,
     isWorkshop: false,
@@ -50,8 +53,9 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     plan: "premium",
     displayName: "Plus",
     priceLabel: "€5.99/mo",
-    hint: "3 vehicles · 300 AI/mo · PDF",
-    vehicleSlots: 2,
+    hint: "3 vehicles · PDF reports",
+    tagline: "3 cars · PDF reports · more AI",
+    vehicleSlots: 3,
     aiUsed: 48,
     aiLimit: 300,
     pdfReports: true,
@@ -62,8 +66,9 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     plan: "pro",
     displayName: "Pro",
     priceLabel: "€14.99/mo",
-    hint: "Unlimited vehicles · 1000 AI/mo",
-    vehicleSlots: 2,
+    hint: "Unlimited · full passport",
+    tagline: "Unlimited cars · full passport · max AI",
+    vehicleSlots: 99,
     aiUsed: 24,
     aiLimit: 1000,
     pdfReports: true,
@@ -74,9 +79,10 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfileConfig> = {
     plan: "business",
     displayName: "Business",
     priceLabel: "€49.99/mo",
-    hint: "Workshop portal · team · work orders",
+    hint: "Workshop portal",
+    tagline: "Workshop portal · team · work orders",
     vehicleSlots: 0,
-    aiUsed: 186,
+    aiUsed: 40,
     aiLimit: 100,
     pdfReports: true,
     isWorkshop: true,

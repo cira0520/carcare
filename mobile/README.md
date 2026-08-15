@@ -53,9 +53,9 @@ Dark blue automotive UI aligned with the web app (`#070A10` canvas, `#3B82F6` ac
 
 ## Admin login (mobile)
 
-On the login screen, switch **User login** → **Admin login**. Same credentials as the web admin panel. If 2FA is enabled, enter the authenticator code on the next screen. The full admin UI loads in a WebView (users, billing, analytics, support, etc.).
+Admin entry is **hidden** on the public login screen (long-press or tap the **CarCare Digital** brand 5×). Same credentials as the web admin panel; 2FA supported. The panel loads in a WebView.
 
-Requires the web API with `/api/v1/admin/*` routes deployed (`git pull` + rebuild `web` on VPS).
+Requires `/api/v1/admin/*` on the API host. Preferred public admin URL: `https://carcaredigital.com/sr/login?kind=admin` (web).
 
 ## Android APK (production)
 
