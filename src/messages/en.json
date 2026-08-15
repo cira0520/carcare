@@ -19,10 +19,10 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digital vehicle passport",
-    "headlineBefore": "Proof of care that travels with the car.",
-    "headlineHighlight": "Forever.",
-    "subhead": "Build a verified service timeline you can share when you sell, insure, or visit a workshop — not a folder of lost receipts.",
-    "primaryCta": "Get your free digital passport",
+    "headlineBefore": "Sell with proof buyers can verify.",
+    "headlineHighlight": "Documented.",
+    "subhead": "A complete digital service history strengthens the sale conversation — share instant proof when you list, insure, or visit a workshop.",
+    "primaryCta": "Get your digital passport",
     "secondaryCta": "View sample vehicle report",
     "trust": {
       "passport": "Proof of care",
@@ -70,7 +70,7 @@
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
     },
-    "analogy": "Share instant proof of maintenance — private documents stay private.",
+    "analogy": "Share instant proof of care — private documents stay private.",
     "demoCta": "Try interactive demo"
   },
   "smartInsights": {
@@ -171,7 +171,7 @@
     },
     "sampleLabel": "Interactive sample · demo data",
     "exploreHint": "Open the full interactive demo",
-    "cta": "Get your free digital passport",
+    "cta": "Get your digital passport",
     "openSample": "View sample vehicle report",
     "tabs": {
       "dashboard": "Dashboard",
@@ -3487,7 +3487,7 @@
           "Share proof when you sell or insure",
           "Never miss a maintenance reminder"
         ],
-        "cta": "Get your free digital passport",
+        "cta": "Get your digital passport",
         "href": "/register?intent=driver"
       },
       {
@@ -3521,6 +3521,6 @@
     "withLabel": "Documented history (scenario)",
     "diffLabel": "Illustrative difference",
     "disclaimer": "Illustrative only — not a valuation, appraisal, or CarCare guarantee. We do not invent market prices; this slider shows a hypothetical documentation gap so the product benefit is easier to discuss.",
-    "cta": "Get your free digital passport"
+    "cta": "Get your digital passport"
   }
 }

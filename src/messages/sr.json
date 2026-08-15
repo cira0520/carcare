@@ -18,10 +18,10 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitalni pasoš vozila",
-    "headlineBefore": "Dokaz nege koji putuje sa autom.",
-    "headlineHighlight": "Zauvek.",
-    "subhead": "Izgradi proverenu servisnu istoriju koju deliš pri prodaji, osiguranju ili u radionici — ne fasciklu izgubljenih računa.",
-    "primaryCta": "Uzmi besplatni digitalni pasoš",
+    "headlineBefore": "Prodaj sa dokazom koji kupac može da proveri.",
+    "headlineHighlight": "Dokumentovano.",
+    "subhead": "Kompletna digitalna servisna istorija jača razgovor o ceni — podeli trenutni dokaz pri oglasu, osiguranju ili u radionici.",
+    "primaryCta": "Uzmi digitalni pasoš",
     "secondaryCta": "Pogledaj primer izveštaja",
     "trust": {
       "passport": "Dokaz održavanja",
@@ -170,7 +170,7 @@
     },
     "sampleLabel": "Interaktivni primer · demo podaci",
     "exploreHint": "Otvori puni interaktivni demo",
-    "cta": "Uzmi besplatni digitalni pasoš",
+    "cta": "Uzmi digitalni pasoš",
     "openSample": "Pogledaj primer izveštaja",
     "tabs": {
       "dashboard": "Kontrolna tabla",
@@ -3486,7 +3486,7 @@
           "Podeli dokaz pri prodaji ili osiguranju",
           "Ne propusti podsetnik za održavanje"
         ],
-        "cta": "Uzmi besplatni digitalni pasoš",
+        "cta": "Uzmi digitalni pasoš",
         "href": "/register?intent=driver"
       },
       {
@@ -3520,6 +3520,6 @@
     "withLabel": "Dokumentovana istorija (scenario)",
     "diffLabel": "Ilustrativna razlika",
     "disclaimer": "Samo ilustrativno — nije procena, ni garancija CarCare-a. Ne izmišljamo tržišne cene; klizač pokazuje hipotetički jaz u dokumentaciji.",
-    "cta": "Uzmi besplatni digitalni pasoš"
+    "cta": "Uzmi digitalni pasoš"
   }
 }

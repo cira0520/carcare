@@ -18,10 +18,10 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitaler Fahrzeugpass",
-    "headlineBefore": "Nachweis der Pflege, der mit dem Auto mitgeht.",
-    "headlineHighlight": "Für immer.",
-    "subhead": "Bauen Sie eine überprüfbare Servicehistorie zum Teilen beim Verkauf, Versicherer oder Werkstattbesuch — kein Ordner verlorener Belege.",
-    "primaryCta": "Kostenlosen digitalen Pass starten",
+    "headlineBefore": "Verkaufen mit Nachweis, den Käufer prüfen können.",
+    "headlineHighlight": "Dokumentiert.",
+    "subhead": "Eine vollständige digitale Servicehistorie stärkt das Preisgespräch — teilen Sie sofortigen Nachweis beim Inserat, Versicherer oder Werkstattbesuch.",
+    "primaryCta": "Digitalen Pass holen",
     "secondaryCta": "Beispielbericht ansehen",
     "trust": {
       "passport": "Nachweis der Pflege",
@@ -170,7 +170,7 @@
     },
     "sampleLabel": "Interaktives Beispiel · Demo-Daten",
     "exploreHint": "Vollständige interaktive Demo öffnen",
-    "cta": "Kostenlosen digitalen Pass starten",
+    "cta": "Digitalen Pass holen",
     "openSample": "Beispielbericht ansehen",
     "tabs": {
       "dashboard": "Dashboard",
@@ -3320,7 +3320,7 @@
           "Nachweis beim Verkauf oder Versicherer teilen",
           "Wartungserinnerungen nicht verpassen"
         ],
-        "cta": "Kostenlosen digitalen Pass holen",
+        "cta": "Digitalen Pass holen",
         "href": "/register?intent=driver"
       },
       {
@@ -3354,6 +3354,6 @@
     "withLabel": "Dokumentierte Historie (Szenario)",
     "diffLabel": "Illustrative Differenz",
     "disclaimer": "Nur illustrativ — keine Bewertung und keine CarCare-Garantie. Keine erfundenen Marktpreise; der Regler zeigt eine hypothetische Dokumentationslücke.",
-    "cta": "Kostenlosen digitalen Pass starten"
+    "cta": "Digitalen Pass holen"
   }
 }
