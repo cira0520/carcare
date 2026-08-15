@@ -19,11 +19,13 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digital vehicle passport",
-    "headlineBefore": "Sell with proof buyers can verify.",
-    "headlineHighlight": "Documented.",
-    "subhead": "A complete digital service history strengthens the sale conversation — share instant proof when you list, insure, or visit a workshop.",
+    "headlineBefore": "Sell your car for",
+    "headlineHighlight": "€500+ more.",
+    "subhead": "Documented service history helps buyers pay for proof — not guesswork. Share instant history when you list, insure, or visit a workshop.",
     "primaryCta": "Get your digital passport",
     "secondaryCta": "View sample vehicle report",
+    "benefitNote": "€500+ is an illustrative mid scenario for documented care — not a price promise. Try the calculator below.",
+    "benefitNoteCta": "See scenario",
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",

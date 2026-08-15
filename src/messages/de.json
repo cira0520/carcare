@@ -18,11 +18,13 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitaler Fahrzeugpass",
-    "headlineBefore": "Verkaufen mit Nachweis, den Käufer prüfen können.",
-    "headlineHighlight": "Dokumentiert.",
-    "subhead": "Eine vollständige digitale Servicehistorie stärkt das Preisgespräch — teilen Sie sofortigen Nachweis beim Inserat, Versicherer oder Werkstattbesuch.",
+    "headlineBefore": "Verkaufen Sie Ihr Auto für",
+    "headlineHighlight": "€500+ mehr.",
+    "subhead": "Dokumentierte Servicehistorie hilft Käufern, für Nachweis zu zahlen — nicht für Rätselraten. Teilen Sie sofortige Historie beim Inserat, Versicherer oder Werkstattbesuch.",
     "primaryCta": "Digitalen Pass holen",
     "secondaryCta": "Beispielbericht ansehen",
+    "benefitNote": "€500+ ist ein illustratives Mittelszenario für dokumentierte Pflege — kein Preisversprechen. Nutzen Sie den Rechner unten.",
+    "benefitNoteCta": "Szenario ansehen",
     "trust": {
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",

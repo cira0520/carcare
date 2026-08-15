@@ -29,7 +29,7 @@ export function ResaleEstimator({
   cta,
 }: ResaleEstimatorProps) {
   const [value, setValue] = useState(15000);
-  const uplift = 0.06; // illustrative mid scenario only
+  const uplift = 0.04; // illustrative mid scenario (~€600 on €15k → “€500+” hero claim)
 
   const result = useMemo(() => {
     const without = Math.round(value * (1 - uplift));
