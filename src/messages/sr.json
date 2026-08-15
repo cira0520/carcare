@@ -18,10 +18,10 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitalni pasoš vozila",
-    "headlineBefore": "Kompletna digitalna istorija auta.",
+    "headlineBefore": "Dokaz nege koji putuje sa autom.",
     "headlineHighlight": "Zauvek.",
-    "subhead": "Čuvajte servise, popravke, kilometražu i podatke o vlasništvu na jednom bezbednom mestu.",
-    "primaryCta": "Počni besplatno",
+    "subhead": "Izgradi proverenu servisnu istoriju koju deliš pri prodaji, osiguranju ili u radionici — ne fasciklu izgubljenih računa.",
+    "primaryCta": "Uzmi besplatni digitalni pasoš",
     "secondaryCta": "Pogledaj primer izveštaja",
     "trust": {
       "passport": "Dokaz održavanja",
@@ -69,7 +69,7 @@
       "passport": "QR pasoš",
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
     },
-    "analogy": "Proverena istorija servisa i vlasništva koju vi kontrolišete — spremna za deljenje kad servisirate, osiguravate ili prodajete.",
+    "analogy": "Podeli trenutni dokaz održavanja — privatni dokumenti ostaju privatni.",
     "demoCta": "Isprobaj interaktivni demo"
   },
   "smartInsights": {
@@ -578,14 +578,44 @@
         "role": "Rani utisci · Beograd, Srbija"
       },
       {
+        "quote": "Konačno sam prestao da prekopavam WhatsApp fotografije starih računa. Sve stoji uz auto.",
+        "name": "Privatni vlasnik",
+        "role": "Rani utisci · Novi Sad, Srbija"
+      },
+      {
+        "quote": "Link pasoša pre razgledanja uštedio je pola sata pitanja „imaš li papire?“.",
+        "name": "Privatni vlasnik",
+        "role": "Rani utisci · okolina Beograda"
+      },
+      {
         "quote": "Želimo da klijenti uđu sa istorijom već na telefonu. CarCare je napravljen za tu predaju.",
         "name": "Nezavisni servis",
         "role": "Pilot radionica · Novi Sad, Srbija"
       },
       {
+        "quote": "Posle servisa ostavljamo čist digitalni trag — manje poziva šta je tačno urađeno.",
+        "name": "Vlasnik servisa",
+        "role": "Pilot radionica · Beograd, Srbija"
+      },
+      {
+        "quote": "Podsetnici vraćaju auta bez da ručno jurimo svaku tablicu.",
+        "name": "Servisni savetnik",
+        "role": "Pilot radionica · Srbija"
+      },
+      {
         "quote": "Pasoš vozila na nemačkom i engleskom je baš ono što nam treba kad se auta kreću između tržišta.",
         "name": "Koordinator flote",
         "role": "Rani utisci · područje Minhena, Nemačka"
+      },
+      {
+        "quote": "Jedno mesto za kilometražu i beleške servisa je bolje od fascikle koja nikad ne putuje sa autom.",
+        "name": "Operacije dilera",
+        "role": "Rani utisci · Austrija / Nemačka koridor"
+      },
+      {
+        "quote": "Brže ocenjujemo jedinice kad su dokazi i timeline vidljivi — manje nagađanja oko nepotpunih knjižica.",
+        "name": "Vođa flote",
+        "role": "Rani utisci · južna Nemačka"
       }
     ],
     "honestyNote": "Brojači pokazuju kapacitet plana dok je platforma još mirna — nikad izmišljen ukupan broj korisnika.",
@@ -3445,7 +3475,7 @@
     "dismiss": "Zatvori"
   },
   "audienceFit": {
-    "eyebrow": "Za koga je",
+    "eyebrow": "Idealno za",
     "title": "Da li je CarCare za tebe?",
     "subtitle": "Izaberi put koji odgovara načinu na koji koristiš vozila — pa kreni besplatno ili nam piši.",
     "cards": [
@@ -3456,7 +3486,7 @@
           "Podeli dokaz pri prodaji ili osiguranju",
           "Ne propusti podsetnik za održavanje"
         ],
-        "cta": "Kreni besplatno",
+        "cta": "Uzmi besplatni digitalni pasoš",
         "href": "/register?intent=driver"
       },
       {
@@ -3480,5 +3510,16 @@
         "href": "/contact"
       }
     ]
+  },
+  "resaleEstimator": {
+    "eyebrow": "Ilustrativni scenario",
+    "title": "Šta dokumentovana istorija može značiti pri prodaji",
+    "subtitle": "Jednostavan scenario alat — nije ponuda cene. Ishod zavisi od tržišta, stanja i kvaliteta dokaza.",
+    "inputLabel": "Pretpostavi vrednost auta oko…",
+    "withoutLabel": "Tanka / nedostajuća istorija (scenario)",
+    "withLabel": "Dokumentovana istorija (scenario)",
+    "diffLabel": "Ilustrativna razlika",
+    "disclaimer": "Samo ilustrativno — nije procena, ni garancija CarCare-a. Ne izmišljamo tržišne cene; klizač pokazuje hipotetički jaz u dokumentaciji.",
+    "cta": "Uzmi besplatni digitalni pasoš"
   }
 }

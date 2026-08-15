@@ -342,10 +342,10 @@ textarea::placeholder {
     color-mix(in oklab, var(--accent) 95%, white) 0%,
     var(--accent-strong) 100%
   );
-  transform: translateY(-1.5px);
+  transform: translateY(-2px) scale(1.02);
   filter: brightness(1.04);
   box-shadow:
-    0 18px 40px -14px color-mix(in oklab, var(--accent) 80%, transparent),
+    0 22px 48px -14px color-mix(in oklab, var(--accent) 85%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
@@ -378,10 +378,22 @@ textarea::placeholder {
 }
 
 .hover-glow:hover {
+  border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent),
+    0 24px 56px -22px color-mix(in oklab, var(--accent) 55%, transparent);
+  transform: translateY(-4px);
+}
+
+.landing-card.hover-glow:hover .feature-icon,
+.hover-glow:hover .feature-icon {
+  transform: scale(1.08);
   border-color: color-mix(in oklab, var(--accent) 45%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent),
-    0 20px 50px -24px color-mix(in oklab, var(--accent) 45%, transparent);
-  transform: translateY(-1.5px);
+}
+
+.feature-icon {
+  transition:
+    transform var(--motion-base) var(--ease-premium),
+    border-color var(--motion-base) var(--ease-premium);
 }
 
 .hover-glow:active {
@@ -552,7 +564,7 @@ textarea::placeholder {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-14px);
   }
 }
 
@@ -597,8 +609,8 @@ textarea::placeholder {
 
 .animate-hero-media {
   animation:
-    hero-zoom 8s ease-out both,
-    soft-float 7s ease-in-out 1s infinite;
+    hero-zoom 6s ease-out both,
+    soft-float 4.5s ease-in-out 0.6s infinite;
 }
 
 @keyframes hero-shine-sweep {
@@ -606,10 +618,10 @@ textarea::placeholder {
     transform: translateX(-120%) skewX(-18deg);
     opacity: 0;
   }
-  20% {
-    opacity: 0.35;
+  18% {
+    opacity: 0.55;
   }
-  45% {
+  40% {
     opacity: 0;
   }
   100% {
@@ -621,11 +633,11 @@ textarea::placeholder {
 .hero-shine {
   background: linear-gradient(
     105deg,
-    transparent 35%,
-    color-mix(in oklab, white 28%, transparent) 50%,
-    transparent 65%
+    transparent 30%,
+    color-mix(in oklab, white 42%, transparent) 48%,
+    transparent 66%
   );
-  animation: hero-shine-sweep 9s ease-in-out 2s infinite;
+  animation: hero-shine-sweep 6.5s ease-in-out 1.2s infinite;
   mix-blend-mode: soft-light;
 }
 

@@ -17,6 +17,7 @@ import { AppDownloadSection } from "@/components/landing/AppDownload";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 import { AudienceFit } from "@/components/landing/AudienceFit";
+import { ResaleEstimator } from "@/components/landing/ResaleEstimator";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -134,6 +135,7 @@ async function JsonLd({ locale }: { locale: AppLocale }) {
 export default async function LandingPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const tr = await getTranslations("resaleEstimator");
 
   return (
     <div className="landing-v2">
@@ -150,6 +152,17 @@ export default async function LandingPage({ params }: PageProps) {
         <SmartInsights />
         <HowItWorks />
         <ProductDemo />
+        <ResaleEstimator
+          eyebrow={tr("eyebrow")}
+          title={tr("title")}
+          subtitle={tr("subtitle")}
+          inputLabel={tr("inputLabel")}
+          withoutLabel={tr("withoutLabel")}
+          withLabel={tr("withLabel")}
+          diffLabel={tr("diffLabel")}
+          disclaimer={tr("disclaimer")}
+          cta={tr("cta")}
+        />
         <ForWorkshops />
         <SocialProof />
         <Pricing />

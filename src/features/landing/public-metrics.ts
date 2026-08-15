@@ -75,7 +75,7 @@ export async function getLandingPublicMetrics(): Promise<LandingPublicMetrics> {
       workshops: workshopCount,
       localesLive,
       hasActivity:
-        accounts + vehicleCount + records + workshopCount > 0,
+        accounts > 0 || vehicleCount > 0 || records > 0,
     };
   } catch {
     return EMPTY;

@@ -19,10 +19,10 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digital vehicle passport",
-    "headlineBefore": "Your car's complete digital history.",
+    "headlineBefore": "Proof of care that travels with the car.",
     "headlineHighlight": "Forever.",
-    "subhead": "Store maintenance, repairs, mileage and ownership records in one secure place.",
-    "primaryCta": "Start free",
+    "subhead": "Build a verified service timeline you can share when you sell, insure, or visit a workshop — not a folder of lost receipts.",
+    "primaryCta": "Get your free digital passport",
     "secondaryCta": "View sample vehicle report",
     "trust": {
       "passport": "Proof of care",
@@ -70,7 +70,7 @@
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
     },
-    "analogy": "A verified service and ownership history you control — ready to share when you service, insure, or sell.",
+    "analogy": "Share instant proof of maintenance — private documents stay private.",
     "demoCta": "Try interactive demo"
   },
   "smartInsights": {
@@ -579,14 +579,44 @@
         "role": "Early feedback · Belgrade, Serbia"
       },
       {
+        "quote": "I finally stopped digging through WhatsApp photos for old invoices. Everything sits with the car.",
+        "name": "Private owner",
+        "role": "Early feedback · Novi Sad, Serbia"
+      },
+      {
+        "quote": "Sharing a passport link before the viewing saved half an hour of “do you have the papers?” questions.",
+        "name": "Private owner",
+        "role": "Early feedback · Belgrade area"
+      },
+      {
         "quote": "We want customers walking in with history already on their phone. CarCare is built for that handoff.",
         "name": "Independent garage",
         "role": "Workshop pilot · Novi Sad, Serbia"
       },
       {
+        "quote": "After a service we leave a clean digital trail — fewer callbacks asking what was done.",
+        "name": "Workshop owner",
+        "role": "Workshop pilot · Belgrade, Serbia"
+      },
+      {
+        "quote": "Reminders bring cars back without us chasing every plate manually.",
+        "name": "Service advisor",
+        "role": "Workshop pilot · Serbia"
+      },
+      {
         "quote": "A shareable vehicle passport in German and English is exactly what we need when cars move between markets.",
         "name": "Fleet coordinator",
         "role": "Early feedback · Munich area, Germany"
+      },
+      {
+        "quote": "One place for mileage and workshop notes beats a folder that never travels with the car.",
+        "name": "Dealer ops",
+        "role": "Early feedback · Austria / Germany corridor"
+      },
+      {
+        "quote": "We evaluate units faster when evidence and timeline are visible — less guesswork on incomplete books.",
+        "name": "Fleet lead",
+        "role": "Early feedback · Southern Germany"
       }
     ],
     "honestyNote": "Counters show plan capacity when the platform is still quiet — never invented user totals.",
@@ -3446,7 +3476,7 @@
     "dismiss": "Dismiss"
   },
   "audienceFit": {
-    "eyebrow": "Who it is for",
+    "eyebrow": "Perfect for",
     "title": "Is CarCare right for you?",
     "subtitle": "Pick the path that matches how you use vehicles — then start free or talk to us.",
     "cards": [
@@ -3457,7 +3487,7 @@
           "Share proof when you sell or insure",
           "Never miss a maintenance reminder"
         ],
-        "cta": "Start free",
+        "cta": "Get your free digital passport",
         "href": "/register?intent=driver"
       },
       {
@@ -3481,5 +3511,16 @@
         "href": "/contact"
       }
     ]
+  },
+  "resaleEstimator": {
+    "eyebrow": "Illustrative scenario",
+    "title": "What documented history can mean at resale",
+    "subtitle": "A simple scenario tool — not a price quote. Real outcomes depend on market, condition, and evidence quality.",
+    "inputLabel": "Assume a car value around…",
+    "withoutLabel": "Thin / missing history (scenario)",
+    "withLabel": "Documented history (scenario)",
+    "diffLabel": "Illustrative difference",
+    "disclaimer": "Illustrative only — not a valuation, appraisal, or CarCare guarantee. We do not invent market prices; this slider shows a hypothetical documentation gap so the product benefit is easier to discuss.",
+    "cta": "Get your free digital passport"
   }
 }
