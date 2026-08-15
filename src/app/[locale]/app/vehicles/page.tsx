@@ -1,14 +1,35 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
+import { Car } from "lucide-react";
 import { getSessionUser } from "@/lib/auth/session";
 import { listVehiclesForUser } from "@/features/vehicles/service";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Surface } from "@/components/ui/Surface";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { VehicleCard } from "@/components/ui/VehicleCard";
+import { getDashboardSummary } from "@/features/dashboard/service";
+import { getDisplayCurrency } from "@/features/expenses/get-currency";
+import { healthScoreFromStatus } from "@/features/vehicles/score-presentation";
+import type { BadgeTone } from "@/components/ui/Badge";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
 };
+
+function statusTone(
+  status: "good" | "due_soon" | "overdue" | "unknown",
+): BadgeTone {
+  switch (status) {
+    case "good":
+      return "success";
+    case "due_soon":
+      return "warning";
+    case "overdue":
+      return "danger";
+    default:
+      return "neutral";
+  }
+}
 
 export default async function VehiclesPage({ params }: PageProps) {
   const { locale } = await params;
@@ -17,11 +38,18 @@ export default async function VehiclesPage({ params }: PageProps) {
   if (!user) redirect(`/${locale}/login`);
 
   const t = await getTranslations("vehicles");
+  const td = await getTranslations("dashboard");
   const vehicles = await listVehiclesForUser(user.id);
+  const displayCurrency = await getDisplayCurrency();
+  const summary = await getDashboardSummary(user.id, displayCurrency);
+  const statusById = Object.fromEntries(
+    summary.vehicles.map((v) => [v.id, v.status]),
+  );
 
   return (
     <div>
       <PageHeader
+        eyebrow={t("garageEyebrow")}
         title={t("title")}
         subtitle={t("subtitle")}
         actions={
@@ -32,50 +60,41 @@ export default async function VehiclesPage({ params }: PageProps) {
       />
 
       {vehicles.length === 0 ? (
-        <Surface tone="muted" className="border-dashed text-center" padding="lg">
-          <p className="text-foreground">{t("emptyTitle")}</p>
-          <p className="mt-2 text-sm text-muted">{t("emptyHint")}</p>
-          <Link
-            href="/app/vehicles/new"
-            className="btn-secondary mt-6"
-          >
-            {t("addFirst")}
-          </Link>
-        </Surface>
+        <EmptyState
+          icon={Car}
+          title={t("emptyTitle")}
+          description={t("emptyHint")}
+          action={{ href: "/app/vehicles/new", label: t("addFirst") }}
+        />
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {vehicles.map((vehicle) => (
-            <li key={vehicle.id}>
-              <Link
-                href={`/app/vehicles/${vehicle.id}`}
-                className="hover-glow group dash-card block overflow-hidden rounded-xl"
-              >
-                <div className="aspect-[16/10] bg-background">
-                  {vehicle.photoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={vehicle.photoUrl}
-                      alt=""
-                      className="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-sm text-muted">
-                      {t("noPhoto")}
-                    </div>
-                  )}
-                </div>
-                <div className="p-4">
-                  <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-foreground">
-                    {vehicle.make} {vehicle.model}
-                  </p>
-                  <p className="mt-1 text-sm text-muted">
-                    {vehicle.year} ·{" "}
-                    {vehicle.currentKm.toLocaleString(locale)} km
-                  </p>
-                </div>
-              </Link>
-            </li>
-          ))}
+          {vehicles.map((vehicle) => {
+            const status = statusById[vehicle.id] ?? "unknown";
+            const health = healthScoreFromStatus(status);
+            return (
+              <li key={vehicle.id}>
+                <VehicleCard
+                  href={`/app/vehicles/${vehicle.id}`}
+                  make={vehicle.make}
+                  model={vehicle.model}
+                  year={vehicle.year}
+                  currentKm={vehicle.currentKm}
+                  photoUrl={vehicle.photoUrl}
+                  engine={vehicle.engine}
+                  locale={locale}
+                  statusLabel={td(`status.${status}`)}
+                  statusTone={statusTone(status)}
+                  healthScore={
+                    health.level === "insufficient" ? null : health.score
+                  }
+                  healthLabel={td("scores.health")}
+                  integrityLabel={td("scores.integrity")}
+                  noPhotoLabel={t("noPhoto")}
+                  viewLabel={td("viewVehicle")}
+                />
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

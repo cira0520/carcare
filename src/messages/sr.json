@@ -1119,7 +1119,7 @@
   },
   "auth": {
     "loginTitle": "Dobrodošli nazad",
-    "loginSubtitle": "Prijavite se da nastavite u CarCare Digital.",
+    "loginSubtitle": "Prijavite se na kontrolnu tablu vozila.",
     "registerTitle": "Napravite nalog",
     "registerSubtitle": "Izaberite kako želite da koristite CarCare Digital.",
     "email": "Email",
@@ -1139,7 +1139,7 @@
     "errors": {
       "validation": "Proverite formu i pokušajte ponovo.",
       "email_taken": "Nalog sa ovim emailom već postoji.",
-      "invalid_credentials": "Pogrešan email ili lozinka.",
+      "invalid_credentials": "Nismo mogli da vas prijavimo. Proverite email i lozinku pa pokušajte ponovo.",
       "rate_limited": "Previše pokušaja. Sačekajte nekoliko minuta i pokušajte ponovo.",
       "server": "Došlo je do greške. Da li je baza pokrenuta?",
       "unauthorized": "Prijavite se ponovo."
@@ -1194,11 +1194,18 @@
     "emailHint": "Koristićemo ga za prijavu i obaveštenja o terminima.",
     "workshopEmailHint": "Poželjno poslovni email — javni email servisa unosite u sledećem koraku.",
     "registerWorkshopSubmit": "Kreiraj nalog i nastavi",
-    "choosePathEyebrow": "Početak"
+    "choosePathEyebrow": "Početak",
+    "brandHeadline": "Vaše auto.\nVaša istorija.\nVaša inteligencija.",
+    "brandBody": "Digitalni pasoš vozila koji čuva servis, dijagnostiku i AI pomoć na jednom mestu.",
+    "brandPoint1": "Pouzdana servisna istorija sa dokazima",
+    "brandPoint2": "Zdravlje i integritet — jasno odvojeni",
+    "brandPoint3": "AI koji koristi stvarne podatke o vozilu",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku"
   },
   "app": {
-    "dashboard": "Kontrolna tabla",
-    "vehicles": "Vozila",
+    "dashboard": "Početna",
+    "vehicles": "Garaža",
     "expenses": "Troškovi",
     "fuel": "Gorivo",
     "reminders": "Podsetnici",
@@ -1211,18 +1218,23 @@
     "welcome": "Zdravo, {name}",
     "dashboardHint": "Upravljajte vozilima i čuvajte kompletnu digitalnu istoriju.",
     "openProfile": "Izmeni profil",
-    "openVehicles": "Moja vozila"
+    "openVehicles": "Moja vozila",
+    "navHome": "Početna",
+    "navGarage": "Garaža",
+    "navAi": "AI",
+    "navCosts": "Troškovi",
+    "navMore": "Više"
   },
   "dashboard": {
-    "eyebrow": "Pregled garaže",
+    "eyebrow": "Moja garaža",
     "title": "Dobrodošli, {name}",
     "subtitle": "Kilometraža, rokovi servisa i troškovi vlasništva — na jednom mestu.",
     "addVehicle": "Dodaj vozilo",
     "emptyTitle": "Vaša garaža čeka, {name}",
     "emptyHint": "Dodajte prvo vozilo da otključate praćenje kilometraže, servisa i troškova.",
     "emptyStep": "Počnite sa jednim autom. Pasoš se gradi odavde.",
-    "fleetTitle": "Moja vozila",
-    "fleetSubtitle": "Status, servisni prozor i troškovi po vozilu.",
+    "fleetTitle": "Vaša garaža",
+    "fleetSubtitle": "Zdravlje, signali integriteta i šta zahteva pažnju.",
     "viewAll": "Vidi sva",
     "none": "Još nema zapisa",
     "notScheduled": "Nije zakazano",
@@ -1247,6 +1259,41 @@
       "title": "Preuzmi Android aplikaciju",
       "subtitle": "Ista garaža, pasoš i AI kao na webu — direktno na telefon.",
       "apkCta": "Preuzmi APK"
+    },
+    "viewVehicle": "Pogledaj vozilo",
+    "greeting": {
+      "morning": "Dobro jutro, {name}.",
+      "afternoon": "Dobar dan, {name}.",
+      "evening": "Dobro veče, {name}."
+    },
+    "scores": {
+      "health": "Zdravlje vozila",
+      "integrity": "Integritet vozila",
+      "healthHint": "Koliko vozilo deluje zdravo na osnovu dostupnih podataka o održavanju.",
+      "integrityHint": "Koliko je istorija pouzdana i kompletna prema dostupnim dokazima.",
+      "insufficientHealth": "Još nema dovoljno podataka o servisu — nepoznato, ne negativna činjenica."
+    },
+    "levels": {
+      "excellent": "Odličan",
+      "good": "Dobar",
+      "fair": "Osrednji",
+      "low": "Nizak",
+      "insufficient": "Nedovoljno podataka"
+    },
+    "why": "Zašto?",
+    "attention": {
+      "title": "Zahteva pažnju",
+      "empty": "Trenutno nema hitnih stavki.",
+      "overdueDesc": "Prema zapisima, servisni rok je istekao.",
+      "dueSoonDesc": "Prema zapisima, servis se približava."
+    },
+    "nextAction": {
+      "title": "Sledeća preporučena radnja",
+      "overdueTitle": "Zakažite servis za {vehicle}",
+      "dueTitle": "Planirajte servis za {vehicle}",
+      "reasonKm": "Zapisi ukazuju da je sledeći servis blizu {km} km.",
+      "reasonGeneric": "Na osnovu poslednjeg servisa, preporučena je provera održavanja.",
+      "cta": "Otvori vozilo"
     }
   },
   "profile": {
@@ -1271,8 +1318,8 @@
     }
   },
   "vehicles": {
-    "title": "Moja vozila",
-    "subtitle": "Vaša digitalna garaža — dodajte automobile i čuvajte evidenciju.",
+    "title": "Moja garaža",
+    "subtitle": "Vaša kolekcija vozila i digitalni pasoši.",
     "add": "Dodaj vozilo",
     "addFirst": "Dodaj prvo vozilo",
     "emptyTitle": "Još nema vozila",
@@ -1365,6 +1412,25 @@
       "invalid_image_type": "Fotografija mora biti JPEG, PNG ili WebP.",
       "image_too_large": "Fotografija sme da ima najviše 5 MB.",
       "plan_limit_vehicles": "Dostigli ste limit vozila za vaš plan. Nadogradite u Pretplati."
+    },
+    "garageEyebrow": "Moja garaža",
+    "backToGarage": "Nazad u garažu",
+    "overview": {
+      "eyebrow": "Pregled vozila",
+      "ai": "AI",
+      "more": "Više",
+      "dtcActive": "DTC",
+      "maintenance": "Održavanje",
+      "documents": "Dokumenta",
+      "noDocuments": "Još nema dokumenata",
+      "noDocumentsHint": "Otpremite registraciju ili račune da ojačate pasoš.",
+      "reminderDue": "Podsetnik zahteva pažnju.",
+      "serviceOverdue": "Unesite sledeći servis",
+      "serviceSoon": "Servis se približava",
+      "serviceReason": "Na osnovu intervala od poslednjeg zabeleženog servisa — nije mehanička dijagnoza.",
+      "analyzeDtc": "Analiziraj {code} uz AI",
+      "analyzeDtcReason": "Za ovo vozilo postoji aktivan dijagnostički kod.",
+      "openAi": "Otvori AI"
     }
   },
   "vehicleLinks": {
@@ -1864,7 +1930,11 @@
       "no_api_key": "AI nije konfigurisan (nedostaje OPENAI_API_KEY).",
       "openai": "AI servis nije uspeo. Pokušajte uskoro.",
       "server": "Nešto nije u redu. Pokušajte ponovo."
-    }
+    },
+    "pageEyebrow": "CarCare AI",
+    "usingVehicle": "Koristi: {vehicle}",
+    "contextBadge": "Kontekst vozila",
+    "noVehiclesHint": "Dodajte vozilo da asistent koristi stvarnu servisnu istoriju i dijagnostiku."
   },
   "faults": {
     "title": "Kvarovi i DTC kodovi",

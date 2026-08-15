@@ -17,11 +17,19 @@ export default async function LoginPage({ params, searchParams }: PageProps) {
 
   return (
     <AuthShell
+      split
       eyebrow={t("loginEyebrow")}
       title={t("loginTitle")}
       subtitle={
         workshopNext ? t("loginWorkshopSubtitle") : t("loginSubtitle")
       }
+      brandHeadline={t("brandHeadline")}
+      brandBody={t("brandBody")}
+      brandPoints={[
+        t("brandPoint1"),
+        t("brandPoint2"),
+        t("brandPoint3"),
+      ]}
     >
       <ClearSessionOnLogin />
       <LoginForm next={next} />
