@@ -144,6 +144,7 @@ export async function Hero() {
                 aiTitle: t("dash.aiTitle"),
                 aiHint: t("dash.aiHint"),
                 costsTrend: t("dash.costsTrend"),
+                sampleBadge: t("dash.sampleBadge"),
               }}
             />
           </div>

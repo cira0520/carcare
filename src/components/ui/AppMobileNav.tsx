@@ -4,7 +4,7 @@ import {
   LayoutDashboard,
   Car,
   Sparkles,
-  Wallet,
+  FileText,
   MoreHorizontal,
   type LucideIcon,
 } from "lucide-react";
@@ -13,14 +13,14 @@ import { Link, usePathname } from "@/i18n/navigation";
 export type MobileNavItem = {
   href: string;
   label: string;
-  icon: "home" | "garage" | "ai" | "costs" | "more";
+  icon: "home" | "garage" | "ai" | "reports" | "more";
 };
 
 const ICONS: Record<MobileNavItem["icon"], LucideIcon> = {
   home: LayoutDashboard,
   garage: Car,
   ai: Sparkles,
-  costs: Wallet,
+  reports: FileText,
   more: MoreHorizontal,
 };
 

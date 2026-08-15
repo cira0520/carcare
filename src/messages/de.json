@@ -55,7 +55,8 @@
       "lastServiceValue": "Öl + Filter · 12. Mär",
       "aiTitle": "AI Assistant",
       "aiHint": "Nächster Service in ca. 1.800 km fällig — kleinen Service vor den Sommerfahrten buchen.",
-      "costsTrend": "Kostentrend"
+      "costsTrend": "Kostentrend",
+      "sampleBadge": "Beispiel"
     },
     "preview": {
       "eyebrow": "Garage",
@@ -1362,6 +1363,7 @@
     "navGarage": "Garage",
     "navAi": "KI",
     "navCosts": "Kosten",
+    "navReports": "Berichte",
     "navMore": "Mehr",
     "notifications": "Meldungen",
     "reports": "Berichte"
@@ -1984,6 +1986,8 @@
     "openPublic": "Seite öffnen",
     "regenerate": "Neuer QR-Link",
     "regenerateHint": "Neu erzeugen macht den vorherigen Link und QR-Code ungültig.",
+    "revokeAccess": "Zugriff widerrufen",
+    "revokeHint": "Zugriff widerrufen hebt die Veröffentlichung auf — Link und QR funktionieren nicht mehr.",
     "qrTitle": "QR-Code",
     "qrAlt": "QR-Code des Fahrzeugpasses",
     "qrHint": "Diesen QR drucken oder teilen. Ein Käufer scannt ihn, um den Pass zu öffnen.",
@@ -3207,6 +3211,8 @@
     "centerTitle": "Benachrichtigungszentrale",
     "markAllRead": "Alle als gelesen markieren",
     "empty": "Noch keine Benachrichtigungen.",
+    "emptyTitle": "Noch keine Benachrichtigungen",
+    "emptyHint": "Serviceerinnerungen, Dokumentablauf und Fahrzeugwarnungen erscheinen hier.",
     "viewAll": "Benachrichtigungseinstellungen",
     "enableTitle": "Benachrichtigungen aktivieren",
     "enableBody": "Erhalten Sie wichtige Fahrzeugerinnerungen, ohne die App zu öffnen.",

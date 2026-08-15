@@ -1,5 +1,7 @@
 /** Client-safe demo profile config (no server/db imports). */
 
+import { DEFAULT_PLAN_PRICES } from "@/features/billing/public-prices-types";
+
 export type DemoProfileId = "free" | "plus" | "pro" | "business";
 
 export type DemoProfileKind = "consumer" | "business";
@@ -44,7 +46,7 @@ const ENT: Record<"free" | "premium" | "pro", DemoEntitlements> = {
     marketplaceAi: false,
     marketplaceCertifiedBadge: false,
     aiAdvanced: false,
-    priceEur: 0,
+    priceEur: DEFAULT_PLAN_PRICES.free,
   },
   premium: {
     maxVehicles: 3,
@@ -55,7 +57,7 @@ const ENT: Record<"free" | "premium" | "pro", DemoEntitlements> = {
     marketplaceAi: true,
     marketplaceCertifiedBadge: false,
     aiAdvanced: true,
-    priceEur: 5.99,
+    priceEur: DEFAULT_PLAN_PRICES.premium,
   },
   pro: {
     maxVehicles: 999,
@@ -66,7 +68,7 @@ const ENT: Record<"free" | "premium" | "pro", DemoEntitlements> = {
     marketplaceAi: true,
     marketplaceCertifiedBadge: true,
     aiAdvanced: true,
-    priceEur: 14.99,
+    priceEur: DEFAULT_PLAN_PRICES.pro,
   },
 };
 
@@ -104,7 +106,7 @@ export const DEMO_PROFILES: Record<DemoProfileId, DemoProfile> = {
     kind: "business",
     planKey: null,
     displayName: "Business",
-    priceEur: "49.99",
+    priceEur: DEFAULT_PLAN_PRICES.business.toFixed(2),
     email: "demo-workshop@carcaredigital.com",
     userName: "Demo Workshop",
     entitlements: null,

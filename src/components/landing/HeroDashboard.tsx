@@ -39,6 +39,7 @@ type HeroDashboardProps = {
     aiTitle: string;
     aiHint: string;
     costsTrend: string;
+    sampleBadge?: string;
   };
 };
 
@@ -60,9 +61,16 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
     >
       {/* App chrome */}
       <div className="flex min-w-0 items-center justify-between gap-2 border-b border-white/10 px-3 py-3 sm:px-4">
-        <p className="min-w-0 truncate font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-white">
-          {labels.brand}
-        </p>
+        <div className="flex min-w-0 items-center gap-2">
+          <p className="min-w-0 truncate font-[family-name:var(--font-display)] text-sm font-semibold tracking-tight text-white">
+            {labels.brand}
+          </p>
+          {labels.sampleBadge ? (
+            <span className="shrink-0 rounded bg-accent/90 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-white uppercase">
+              {labels.sampleBadge}
+            </span>
+          ) : null}
+        </div>
         <div className="flex max-w-[62%] shrink-0 gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:max-w-[70%]">
           {NAV.map(({ key, Icon }, i) => (
             <span
@@ -96,13 +104,13 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <Metric
             label={labels.metricVehicles}
-            value={<CountUp value={2} className="tabular-nums" />}
+            value={<CountUp value={1} className="tabular-nums" />}
             Icon={Car}
           />
           <Metric
             label={labels.metricKm}
             value={
-              <CountUp value={261500} className="tabular-nums text-[0.95rem]" />
+              <CountUp value={124500} className="tabular-nums text-[0.95rem]" />
             }
             Icon={Gauge}
           />
