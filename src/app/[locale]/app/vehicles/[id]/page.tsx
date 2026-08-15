@@ -70,6 +70,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
   const tx = await getTranslations("expenses");
   const tr = await getTranslations("reminders");
   const tp = await getTranslations("passport");
+  const tt = await getTranslations("truthEngine");
 
   const trust = computeHistoryTrust(
     services.map((s) => s.verificationStatus),
@@ -151,6 +152,12 @@ export default async function VehicleDetailPage({ params }: PageProps) {
               >
                 {tp("open")}
               </Link>
+              <Link
+                href={`/app/vehicles/${vehicle.id}/truth`}
+                className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+              >
+                {tt("open")}
+              </Link>
               <a
                 href={`/${locale}/app/vehicles/${vehicle.id}/report`}
                 className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
@@ -220,6 +227,23 @@ export default async function VehicleDetailPage({ params }: PageProps) {
           levelLabel={ts(`trust.levels.${trust.level}`)}
           legend={trustLegend}
         />
+      </div>
+
+      <div className="mt-6">
+        <Link
+          href={`/app/vehicles/${vehicle.id}/truth`}
+          className="dash-card flex items-center justify-between rounded-xl p-4 transition hover:border-accent/40"
+        >
+          <div>
+            <p className="text-sm font-semibold text-foreground">
+              {tt("integrity.title")}
+            </p>
+            <p className="mt-1 text-xs text-muted">{tt("cardHint")}</p>
+          </div>
+          <span className="text-sm font-semibold text-accent">
+            {tt("open")} →
+          </span>
+        </Link>
       </div>
 
       <AdvisorPanel

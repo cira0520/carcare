@@ -2778,5 +2778,71 @@
     "adminNotFoundBody": "Dieser Bereich existiert nicht oder Ihre Admin-Rolle hat keinen Zugriff.",
     "adminNotFoundCta": "Zum Admin-Dashboard",
     "loading": "Wird geladen…"
+  },
+  "truthEngine": {
+    "open": "Truth Engine",
+    "cardHint": "Integrität, Nachweise, Konflikte und vertrauenswürdige Historie.",
+    "back": "Zurück zum Fahrzeug",
+    "reportTitle": "Fahrzeug-Truth-Report",
+    "reportIntro": "CarCare Digital bewertet, wie sehr Sie der Historie dieses Fahrzeugs anhand verfügbarer Nachweise vertrauen können — keine Garantie für den technischen Zustand.",
+    "recalculate": "Neu berechnen",
+    "premiumHint": "Verkäuferfragen und Checkliste sind in Plus/Pro enthalten. Die Kernanalyse der Integrität sehen alle Nutzer unten.",
+    "integrity": {
+      "title": "Fahrzeugintegrität",
+      "hint": "Wie vertrauenswürdig und vollständig Historie/Daten erscheinen."
+    },
+    "health": {
+      "title": "Fahrzeugzustand",
+      "hint": "Wie gesund das Fahrzeug anhand verfügbarer Betriebsdaten wirkt. Getrennt von der Integrität."
+    },
+    "why": "Warum?",
+    "whatWeKnow": "Was wir wissen",
+    "missing": "Fehlende Informationen",
+    "conflicts": "Datenkonflikte",
+    "timeline": "Fahrzeug-Zeitlinie",
+    "viewReport": "Truth-Report ansehen",
+    "sharePassport": "Fahrzeugpass teilen",
+    "transferPassport": "Pass übertragen",
+    "carcareVerified": "CarCare Verified",
+    "purchase": {
+      "title": "Soll ich dieses Auto kaufen?"
+    },
+    "levels": {
+      "excellent": "Ausgezeichnet",
+      "good": "Gut",
+      "fair": "Mittel",
+      "low": "Niedrig",
+      "insufficient": "Unzureichende Daten"
+    },
+    "badges": {
+      "verified": "Verifiziert",
+      "supported": "Unterstützt",
+      "user_reported": "Nutzerangabe",
+      "estimated": "Geschätzt",
+      "conflicted": "Konflikt",
+      "unknown": "Unbekannt"
+    },
+    "resolve": "Klären",
+    "ignore": "Ignorieren",
+    "noConflicts": "Keine Datenkonflikte erkannt.",
+    "noMissing": "Keine größeren Lücken gelistet.",
+    "evidenceScore": "Service-Nachweisbewertungen",
+    "sourcesConfirmed": "Bestätigt durch {count} Quellen",
+    "sellerQuestions": "Fragen an den Verkäufer",
+    "noQuestions": "Keine spezifischen Fragen generiert.",
+    "inspectionChecklist": "Checkliste vor dem Kauf",
+    "transfer": {
+      "title": "Fahrzeugpass übertragen",
+      "subtitle": "Fahrzeughistorie an einen neuen Besitzer übergeben — ohne private Kontodaten.",
+      "privacy": "Historisch verifizierte Einträge bleiben am Fahrzeug. E-Mail, Abrechnung und private Notizen des Vorbesitzers werden nicht übertragen.",
+      "includes": "Übertragen: Servicehistorie, Kilometerstand, DTC, verifizierte Einträge, ausgewählte Dokumente, Integritätsnachweise.",
+      "excludes": "Nicht übertragen: E-Mail des Vorbesitzers, private Notizen, Abrechnung, Kontodaten.",
+      "generate": "Transfercode erzeugen",
+      "expires": "Transferlinks laufen nach 7 Tagen ab und können widerrufen werden.",
+      "acceptTitle": "Transfer annehmen",
+      "tokenLabel": "Transfercode",
+      "accept": "Pass annehmen",
+      "notOwner": "Sie besitzen dieses Fahrzeug nicht — nutzen Sie Annehmen mit einem Transfercode."
+    }
   }
 }

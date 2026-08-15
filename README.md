@@ -1,6 +1,6 @@
 # CarCare Digital
 
-Digital vehicle passport — service history, costs, fuel consumption, documents, reminders, and a verified history a buyer can check.
+Digital vehicle passport — service history, costs, fuel consumption, documents, reminders, and a verified history a buyer can check. The **Vehicle Truth Engine** adds provenance, confidence, conflict detection, and a Vehicle Integrity Score (separate from health).
 
 Live: [carcaredigital.com](https://carcaredigital.com)
 
@@ -149,6 +149,7 @@ Optional integrations degrade gracefully when unset: Stripe, OpenAI / local AI s
 | Marketplace | [docs/MARKETPLACE.md](docs/MARKETPLACE.md) |
 | Manual memberships | [docs/MANUAL_MEMBERSHIP.md](docs/MANUAL_MEMBERSHIP.md) |
 | QA smoke suite | [docs/QA_SMOKE.md](docs/QA_SMOKE.md) |
+| Vehicle Truth Engine | [docs/VEHICLE_TRUTH_ENGINE.md](docs/VEHICLE_TRUTH_ENGINE.md) |
 | Mobile app | [mobile/README.md](mobile/README.md) |
 
 ## Deployment

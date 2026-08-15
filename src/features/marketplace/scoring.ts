@@ -91,7 +91,9 @@ export function computeVehicleScore(input: ScoreInput): ComputedVehicleScore {
     });
   }
   const verified = services.filter((s) =>
-    ["verified", "workshop_verified"].includes(s.verificationStatus),
+    ["workshop_confirmed", "receipt", "verified", "workshop_verified"].includes(
+      s.verificationStatus,
+    ),
   ).length;
   if (verified > 0) {
     historyScore += Math.min(25, verified * 8);
