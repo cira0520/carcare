@@ -45,13 +45,15 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
 COPY --from=builder --chown=nextjs:nodejs /app/docker/web/entrypoint.sh ./entrypoint.sh
 COPY --from=builder --chown=nextjs:nodejs /app/scripts/migrate-postgres.mjs ./scripts/migrate-postgres.mjs
+# Standalone output omits app deps; migrate script needs postgres.js (zero deps).
+COPY --from=builder --chown=nextjs:nodejs /app/node_modules/postgres ./node_modules/postgres
 
 # Local-disk upload fallback (outside public/ — served only via /media and /api/files)
 RUN mkdir -p ./data/uploads/vehicles ./data/uploads/documents ./data/uploads/services ./public/apk \
   && chown -R nextjs:nodejs ./public ./data \
   && chmod +x ./entrypoint.sh \
-  && mkdir -p ./scripts \
-  && chown -R nextjs:nodejs ./drizzle ./scripts ./entrypoint.sh
+  && mkdir -p ./scripts ./node_modules \
+  && chown -R nextjs:nodejs ./drizzle ./scripts ./entrypoint.sh ./node_modules/postgres
 
 USER nextjs
 EXPOSE 3000
