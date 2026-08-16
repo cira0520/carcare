@@ -17,7 +17,9 @@ import { AppDownloadSection } from "@/components/landing/AppDownload";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 import { AudienceFit } from "@/components/landing/AudienceFit";
-import { ResaleEstimator } from "@/components/landing/ResaleEstimator";
+import { TrustComparison } from "@/components/landing/TrustComparison";
+import { QrPassportFeature } from "@/components/landing/QrPassportFeature";
+import { ClosingCta } from "@/components/landing/ClosingCta";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -90,10 +92,10 @@ async function JsonLd({ locale }: { locale: AppLocale }) {
     inLanguage: locale,
     description:
       locale === "sr"
-        ? "Digitalni pasoš vozila — pratite servise, račune i troškove, i povećajte vrednost auta pri prodaji."
+        ? "Digitalni pasoš vozila — pratite servise, račune i troškove, i podelite proverenu istoriju kada prodajete."
         : locale === "de"
-          ? "Der digitale Fahrzeugpass — Services, Rechnungen und Kosten im Blick, höherer Wiederverkaufswert."
-          : "Your vehicle's digital passport — track services, store invoices, monitor costs, and raise resale value.",
+          ? "Der digitale Fahrzeugpass — Services, Rechnungen und Kosten im Blick, mit teilbarer Historie beim Verkauf."
+          : "Your vehicle's digital passport — track services, store invoices, monitor costs, and share verified history when you sell.",
     offers: [
       {
         "@type": "Offer",
@@ -135,7 +137,6 @@ async function JsonLd({ locale }: { locale: AppLocale }) {
 export default async function LandingPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const tr = await getTranslations("resaleEstimator");
 
   return (
     <div className="landing-v2">
@@ -144,7 +145,9 @@ export default async function LandingPage({ params }: PageProps) {
       <main>
         <Hero />
         <PartnersMarquee />
+        <QrPassportFeature />
         <AudienceFit />
+        <TrustComparison />
         <LandingDeepDive />
         <PartnersVinSlot />
         <WhyItMatters />
@@ -152,22 +155,12 @@ export default async function LandingPage({ params }: PageProps) {
         <SmartInsights />
         <HowItWorks />
         <ProductDemo />
-        <ResaleEstimator
-          eyebrow={tr("eyebrow")}
-          title={tr("title")}
-          subtitle={tr("subtitle")}
-          inputLabel={tr("inputLabel")}
-          withoutLabel={tr("withoutLabel")}
-          withLabel={tr("withLabel")}
-          diffLabel={tr("diffLabel")}
-          disclaimer={tr("disclaimer")}
-          cta={tr("cta")}
-        />
         <ForWorkshops />
         <SocialProof />
         <Pricing />
         <FaqSection />
         <AppDownloadSection />
+        <ClosingCta />
       </main>
       <SiteFooter />
     </div>

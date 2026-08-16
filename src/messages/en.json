@@ -19,12 +19,12 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digital vehicle passport",
-    "headlineBefore": "Sell your car",
-    "headlineHighlight": "with proof.",
+    "headlineBefore": "Sell your car with a history",
+    "headlineHighlight": "buyers can trust.",
     "tagline": "Prove every service.",
-    "subhead": "Keep a complete digital history of your car — maintenance, repairs and mileage — and share it instantly when it's time to sell.",
-    "primaryCta": "Get your digital passport",
-    "secondaryCta": "View sample vehicle report",
+    "subhead": "Create a digital vehicle passport with service records, mileage, documents and maintenance history. Share it instantly with buyers using a link or QR code.",
+    "primaryCta": "Create Free Passport",
+    "secondaryCta": "See Sample Passport",
     "socialProof": "Built for drivers, workshops & fleets",
     "benefitsLine": "Verified history • Secure sharing • GDPR-ready • EU hosted",
     "benefits": [
@@ -36,10 +36,39 @@
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",
-      "ai": "AI tips on Plus",
+      "ai": "AI Vehicle Insights on Plus",
       "encryption": "Encrypted documents in transit & at rest",
       "euHosting": "Hosted in the EU",
       "gdpr": "GDPR-ready privacy controls"
+    },
+    "passport": {
+      "sampleBadge": "Sample",
+      "title": "Digital Vehicle Passport",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · Diesel · Belgrade",
+      "mileage": "Mileage",
+      "mileageValue": "124,500 km",
+      "status": "History ready to share",
+      "qrLabel": "Scan QR",
+      "servicesTitle": "Service entries",
+      "privacy": "Buyers see verified history — your private account and files stay private.",
+      "services": [
+        {
+          "date": "12 Mar",
+          "work": "Oil + filters",
+          "km": "122,700 km"
+        },
+        {
+          "date": "02 Nov",
+          "work": "Brake pads front",
+          "km": "118,200 km"
+        },
+        {
+          "date": "18 Jun",
+          "work": "Inspection",
+          "km": "112,450 km"
+        }
+      ]
     },
     "dash": {
       "overview": "Dashboard",
@@ -61,7 +90,7 @@
       "status": "Good",
       "lastService": "Last service",
       "lastServiceValue": "Oil + filters · 12 Mar",
-      "aiTitle": "AI Assistant",
+      "aiTitle": "AI Vehicle Insights",
       "aiHint": "Next service due in ~1,800 km — book a small service before summer trips.",
       "costsTrend": "Cost trend",
       "sampleBadge": "Sample"
@@ -75,7 +104,7 @@
       "lastServiceValue": "Oil + filters · 12 Mar",
       "costs": "Total costs",
       "costsValue": "€1,240",
-      "ai": "AI Assistant",
+      "ai": "AI Vehicle Insights",
       "aiHint": "Next service due in ~1,800 km — book a small service.",
       "passport": "QR Passport",
       "passportHint": "Share verified history with one scan"
@@ -84,40 +113,40 @@
     "demoCta": "Try interactive demo"
   },
   "smartInsights": {
-    "eyebrow": "AI Vehicle Assistant",
-    "title": "Plus guidance from your real history",
-    "subtitle": "Based on mileage and service records, see what may need attention next — not generic internet advice.",
-    "cta": "Unlock with Plus",
-    "phone": {
-      "eyebrow": "Vehicle scan",
-      "title": "Systems checked",
-      "status": "Analysis complete",
-      "systems": [
-        "Engine",
-        "Transmission",
-        "Brakes",
-        "Service history"
-      ]
+    "eyebrow": "AI Vehicle Insights",
+    "title": "Your AI vehicle assistant. Powered by your car's history.",
+    "subtitle": "Get maintenance insights based on your vehicle, mileage and recorded service history — not generic chatbot answers.",
+    "cta": "Create Free Passport",
+    "premiumBadge": "Plus feature",
+    "example": {
+      "eyebrow": "Example insight",
+      "vehicle": "Ford Focus 1.5 TDCi",
+      "meta": "257,000 km · diesel",
+      "sampleBadge": "Sample",
+      "insightsLabel": "AI Vehicle Insights"
     },
-    "checks": {
-      "accident": {
-        "title": "History clarity",
-        "description": "Keep accident and repair notes attached to the timeline buyers can verify."
+    "insights": [
+      {
+        "title": "Recommended maintenance",
+        "description": "Suggestions grounded in this vehicle’s logged services and intervals."
       },
-      "odometer": {
-        "title": "Mileage trail",
-        "description": "Service entries lock mileage context so the story stays consistent."
+      {
+        "title": "Upcoming service items",
+        "description": "What may be due next based on mileage and recent workshop work."
       },
-      "theft": {
-        "title": "Ownership records",
-        "description": "Documents and ownership notes stay with the passport — under your control."
+      {
+        "title": "Mileage-based checks",
+        "description": "Reminders aligned to odometer progress — not calendar-only guesses."
       },
-      "market": {
-        "title": "Resale readiness",
-        "description": "A cleaner history helps pricing conversations when you sell."
+      {
+        "title": "DTC / code explanations",
+        "description": "Plain-language help when you enter diagnostic codes from a scan."
+      },
+      {
+        "title": "Maintenance history analysis",
+        "description": "Patterns from the timeline you already keep in CarCare Digital."
       }
-    },
-    "premiumBadge": "Plus feature"
+    ]
   },
   "howItWorks": {
     "eyebrow": "How it works",
@@ -187,7 +216,7 @@
       "dashboard": "Dashboard",
       "timeline": "Timeline",
       "passport": "Passport",
-      "ai": "AI tips"
+      "ai": "AI Insights"
     },
     "passport": {
       "heading": "Shareable Vehicle Passport",
@@ -195,7 +224,7 @@
       "share": "Tap QR in the real app to copy or share"
     },
     "ai": {
-      "heading": "CarCare AI",
+      "heading": "AI Vehicle Insights",
       "tip": "Based on your mileage, an oil service window may be approaching.",
       "detail": "Tips use your vehicle records when available — not generic internet advice. Expand for more context in the real assistant."
     }
@@ -306,7 +335,7 @@
     "billingMonthly": "Monthly",
     "billingYearly": "Yearly",
     "saveBadge": "Save 20%",
-    "trialNote": "The Free plan shows the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI questions per month.",
+    "trialNote": "The Free plan shows the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI Vehicle Insights per month.",
     "annualNote": "Pay yearly and save {percent}% on every paid plan.",
     "intervalMonthly": "Monthly",
     "intervalAnnual": "Annual",
@@ -506,16 +535,39 @@
   },
   "download": {
     "eyebrow": "Mobile",
-    "title": "Take CarCare with you",
-    "subtitle": "Download the Android or iOS app — or grab the APK for a direct install.",
-    "subtitleSoon": "Native apps are in final testing. Store listings are coming soon — use the web app today, or check back for Android APK / Play Store.",
+    "title": "Your car's history. In your pocket.",
+    "subtitle": "Take the digital passport with you — dashboard, history, AI insights and QR sharing on the go.",
+    "subtitleSoon": "Native apps are in final testing. Use the web app today — store listings are coming soon.",
     "comingSoon": "Coming soon",
     "getItOn": "Get it on",
     "downloadOn": "Download on the",
     "direct": "Direct download",
     "playStore": "Google Play",
     "appStore": "App Store",
-    "apk": "APK file"
+    "apk": "APK file",
+    "journeyNote": "Product flow in CarCare Digital (sample labels). Download when store / APK builds are ready.",
+    "journey": [
+      {
+        "title": "Vehicle dashboard",
+        "body": "See your garage, mileage and due items at a glance."
+      },
+      {
+        "title": "Vehicle history",
+        "body": "A clear timeline of ownership and care for each car."
+      },
+      {
+        "title": "Service records",
+        "body": "Workshops, invoices and notes attached to the vehicle."
+      },
+      {
+        "title": "AI Vehicle Assistant",
+        "body": "Insights grounded in this car’s mileage and history."
+      },
+      {
+        "title": "QR Vehicle Passport",
+        "body": "Share a buyer-ready link or QR without sharing your login."
+      }
+    ]
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -2962,8 +3014,8 @@
     "subtitle": "CarCare Digital is your vehicle's digital passport — sell with proof, prove maintenance, and never miss the next service.",
     "items": {
       "resale": {
-        "title": "Higher price when you sell",
-        "description": "A clean, shareable history makes buyers more confident — and that confidence shows up in the offer."
+        "title": "Buyer-ready history when you sell",
+        "description": "A clean, shareable timeline helps buyers verify care — without claiming a guaranteed higher price."
       },
       "proof": {
         "title": "Proof of maintenance",
@@ -3489,15 +3541,78 @@
       }
     ]
   },
-  "resaleEstimator": {
-    "eyebrow": "Illustrative scenario",
-    "title": "What documented history can mean at resale",
-    "subtitle": "A simple scenario tool — not a price quote. Real outcomes depend on market, condition, and evidence quality.",
-    "inputLabel": "Assume a car value around…",
-    "withoutLabel": "Thin / missing history (scenario)",
-    "withLabel": "Documented history (scenario)",
-    "diffLabel": "Illustrative difference",
-    "disclaimer": "Illustrative only — not a valuation, appraisal, or CarCare guarantee. We do not invent market prices; this slider shows a hypothetical documentation gap so the product benefit is easier to discuss.",
-    "cta": "Get your digital passport"
+  "trustComparison": {
+    "eyebrow": "Buyer confidence",
+    "title": "Give buyers something they can verify.",
+    "subtitle": "Transparency builds trust at sale time — without promising a higher price.",
+    "withoutTitle": "Without documented history",
+    "withTitle": "With CarCare Digital",
+    "withoutItems": [
+      "Missing service records",
+      "Unknown maintenance history",
+      "Difficult for buyers to verify",
+      "More questions and uncertainty"
+    ],
+    "withItems": [
+      "Verified service records",
+      "Mileage history",
+      "Maintenance documents",
+      "Complete vehicle timeline",
+      "Shareable QR Vehicle Passport"
+    ],
+    "cta": "Create Free Passport"
+  },
+  "qrPassportFeature": {
+    "eyebrow": "QR Vehicle Passport",
+    "title": "Your car's history. One scan away.",
+    "subtitle": "Create a public vehicle passport that buyers can open instantly by scanning a QR code. Owners control exactly what information is shared.",
+    "highlights": [
+      "Vehicle profile and mileage",
+      "Service history and maintenance records",
+      "Documents you choose to publish",
+      "Clear timeline buyers can review",
+      "No access to your private CarCare account"
+    ],
+    "primaryCta": "Create Free Passport",
+    "secondaryCta": "See Sample Passport",
+    "preview": {
+      "badge": "Public passport",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · Diesel",
+      "qrLabel": "Scan",
+      "mileage": "Mileage",
+      "mileageValue": "124,500 km",
+      "servicesLabel": "Services",
+      "servicesCount": "12 logged",
+      "documents": "Documents",
+      "documentsCount": "8 shared",
+      "timeline": "Maintenance timeline",
+      "privacyNote": "Sample preview — private files and account login are never exposed on the public passport.",
+      "serviceRows": [
+        {
+          "date": "12 Mar",
+          "work": "Oil + filters",
+          "km": "122,700 km"
+        },
+        {
+          "date": "02 Nov",
+          "work": "Brake pads",
+          "km": "118,200 km"
+        },
+        {
+          "date": "18 Jun",
+          "work": "Inspection",
+          "km": "112,450 km"
+        }
+      ]
+    }
+  },
+  "closingCta": {
+    "eyebrow": "Get started",
+    "title": "Build your car's digital passport today.",
+    "subtitle": "Keep your vehicle's history organized, useful and ready to share when it matters.",
+    "freeNote": "Start free with one vehicle — upgrade when you need more.",
+    "primaryCta": "Create Free Passport",
+    "secondaryCta": "Explore CarCare Digital"
   }
 }

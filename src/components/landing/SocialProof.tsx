@@ -10,10 +10,18 @@ import {
 
 const USE_CASE_ICONS = [Car, Wrench, Building2] as const;
 
+/** Hide zero / empty counters — they hurt trust on a young product. */
+const MEANINGFUL_MIN = 5;
+
 export async function SocialProof() {
   const t = await getTranslations("socialProof");
   const live = await getLandingPublicMetrics();
-  const metrics = live.hasActivity
+  const meaningful =
+    live.accounts >= MEANINGFUL_MIN ||
+    live.vehicles >= MEANINGFUL_MIN ||
+    live.serviceRecords >= MEANINGFUL_MIN;
+
+  const metrics = meaningful
     ? buildLandingMetricCards(live, {
         accounts: t("metricLabels.accounts"),
         vehicles: t("metricLabels.vehicles"),
@@ -23,8 +31,9 @@ export async function SocialProof() {
         freeVehicles: t("metricLabels.freeVehicles"),
         plusVehicles: t("metricLabels.plusVehicles"),
         plusAi: t("metricLabels.plusAi"),
-      })
+      }).filter((m) => m.value > 0)
     : [];
+
   const useCases = t.raw("useCases") as {
     title: string;
     body: string;
@@ -47,10 +56,10 @@ export async function SocialProof() {
             {t("eyebrow")}
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
-            {live.hasActivity ? t("titleLive") : t("title")}
+            {metrics.length > 0 ? t("titleLive") : t("title")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
-            {live.hasActivity ? t("subtitleLive") : t("subtitle")}
+            {metrics.length > 0 ? t("subtitleLive") : t("subtitle")}
           </p>
           <p className="mt-3 text-sm font-medium text-accent/90">
             {t("regions")}
@@ -111,7 +120,7 @@ export async function SocialProof() {
           })}
         </ul>
 
-        {live.hasActivity ? (
+        {metrics.length > 0 ? (
           <Reveal delay={120}>
             <p className="mt-8 text-sm text-muted">{t("honestyNoteLive")}</p>
           </Reveal>
