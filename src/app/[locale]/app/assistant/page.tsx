@@ -86,6 +86,7 @@ export default async function AssistantPage({ params, searchParams }: PageProps)
           initialMessages={panel.messages}
           initialQuota={panel.quota}
           tall
+          vehicleLabel={`${selected.make} ${selected.model} · ${selected.year} · ${selected.currentKm.toLocaleString(locale)} km`}
         />
         <FaultsPanel
           vehicleId={selected.id}

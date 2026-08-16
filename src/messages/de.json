@@ -1604,7 +1604,8 @@
       "serviceReason": "Basierend auf dem Intervall seit dem letzten Service — keine technische Diagnose.",
       "analyzeDtc": "{code} mit KI analysieren",
       "analyzeDtcReason": "Für dieses Fahrzeug ist ein aktiver Diagnosecode hinterlegt.",
-      "openAi": "KI öffnen"
+      "openAi": "KI öffnen",
+      "share": "Teilen"
     },
     "intelligence": "Fahrzeug-Intelligenz",
     "emptyTime": "Dauert ~30 Sekunden"
@@ -2117,7 +2118,8 @@
     "pageEyebrow": "CarCare KI",
     "usingVehicle": "Nutzt: {vehicle}",
     "contextBadge": "Fahrzeugkontext",
-    "noVehiclesHint": "Fügen Sie ein Fahrzeug hinzu, damit der Assistent echte Service- und Diagnosedaten nutzen kann."
+    "noVehiclesHint": "Fügen Sie ein Fahrzeug hinzu, damit der Assistent echte Service- und Diagnosedaten nutzen kann.",
+    "basedOnData": "Basierend auf Ihren Fahrzeugdaten — mögliche Ursachen, keine gesicherte Diagnose."
   },
   "faults": {
     "title": "Fehler & DTC-Codes",
@@ -3115,7 +3117,8 @@
       "user_reported": "Nutzerangabe",
       "estimated": "Geschätzt",
       "conflicted": "Konflikt",
-      "unknown": "Unbekannt"
+      "unknown": "Unbekannt",
+      "needs_verification": "Prüfung nötig"
     },
     "resolve": "Klären",
     "ignore": "Ignorieren",
@@ -3138,6 +3141,18 @@
       "tokenLabel": "Transfercode",
       "accept": "Pass annehmen",
       "notOwner": "Sie besitzen dieses Fahrzeug nicht — nutzen Sie Annehmen mit einem Transfercode."
+    },
+    "viewDetails": "Details anzeigen",
+    "components": {
+      "mileage": "Kilometer-Konsistenz",
+      "serviceEvidence": "Belegqualität",
+      "documentation": "Dokumentation",
+      "sourceDiversity": "Quellenvertrauen",
+      "timeline": "Timeline-Konsistenz",
+      "consistency": "Historien-Konsistenz",
+      "workshop": "Werkstattbestätigung",
+      "vin": "VIN-Vertrauen",
+      "dtcCompleteness": "Diagnose-Vollständigkeit"
     }
   },
   "vehicleIntelligence": {
@@ -3293,7 +3308,8 @@
     "why": "Warum dieser Score?",
     "insufficient": "Noch zu wenig Servicehistorie für einen zuverlässigen Score.",
     "openIntelligence": "Vollständiger Intelligence-Hub",
-    "back": "Zurück zum Fahrzeug"
+    "back": "Zurück zum Fahrzeug",
+    "openIntegrity": "Fahrzeugintegrität"
   },
   "timelinePage": {
     "eyebrow": "Zeitachse",
@@ -3311,7 +3327,8 @@
     "resolved": "Gelöst",
     "analyze": "Mit CarCare AI analysieren",
     "emptyTitle": "Keine Diagnoseprobleme",
-    "emptyHint": "Wenn Sie einen DTC oder Fehler eintragen, erscheint er hier."
+    "emptyHint": "Wenn Sie einen DTC oder Fehler eintragen, erscheint er hier.",
+    "whatItMeans": "Aus Ihren Fahrzeugdaten. Fragen Sie CarCare AI nach möglichen Ursachen — keine bestätigte mechanische Diagnose."
   },
   "toast": {
     "dismiss": "Schließen"

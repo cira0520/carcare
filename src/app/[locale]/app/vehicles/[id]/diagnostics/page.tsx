@@ -52,11 +52,14 @@ export default async function VehicleDiagnosticsPage({ params }: PageProps) {
       />
 
       {active.length === 0 && resolved.length === 0 ? (
-        <EmptyState
-          icon={TriangleAlert}
-          title={t("emptyTitle")}
-          description={t("emptyHint")}
-        />
+        <>
+          <EmptyState
+            icon={TriangleAlert}
+            title={t("emptyTitle")}
+            description={t("emptyHint")}
+          />
+          <FaultsPanel vehicleId={id} locale={locale} faults={faults} />
+        </>
       ) : (
         <div className="space-y-8">
           <section>
@@ -94,11 +97,19 @@ export default async function VehicleDiagnosticsPage({ params }: PageProps) {
                       </p>
                       {f.description ? (
                         <p className="mt-2 text-sm text-muted">{f.description}</p>
-                      ) : null}
+                      ) : (
+                        <p className="mt-2 text-sm text-muted">
+                          {t("whatItMeans")}
+                        </p>
+                      )}
                     </div>
                     <Link
-                      href={`/app/assistant?vehicle=${id}`}
-                      className="text-sm font-semibold text-accent hover:underline"
+                      href={`/app/assistant?vehicle=${id}${
+                        f.code
+                          ? `&q=${encodeURIComponent(f.code)}`
+                          : ""
+                      }`}
+                      className="btn-outline !py-2 text-sm"
                     >
                       {t("analyze")}
                     </Link>
@@ -130,10 +141,10 @@ export default async function VehicleDiagnosticsPage({ params }: PageProps) {
               </ul>
             </section>
           ) : null}
+
+          <FaultsPanel vehicleId={id} locale={locale} faults={faults} />
         </div>
       )}
-
-      <FaultsPanel vehicleId={id} locale={locale} faults={faults} />
     </div>
   );
 }

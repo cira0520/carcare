@@ -49,7 +49,14 @@ export default async function VehicleHealthPage({ params }: PageProps) {
 
   const reasons =
     truth?.health.reasons?.map((r) => r.text).filter(Boolean) ??
-    (health.level === "insufficient" ? [t("insufficient")] : []);
+    (health.level === "insufficient"
+      ? [t("insufficient")]
+      : [
+          td(`status.${maintenanceStatus}`),
+          lastService
+            ? `${ts("trust.title")}: ${lastService.title}`
+            : td("none"),
+        ]);
 
   return (
     <div className="space-y-8">
@@ -86,6 +93,7 @@ export default async function VehicleHealthPage({ params }: PageProps) {
             variant="health"
             whyLabel={t("why")}
             reasons={reasons}
+            hint={td("scores.healthHint")}
           />
           <div className="dash-card flex flex-col justify-between rounded-2xl p-5 md:p-6">
             <div>
@@ -101,13 +109,22 @@ export default async function VehicleHealthPage({ params }: PageProps) {
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              <p className="mt-4 text-sm text-muted">{td("scores.integrityHint")}</p>
             </div>
-            <Link
-              href={`/app/vehicles/${id}/intelligence`}
-              className="btn-outline mt-6 inline-flex self-start !py-2.5"
-            >
-              {t("openIntelligence")}
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link
+                href={`/app/vehicles/${id}/truth`}
+                className="btn-primary inline-flex !py-2.5"
+              >
+                {t("openIntegrity")}
+              </Link>
+              <Link
+                href={`/app/vehicles/${id}/intelligence`}
+                className="btn-outline inline-flex !py-2.5"
+              >
+                {t("openIntelligence")}
+              </Link>
+            </div>
           </div>
         </div>
       )}

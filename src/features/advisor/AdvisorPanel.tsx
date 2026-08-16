@@ -7,12 +7,14 @@ type AdvisorPanelProps = {
   userId: string;
   vehicleId: string;
   locale: string;
+  vehicleLabel?: string;
 };
 
 export async function AdvisorPanel({
   userId,
   vehicleId,
   locale,
+  vehicleLabel,
 }: AdvisorPanelProps) {
   const t = await getTranslations("advisor");
   let data: Awaited<ReturnType<typeof getAdvisorPanelData>> = null;
@@ -35,6 +37,11 @@ export async function AdvisorPanel({
             {t("title")}
           </h2>
           <p className="mt-1 text-sm text-muted">{t("subtitle")}</p>
+          {vehicleLabel ? (
+            <p className="mt-2 text-xs font-medium text-accent/90">
+              {t("usingVehicle", { vehicle: vehicleLabel })}
+            </p>
+          ) : null}
         </div>
         <Link
           href={`/app/assistant?vehicle=${vehicleId}`}
@@ -48,6 +55,7 @@ export async function AdvisorPanel({
         locale={locale}
         initialMessages={data.messages}
         initialQuota={data.quota}
+        vehicleLabel={vehicleLabel}
       />
     </section>
   );

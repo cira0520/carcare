@@ -1,7 +1,11 @@
 import type { WhatWeKnowItem } from "@/features/truth-engine";
 
+type EvidenceTone =
+  | WhatWeKnowItem["badge"]
+  | "needs_verification";
+
 const BADGE_STYLES: Record<
-  WhatWeKnowItem["badge"],
+  EvidenceTone,
   { className: string; symbol: string }
 > = {
   verified: {
@@ -24,6 +28,10 @@ const BADGE_STYLES: Record<
     className: "border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300",
     symbol: "●",
   },
+  needs_verification: {
+    className: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200",
+    symbol: "○",
+  },
   unknown: {
     className: "border-border bg-muted/40 text-muted",
     symbol: "○",
@@ -35,7 +43,7 @@ export function ConfidenceBadge({
   label,
   confidence,
 }: {
-  badge: WhatWeKnowItem["badge"];
+  badge: EvidenceTone;
   label: string;
   confidence?: number;
 }) {
@@ -52,6 +60,9 @@ export function ConfidenceBadge({
     </span>
   );
 }
+
+/** Alias for product language: evidence / trust state chips. */
+export const EvidenceBadge = ConfidenceBadge;
 
 export function SourceBadge({ source }: { source: string }) {
   return (

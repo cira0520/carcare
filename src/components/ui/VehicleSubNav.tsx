@@ -57,6 +57,11 @@ export function VehicleSubNav({ vehicleId }: VehicleSubNavProps) {
     { href: `/app/vehicles/${vehicleId}/edit`, label: t("edit") },
   ];
 
+  const moreActive = moreLinks.some(
+    (link) =>
+      pathname === link.href || pathname.startsWith(`${link.href}/`),
+  );
+
   return (
     <>
       <nav
@@ -88,9 +93,16 @@ export function VehicleSubNav({ vehicleId }: VehicleSubNavProps) {
             <button
               type="button"
               onClick={() => setMoreOpen(true)}
-              className="flex w-full flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-semibold text-muted"
+              className={`flex w-full flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-semibold ${
+                moreActive ? "text-accent" : "text-muted"
+              }`}
+              aria-current={moreActive ? "page" : undefined}
             >
-              <MoreHorizontal className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+              <MoreHorizontal
+                className="h-4 w-4"
+                strokeWidth={moreActive ? 2.25 : 1.75}
+                aria-hidden
+              />
               <span>{t("more")}</span>
             </button>
           </li>

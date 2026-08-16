@@ -254,7 +254,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
               href={`/app/vehicles/${vehicle.id}/passport`}
               className="btn-outline !py-2.5"
             >
-              {tp("open")}
+              {t("overview.share")}
             </Link>
             <Link
               href={`/app/vehicles/${vehicle.id}/truth`}
@@ -277,7 +277,13 @@ export default async function VehicleDetailPage({ params }: PageProps) {
                   href={`/app/vehicles/${vehicle.id}/intelligence`}
                   className="block rounded-lg px-3 py-2 text-sm hover:bg-background"
                 >
-                  Intelligence
+                  {t("intelligence")}
+                </Link>
+                <Link
+                  href={`/app/vehicles/${vehicle.id}/passport`}
+                  className="block rounded-lg px-3 py-2 text-sm hover:bg-background"
+                >
+                  {tp("manageTitle")}
                 </Link>
                 <Link
                   href={`/app/vehicles/${vehicle.id}/expenses/new`}
@@ -329,14 +335,16 @@ export default async function VehicleDetailPage({ params }: PageProps) {
           whyLabel={td("why")}
           variant="health"
           reasons={
-            health.level === "insufficient"
-              ? [td("scores.insufficientHealth")]
-              : [
-                  td(`status.${maintenanceStatus}`),
-                  lastService
-                    ? `${ts("trust.title")}: ${lastService.title}`
-                    : td("none"),
-                ]
+            truth?.health.reasons?.length
+              ? truth.health.reasons.map((r) => r.text)
+              : health.level === "insufficient"
+                ? [td("scores.insufficientHealth")]
+                : [
+                    td(`status.${maintenanceStatus}`),
+                    lastService
+                      ? `${ts("trust.title")}: ${lastService.title}`
+                      : td("none"),
+                  ]
           }
         />
         <ScoreCard
@@ -347,24 +355,37 @@ export default async function VehicleDetailPage({ params }: PageProps) {
           hint={td("scores.integrityHint")}
           whyLabel={td("why")}
           variant="integrity"
-          reasons={[
-            trust.total === 0
-              ? ts("trust.empty")
-              : ts("trust.scoreLabel", { count: trust.total }),
-            `${trust.counts.workshop_confirmed} ${ts("verification.workshop_confirmed")}`,
-            `${trust.counts.receipt} ${ts("verification.receipt")}`,
-          ]}
-          components={[
-            {
-              label: ts("verification.workshop_confirmed"),
-              value: trust.counts.workshop_confirmed,
-            },
-            {
-              label: ts("verification.receipt"),
-              value: trust.counts.receipt,
-            },
-            { label: ts("verification.owner"), value: trust.counts.owner },
-          ]}
+          reasons={
+            truth?.integrity.reasons?.length
+              ? truth.integrity.reasons.map((r) => r.text)
+              : [
+                  trust.total === 0
+                    ? ts("trust.empty")
+                    : ts("trust.scoreLabel", { count: trust.total }),
+                  `${trust.counts.workshop_confirmed} ${ts("verification.workshop_confirmed")}`,
+                  `${trust.counts.receipt} ${ts("verification.receipt")}`,
+                ]
+          }
+          components={
+            truth
+              ? Object.entries(truth.integrity.components).map(([k, v]) => ({
+                  label: tt.has(`components.${k}`)
+                    ? tt(`components.${k}`)
+                    : k,
+                  value: v,
+                }))
+              : [
+                  {
+                    label: ts("verification.workshop_confirmed"),
+                    value: trust.counts.workshop_confirmed,
+                  },
+                  {
+                    label: ts("verification.receipt"),
+                    value: trust.counts.receipt,
+                  },
+                  { label: ts("verification.owner"), value: trust.counts.owner },
+                ]
+          }
         />
       </div>
 
@@ -423,6 +444,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
         userId={user.id}
         vehicleId={vehicle.id}
         locale={locale}
+        vehicleLabel={`${vehicle.make} ${vehicle.model} · ${vehicle.year} · ${vehicle.currentKm.toLocaleString(locale)} km`}
       />
 
       <VehicleLinkPanel

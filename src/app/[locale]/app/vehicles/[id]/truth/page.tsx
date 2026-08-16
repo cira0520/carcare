@@ -64,12 +64,24 @@ export default async function VehicleTruthReportPage({ params }: PageProps) {
       conflicted: t("badges.conflicted"),
       unknown: t("badges.unknown"),
     },
+    components: {
+      mileage: t("components.mileage"),
+      serviceEvidence: t("components.serviceEvidence"),
+      documentation: t("components.documentation"),
+      sourceDiversity: t("components.sourceDiversity"),
+      timeline: t("components.timeline"),
+      consistency: t("components.consistency"),
+      workshop: t("components.workshop"),
+      vin: t("components.vin"),
+      dtcCompleteness: t("components.dtcCompleteness"),
+    },
     resolve: t("resolve"),
     ignore: t("ignore"),
     noConflicts: t("noConflicts"),
     noMissing: t("noMissing"),
     evidenceScore: t("evidenceScore"),
     sourcesConfirmed: t("sourcesConfirmed"),
+    viewDetails: t("viewDetails"),
   };
 
   return (
