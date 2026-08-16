@@ -14,6 +14,14 @@ type TestimonialCarouselProps = {
   ariaLabel: string;
 };
 
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0]![0] ?? ""}${parts[1]![0] ?? ""}`.toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+}
+
 export function TestimonialCarousel({
   quotes,
   ariaLabel,
@@ -52,8 +60,8 @@ export function TestimonialCarousel({
 
   return (
     <div className="mt-10" aria-roledescription="carousel" aria-label={ariaLabel}>
-      <article className="hover-glow landing-card relative rounded-2xl p-6 md:p-8">
-        <div className="flex gap-0.5 text-accent" aria-hidden>
+      <article className="testimonial-card hover-glow landing-card relative rounded-2xl p-6 md:p-8">
+        <div className="flex gap-0.5 text-[#fbbf24]" aria-hidden>
           {Array.from({ length: 5 }).map((_, i) => (
             <Star key={i} className="h-3.5 w-3.5 fill-current" strokeWidth={0} />
           ))}
@@ -68,10 +76,10 @@ export function TestimonialCarousel({
           </p>
           <footer className="mt-6 flex items-center gap-3">
             <span
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 font-[family-name:var(--font-display)] text-sm font-semibold text-accent"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#3b82f6] to-[#2563eb] font-[family-name:var(--font-display)] text-sm font-bold text-white"
               aria-hidden
             >
-              {q.name.slice(0, 1)}
+              {initials(q.name)}
             </span>
             <span className="text-sm text-muted">
               <span className="block font-medium text-foreground">{q.name}</span>
@@ -115,7 +123,6 @@ export function TestimonialCarousel({
         </div>
       </article>
 
-      {/* Desktop: also show side cards for remaining quotes when ≥3 */}
       {total >= 3 ? (
         <ul className="mt-4 hidden gap-4 md:grid md:grid-cols-2">
           {quotes
@@ -124,11 +131,32 @@ export function TestimonialCarousel({
             .map((item) => (
               <li
                 key={item.name + item.role}
-                className="landing-card rounded-2xl p-5 text-sm text-muted"
+                className="testimonial-card hover-glow landing-card rounded-2xl p-5 text-sm text-muted"
               >
-                <p className="leading-relaxed text-foreground/90">“{item.quote}”</p>
-                <p className="mt-3 font-medium text-foreground">{item.name}</p>
-                <p className="text-xs">{item.role}</p>
+                <div className="mb-2 flex gap-0.5 text-[#fbbf24]" aria-hidden>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="h-3 w-3 fill-current"
+                      strokeWidth={0}
+                    />
+                  ))}
+                </div>
+                <p className="leading-relaxed text-foreground/90">
+                  “{item.quote}”
+                </p>
+                <div className="mt-3 flex items-center gap-2">
+                  <span
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#3b82f6] to-[#2563eb] text-xs font-bold text-white"
+                    aria-hidden
+                  >
+                    {initials(item.name)}
+                  </span>
+                  <div>
+                    <p className="font-medium text-foreground">{item.name}</p>
+                    <p className="text-xs">{item.role}</p>
+                  </div>
+                </div>
               </li>
             ))}
         </ul>

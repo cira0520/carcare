@@ -299,16 +299,13 @@ textarea::placeholder {
   gap: 0.5rem;
   overflow: hidden;
   isolation: isolate;
-  border-radius: 0.75rem;
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--accent) 88%, white) 0%,
-    var(--accent-strong) 100%
-  );
-  padding: 0.75rem 1.25rem;
-  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #fff;
+  border: none;
   will-change: transform;
   transition:
     background 180ms var(--btn-ease),
@@ -316,9 +313,7 @@ textarea::placeholder {
     box-shadow 180ms var(--btn-ease),
     filter 180ms var(--btn-ease),
     opacity 140ms ease;
-  box-shadow:
-    0 14px 34px -12px color-mix(in oklab, var(--accent) 75%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
 }
 
 .btn-primary::after {
@@ -336,29 +331,30 @@ textarea::placeholder {
   pointer-events: none;
 }
 
+.btn-primary .btn-arrow {
+  display: inline-block;
+  transition: transform 180ms var(--btn-ease);
+}
+
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--accent) 95%, white) 0%,
-    var(--accent-strong) 100%
-  );
-  transform: translateY(-2px) scale(1.02);
-  filter: brightness(1.04);
-  box-shadow:
-    0 22px 48px -14px color-mix(in oklab, var(--accent) 85%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+  transform: translateY(-2px);
+  filter: brightness(1.02);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
 }
 
 .btn-primary:hover:not(:disabled)::after {
   animation: btn-shine 380ms var(--btn-ease);
 }
 
+.btn-primary:hover:not(:disabled) .btn-arrow {
+  transform: translateX(3px);
+}
+
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0.5px) scale(0.975);
+  transform: translateY(0);
   filter: brightness(0.98);
-  box-shadow:
-    0 6px 16px -10px color-mix(in oklab, var(--accent) 55%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.28);
   transition-duration: 70ms;
 }
 
@@ -401,6 +397,11 @@ textarea::placeholder {
   transition-duration: var(--motion-instant);
 }
 
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.2);
+}
+
 .app-shell-bg {
   background:
     radial-gradient(
@@ -438,11 +439,11 @@ textarea::placeholder {
   justify-content: center;
   gap: 0.5rem;
   border-radius: 0.5rem;
-  border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
   background: transparent;
-  padding: 0.75rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
   will-change: transform;
   transition:
     background-color 180ms var(--btn-ease),
@@ -452,9 +453,9 @@ textarea::placeholder {
 }
 
 .btn-ghost:hover {
-  border-color: currentColor;
-  background: color-mix(in oklab, currentColor 10%, transparent);
-  transform: translateY(-1.5px);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
 }
 
 .btn-ghost:active {
@@ -561,17 +562,12 @@ textarea::placeholder {
 /* Single animation — zoom+float must NOT split across two
    animation names (both set `transform`, so the float never wins). */
 @keyframes hero-car-motion {
-  0% {
-    transform: translate3d(0, 12px, 0) scale(1.05);
-  }
-  12% {
-    transform: translate3d(0, 0, 0) scale(1);
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -28px, 0) scale(1.02);
-  }
-  100% {
-    transform: translate3d(0, 12px, 0) scale(1.05);
+    transform: translate3d(0, -12px, 0);
   }
 }
 
@@ -624,39 +620,38 @@ textarea::placeholder {
   animation: rise-in 0.46s var(--ease-premium) 180ms both;
 }
 
-.animate-hero-media {
+.animate-hero-media,
+.hero-car {
   will-change: transform;
   transform-origin: 70% 55%;
-  animation: hero-car-motion 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-}
-
-@keyframes hero-shine-sweep {
-  0% {
-    transform: translateX(-120%) skewX(-18deg);
-    opacity: 0;
-  }
-  18% {
-    opacity: 0.55;
-  }
-  40% {
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(160%) skewX(-18deg);
-    opacity: 0;
-  }
+  animation: hero-car-motion 4s ease-in-out infinite;
 }
 
 .hero-shine {
   background: linear-gradient(
-    105deg,
-    transparent 28%,
-    rgba(255, 255, 255, 0.55) 48%,
-    transparent 68%
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
   );
-  animation: hero-shine-sweep 4.8s ease-in-out 0.8s infinite;
+  background-size: 200% 100%;
+  animation: hero-shine-sweep 3s ease-in-out infinite;
   mix-blend-mode: soft-light;
-  opacity: 0.85;
+  opacity: 0.9;
+}
+
+@keyframes hero-shine-sweep {
+  0% {
+    background-position: -200% 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    background-position: 200% 0;
+    opacity: 0;
+  }
 }
 
 .animate-rule {
@@ -682,6 +677,22 @@ textarea::placeholder {
   transform: translateY(0);
 }
 
+@media (max-width: 768px) {
+  .landing-v2 .btn-primary,
+  .landing-v2 .btn-ghost {
+    width: 100%;
+  }
+
+  .hero-car,
+  .animate-hero-media {
+    animation: none;
+  }
+
+  .hero-shine {
+    animation-duration: 4s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -692,6 +703,7 @@ textarea::placeholder {
   .animate-rise-delay-2,
   .animate-rise-delay-3,
   .animate-hero-media,
+  .hero-car,
   .hero-shine,
   .animate-rule,
   .animate-status-pulse,

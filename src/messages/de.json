@@ -19,11 +19,11 @@
     "brand": "CarCare Digital",
     "badge": "Digitaler Fahrzeugpass",
     "headlineBefore": "Verkaufen Sie Ihr Auto für",
-    "headlineHighlight": "€500+ mehr.",
-    "subhead": "Dokumentierte Servicehistorie hilft Käufern, für Nachweis zu zahlen — nicht für Rätselraten. Teilen Sie sofortige Historie beim Inserat, Versicherer oder Werkstattbesuch.",
+    "headlineHighlight": "€500–1000 mehr.",
+    "subhead": "Haben Sie eine vollständige, verifizierte Akte beim Verkauf. Werkstätten nutzen sie für Kundenbindung. Flotten für Compliance.",
     "primaryCta": "Digitalen Pass holen",
     "secondaryCta": "Beispielbericht ansehen",
-    "benefitNote": "€500+ ist ein illustratives Mittelszenario für dokumentierte Pflege — kein Preisversprechen. Nutzen Sie den Rechner unten.",
+    "benefitNote": "€500–1000 ist ein illustratives Szenario für dokumentierte Pflege — kein Preisversprechen. Nutzen Sie den Rechner unten.",
     "benefitNoteCta": "Szenario ansehen",
     "trust": {
       "passport": "Nachweis der Pflege",
@@ -73,7 +73,10 @@
       "passportHint": "Verifizierte Historie mit einem Scan teilen"
     },
     "analogy": "Sofortigen Wartungsnachweis teilen — private Dokumente bleiben privat.",
-    "demoCta": "Interaktive Demo öffnen"
+    "demoCta": "Interaktive Demo öffnen",
+    "tagline": "Jeden Service belegen.",
+    "socialProof": "Für Fahrer, Werkstätten und Flotten in Serbien & Deutschland",
+    "benefitsLine": "Illustrativer Verkaufsvorteil · DSGVO-konform · EU-Hosting"
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",
@@ -619,6 +622,11 @@
         "quote": "Wir bewerten Einheiten schneller, wenn Belege und Timeline sichtbar sind — weniger Rätselraten bei lückenhaften Heften.",
         "name": "Flottenleitung",
         "role": "Frühes Feedback · Süddeutschland"
+      },
+      {
+        "quote": "Ein Pass-Link vor der Besichtigung bedeutet weniger Papierfragen — Käufer konzentrieren sich aufs Auto.",
+        "name": "Privatbesitzer",
+        "role": "Frühes Feedback · Belgrad, Serbien"
       }
     ],
     "honestyNote": "Zähler zeigen Plan-Kapazität, solange die Plattform noch ruhig ist — niemals erfundene Nutzerzahlen.",

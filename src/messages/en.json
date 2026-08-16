@@ -19,12 +19,15 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digital vehicle passport",
-    "headlineBefore": "Sell your car for",
-    "headlineHighlight": "€500+ more.",
-    "subhead": "Documented service history helps buyers pay for proof — not guesswork. Share instant history when you list, insure, or visit a workshop.",
+    "headlineBefore": "Sell your car",
+    "headlineHighlight": "€500–1000 more.",
+    "tagline": "Prove every service.",
+    "subhead": "Have a complete, verified record when you sell. Workshop owners use it to build customer loyalty. Fleets use it for compliance.",
     "primaryCta": "Get your digital passport",
     "secondaryCta": "View sample vehicle report",
-    "benefitNote": "€500+ is an illustrative mid scenario for documented care — not a price promise. Try the calculator below.",
+    "socialProof": "Built for drivers, workshops, and fleets in Serbia & Germany",
+    "benefitsLine": "Illustrative uplift when selling · GDPR-ready · EU hosted",
+    "benefitNote": "€500–1000 is an illustrative resale scenario for documented care — not a guaranteed price. Try the calculator below.",
     "benefitNoteCta": "See scenario",
     "trust": {
       "passport": "Proof of care",
@@ -620,6 +623,11 @@
         "quote": "We evaluate units faster when evidence and timeline are visible — less guesswork on incomplete books.",
         "name": "Fleet lead",
         "role": "Early feedback · Southern Germany"
+      },
+      {
+        "quote": "A QR passport link before the viewing means fewer paper questions — buyers focus on the car, not the folder.",
+        "name": "Private owner",
+        "role": "Early feedback · Belgrade, Serbia"
       }
     ],
     "honestyNote": "Counters show plan capacity when the platform is still quiet — never invented user totals.",
