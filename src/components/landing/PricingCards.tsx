@@ -182,12 +182,12 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
               delay={index * 80}
               className={`hover-glow relative flex flex-col rounded-2xl p-6 md:p-7 ${
                 featured
-                  ? "border border-accent bg-gradient-to-b from-accent/10 to-surface shadow-[0_20px_50px_-24px_rgba(37,99,235,0.35)] dark:from-accent/20 dark:to-white/[0.03] dark:shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)]"
+                  ? "z-[1] scale-[1.02] border-2 border-[#3b82f6] bg-gradient-to-b from-accent/10 to-surface shadow-[0_20px_50px_-24px_rgba(37,99,235,0.35)] dark:from-accent/20 dark:to-white/[0.03] dark:shadow-[0_30px_70px_-28px_rgba(37,99,235,0.55)] md:scale-[1.04]"
                   : "landing-card"
               }`}
             >
               {featured ? (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase">
+                <span className="absolute -top-3 right-4 rounded-full bg-gradient-to-r from-[#3b82f6] to-[#2563eb] px-3 py-1 text-[10px] font-bold tracking-wide text-white uppercase md:left-auto">
                   {labels.featured}
                 </span>
               ) : null}

@@ -19,11 +19,11 @@
     "brand": "CarCare Digital",
     "badge": "Digitalni pasoš vozila",
     "headlineBefore": "Prodaj auto za",
-    "headlineHighlight": "€500+ više.",
-    "subhead": "Dokumentovana servisna istorija pomaže da kupac plati dokaz — ne nagađanje. Podeli trenutnu istoriju pri oglasu, osiguranju ili u radionici.",
+    "headlineHighlight": "€500–1000 više.",
+    "subhead": "Imaj kompletnu, proverenu evidenciju kada prodaješ. Servisi je koriste za lojalnost klijenata. Flote — za usklađenost.",
     "primaryCta": "Uzmi digitalni pasoš",
     "secondaryCta": "Pogledaj primer izveštaja",
-    "benefitNote": "€500+ je ilustrativni scenario za dokumentovanu negu — nije obećanje cene. Probaj kalkulator ispod.",
+    "benefitNote": "€500–1000 je ilustrativni scenario za dokumentovanu negu — nije garantovana cena. Probaj kalkulator ispod.",
     "benefitNoteCta": "Pogledaj scenario",
     "trust": {
       "passport": "Dokaz održavanja",
@@ -73,7 +73,10 @@
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
     },
     "analogy": "Podeli trenutni dokaz održavanja — privatni dokumenti ostaju privatni.",
-    "demoCta": "Isprobaj interaktivni demo"
+    "demoCta": "Isprobaj interaktivni demo",
+    "tagline": "Dokazi svaki servis.",
+    "socialProof": "Za vozače, radionice i flote u Srbiji i Nemačkoj",
+    "benefitsLine": "Ilustrativni uplift pri prodaji · GDPR · Hostovano u EU"
   },
   "smartInsights": {
     "eyebrow": "AI asistent za vozilo",
@@ -619,6 +622,11 @@
         "quote": "Brže ocenjujemo jedinice kad su dokazi i timeline vidljivi — manje nagađanja oko nepotpunih knjižica.",
         "name": "Vođa flote",
         "role": "Rani utisci · južna Nemačka"
+      },
+      {
+        "quote": "Pasoš pre razgledanja znači manje pitanja o papirima — kupac gleda auto, ne fasciklu.",
+        "name": "Privatni vlasnik",
+        "role": "Rani utisci · Beograd, Srbija"
       }
     ],
     "honestyNote": "Brojači pokazuju kapacitet plana dok je platforma još mirna — nikad izmišljen ukupan broj korisnika.",

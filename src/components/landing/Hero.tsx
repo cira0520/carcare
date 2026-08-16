@@ -36,13 +36,21 @@ export async function Hero() {
             <span className="text-gradient">{t("headlineHighlight")}</span>
           </h1>
 
-          <p className="animate-rise-delay-2 mt-5 max-w-md text-base leading-relaxed text-muted dark:text-white/65 sm:text-lg">
+          <p className="animate-rise-delay-2 mt-4 max-w-md text-lg font-semibold text-foreground dark:text-white/90 sm:text-xl">
+            {t("tagline")}
+          </p>
+
+          <p className="animate-rise-delay-2 mt-3 max-w-md text-base leading-relaxed text-muted dark:text-white/65 sm:text-lg">
             {t("subhead")}
           </p>
-          <p className="animate-rise-delay-2 mt-3 max-w-md text-sm font-medium text-accent/90 dark:text-sky-200/90">
-            {t("analogy")}
+
+          <p className="animate-rise-delay-2 mt-4 max-w-md text-sm font-medium text-accent/90 dark:text-sky-200/90">
+            {t("socialProof")}
           </p>
-          <p className="animate-rise-delay-2 mt-3 max-w-md text-xs leading-relaxed text-muted dark:text-white/45">
+          <p className="animate-rise-delay-2 mt-2 max-w-md text-center text-xs tracking-wide text-muted dark:text-white/45 sm:text-left">
+            {t("benefitsLine")}
+          </p>
+          <p className="animate-rise-delay-2 mt-3 max-w-md text-xs leading-relaxed text-muted dark:text-white/40">
             {t("benefitNote")}{" "}
             <a
               href="#resale-estimate"
@@ -55,9 +63,12 @@ export async function Hero() {
           <div className="animate-rise-delay-3 mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               href="/register?intent=driver"
-              className="btn-primary w-full px-6 py-3.5 sm:w-auto"
+              className="btn-primary w-full px-7 py-3.5 sm:w-auto"
             >
               {t("primaryCta")}
+              <span className="btn-arrow" aria-hidden>
+                →
+              </span>
             </Link>
             <Link
               href="/demo"
@@ -106,7 +117,7 @@ export async function Hero() {
 
         <div className="relative animate-rise-delay-2 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[32rem]">
           <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-4%] z-0 w-[92%] sm:right-[-8%] sm:w-[88%] lg:w-[85%]">
-            <div className="animate-hero-media absolute inset-0">
+            <div className="hero-car animate-hero-media absolute inset-0">
               <Image
                 src="/images/hero-car-navy.png"
                 alt=""
