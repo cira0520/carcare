@@ -74,7 +74,13 @@
     "demoCta": "Isprobaj interaktivni demo",
     "tagline": "Dokazi svaki servis.",
     "socialProof": "Napravljeno za vozače, radionice i flote",
-    "benefitsLine": "Proverena istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU"
+    "benefitsLine": "Proverena istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
+    "benefits": [
+      "Proverena istorija",
+      "Bezbedno deljenje",
+      "GDPR-ready",
+      "Hostovano u EU"
+    ]
   },
   "smartInsights": {
     "eyebrow": "AI asistent za vozilo",

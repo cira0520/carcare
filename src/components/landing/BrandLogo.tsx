@@ -60,17 +60,17 @@ export function BrandLogo({
 
   if (variant === "hero") {
     return (
-      <div className={`inline-flex items-center gap-4 sm:gap-5 ${className}`}>
+      <div className={`inline-flex items-center gap-3 sm:gap-5 ${className}`}>
         <LogoMark
-          className={`h-14 w-14 sm:h-[4.25rem] sm:w-[4.25rem] md:h-[4.75rem] md:w-[4.75rem] ${ink}`}
+          className={`h-11 w-11 sm:h-[4.25rem] sm:w-[4.25rem] md:h-[4.75rem] md:w-[4.75rem] ${ink}`}
         />
         <span className="flex flex-col leading-none">
           <span
-            className={`font-[family-name:var(--font-display)] text-4xl font-semibold tracking-[-0.03em] sm:text-5xl md:text-[3.35rem] ${ink}`}
+            className={`font-[family-name:var(--font-display)] text-[1.75rem] font-semibold tracking-[-0.03em] sm:text-5xl md:text-[3.35rem] ${ink}`}
           >
             CarCare
           </span>
-          <span className="mt-1.5 text-base font-semibold tracking-[0.18em] text-accent uppercase sm:text-lg md:text-xl">
+          <span className="mt-1 text-sm font-semibold tracking-[0.18em] text-accent uppercase sm:mt-1.5 sm:text-lg md:text-xl">
             Digital
           </span>
         </span>

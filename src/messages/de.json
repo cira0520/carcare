@@ -74,7 +74,13 @@
     "demoCta": "Interaktive Demo öffnen",
     "tagline": "Jeden Service belegen.",
     "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
-    "benefitsLine": "Verifizierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting"
+    "benefitsLine": "Verifizierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting",
+    "benefits": [
+      "Verifizierte Historie",
+      "Sicheres Teilen",
+      "DSGVO-konform",
+      "EU-Hosting"
+    ]
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",

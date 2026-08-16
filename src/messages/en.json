@@ -27,6 +27,12 @@
     "secondaryCta": "View sample vehicle report",
     "socialProof": "Built for drivers, workshops & fleets",
     "benefitsLine": "Verified history • Secure sharing • GDPR-ready • EU hosted",
+    "benefits": [
+      "Verified history",
+      "Secure sharing",
+      "GDPR-ready",
+      "EU hosted"
+    ],
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",
