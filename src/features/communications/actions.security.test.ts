@@ -98,7 +98,7 @@ describe("H1 retryMessageAction workshop binding", () => {
       /NEXT_REDIRECT/,
     );
     expect(getMessage).toHaveBeenCalledWith("ws-a", "msg-1");
-    expect(dispatchMessage).toHaveBeenCalledWith("msg-1");
+    expect(dispatchMessage).toHaveBeenCalledWith("ws-a", "msg-1");
   });
 
   it("rejects Workshop A retrying Workshop B message", async () => {

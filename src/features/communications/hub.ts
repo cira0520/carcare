@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getDb } from "@/lib/db/client";
 import {
   workshopMessageAttempts,
@@ -198,20 +198,38 @@ export async function sendViaHub(
     return message;
   }
 
-  return dispatchMessage(message.id);
+  return dispatchMessage(message.workshopId, message.id);
 }
 
+/**
+ * Dispatch a queued/scheduled/failed message.
+ * Always requires workshopId — never dispatch by message id alone (IDOR guard).
+ */
 export async function dispatchMessage(
+  workshopId: string,
   messageId: string,
 ): Promise<WorkshopMessage> {
+  if (!workshopId?.trim() || !messageId?.trim()) {
+    throw new Error("MESSAGE_NOT_FOUND");
+  }
+
   const db = await getDb();
   const rows = await db
     .select()
     .from(workshopMessages)
-    .where(eq(workshopMessages.id, messageId))
+    .where(
+      and(
+        eq(workshopMessages.id, messageId),
+        eq(workshopMessages.workshopId, workshopId),
+      ),
+    )
     .limit(1);
   const message = rows[0];
   if (!message) throw new Error("MESSAGE_NOT_FOUND");
+  // Defense in depth if a future query omits workshop filter.
+  if (message.workshopId !== workshopId) {
+    throw new Error("MESSAGE_NOT_FOUND");
+  }
   if (message.status === "sent" || message.status === "delivered") {
     return message;
   }
@@ -227,7 +245,12 @@ export async function dispatchMessage(
         error: "customer_missing",
         updatedAt: new Date(),
       })
-      .where(eq(workshopMessages.id, messageId));
+      .where(
+        and(
+          eq(workshopMessages.id, messageId),
+          eq(workshopMessages.workshopId, workshopId),
+        ),
+      );
     throw new Error("CUSTOMER_NOT_FOUND");
   }
 
@@ -246,7 +269,12 @@ export async function dispatchMessage(
   await db
     .update(workshopMessages)
     .set({ status: "sending", updatedAt: new Date() })
-    .where(eq(workshopMessages.id, messageId));
+    .where(
+      and(
+        eq(workshopMessages.id, messageId),
+        eq(workshopMessages.workshopId, workshopId),
+      ),
+    );
 
   let lastError = "no_channel";
   for (const channel of chain) {
@@ -297,7 +325,12 @@ export async function dispatchMessage(
           error: null,
           updatedAt: new Date(),
         })
-        .where(eq(workshopMessages.id, messageId))
+        .where(
+          and(
+            eq(workshopMessages.id, messageId),
+            eq(workshopMessages.workshopId, workshopId),
+          ),
+        )
         .returning();
 
       await writeAudit({
@@ -322,7 +355,12 @@ export async function dispatchMessage(
       error: lastError,
       updatedAt: new Date(),
     })
-    .where(eq(workshopMessages.id, messageId))
+    .where(
+      and(
+        eq(workshopMessages.id, messageId),
+        eq(workshopMessages.workshopId, workshopId),
+      ),
+    )
     .returning();
 
   await writeAudit({
@@ -417,7 +455,8 @@ export async function processDueScheduledMessages(
 
   let n = 0;
   for (const msg of due as WorkshopMessage[]) {
-    await dispatchMessage(msg.id);
+    // Always bind dispatch to the message's own workshop (never id-only).
+    await dispatchMessage(msg.workshopId, msg.id);
     n += 1;
   }
   return n;

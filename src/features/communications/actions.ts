@@ -249,7 +249,7 @@ export async function retryMessageAction(formData: FormData): Promise<void> {
     throw new Error("MESSAGE_NOT_FOUND");
   }
 
-  await dispatchMessage(message.id);
+  await dispatchMessage(workshopId, message.id);
   redirect(`/${locale}/workshop/communications/history`);
 }
 
