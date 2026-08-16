@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Check } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,15 +25,12 @@ type PricingCardsProps = {
     perYear: string;
     monthly: string;
     annual: string;
-    savePercent: string;
-    equivMonthly: string;
     featured: string;
     cta: string;
     ctaFree: string;
     ctaBusiness: string;
     ctaEnterprise: string;
     ctaManage: string;
-    annualNote: string;
     contactPrice: string;
     plans: Record<
       PlanKey,
@@ -104,6 +102,7 @@ function displayForPlan(
 }
 
 export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
+  const t = useTranslations("pricing");
   const [interval, setInterval] = useState<"monthly" | "yearly">("monthly");
   const discount = catalog.yearlyDiscountPercent;
   const planKeys: PlanKey[] = [
@@ -150,8 +149,8 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
         </div>
         <p className="text-sm text-muted dark:text-white/50">
           {interval === "yearly"
-            ? labels.savePercent.replace("{percent}", String(discount))
-            : labels.annualNote.replace("{percent}", String(discount))}
+            ? t("savePercent", { percent: discount })
+            : t("annualNote", { percent: discount })}
         </p>
       </div>
 
@@ -225,7 +224,7 @@ export function PricingCards({ catalog, signedIn, labels }: PricingCardsProps) {
                   </p>
                   {price.secondary ? (
                     <p className="mt-2 text-sm font-medium text-accent dark:text-sky-200/90">
-                      {labels.equivMonthly.replace("{price}", price.secondary)}
+                      {t("equivMonthly", { price: price.secondary })}
                     </p>
                   ) : null}
                 </>
