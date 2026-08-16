@@ -162,7 +162,7 @@
       },
       "share": {
         "title": "Digitalen Pass teilen",
-        "description": "Erzeugen Sie einen QR-Code oder Link, damit die Werkstatt oder der Käufer die dokumentierte Historie sofort sehen."
+        "description": "Erzeugen Sie einen QR-Code oder Link, damit die Werkstatt oder der Käufer die dokumentierte Historie sofort sieht."
       }
     }
   },
@@ -262,7 +262,7 @@
   "features": {
     "eyebrow": "Plattform",
     "title": "Alles zu Ihrem Fahrzeug. An einem Ort.",
-    "subtitle": "Nicht nur Speicher — eine vertrauenswürdige Timeline, die Ihnen hilft, mit mehr Sicherheit und weniger Fragen zu verkaufen, und keinen Service zu verpassen.",
+    "subtitle": "Nicht nur Speicher — eine vertrauenswürdige Timeline, die Ihnen hilft, mit mehr Sicherheit und weniger Fragen zu verkaufen und keinen Service zu verpassen.",
     "items": {
       "serviceBook": {
         "title": "Digitales Serviceheft",
@@ -359,7 +359,7 @@
     "cryptoPromo": {
       "eyebrow": "Krypto-Zahlung",
       "title": "Mit Krypto über NOWPayments bezahlen",
-      "body": "Upgraden Sie Plus oder Pro mit Bitcoin, Ethereum, USDT und 300+ Coins. Sicherer Invoice-Checkout — Ihr Plan wird nach Bestätigung automatisch freigeschaltet.",
+      "body": "Upgraden Sie auf Plus oder Pro mit Bitcoin, Ethereum, USDT und 300+ Coins. Sicherer Invoice-Checkout — Ihr Plan wird nach Bestätigung automatisch freigeschaltet.",
       "cta": "Zur Abrechnung →"
     },
     "perMonth": "/Monat",
@@ -832,7 +832,7 @@
         },
         {
           "title": "8. AI-Assistent",
-          "body": "Der Assistent liefert informative Hinweise auf Basis Ihrer Einträge und Ihres allgemeinen Fahrzeugwissens. Diese können unvollständig oder falsch sein.\n\nEr ersetzt keine Untersuchung oder Beratung durch eine qualifizierte Fachkraft und darf nicht als Grundlage für sicherheitsrelevante Entscheidungen dienen. Lassen Sie vermutete Mängel stets fachlich prüfen. Die AI-Nutzung unterliegt den Kontingenten Ihres Tarifs."
+          "body": "Der Assistent liefert informative Hinweise auf Basis Ihrer Einträge und des allgemeinen Fahrzeugwissens. Diese können unvollständig oder falsch sein.\n\nEr ersetzt keine Untersuchung oder Beratung durch eine qualifizierte Fachkraft und darf nicht als Grundlage für sicherheitsrelevante Entscheidungen dienen. Lassen Sie vermutete Mängel stets fachlich prüfen. Die AI-Nutzung unterliegt den Kontingenten Ihres Tarifs."
         },
         {
           "title": "9. Verfügbarkeit und Support",
@@ -3346,7 +3346,7 @@
         "title": "Privatfahrer",
         "points": [
           "Servicehistorie und Kilometerstand tracken",
-          "Nachweis beim Verkauf oder Versicherer teilen",
+          "Nachweis beim Verkauf oder beim Versicherer teilen",
           "Wartungserinnerungen nicht verpassen"
         ],
         "cta": "Digitalen Pass holen",

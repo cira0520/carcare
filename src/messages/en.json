@@ -360,7 +360,7 @@
     "cryptoPromo": {
       "eyebrow": "Crypto payments",
       "title": "Pay with crypto via NOWPayments",
-      "body": "Upgrade Plus or Pro with Bitcoin, Ethereum, USDT and 300+ coins. Secure invoice checkout — your plan activates automatically after confirmation.",
+      "body": "Upgrade to Plus or Pro with Bitcoin, Ethereum, USDT and 300+ coins. Secure invoice checkout — your plan activates automatically after confirmation.",
       "cta": "Go to billing →"
     },
     "perMonth": "/month",
@@ -447,7 +447,7 @@
         "Vehicle-sale PDF report",
         "Featured marketplace listing"
       ],
-      "note": "These services are still on the roadmap or depend on partner integrations; they are not yet included in an active subscription or charged for."
+      "note": "These services are still on the roadmap or depend on partner integrations; they are neither included in an active subscription nor charged for."
     },
     "comparison": {
       "title": "Compare Free, Plus, and Pro",
@@ -2165,7 +2165,7 @@
     "priceLine": "€{price} / month",
     "status": "Subscription status: {status}",
     "manualExpires": "Paid until {date} — renew to keep Plus/Pro after this date.",
-    "subscribePremium": "Subscribe Plus — €{price}/month",
+    "subscribePremium": "Subscribe to Plus — €{price}/month",
     "subscribePlus": "Choose Plus",
     "subscribePlusPrice": "Choose Plus — €{price}/mo",
     "subscribePro": "Upgrade to Pro — €{price}/mo",

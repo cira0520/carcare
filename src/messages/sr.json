@@ -428,9 +428,9 @@
         "price": "custom",
         "description": "Custom flote, više lokacija i posvećena podrška.",
         "features": [
-          "Prilagođeni sedišta i AI kvote",
+          "Prilagođena sedišta i AI kvote",
           "Više lokacija i API pristup",
-          "Posvećeno onboarding",
+          "Posvećen onboarding",
           "Prioritetna podrška",
           "Custom ugovori"
         ]
@@ -668,7 +668,7 @@
         },
         {
           "title": "Za servise, prodavce i flote",
-          "body": "Business nalozi dobijaju dosijee klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, korist imaju obe strane: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
+          "body": "Business nalozi dobijaju dosijei klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, korist imaju obe strane: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
         },
         {
           "title": "Marketplace zasnovan na dokazima",
@@ -832,7 +832,7 @@
         },
         {
           "title": "8. AI asistent",
-          "body": "Asistent daje informativne savete na osnovu vaših zapisa i opšteg znanja o vozilima. Može biti nepotpun ili pogrešan.\n\nNije zamena za pregled ili savet kvalifikovanog automehaničara i ne sme se koristiti za odluke koje utiču na bezbednost. Sumnju na neispravnost uvek dajte na stručnu proveru. Upotreba AI podleže kvotama vašeg paketa."
+          "body": "Asistent daje informativne savete na osnovu vaših zapisa i opšteg znanja o vozilima. Može biti nepotpun ili pogrešan.\n\nNije zamena za pregled ili savet kvalifikovanog automehaničara i ne sme se koristiti za odluke koje utiču na bezbednost. Sumnjivu neispravnost uvek dajte na stručnu proveru. Upotreba AI podleže kvotama vašeg paketa."
         },
         {
           "title": "9. Dostupnost i podrška",
