@@ -34,7 +34,7 @@ export async function DocumentsPanel({
   const byType = DOCUMENT_TYPES.map((type) => ({
     type,
     items: documents.filter((d) => d.type === type),
-  })).filter((group) => group.items.length > 0);
+  }));
 
   const unknown = documents.filter(
     (d) => !DOCUMENT_TYPES.includes(d.type as DocumentType),
@@ -80,43 +80,48 @@ export async function DocumentsPanel({
                 </h3>
                 <Badge tone="neutral">{items.length}</Badge>
               </div>
-              <ul className="divide-y divide-border overflow-hidden dash-card rounded-2xl">
-                {items.map((doc) => {
-                  const isImage = doc.mime.startsWith("image/");
-                  const created = new Intl.DateTimeFormat(toBcp47(locale), {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  }).format(new Date(doc.createdAt));
+              {items.length === 0 ? (
+                <p className="rounded-2xl border border-dashed border-border/70 px-4 py-6 text-sm text-muted">
+                  {t("categoryEmpty")}
+                </p>
+              ) : (
+                <ul className="divide-y divide-border overflow-hidden dash-card rounded-2xl">
+                  {items.map((doc) => {
+                    const isImage = doc.mime.startsWith("image/");
+                    const created = new Intl.DateTimeFormat(toBcp47(locale), {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    }).format(new Date(doc.createdAt));
 
-                  return (
-                    <li
-                      key={doc.id}
-                      className="flex flex-wrap items-center gap-4 px-4 py-3 md:px-5"
-                    >
-                      <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border bg-background">
-                        {isImage ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={toPrivateFileUrl(doc.url) ?? doc.url}
-                            alt=""
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center text-xs font-semibold tracking-wide text-muted">
-                            PDF
-                          </div>
-                        )}
-                      </div>
+                    return (
+                      <li
+                        key={doc.id}
+                        className="flex flex-wrap items-center gap-4 px-4 py-3 md:px-5"
+                      >
+                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border bg-background">
+                          {isImage ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={toPrivateFileUrl(doc.url) ?? doc.url}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full items-center justify-center text-xs font-semibold tracking-wide text-muted">
+                              PDF
+                            </div>
+                          )}
+                        </div>
 
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-foreground">
-                          {doc.title || doc.fileName || t(`types.${doc.type}`)}
-                        </p>
-                        <p className="mt-0.5 text-xs text-muted">
-                          {created} · {formatBytes(doc.sizeBytes, locale)}
-                        </p>
-                      </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold text-foreground">
+                            {doc.title || doc.fileName || t(`types.${doc.type}`)}
+                          </p>
+                          <p className="mt-0.5 text-xs text-muted">
+                            {created} · {formatBytes(doc.sizeBytes, locale)}
+                          </p>
+                        </div>
 
                       <div className="flex items-center gap-2">
                         <Link
@@ -141,6 +146,7 @@ export async function DocumentsPanel({
                   );
                 })}
               </ul>
+              )}
             </div>
           ))}
 

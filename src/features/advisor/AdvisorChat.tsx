@@ -19,6 +19,7 @@ type AdvisorChatProps = {
   initialQuota: AdvisorQuota;
   /** Larger chat area on dedicated assistant page */
   tall?: boolean;
+  vehicleLabel?: string;
 };
 
 const initialState: AdvisorActionState = { ok: false };
@@ -39,6 +40,7 @@ export function AdvisorChat({
   initialMessages,
   initialQuota,
   tall = false,
+  vehicleLabel,
 }: AdvisorChatProps) {
   const t = useTranslations("advisor");
   const [messages, setMessages] = useState(initialMessages);
@@ -98,18 +100,32 @@ export function AdvisorChat({
   return (
     <div className="dash-card rounded-xl">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <p className="text-sm text-muted">
-          {t("quota", {
-            remaining: quota.remaining,
-            limit: quota.limit,
-            plan: t(`plans.${quota.plan}`),
-          })}
-        </p>
+        <div className="min-w-0">
+          {vehicleLabel ? (
+            <p className="truncate text-sm font-medium text-foreground">
+              {t("usingVehicle", { vehicle: vehicleLabel })}
+            </p>
+          ) : null}
+          <p className={`text-sm text-muted ${vehicleLabel ? "mt-0.5" : ""}`}>
+            {t("quota", {
+              remaining: quota.remaining,
+              limit: quota.limit,
+              plan: t(`plans.${quota.plan}`),
+            })}
+          </p>
+        </div>
         {quota.advanced ? (
           <span className="rounded bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">
             {t("advancedBadge")}
           </span>
         ) : null}
+      </div>
+
+      <div className="border-b border-border px-4 py-2">
+        <p className="text-[10px] font-semibold tracking-wide text-accent uppercase">
+          {t("contextBadge")}
+        </p>
+        <p className="mt-0.5 text-xs text-muted">{t("basedOnData")}</p>
       </div>
 
       <div className="flex flex-wrap gap-2 border-b border-border px-4 py-3">

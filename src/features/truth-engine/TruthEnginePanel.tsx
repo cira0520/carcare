@@ -19,12 +19,14 @@ type Labels = {
   purchaseTitle: string;
   level: Record<string, string>;
   badge: Record<string, string>;
+  components: Record<string, string>;
   resolve: string;
   ignore: string;
   noConflicts: string;
   noMissing: string;
   evidenceScore: string;
   sourcesConfirmed: string;
+  viewDetails: string;
 };
 
 export function TruthEnginePanel({
@@ -68,7 +70,9 @@ export function TruthEnginePanel({
             <dl className="mt-3 grid grid-cols-2 gap-2 text-xs">
               {Object.entries(snap.integrity.components).map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-2 border-b border-border/50 py-1">
-                  <dt className="text-muted">{k}</dt>
+                  <dt className="text-muted">
+                    {labels.components[k] ?? k}
+                  </dt>
                   <dd className="font-semibold tabular-nums">{v}</dd>
                 </div>
               ))}
@@ -195,12 +199,11 @@ export function TruthEnginePanel({
           {labels.timeline}
         </h3>
         <ol className="mt-4 space-y-3">
-          {snap.timeline.slice(0, 12).map((ev) => (
-            <li
-              key={ev.id}
-              className="grid gap-1 border-l-2 border-accent/40 pl-3 text-sm sm:grid-cols-[6.5rem_1fr]"
-            >
-              <span className="font-mono text-xs text-muted">{ev.date}</span>
+          {snap.timeline.slice(0, 12).map((ev) => {
+            const serviceId = ev.id.startsWith("service:")
+              ? ev.id.slice("service:".length)
+              : null;
+            const body = (
               <div>
                 <p className="font-medium text-foreground">{ev.title}</p>
                 {ev.subtitle ? (
@@ -238,10 +241,33 @@ export function TruthEnginePanel({
                       {ev.mileageKm.toLocaleString(locale)} km
                     </span>
                   ) : null}
+                  {serviceId ? (
+                    <span className="text-xs font-semibold text-accent">
+                      {labels.viewDetails} →
+                    </span>
+                  ) : null}
                 </div>
               </div>
-            </li>
-          ))}
+            );
+            return (
+              <li
+                key={ev.id}
+                className="grid gap-1 border-l-2 border-accent/40 pl-3 text-sm sm:grid-cols-[6.5rem_1fr]"
+              >
+                <span className="font-mono text-xs text-muted">{ev.date}</span>
+                {serviceId ? (
+                  <Link
+                    href={`/app/vehicles/${vehicleId}/services/${serviceId}`}
+                    className="rounded-lg transition-colors hover:bg-background/40"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  body
+                )}
+              </li>
+            );
+          })}
         </ol>
       </div>
 
@@ -291,20 +317,14 @@ export function TruthEnginePanel({
 
       <div className="flex flex-wrap gap-3">
         <Link
-          href={`/app/vehicles/${vehicleId}/truth`}
-          className="btn-primary !py-2.5"
-        >
-          {labels.viewReport}
-        </Link>
-        <Link
           href={`/app/vehicles/${vehicleId}/passport`}
-          className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+          className="btn-primary !py-2.5"
         >
           {labels.sharePassport}
         </Link>
         <Link
           href={`/app/vehicles/${vehicleId}/truth/transfer`}
-          className="rounded-lg border border-border/80 px-4 py-2.5 text-sm font-semibold text-foreground hover:border-accent/40"
+          className="btn-outline !py-2.5"
         >
           {labels.transferPassport}
         </Link>

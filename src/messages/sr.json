@@ -1605,7 +1605,8 @@
       "serviceReason": "Na osnovu intervala od poslednjeg zabeleženog servisa — nije mehanička dijagnoza.",
       "analyzeDtc": "Analiziraj {code} uz AI",
       "analyzeDtcReason": "Za ovo vozilo postoji aktivan dijagnostički kod.",
-      "openAi": "Otvori AI"
+      "openAi": "Otvori AI",
+      "share": "Podeli"
     },
     "intelligence": "Inteligencija vozila",
     "emptyTime": "Traje ~30 sekundi"
@@ -2118,7 +2119,8 @@
     "pageEyebrow": "CarCare AI",
     "usingVehicle": "Koristi: {vehicle}",
     "contextBadge": "Kontekst vozila",
-    "noVehiclesHint": "Dodajte vozilo da asistent koristi stvarnu servisnu istoriju i dijagnostiku."
+    "noVehiclesHint": "Dodajte vozilo da asistent koristi stvarnu servisnu istoriju i dijagnostiku.",
+    "basedOnData": "Na osnovu podataka o vozilu — mogući uzroci, ne potvrđena dijagnoza."
   },
   "faults": {
     "title": "Kvarovi i DTC kodovi",
@@ -3281,7 +3283,8 @@
       "user_reported": "Prijavljeno od korisnika",
       "estimated": "Procenjeno",
       "conflicted": "Konflikt",
-      "unknown": "Nepoznato"
+      "unknown": "Nepoznato",
+      "needs_verification": "Potrebna verifikacija"
     },
     "resolve": "Reši",
     "ignore": "Ignoriši",
@@ -3304,6 +3307,18 @@
       "tokenLabel": "Kod za prenos",
       "accept": "Prihvati pasoš",
       "notOwner": "Niste vlasnik ovog vozila — koristite Prihvati sa kodom za prenos."
+    },
+    "viewDetails": "Detalji",
+    "components": {
+      "mileage": "Doslednost kilometraže",
+      "serviceEvidence": "Kvalitet dokaza",
+      "documentation": "Dokumentacija",
+      "sourceDiversity": "Poverenje u izvore",
+      "timeline": "Doslednost vremenske linije",
+      "consistency": "Doslednost istorije",
+      "workshop": "Potvrda servisa",
+      "vin": "Poverenje u VIN",
+      "dtcCompleteness": "Kompletnost dijagnostike"
     }
   },
   "vehicleIntelligence": {
@@ -3459,7 +3474,8 @@
     "why": "Zašto ovaj skor?",
     "insufficient": "Još nema dovoljno servisne istorije za pouzdan skor.",
     "openIntelligence": "Puni hub inteligencije",
-    "back": "Nazad na vozilo"
+    "back": "Nazad na vozilo",
+    "openIntegrity": "Integritet vozila"
   },
   "timelinePage": {
     "eyebrow": "Vremenska linija",
@@ -3477,7 +3493,8 @@
     "resolved": "Rešeno",
     "analyze": "Analiziraj uz CarCare AI",
     "emptyTitle": "Nema dijagnostičkih problema",
-    "emptyHint": "Kada unesete DTC ili kvar, pojaviće se ovde."
+    "emptyHint": "Kada unesete DTC ili kvar, pojaviće se ovde.",
+    "whatItMeans": "Zabeleženo iz podataka o vozilu. Pitaj CarCare AI za moguće uzroke — nije potvrđena mehanička dijagnoza."
   },
   "toast": {
     "dismiss": "Zatvori"

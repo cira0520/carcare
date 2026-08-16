@@ -1594,6 +1594,7 @@
     "overview": {
       "eyebrow": "Vehicle overview",
       "ai": "AI",
+      "share": "Share",
       "more": "More",
       "dtcActive": "DTC",
       "maintenance": "Maintenance",
@@ -2082,6 +2083,7 @@
     "upgradeCta": "Change plan",
     "seePlans": "See pricing",
     "disclaimer": "This is an informational assessment based on available data and cannot replace professional diagnostics at a workshop.",
+    "basedOnData": "Based on your vehicle data — possible causes, not a guaranteed diagnosis.",
     "urgencyLegend": "Urgency scale used in answers",
     "urgency": {
       "low": "🟢 Low urgency",
@@ -3282,7 +3284,19 @@
       "user_reported": "User reported",
       "estimated": "Estimated",
       "conflicted": "Conflicted",
-      "unknown": "Unknown"
+      "unknown": "Unknown",
+      "needs_verification": "Needs verification"
+    },
+    "components": {
+      "mileage": "Mileage consistency",
+      "serviceEvidence": "Evidence quality",
+      "documentation": "Documentation",
+      "sourceDiversity": "Source confidence",
+      "timeline": "Timeline consistency",
+      "consistency": "History consistency",
+      "workshop": "Workshop confirmation",
+      "vin": "VIN confidence",
+      "dtcCompleteness": "Diagnostics completeness"
     },
     "resolve": "Resolve",
     "ignore": "Ignore",
@@ -3290,6 +3304,7 @@
     "noMissing": "No major gaps listed.",
     "evidenceScore": "Service evidence scores",
     "sourcesConfirmed": "Confirmed by {count} sources",
+    "viewDetails": "View details",
     "sellerQuestions": "Questions for the seller",
     "noQuestions": "No specific questions generated.",
     "inspectionChecklist": "Pre-purchase inspection checklist",
@@ -3460,6 +3475,7 @@
     "why": "Why this score?",
     "insufficient": "Not enough service history yet to score health confidently.",
     "openIntelligence": "Full intelligence hub",
+    "openIntegrity": "Vehicle Integrity",
     "back": "Back to vehicle"
   },
   "timelinePage": {
@@ -3477,6 +3493,7 @@
     "active": "Active issues",
     "resolved": "Resolved",
     "analyze": "Analyze with CarCare AI",
+    "whatItMeans": "Logged from your vehicle records. Ask CarCare AI for possible causes and what to check next — not a confirmed mechanical diagnosis.",
     "emptyTitle": "No diagnostic issues",
     "emptyHint": "When you log a DTC or fault, it will appear here with severity and AI analysis."
   },
