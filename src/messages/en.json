@@ -20,15 +20,19 @@
     "brand": "CarCare Digital",
     "badge": "Digital vehicle passport",
     "headlineBefore": "Sell your car",
-    "headlineHighlight": "€500–1000 more.",
+    "headlineHighlight": "with proof.",
     "tagline": "Prove every service.",
-    "subhead": "Have a complete, verified record when you sell. Workshop owners use it to build customer loyalty. Fleets use it for compliance.",
+    "subhead": "Keep a complete digital history of your car — maintenance, repairs and mileage — and share it instantly when it's time to sell.",
     "primaryCta": "Get your digital passport",
     "secondaryCta": "View sample vehicle report",
-    "socialProof": "Built for drivers, workshops, and fleets in Serbia & Germany",
-    "benefitsLine": "Illustrative uplift when selling · GDPR-ready · EU hosted",
-    "benefitNote": "€500–1000 is an illustrative resale scenario for documented care — not a guaranteed price. Try the calculator below.",
-    "benefitNoteCta": "See scenario",
+    "socialProof": "Built for drivers, workshops & fleets",
+    "benefitsLine": "Verified history • Secure sharing • GDPR-ready • EU hosted",
+    "benefits": [
+      "Verified history",
+      "Secure sharing",
+      "GDPR-ready",
+      "EU hosted"
+    ],
     "trust": {
       "passport": "Proof of care",
       "records": "Buyer-ready history",
@@ -542,9 +546,10 @@
   },
   "socialProof": {
     "eyebrow": "Trust",
-    "title": "Built for trust at sale time",
-    "subtitle": "Product capacity you get today — Free to start, Plus for most drivers, Pro for advanced needs. No invented user counts.",
-    "subtitleLive": "Live platform activity — real accounts, vehicles, and service history on CarCare Digital. Numbers update as the community grows.",
+    "title": "Built for drivers, workshops & fleets",
+    "titleLive": "Live platform activity",
+    "subtitle": "Real product capabilities for private owners, independent workshops, and multi-vehicle operators — no invented user counts or testimonials.",
+    "subtitleLive": "Live aggregates from the production database — real accounts, vehicles, and service history. No invented growth percentages.",
     "regions": "Serving drivers and workshops in Serbia and Germany · EN · SR · DE",
     "metricLabels": {
       "accounts": "Driver & workshop accounts",
@@ -556,83 +561,22 @@
       "plusVehicles": "Vehicles on Plus",
       "plusAi": "AI tips / month on Plus"
     },
-    "metrics": [
+    "useCasesLabel": "Who CarCare Digital is built for",
+    "useCases": [
       {
-        "value": 1,
-        "suffix": "",
-        "label": "Vehicle on Free"
+        "title": "Drivers",
+        "body": "Keep maintenance, repairs, and mileage in one digital passport — then share verified history when you sell, insure, or visit a workshop."
       },
       {
-        "value": 3,
-        "suffix": "",
-        "label": "Vehicles on Plus"
+        "title": "Workshops",
+        "body": "Leave a clean digital trail after every visit. Customers keep records on their phone; you reduce “what was done?” callbacks."
       },
       {
-        "value": 300,
-        "suffix": "+",
-        "label": "AI tips / month on Plus"
-      },
-      {
-        "value": 3,
-        "suffix": "",
-        "label": "Languages live (EN · SR · DE)"
+        "title": "Fleets",
+        "body": "Track multiple vehicles with evidence-backed timelines for compliance, handover, and faster evaluation between markets."
       }
     ],
-    "quotes": [
-      {
-        "quote": "Having every service in one timeline makes selling the car far less stressful — buyers trust what they can verify.",
-        "name": "Private owner",
-        "role": "Early feedback · Belgrade, Serbia"
-      },
-      {
-        "quote": "I finally stopped digging through WhatsApp photos for old invoices. Everything sits with the car.",
-        "name": "Private owner",
-        "role": "Early feedback · Novi Sad, Serbia"
-      },
-      {
-        "quote": "Sharing a passport link before the viewing saved half an hour of “do you have the papers?” questions.",
-        "name": "Private owner",
-        "role": "Early feedback · Belgrade area"
-      },
-      {
-        "quote": "We want customers walking in with history already on their phone. CarCare is built for that handoff.",
-        "name": "Independent garage",
-        "role": "Workshop pilot · Novi Sad, Serbia"
-      },
-      {
-        "quote": "After a service we leave a clean digital trail — fewer callbacks asking what was done.",
-        "name": "Workshop owner",
-        "role": "Workshop pilot · Belgrade, Serbia"
-      },
-      {
-        "quote": "Reminders bring cars back without us chasing every plate manually.",
-        "name": "Service advisor",
-        "role": "Workshop pilot · Serbia"
-      },
-      {
-        "quote": "A shareable vehicle passport in German and English is exactly what we need when cars move between markets.",
-        "name": "Fleet coordinator",
-        "role": "Early feedback · Munich area, Germany"
-      },
-      {
-        "quote": "One place for mileage and workshop notes beats a folder that never travels with the car.",
-        "name": "Dealer ops",
-        "role": "Early feedback · Austria / Germany corridor"
-      },
-      {
-        "quote": "We evaluate units faster when evidence and timeline are visible — less guesswork on incomplete books.",
-        "name": "Fleet lead",
-        "role": "Early feedback · Southern Germany"
-      },
-      {
-        "quote": "A QR passport link before the viewing means fewer paper questions — buyers focus on the car, not the folder.",
-        "name": "Private owner",
-        "role": "Early feedback · Belgrade, Serbia"
-      }
-    ],
-    "honestyNote": "Counters show plan capacity when the platform is still quiet — never invented user totals.",
-    "honestyNoteLive": "Counters are live aggregates from the production database (no personal data). Quotes are early pilot feedback from Serbia and Germany.",
-    "carouselLabel": "Pilot feedback"
+    "honestyNoteLive": "Counters are live aggregates from the production database (no personal data)."
   },
   "partners": {
     "eyebrow": "Friends & partners",

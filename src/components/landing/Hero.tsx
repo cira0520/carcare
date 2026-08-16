@@ -8,6 +8,7 @@ import { ShieldCheck, Database, Sparkles, Lock, Server, Scale } from "lucide-rea
 
 export async function Hero() {
   const t = await getTranslations("hero");
+  const benefits = t.raw("benefits") as string[];
 
   return (
     <section className="landing-section relative isolate overflow-hidden bg-background text-foreground">
@@ -20,9 +21,10 @@ export async function Hero() {
         <div className="absolute inset-0 landing-noise opacity-[0.035]" />
       </div>
 
-      <div className="mx-auto grid min-h-[100svh] max-w-6xl content-center gap-10 px-5 pb-10 pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-6 lg:px-8 lg:pb-14 lg:pt-32">
+      {/* Mobile: natural height + breathing room. Desktop: full-viewport composition. */}
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-14 pt-24 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[0.9fr_1.1fr] lg:content-center lg:items-center lg:gap-8 lg:px-8 lg:pb-14 lg:pt-32">
         <div className="relative z-10 max-w-xl">
-          <div className="animate-rise mb-5">
+          <div className="animate-rise mb-4 sm:mb-5">
             <BrandLogo variant="hero" />
           </div>
 
@@ -31,34 +33,31 @@ export async function Hero() {
             {t("badge")}
           </p>
 
-          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-foreground dark:text-white sm:text-5xl md:text-[3.2rem]">
+          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-[2rem] leading-[1.18] font-semibold tracking-[-0.02em] text-foreground dark:text-white sm:text-5xl sm:leading-[1.08] sm:tracking-[-0.03em] md:text-[3.2rem] md:leading-[1.05]">
             {t("headlineBefore")}{" "}
             <span className="text-gradient">{t("headlineHighlight")}</span>
           </h1>
 
-          <p className="animate-rise-delay-2 mt-4 max-w-md text-lg font-semibold text-foreground dark:text-white/90 sm:text-xl">
+          {/* Tagline: sm+ only — phones keep H1 + one supporting paragraph */}
+          <p className="animate-rise-delay-2 mt-5 hidden max-w-md text-xl font-semibold text-foreground dark:text-white/90 sm:block">
             {t("tagline")}
           </p>
 
-          <p className="animate-rise-delay-2 mt-3 max-w-md text-base leading-relaxed text-muted dark:text-white/65 sm:text-lg">
+          <p className="animate-rise-delay-2 mt-4 max-w-md text-[0.95rem] leading-[1.65] text-muted dark:text-white/65 sm:mt-3 sm:text-lg sm:leading-relaxed">
             {t("subhead")}
           </p>
 
-          <p className="animate-rise-delay-2 mt-4 max-w-md text-sm font-medium text-accent/90 dark:text-sky-200/90">
-            {t("socialProof")}
-          </p>
-          <p className="animate-rise-delay-2 mt-2 max-w-md text-center text-xs tracking-wide text-muted dark:text-white/45 sm:text-left">
-            {t("benefitsLine")}
-          </p>
-          <p className="animate-rise-delay-2 mt-3 max-w-md text-xs leading-relaxed text-muted dark:text-white/40">
-            {t("benefitNote")}{" "}
-            <a
-              href="#resale-estimate"
-              className="font-semibold text-accent underline-offset-2 hover:underline"
-            >
-              {t("benefitNoteCta")}
-            </a>
-          </p>
+          {/* Chips wrap cleanly; long “•” line felt cramped on narrow screens */}
+          <ul className="animate-rise-delay-2 mt-5 flex max-w-md flex-wrap gap-2">
+            {benefits.map((item) => (
+              <li
+                key={item}
+                className="rounded-lg border border-accent/20 bg-accent/10 px-2.5 py-1.5 text-[11px] font-medium tracking-wide text-accent dark:border-sky-400/20 dark:bg-sky-400/10 dark:text-sky-200/90 sm:text-xs"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
 
           <div className="animate-rise-delay-3 mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link
@@ -71,20 +70,20 @@ export async function Hero() {
               </span>
             </Link>
             <Link
-              href="/demo"
-              className="btn-ghost w-full border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
-            >
-              {t("demoCta")}
-            </Link>
-            <Link
               href="/sample"
-              className="text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:text-left"
+              className="btn-ghost w-full border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
             >
               {t("secondaryCta")}
             </Link>
+            <Link
+              href="/demo"
+              className="py-1 text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:text-left"
+            >
+              {t("demoCta")}
+            </Link>
           </div>
 
-          <ul className="animate-rise-delay-3 mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted dark:text-white/55">
+          <ul className="animate-rise-delay-3 mt-8 hidden flex-wrap gap-x-5 gap-y-2 text-sm text-muted sm:flex dark:text-white/55">
             <li className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-accent" strokeWidth={1.75} />
               {t("trust.passport")}
@@ -99,7 +98,7 @@ export async function Hero() {
             </li>
           </ul>
 
-          <ul className="animate-rise-delay-3 mt-5 hidden flex-wrap gap-2 sm:flex">
+          <ul className="animate-rise-delay-3 mt-5 hidden flex-wrap gap-2 md:flex">
             <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/70">
               <Lock className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
               {t("trust.encryption")}
@@ -115,8 +114,8 @@ export async function Hero() {
           </ul>
         </div>
 
-        <div className="relative animate-rise-delay-2 min-h-[22rem] sm:min-h-[26rem] lg:min-h-[32rem]">
-          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-4%] z-0 w-[92%] sm:right-[-8%] sm:w-[88%] lg:w-[85%]">
+        <div className="relative animate-rise-delay-2 min-h-[20rem] sm:min-h-[26rem] lg:min-h-[32rem]">
+          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-6%] z-0 w-[100%] opacity-40 sm:right-[-8%] sm:w-[88%] sm:opacity-100 lg:w-[85%]">
             <div className="hero-car animate-hero-media absolute inset-0">
               <Image
                 src="/images/hero-car-navy.png"

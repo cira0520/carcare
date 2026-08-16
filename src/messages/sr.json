@@ -18,13 +18,11 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitalni pasoš vozila",
-    "headlineBefore": "Prodaj auto za",
-    "headlineHighlight": "€500–1000 više.",
-    "subhead": "Imaj kompletnu, proverenu evidenciju kada prodaješ. Servisi je koriste za lojalnost klijenata. Flote — za usklađenost.",
+    "headlineBefore": "Prodaj auto",
+    "headlineHighlight": "sa dokazom.",
+    "subhead": "Čuvaj kompletnu digitalnu istoriju vozila — održavanje, popravke i kilometražu — i podeli je odmah kad dođe vreme za prodaju.",
     "primaryCta": "Uzmi digitalni pasoš",
     "secondaryCta": "Pogledaj primer izveštaja",
-    "benefitNote": "€500–1000 je ilustrativni scenario za dokumentovanu negu — nije garantovana cena. Probaj kalkulator ispod.",
-    "benefitNoteCta": "Pogledaj scenario",
     "trust": {
       "passport": "Dokaz održavanja",
       "records": "Istorija za kupca",
@@ -75,8 +73,14 @@
     "analogy": "Podeli trenutni dokaz održavanja — privatni dokumenti ostaju privatni.",
     "demoCta": "Isprobaj interaktivni demo",
     "tagline": "Dokazi svaki servis.",
-    "socialProof": "Za vozače, radionice i flote u Srbiji i Nemačkoj",
-    "benefitsLine": "Ilustrativni uplift pri prodaji · GDPR · Hostovano u EU"
+    "socialProof": "Napravljeno za vozače, radionice i flote",
+    "benefitsLine": "Proverena istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
+    "benefits": [
+      "Proverena istorija",
+      "Bezbedno deljenje",
+      "GDPR-ready",
+      "Hostovano u EU"
+    ]
   },
   "smartInsights": {
     "eyebrow": "AI asistent za vozilo",
@@ -541,9 +545,10 @@
   },
   "socialProof": {
     "eyebrow": "Poverenje",
-    "title": "Napravljeno za poverenje pri prodaji",
-    "subtitle": "Kapacitet koji dobijate danas — Free za početak, Plus za većinu vozača, Pro za napredne potrebe. Bez izmišljenih brojeva korisnika.",
-    "subtitleLive": "Živa aktivnost platforme — stvarni nalozi, vozila i servisna istorija na CarCare Digital-u. Brojevi rastu sa zajednicom.",
+    "title": "Napravljeno za vozače, radionice i flote",
+    "titleLive": "Živa aktivnost platforme",
+    "subtitle": "Stvarne mogućnosti proizvoda za privatne vlasnike, nezavisne servise i operatere sa više vozila — bez izmišljenih brojeva korisnika ili svedočanstava.",
+    "subtitleLive": "Živi agregati iz produkcione baze — stvarni nalozi, vozila i servisna istorija. Bez izmišljenih procenata rasta.",
     "regions": "Vozači i servisi u Srbiji i Nemačkoj · EN · SR · DE",
     "metricLabels": {
       "accounts": "Nalozi vozača i servisa",
@@ -555,83 +560,22 @@
       "plusVehicles": "Vozila na Plus",
       "plusAi": "AI saveta / mesec na Plus"
     },
-    "metrics": [
+    "useCasesLabel": "Za koga je CarCare Digital",
+    "useCases": [
       {
-        "value": 1,
-        "suffix": "",
-        "label": "Vozilo na Free"
+        "title": "Vozači",
+        "body": "Držite održavanje, popravke i kilometražu u jednom digitalnom pasošu — pa podelite proverenu istoriju kad prodajete, osiguravate ili idete u servis."
       },
       {
-        "value": 3,
-        "suffix": "",
-        "label": "Vozila na Plus"
+        "title": "Radionice",
+        "body": "Ostavite čist digitalni trag posle svake posete. Klijenti čuvaju zapise na telefonu; vi smanjujete pozive „šta je urađeno?“."
       },
       {
-        "value": 300,
-        "suffix": "+",
-        "label": "AI saveta / mesec na Plus"
-      },
-      {
-        "value": 3,
-        "suffix": "",
-        "label": "Jezika uživo (EN · SR · DE)"
+        "title": "Flote",
+        "body": "Pratite više vozila sa dokazima na timeline-u — za usklađenost, predaju i bržu procenu između tržišta."
       }
     ],
-    "quotes": [
-      {
-        "quote": "Kad je svaki servis na jednoj traci, prodaja auta je manje stresna — kupac veruje onome što može da proveri.",
-        "name": "Privatni vlasnik",
-        "role": "Rani utisci · Beograd, Srbija"
-      },
-      {
-        "quote": "Konačno sam prestao da prekopavam WhatsApp fotografije starih računa. Sve stoji uz auto.",
-        "name": "Privatni vlasnik",
-        "role": "Rani utisci · Novi Sad, Srbija"
-      },
-      {
-        "quote": "Link pasoša pre razgledanja uštedio je pola sata pitanja „imaš li papire?“.",
-        "name": "Privatni vlasnik",
-        "role": "Rani utisci · okolina Beograda"
-      },
-      {
-        "quote": "Želimo da klijenti uđu sa istorijom već na telefonu. CarCare je napravljen za tu predaju.",
-        "name": "Nezavisni servis",
-        "role": "Pilot radionica · Novi Sad, Srbija"
-      },
-      {
-        "quote": "Posle servisa ostavljamo čist digitalni trag — manje poziva šta je tačno urađeno.",
-        "name": "Vlasnik servisa",
-        "role": "Pilot radionica · Beograd, Srbija"
-      },
-      {
-        "quote": "Podsetnici vraćaju auta bez da ručno jurimo svaku tablicu.",
-        "name": "Servisni savetnik",
-        "role": "Pilot radionica · Srbija"
-      },
-      {
-        "quote": "Pasoš vozila na nemačkom i engleskom je baš ono što nam treba kad se auta kreću između tržišta.",
-        "name": "Koordinator flote",
-        "role": "Rani utisci · područje Minhena, Nemačka"
-      },
-      {
-        "quote": "Jedno mesto za kilometražu i beleške servisa je bolje od fascikle koja nikad ne putuje sa autom.",
-        "name": "Operacije dilera",
-        "role": "Rani utisci · Austrija / Nemačka koridor"
-      },
-      {
-        "quote": "Brže ocenjujemo jedinice kad su dokazi i timeline vidljivi — manje nagađanja oko nepotpunih knjižica.",
-        "name": "Vođa flote",
-        "role": "Rani utisci · južna Nemačka"
-      },
-      {
-        "quote": "Pasoš pre razgledanja znači manje pitanja o papirima — kupac gleda auto, ne fasciklu.",
-        "name": "Privatni vlasnik",
-        "role": "Rani utisci · Beograd, Srbija"
-      }
-    ],
-    "honestyNote": "Brojači pokazuju kapacitet plana dok je platforma još mirna — nikad izmišljen ukupan broj korisnika.",
-    "honestyNoteLive": "Brojači su živi agregati iz produkcione baze (bez ličnih podataka). Citati su rani pilot utisci iz Srbije i Nemačke.",
-    "carouselLabel": "Povratne informacije iz pilota"
+    "honestyNoteLive": "Brojači su živi agregati iz produkcione baze (bez ličnih podataka)."
   },
   "partners": {
     "eyebrow": "Prijatelji i partneri",

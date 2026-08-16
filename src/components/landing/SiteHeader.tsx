@@ -36,12 +36,12 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           : "absolute inset-x-0 top-0 z-30 glass-nav"
       }
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 md:py-3.5 lg:px-8">
-        <div className="min-w-0 shrink-0 justify-self-start">
+      <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4 sm:px-6 md:py-3.5 lg:px-8">
+        <div className="min-w-0 justify-self-start">
           <BrandLogo
             variant="header"
             tone="onDark"
-            className="max-w-[11.5rem] sm:max-w-none"
+            className="max-w-[10rem] sm:max-w-[11.5rem] lg:max-w-none"
           />
         </div>
 
