@@ -1,30 +1,33 @@
 import { getTranslations } from "next-intl/server";
+import { Car, Wrench, Building2 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CountUp } from "@/components/ui/CountUp";
 import { DrawChart } from "@/components/ui/DrawChart";
-import { TestimonialCarousel } from "@/components/landing/TestimonialCarousel";
 import {
   buildLandingMetricCards,
   getLandingPublicMetrics,
 } from "@/features/landing/public-metrics";
 
+const USE_CASE_ICONS = [Car, Wrench, Building2] as const;
+
 export async function SocialProof() {
   const t = await getTranslations("socialProof");
   const live = await getLandingPublicMetrics();
-  const metrics = buildLandingMetricCards(live, {
-    accounts: t("metricLabels.accounts"),
-    vehicles: t("metricLabels.vehicles"),
-    records: t("metricLabels.records"),
-    workshops: t("metricLabels.workshops"),
-    locales: t("metricLabels.locales"),
-    freeVehicles: t("metricLabels.freeVehicles"),
-    plusVehicles: t("metricLabels.plusVehicles"),
-    plusAi: t("metricLabels.plusAi"),
-  });
-  const quotes = t.raw("quotes") as {
-    quote: string;
-    name: string;
-    role: string;
+  const metrics = live.hasActivity
+    ? buildLandingMetricCards(live, {
+        accounts: t("metricLabels.accounts"),
+        vehicles: t("metricLabels.vehicles"),
+        records: t("metricLabels.records"),
+        workshops: t("metricLabels.workshops"),
+        locales: t("metricLabels.locales"),
+        freeVehicles: t("metricLabels.freeVehicles"),
+        plusVehicles: t("metricLabels.plusVehicles"),
+        plusAi: t("metricLabels.plusAi"),
+      })
+    : [];
+  const useCases = t.raw("useCases") as {
+    title: string;
+    body: string;
   }[];
 
   return (
@@ -44,7 +47,7 @@ export async function SocialProof() {
             {t("eyebrow")}
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
-            {t("title")}
+            {live.hasActivity ? t("titleLive") : t("title")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
             {live.hasActivity ? t("subtitleLive") : t("subtitle")}
@@ -54,43 +57,65 @@ export async function SocialProof() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {metrics.map((m, i) => (
-            <Reveal
-              key={m.key}
-              delay={i * 70}
-              className="hover-glow landing-card rounded-2xl p-5"
-            >
-              <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground dark:text-white">
-                <CountUp
-                  value={m.value}
-                  prefix=""
-                  suffix={m.suffix ?? ""}
-                  durationMs={2000}
-                />
-              </p>
-              <p className="mt-2 text-sm text-muted dark:text-white/55">
-                {m.label}
-              </p>
-              {i === 0 ? (
-                <DrawChart className="mt-3 h-7 w-full text-accent" />
-              ) : null}
-            </Reveal>
-          ))}
-        </div>
+        {metrics.length > 0 ? (
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {metrics.map((m, i) => (
+              <Reveal
+                key={m.key}
+                delay={i * 70}
+                className="hover-glow landing-card rounded-2xl p-5"
+              >
+                <p className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-foreground dark:text-white">
+                  <CountUp
+                    value={m.value}
+                    prefix=""
+                    suffix={m.suffix ?? ""}
+                    durationMs={2000}
+                  />
+                </p>
+                <p className="mt-2 text-sm text-muted dark:text-white/55">
+                  {m.label}
+                </p>
+                {i === 0 ? (
+                  <DrawChart className="mt-3 h-7 w-full text-accent" />
+                ) : null}
+              </Reveal>
+            ))}
+          </div>
+        ) : null}
 
-        <Reveal delay={100}>
-          <TestimonialCarousel
-            quotes={quotes}
-            ariaLabel={t("carouselLabel")}
-          />
-        </Reveal>
+        <ul
+          className="mt-10 grid gap-4 md:grid-cols-3"
+          aria-label={t("useCasesLabel")}
+        >
+          {useCases.map((card, index) => {
+            const Icon = USE_CASE_ICONS[index] ?? Car;
+            return (
+              <Reveal
+                key={card.title}
+                as="li"
+                delay={index * 80}
+                className="hover-glow landing-card flex h-full flex-col rounded-2xl p-6"
+              >
+                <span className="feature-icon inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border/70 bg-surface-elevated text-accent">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                </span>
+                <h3 className="mt-4 font-[family-name:var(--font-display)] text-xl font-semibold">
+                  {card.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
+                  {card.body}
+                </p>
+              </Reveal>
+            );
+          })}
+        </ul>
 
-        <Reveal delay={120}>
-          <p className="mt-8 text-sm text-muted">
-            {live.hasActivity ? t("honestyNoteLive") : t("honestyNote")}
-          </p>
-        </Reveal>
+        {live.hasActivity ? (
+          <Reveal delay={120}>
+            <p className="mt-8 text-sm text-muted">{t("honestyNoteLive")}</p>
+          </Reveal>
+        ) : null}
       </div>
     </section>
   );

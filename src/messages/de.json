@@ -18,13 +18,11 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitaler Fahrzeugpass",
-    "headlineBefore": "Verkaufen Sie Ihr Auto für",
-    "headlineHighlight": "€500–1000 mehr.",
-    "subhead": "Haben Sie eine vollständige, verifizierte Akte beim Verkauf. Werkstätten nutzen sie für Kundenbindung. Flotten für Compliance.",
+    "headlineBefore": "Verkaufen Sie Ihr Auto",
+    "headlineHighlight": "mit Nachweis.",
+    "subhead": "Bewahren Sie eine vollständige digitale Historie Ihres Autos — Wartung, Reparaturen und Kilometerstand — und teilen Sie sie sofort, wenn es Zeit zum Verkauf ist.",
     "primaryCta": "Digitalen Pass holen",
     "secondaryCta": "Beispielbericht ansehen",
-    "benefitNote": "€500–1000 ist ein illustratives Szenario für dokumentierte Pflege — kein Preisversprechen. Nutzen Sie den Rechner unten.",
-    "benefitNoteCta": "Szenario ansehen",
     "trust": {
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",
@@ -75,8 +73,8 @@
     "analogy": "Sofortigen Wartungsnachweis teilen — private Dokumente bleiben privat.",
     "demoCta": "Interaktive Demo öffnen",
     "tagline": "Jeden Service belegen.",
-    "socialProof": "Für Fahrer, Werkstätten und Flotten in Serbien & Deutschland",
-    "benefitsLine": "Illustrativer Verkaufsvorteil · DSGVO-konform · EU-Hosting"
+    "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
+    "benefitsLine": "Verifizierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting"
   },
   "smartInsights": {
     "eyebrow": "AI Vehicle Assistant",
@@ -541,9 +539,10 @@
   },
   "socialProof": {
     "eyebrow": "Vertrauen",
-    "title": "Gebaut für Vertrauen beim Verkauf",
-    "subtitle": "Kapazität, die Sie heute haben — Free zum Start, Plus für die meisten Fahrer, Pro für erweiterte Anforderungen. Keine erfundenen Nutzerzahlen.",
-    "subtitleLive": "Live-Aktivität der Plattform — echte Konten, Fahrzeuge und Servicehistorie auf CarCare Digital. Die Zahlen wachsen mit der Community.",
+    "title": "Gebaut für Fahrer, Werkstätten & Flotten",
+    "titleLive": "Live-Aktivität der Plattform",
+    "subtitle": "Echte Produktfunktionen für Privatbesitzer, unabhängige Werkstätten und Mehrfahrzeug-Betreiber — keine erfundenen Nutzerzahlen oder Testimonials.",
+    "subtitleLive": "Live-Aggregate aus der Produktionsdatenbank — echte Konten, Fahrzeuge und Servicehistorie. Keine erfundenen Wachstumsprozente.",
     "regions": "Für Fahrer und Werkstätten in Serbien und Deutschland · EN · SR · DE",
     "metricLabels": {
       "accounts": "Fahrer- & Werkstattkonten",
@@ -555,83 +554,22 @@
       "plusVehicles": "Fahrzeuge bei Plus",
       "plusAi": "AI-Tipps / Monat bei Plus"
     },
-    "metrics": [
+    "useCasesLabel": "Für wen CarCare Digital gebaut ist",
+    "useCases": [
       {
-        "value": 1,
-        "suffix": "",
-        "label": "Fahrzeug bei Free"
+        "title": "Fahrer",
+        "body": "Wartung, Reparaturen und Kilometerstand in einem digitalen Pass — und verifizierte Historie teilen beim Verkauf, bei der Versicherung oder in der Werkstatt."
       },
       {
-        "value": 3,
-        "suffix": "",
-        "label": "Fahrzeuge bei Plus"
+        "title": "Werkstätten",
+        "body": "Nach jedem Besuch eine saubere digitale Spur hinterlassen. Kunden behalten die Akte auf dem Handy; Sie reduzieren Rückrufe „was wurde gemacht?“."
       },
       {
-        "value": 300,
-        "suffix": "+",
-        "label": "AI-Tipps / Monat bei Plus"
-      },
-      {
-        "value": 3,
-        "suffix": "",
-        "label": "Sprachen live (EN · SR · DE)"
+        "title": "Flotten",
+        "body": "Mehrere Fahrzeuge mit belegbaren Timelines für Compliance, Übergabe und schnellere Bewertung zwischen Märkten."
       }
     ],
-    "quotes": [
-      {
-        "quote": "Jeden Service in einer Timeline zu haben macht den Verkauf deutlich entspannter — Käufer vertrauen, was sie prüfen können.",
-        "name": "Privatbesitzer",
-        "role": "Frühes Feedback · Belgrad, Serbien"
-      },
-      {
-        "quote": "Ich habe endlich aufgehört, WhatsApp-Fotos alter Rechnungen zu durchsuchen. Alles liegt beim Auto.",
-        "name": "Privatbesitzer",
-        "role": "Frühes Feedback · Novi Sad, Serbien"
-      },
-      {
-        "quote": "Ein Pass-Link vor der Besichtigung hat eine halbe Stunde „haben Sie die Papiere?“ gespart.",
-        "name": "Privatbesitzer",
-        "role": "Frühes Feedback · Umgebung Belgrad"
-      },
-      {
-        "quote": "Wir möchten, dass Kunden mit der Historie schon auf dem Handy kommen. CarCare ist für diese Übergabe gebaut.",
-        "name": "Unabhängige Garage",
-        "role": "Werkstatt-Pilot · Novi Sad, Serbien"
-      },
-      {
-        "quote": "Nach dem Service bleibt eine saubere digitale Spur — weniger Rückrufe, was genau gemacht wurde.",
-        "name": "Werkstattinhaber",
-        "role": "Werkstatt-Pilot · Belgrad, Serbien"
-      },
-      {
-        "quote": "Erinnerungen bringen Autos zurück, ohne dass wir jedes Kennzeichen manuell hinterherlaufen.",
-        "name": "Serviceberater",
-        "role": "Werkstatt-Pilot · Serbien"
-      },
-      {
-        "quote": "Ein teilbarer Fahrzeugpass auf Deutsch und Englisch ist genau das, was wir brauchen, wenn Autos zwischen Märkten wechseln.",
-        "name": "Flottenkoordinator",
-        "role": "Frühes Feedback · Raum München, Deutschland"
-      },
-      {
-        "quote": "Ein Ort für Kilometerstand und Werkstattnotizen schlägt einen Ordner, der nie mit dem Auto reist.",
-        "name": "Händler-Ops",
-        "role": "Frühes Feedback · Österreich / Deutschland-Korridor"
-      },
-      {
-        "quote": "Wir bewerten Einheiten schneller, wenn Belege und Timeline sichtbar sind — weniger Rätselraten bei lückenhaften Heften.",
-        "name": "Flottenleitung",
-        "role": "Frühes Feedback · Süddeutschland"
-      },
-      {
-        "quote": "Ein Pass-Link vor der Besichtigung bedeutet weniger Papierfragen — Käufer konzentrieren sich aufs Auto.",
-        "name": "Privatbesitzer",
-        "role": "Frühes Feedback · Belgrad, Serbien"
-      }
-    ],
-    "honestyNote": "Zähler zeigen Plan-Kapazität, solange die Plattform noch ruhig ist — niemals erfundene Nutzerzahlen.",
-    "honestyNoteLive": "Zähler sind Live-Aggregate aus der Produktionsdatenbank (ohne personenbezogene Daten). Zitate sind frühes Pilot-Feedback aus Serbien und Deutschland.",
-    "carouselLabel": "Pilot-Feedback"
+    "honestyNoteLive": "Zähler sind Live-Aggregate aus der Produktionsdatenbank (ohne personenbezogene Daten)."
   },
   "partners": {
     "eyebrow": "Freunde & Partner",

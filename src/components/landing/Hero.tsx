@@ -44,20 +44,11 @@ export async function Hero() {
             {t("subhead")}
           </p>
 
-          <p className="animate-rise-delay-2 mt-4 max-w-md text-sm font-medium text-accent/90 dark:text-sky-200/90">
-            {t("socialProof")}
-          </p>
-          <p className="animate-rise-delay-2 mt-2 max-w-md text-center text-xs tracking-wide text-muted dark:text-white/45 sm:text-left">
+          <p className="animate-rise-delay-2 mt-4 max-w-md text-sm font-medium tracking-wide text-accent/90 dark:text-sky-200/90">
             {t("benefitsLine")}
           </p>
-          <p className="animate-rise-delay-2 mt-3 max-w-md text-xs leading-relaxed text-muted dark:text-white/40">
-            {t("benefitNote")}{" "}
-            <a
-              href="#resale-estimate"
-              className="font-semibold text-accent underline-offset-2 hover:underline"
-            >
-              {t("benefitNoteCta")}
-            </a>
+          <p className="animate-rise-delay-2 mt-2 max-w-md text-xs text-muted dark:text-white/45">
+            {t("socialProof")}
           </p>
 
           <div className="animate-rise-delay-3 mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -71,16 +62,16 @@ export async function Hero() {
               </span>
             </Link>
             <Link
-              href="/demo"
+              href="/sample"
               className="btn-ghost w-full border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
             >
-              {t("demoCta")}
+              {t("secondaryCta")}
             </Link>
             <Link
-              href="/sample"
+              href="/demo"
               className="text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:text-left"
             >
-              {t("secondaryCta")}
+              {t("demoCta")}
             </Link>
           </div>
 
