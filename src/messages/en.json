@@ -447,7 +447,7 @@
         "Vehicle-sale PDF report",
         "Featured marketplace listing"
       ],
-      "note": "These services are roadmap items or depend on partner integrations; they are not yet included in an active subscription or charged."
+      "note": "These services are still on the roadmap or depend on partner integrations; they are not yet included in an active subscription or charged for."
     },
     "comparison": {
       "title": "Compare Free, Plus, and Pro",
@@ -580,7 +580,7 @@
       },
       {
         "q": "Can I delete my data?",
-        "a": "Yes. You can remove vehicles, documents, and request account deletion from settings / support. We keep only what we must for legal or billing records, as described in the Privacy Policy."
+        "a": "Yes. You can remove vehicles and documents, and request account deletion from settings / support. We keep only what we must for legal or billing records, as described in the Privacy Policy."
       },
       {
         "q": "How do AI limits work?",

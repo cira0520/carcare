@@ -36,7 +36,7 @@
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",
       "ai": "AI Vehicle Insights mit Plus",
-      "encryption": "Verschlüsselte Dokumente in Transit & Ruhe",
+      "encryption": "Verschlüsselte Dokumente bei Übertragung und im Ruhezustand",
       "euHosting": "Hosting in der EU",
       "gdpr": "DSGVO-konforme Privatsphäre"
     },
@@ -50,7 +50,7 @@
       "status": "Historie bereit zum Teilen",
       "qrLabel": "QR scannen",
       "servicesTitle": "Serviceeinträge",
-      "privacy": "Käufer sehen die dokumentierte Historie, die Sie teilen — Ihr privates Konto und Dateien bleiben privat.",
+      "privacy": "Käufer sehen die dokumentierte Historie, die Sie teilen — Ihr privates Konto und Ihre Dateien bleiben privat.",
       "services": [
         {
           "date": "12. Mär",
@@ -162,7 +162,7 @@
       },
       "share": {
         "title": "Digitalen Pass teilen",
-        "description": "Erzeugen Sie einen QR-Code oder Link, damit Werkstatt oder Käufer die dokumentierte Historie sofort sehen."
+        "description": "Erzeugen Sie einen QR-Code oder Link, damit die Werkstatt oder der Käufer die dokumentierte Historie sofort sehen."
       }
     }
   },
@@ -446,7 +446,7 @@
         "PDF-Bericht zum Fahrzeugverkauf",
         "Hervorgehobenes Marketplace-Inserat"
       ],
-      "note": "Diese Leistungen sind Roadmap-Punkte oder hängen von Partner-Integrationen ab; sie sind noch nicht in einem aktiven Abo enthalten oder berechnet."
+      "note": "Diese Leistungen stehen noch auf der Roadmap oder hängen von Partner-Integrationen ab; sie sind weder in einem aktiven Abo enthalten noch berechnet."
     },
     "comparison": {
       "title": "Free, Plus und Pro vergleichen",
@@ -579,7 +579,7 @@
       },
       {
         "q": "Kann ich meine Daten löschen?",
-        "a": "Ja. Sie können Fahrzeuge und Dokumente entfernen und die Kontolöschung in den Einstellungen bzw. beim Support anfordern. Wir behalten nur, was wir für rechtliche oder Abrechnungszwecke müssen, wie in der Datenschutzerklärung beschrieben."
+        "a": "Ja. Sie können Fahrzeuge und Dokumente entfernen und die Kontolöschung in den Einstellungen bzw. beim Support anfordern. Wir speichern nur, was wir aus rechtlichen oder Abrechnungsgründen aufbewahren müssen, wie in der Datenschutzerklärung beschrieben."
       },
       {
         "q": "Wie funktionieren AI-Limits?",
@@ -832,7 +832,7 @@
         },
         {
           "title": "8. AI-Assistent",
-          "body": "Der Assistent liefert informative Hinweise auf Basis Ihrer Einträge und allgemeinen Fahrzeugwissens. Diese können unvollständig oder falsch sein.\n\nEr ersetzt keine Untersuchung oder Beratung durch eine qualifizierte Fachkraft und darf nicht für sicherheitsrelevante Entscheidungen zugrunde gelegt werden. Lassen Sie vermutete Mängel stets fachlich prüfen. Die AI-Nutzung unterliegt den Kontingenten Ihres Tarifs."
+          "body": "Der Assistent liefert informative Hinweise auf Basis Ihrer Einträge und Ihres allgemeinen Fahrzeugwissens. Diese können unvollständig oder falsch sein.\n\nEr ersetzt keine Untersuchung oder Beratung durch eine qualifizierte Fachkraft und darf nicht als Grundlage für sicherheitsrelevante Entscheidungen dienen. Lassen Sie vermutete Mängel stets fachlich prüfen. Die AI-Nutzung unterliegt den Kontingenten Ihres Tarifs."
         },
         {
           "title": "9. Verfügbarkeit und Support",
@@ -871,16 +871,16 @@
     "refund": {
       "eyebrow": "Rechtliches",
       "title": "Rückerstattungs- und Kündigungsrichtlinie",
-      "metaDescription": "Wie Kündigung, Widerruf und Rückerstattung bei CarCare Digital Abonnements funktionieren, einschließlich EU-Verbraucherrechten.",
+      "metaDescription": "Wie Kündigung, Widerruf und Rückerstattung bei CarCare-Digital-Abonnements funktionieren, einschließlich EU-Verbraucherrechten.",
       "updated": "Zuletzt aktualisiert: 5. August 2026",
       "paragraphs": [
-        "Diese Richtlinie erläutert, wie Sie ein CarCare Digital Abonnement kündigen, wann wir Beträge zurückerstatten und wie gesetzliche Verbraucherrechte gelten. Sie ist Teil unserer Nutzungsbedingungen.",
+        "Diese Richtlinie erläutert, wie Sie ein CarCare-Digital-Abonnement kündigen, wann wir Beträge zurückerstatten und wie gesetzliche Verbraucherrechte gelten. Sie ist Teil unserer Nutzungsbedingungen.",
         "Gewährt das Verbraucherrecht Ihres Landes weitergehende Rechte als diese Richtlinie, gelten diese Rechte vorrangig."
       ],
       "sections": [
         {
           "title": "1. Anwendungsbereich",
-          "body": "Diese Richtlinie gilt für bezahlte CarCare Digital Tarife: Plus und Pro für private Fahrer sowie Business für Werkstätten, Händler, Mietwagenunternehmen und Flotten. Sie gilt für Kartenzahlungen über unseren Zahlungsdienstleister und, sofern angeboten, für manuelle oder Krypto-Aktivierungen.\n\nDer Free-Tarif ist kostenfrei; für die Free-Nutzung selbst besteht daher kein Erstattungsanspruch."
+          "body": "Diese Richtlinie gilt für bezahlte CarCare-Digital-Tarife: Plus und Pro für private Fahrer sowie Business für Werkstätten, Händler, Mietwagenunternehmen und Flotten. Sie gilt für Kartenzahlungen über unseren Zahlungsdienstleister und, sofern angeboten, für manuelle oder Krypto-Aktivierungen.\n\nDer Free-Tarif ist kostenfrei; für die Free-Nutzung selbst besteht daher kein Erstattungsanspruch."
         },
         {
           "title": "2. So funktioniert die Abrechnung",
@@ -2013,7 +2013,7 @@
     "emptyMileage": "Noch keine Kilometerstände.",
     "emptyService": "Noch keine Servicehistorie veröffentlicht.",
     "emptyMaintenance": "Keine aktiven Wartungserinnerungen.",
-    "footerTrust": "Geteilt über den CarCare Digital Fahrzeugpass.",
+    "footerTrust": "Geteilt über den CarCare-Digital-Fahrzeugpass.",
     "photoCount": "{count} Fotos",
     "demoBannerTitle": "Demo-Fahrzeugpass",
     "demoBannerBody": "Dies ist eine Beispiel-Passseite — dieselbe Ansicht, die Käufer oder Werkstätten beim QR-Scan sehen.",
@@ -2158,7 +2158,7 @@
   },
   "billing": {
     "title": "Abrechnung & Pläne",
-    "subtitle": "Verwalten Sie Ihr CarCare Digital Abonnement.",
+    "subtitle": "Verwalten Sie Ihr CarCare-Digital-Abonnement.",
     "currentPlan": "Aktueller Plan",
     "priceLine": "€{price} / Monat",
     "status": "Abonnementstatus: {status}",

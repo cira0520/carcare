@@ -20,7 +20,7 @@
     "badge": "Digitalni pasoš vozila",
     "headlineBefore": "Prodaj auto sa istorijom",
     "headlineHighlight": "kojoj kupac veruje.",
-    "tagline": "Dokazi svaki servis.",
+    "tagline": "Dokaži svaki servis.",
     "subhead": "Napravi digitalni pasoš vozila sa servisnim zapisima, kilometražom, dokumentima i istorijom održavanja. Podeli ga odmah sa kupcima putem linka ili QR koda.",
     "primaryCta": "Napravi besplatni pasoš",
     "secondaryCta": "Pogledaj primer pasoša",
@@ -162,7 +162,7 @@
       },
       "share": {
         "title": "Podelite digitalni pasoš",
-        "description": "Generiši QR ili link da servis ili kupac odmah vidi dokumentovanu istoriju."
+        "description": "Generišite QR ili link da servis ili kupac odmah vidi dokumentovanu istoriju."
       }
     }
   },
@@ -231,8 +231,8 @@
   "forWorkshops": {
     "eyebrow": "Za servise · B2B",
     "title": "Digitalni pult za boks — ne još jedna fascikla papira",
-    "subtitle": "Radni nalozi, vozila klijenata i podsetnici u jednom portal-u. Vlasniku ostavi čistu digitalnu istoriju posle svake posete.",
-    "b2bNote": "Business od €{price} mesečno za servise, auto-placeve, rent-a-car i flote — više zaposlenih, vozila, klijenti i radni nalozi.",
+    "subtitle": "Radni nalozi, vozila klijenata i podsetnici u jednom portalu. Vlasniku ostavite čistu digitalnu istoriju posle svake posete.",
+    "b2bNote": "Business od €{price} mesečno za servise, auto-placeve, rent-a-car i flote — više zaposlenih, vozila, klijenata i radnih naloga.",
     "primaryCta": "Otvori nalog za servis",
     "secondaryCta": "Pričajmo o B2B saradnji",
     "desk": {
@@ -282,7 +282,7 @@
       },
       "qr": {
         "title": "QR istorija vozila",
-        "description": "Podeli link ili QR sa dokumentovanom istorijom kad prodaješ, osiguravaš ili ideš u servis."
+        "description": "Podelite link ili QR sa dokumentovanom istorijom kad prodajete, osiguravate ili idete u servis."
       }
     }
   },
@@ -446,7 +446,7 @@
         "Prodajni PDF izveštaj",
         "Isticanje oglasa"
       ],
-      "note": "Ove usluge su roadmap / zavise od partnerskih integracija; nisu još uključene u aktivnu pretplatu niti naplaćene."
+      "note": "Ove usluge su još na roadmapu ili zavise od partnerskih integracija; nisu još uključene u aktivnu pretplatu niti naplaćene."
     },
     "comparison": {
       "title": "Uporedite Free, Plus i Pro",
@@ -564,7 +564,7 @@
       },
       {
         "title": "QR pasoš vozila",
-        "body": "Podeli link ili QR za kupca — bez deljenja prijave."
+        "body": "Podelite link ili QR za kupca — bez deljenja prijave."
       }
     ]
   },
@@ -616,7 +616,7 @@
     "useCases": [
       {
         "title": "Vozači",
-        "body": "Držite održavanje, popravke i kilometražu u jednom digitalnom pasošu — pa podelite dokumentovanu istorijuu kad prodajete, osiguravate ili idete u servis."
+        "body": "Držite održavanje, popravke i kilometražu u jednom digitalnom pasošu — pa podelite dokumentovanu istoriju kad prodajete, osiguravate ili idete u servis."
       },
       {
         "title": "Radionice",
@@ -668,7 +668,7 @@
         },
         {
           "title": "Za servise, prodavce i flote",
-          "body": "Business nalozi dobijaju dosijei klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, korist imaju obe strane: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
+          "body": "Business nalozi dobijaju dosijee klijenata i vozila, radne naloge, kalendar, šablone za komunikaciju preko email-a i messaging kanala, mesta za tim i javnu stranicu servisa.\n\nKada servis potvrdi zapis na vozilu klijenta, korist imaju obe strane: klijent dobija proverljivu istoriju, a kvalitet rada servisa ostaje vezan za vozilo i posle predaje."
         },
         {
           "title": "Marketplace zasnovan na dokazima",
@@ -3522,18 +3522,18 @@
         "title": "Vlasnik radionice",
         "points": [
           "Digitalizuj servisne zapise posle svake posete",
-          "Ostavi vlasniku čist digitalni trag",
+          "Ostavite vlasniku čist digitalni trag",
           "Podsetnici koji vraćaju automobile"
         ],
         "cta": "Business nalog",
         "href": "/register?intent=workshop"
       },
       {
-        "title": "Flote i dilers",
+        "title": "Flote i dileri",
         "points": [
-          "Prati više vozila na jednom mestu",
+          "Pratite više vozila na jednom mestu",
           "Istorija sa dokazima za svaku jedinicu",
-          "Razgovaraj o Business / Enterprise"
+          "Razgovarajte o Business / Enterprise"
         ],
         "cta": "Kontaktiraj nas",
         "href": "/contact"
