@@ -119,14 +119,14 @@ export function HeroDashboard({ labels }: HeroDashboardProps) {
             value={
               <>
                 €
-                <CountUp value={1240} className="tabular-nums" />
+                <CountUp value={2140} className="tabular-nums" />
               </>
             }
             Icon={Wallet}
           />
           <Metric
             label={labels.metricDue}
-            value={<CountUp value={1} className="tabular-nums" />}
+            value={<CountUp value={3} className="tabular-nums" />}
             Icon={TriangleAlert}
           />
         </div>

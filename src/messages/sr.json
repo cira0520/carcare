@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CarCare Digital — Digitalni pasoš vašeg vozila",
-    "description": "Digitalni pasoš za auto: proverena istorija servisa, kilometraža i vlasništvo na jednom mestu. Podelite dokaz o održavanju kad prodajete, osiguravate ili idete u servis.",
+    "description": "Digitalni pasoš za auto: dokumentovana istorija servisa, kilometraža i vlasništvo na jednom mestu. Podelite dokaz o održavanju kad prodajete, osiguravate ili idete u servis.",
     "ogImageAlt": "CarCare Digital — digitalni pasoš vozila"
   },
   "nav": {
@@ -25,9 +25,9 @@
     "primaryCta": "Napravi besplatni pasoš",
     "secondaryCta": "Pogledaj primer pasoša",
     "socialProof": "Napravljeno za vozače, radionice i flote",
-    "benefitsLine": "Proverena istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
+    "benefitsLine": "Dokumentovana istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
     "benefits": [
-      "Proverena istorija",
+      "Dokumentovana istorija",
       "Bezbedno deljenje",
       "GDPR-ready",
       "Hostovano u EU"
@@ -50,7 +50,7 @@
       "status": "Istorija spremna za deljenje",
       "qrLabel": "Skeniraj QR",
       "servicesTitle": "Servisni unosi",
-      "privacy": "Kupci vide proverenu istoriju — privatni nalog i fajlovi ostaju privatni.",
+      "privacy": "Kupci vide dokumentovanu istoriju koju deliš — privatni nalog i fajlovi ostaju privatni.",
       "services": [
         {
           "date": "12. mar",
@@ -96,17 +96,17 @@
     },
     "preview": {
       "eyebrow": "Garaža",
-      "vehicle": "Volkswagen Golf",
-      "meta": "2018 · 98.400 km",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · 124.500 km",
       "statusGood": "U redu",
       "lastService": "Poslednji servis",
       "lastServiceValue": "Ulje + filteri · 12. mar",
       "costs": "Ukupni troškovi",
-      "costsValue": "€1.240",
+      "costsValue": "€2.140",
       "ai": "AI uvidi za vozilo",
       "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis.",
       "passport": "QR pasoš",
-      "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
+      "passportHint": "Podelite dokumentovanu istoriju jednim skeniranjem"
     },
     "analogy": "Podeli trenutni dokaz održavanja — privatni dokumenti ostaju privatni.",
     "demoCta": "Isprobaj interaktivni demo"
@@ -162,7 +162,7 @@
       },
       "share": {
         "title": "Podelite digitalni pasoš",
-        "description": "Generišite QR kod ili link — servis ili kupac odmah vidi celu istoriju."
+        "description": "Generiši QR ili link da servis ili kupac odmah vidi dokumentovanu istoriju."
       }
     }
   },
@@ -175,12 +175,12 @@
       "window": "Dashboard",
       "greeting": "Pregled",
       "fleet": "Tvoja garaža na prvi pogled",
-      "metricVehicles": "Vozila|2",
-      "metricCosts": "Troškovi YTD|€1,240",
-      "metricDue": "Uskoro|1",
-      "car": "Volkswagen Golf",
+      "metricVehicles": "Vozila|1",
+      "metricCosts": "Troškovi YTD|€2.140",
+      "metricDue": "Uskoro|3",
+      "car": "BMW 520d",
       "status": "U redu",
-      "carMeta": "2018 · 98.400 km"
+      "carMeta": "2019 · 124.500 km"
     },
     "serviceBook": {
       "caption": "Digitalna servisna knjižica",
@@ -219,7 +219,7 @@
     },
     "passport": {
       "heading": "Pasoš vozila za deljenje",
-      "body": "Link i QR sa proverenom istorijom — privatni fajlovi ostaju privatni.",
+      "body": "Link i QR spremni za kupca sa dokumentovanom istorijom — privatni fajlovi ostaju privatni.",
       "share": "U pravoj aplikaciji dodirni QR da kopiraš ili podeliš"
     },
     "ai": {
@@ -262,7 +262,7 @@
   "features": {
     "eyebrow": "Platforma",
     "title": "Sve o vašem vozilu. Na jednom mestu.",
-    "subtitle": "Ne samo skladište — pouzdana hronologija koja pomaže da prodate skuplje i ne zaboravite servis.",
+    "subtitle": "Ne samo skladište — pouzdan timeline koji pomaže da prodaješ sa više poverenja i manje pitanja, i da ne propustiš servis.",
     "items": {
       "serviceBook": {
         "title": "Digitalna servisna knjižica",
@@ -282,7 +282,7 @@
       },
       "qr": {
         "title": "QR istorija vozila",
-        "description": "Podelite verifikovanu istoriju linkom ili QR kodom pri prodaji, osiguranju ili servisu."
+        "description": "Podeli link ili QR sa dokumentovanom istorijom kad prodaješ, osiguravaš ili ideš u servis."
       }
     }
   },
@@ -320,7 +320,7 @@
     "costsValue": "€2.140 YTD",
     "costsHint": "Gorivo, servis i osiguranje u jednoj liniji trenda.",
     "passportTitle": "QR pasoš vozila",
-    "passportBody": "Podelite proverenu istoriju sa kupcem ili servisom — bez prijave i privatnih fajlova.",
+    "passportBody": "Podeli dokumentovanu istoriju sa kupcem ili servisom — bez izlaganja prijave ili privatnih fajlova.",
     "passportShare": "Istorija jednim skeniranjem",
     "passportSafe": "Vi kontrolišete šta je javno",
     "ctaDemo": "Otvori interaktivni demo",
@@ -380,7 +380,7 @@
           "Osnovna istorija servisa",
           "Podsetnici za održavanje",
           "Dokumenta do 100 MB",
-          "10 AI pitanja / mesec"
+          "10 AI uvida / mesec"
         ]
       },
       "premium": {
@@ -394,7 +394,7 @@
           "PDF izvoz",
           "Neograničeni podsetnici",
           "Dokumenta do 5 GB",
-          "300 AI pitanja / mesec"
+          "300 AI uvida / mesec"
         ]
       },
       "pro": {
@@ -404,7 +404,7 @@
         "description": "Za više vozila i naprednu analizu.",
         "features": [
           "Neograničen broj vozila",
-          "1000 AI saveta / mesec",
+          "1000 AI uvida / mesec",
           "Dokumenta (20 GB)",
           "Napredni AI kontekst",
           "Analiza troškova i PDF",
@@ -478,7 +478,7 @@
           "pro": "20 GB"
         },
         {
-          "label": "AI saveti / mesec",
+          "label": "AI uvidi / mesec",
           "free": "10",
           "plus": "300",
           "pro": "1000"
@@ -583,7 +583,7 @@
       },
       {
         "q": "Kako rade AI limiti?",
-        "a": "Free ima 10 AI saveta po kalendarskom mesecu. Plus 300, Pro 1000. Neiskorišćeni saveti se ne prenose. Limiti se resetuju početkom meseca."
+        "a": "Free ima 10 AI uvida po kalendarskom mesecu. Plus 300, Pro 1000. Neiskorišćeni saveti se ne prenose. Limiti se resetuju početkom meseca."
       },
       {
         "q": "Da li je QR istorija bezbedna za deljenje?",
@@ -610,13 +610,13 @@
       "locales": "Jezika uživo (EN · SR · DE)",
       "freeVehicles": "Vozilo na Free",
       "plusVehicles": "Vozila na Plus",
-      "plusAi": "AI saveta / mesec na Plus"
+      "plusAi": "AI uvidi / mesec na Plus"
     },
     "useCasesLabel": "Za koga je CarCare Digital",
     "useCases": [
       {
         "title": "Vozači",
-        "body": "Držite održavanje, popravke i kilometražu u jednom digitalnom pasošu — pa podelite proverenu istoriju kad prodajete, osiguravate ili idete u servis."
+        "body": "Držite održavanje, popravke i kilometražu u jednom digitalnom pasošu — pa podelite dokumentovanu istorijuu kad prodajete, osiguravate ili idete u servis."
       },
       {
         "title": "Radionice",
@@ -3013,8 +3013,8 @@
     "subtitle": "CarCare Digital je digitalni pasoš vašeg vozila — prodajte uz dokaz, potvrdite održavanje i nikad ne propustite sledeći servis.",
     "items": {
       "resale": {
-        "title": "Istorija spremna za kupca kad prodaješ",
-        "description": "Čist, deljiv timeline pomaže kupcu da proveri negu — bez obećanja više cene."
+        "title": "Prodajte sa više poverenja i manje pitanja",
+        "description": "Čist, deljiv timeline pomaže kupcu da razume istoriju nege — bez obećanja više cene."
       },
       "proof": {
         "title": "Dokaz održavanja",
@@ -3553,7 +3553,7 @@
       "Više pitanja i nesigurnosti"
     ],
     "withItems": [
-      "Provereni servisni zapisi",
+      "Evidentirana servisna istorija",
       "Istorija kilometraže",
       "Dokumenti o održavanju",
       "Kompletan timeline vozila",
