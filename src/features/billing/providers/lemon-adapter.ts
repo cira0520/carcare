@@ -1,5 +1,4 @@
 import { createHmac, timingSafeEqual } from "crypto";
-import type { BillingInterval, PaidPlan } from "@/features/billing/plans";
 import { resolveLemonConfig } from "@/features/billing/lemon-config";
 import { lemonFetch, parseLemonSubscription } from "@/features/billing/lemon";
 import { getLemonVariantId } from "@/features/billing/plans";
@@ -202,6 +201,19 @@ export const lemonAdapter: PaymentProviderAdapter = {
         const isB2b = custom.tenant === "b2b" || Boolean(workshopId);
 
         if (isB2b) {
+          if (!ended) {
+            const { mapLemonB2bVariantToPlan } = await import("./plan-mapping");
+            const mapped = await mapLemonB2bVariantToPlan(sub.variantId);
+            if (!mapped.ok) {
+              await finishBillingEvent({
+                provider: "lemonsqueezy",
+                eventId,
+                ok: false,
+                errorMessage: mapped.error,
+              });
+              return { ok: false, error: mapped.error };
+            }
+          }
           await syncSubscriptionToWorkshop({
             workshopId,
             customerId: sub.customerId,
@@ -213,15 +225,18 @@ export const lemonAdapter: PaymentProviderAdapter = {
                 },
           });
         } else if (userId || sub.customerId) {
-          let planId: PaidPlan | string = "premium";
-          if (sub.plan === "pro") planId = "pro";
-          else if (sub.plan === "premium" || sub.plan === "plus") planId = "premium";
-          else {
-            const { planFromLemonVariantId } = await import(
-              "@/features/billing/plans"
-            );
-            planId = await planFromLemonVariantId(sub.variantId);
-            if (planId === "free") planId = "premium";
+          // Entitlement plan comes ONLY from configured variant allowlist.
+          // Never trust custom_data.plan / fuzzy defaults.
+          const { mapLemonB2cVariantToPlan } = await import("./plan-mapping");
+          const mapped = await mapLemonB2cVariantToPlan(sub.variantId);
+          if (!ended && !mapped.ok) {
+            await finishBillingEvent({
+              provider: "lemonsqueezy",
+              eventId,
+              ok: false,
+              errorMessage: mapped.error,
+            });
+            return { ok: false, error: mapped.error };
           }
 
           await upsertSubscriptionFromProvider({
@@ -230,7 +245,7 @@ export const lemonAdapter: PaymentProviderAdapter = {
             providerCustomerId: sub.customerId,
             providerSubscriptionId: sub.id,
             providerVariantId: sub.variantId,
-            planId,
+            planId: mapped.ok ? mapped.plan : "free",
             status,
             cancelAtPeriodEnd: ended ? true : false,
             canceledAt: ended ? new Date() : null,

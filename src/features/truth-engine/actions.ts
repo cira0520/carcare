@@ -9,6 +9,7 @@ import {
   resolveVehicleConflict,
   refreshVehicleTruthCache,
 } from "@/features/truth-engine";
+import { getVehicleForUser } from "@/features/vehicles/service";
 
 export async function refreshTruthAction(formData: FormData): Promise<void> {
   const user = await getSessionUser();
@@ -16,6 +17,9 @@ export async function refreshTruthAction(formData: FormData): Promise<void> {
   const vehicleId = String(formData.get("vehicleId") || "");
   const locale = String(formData.get("locale") || "en");
   if (!vehicleId) return;
+  // Never refresh another user's vehicle cache from a client-supplied id.
+  const owned = await getVehicleForUser(user.id, vehicleId);
+  if (!owned) return;
   await refreshVehicleTruthCache(vehicleId, locale);
   revalidatePath(`/${locale}/app/vehicles/${vehicleId}`);
   revalidatePath(`/${locale}/app/vehicles/${vehicleId}/truth`);

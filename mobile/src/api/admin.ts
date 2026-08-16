@@ -121,8 +121,59 @@ export async function logout(): Promise<void> {
   }
 }
 
-export function adminBootstrapUrl(locale = "en", accessToken?: string): string {
-  const base = `${getApiBaseUrl()}/api/v1/admin/session/bootstrap?locale=${encodeURIComponent(locale)}`;
-  if (!accessToken) return base;
-  return `${base}&access_token=${encodeURIComponent(accessToken)}`;
+/**
+ * Mint a short-lived single-use bootstrap ticket (Bearer session required).
+ * Never put the long-lived admin session token in a URL.
+ */
+export async function createAdminBootstrapTicket(
+  locale = "en",
+): Promise<{ ticket: string; exchangeUrl: string }> {
+  const result = await adminApiFetch<{
+    ticket: string;
+    exchangePath: string;
+  }>("/api/v1/admin/session/bootstrap/ticket", {
+    method: "POST",
+    body: JSON.stringify({ locale }),
+  });
+  return {
+    ticket: result.ticket,
+    exchangeUrl: `${getApiBaseUrl()}${result.exchangePath || "/api/v1/admin/session/bootstrap"}`,
+  };
+}
+
+/** @deprecated Query-string access tokens are rejected server-side. */
+export function adminBootstrapUrl(locale = "en"): string {
+  return `${getApiBaseUrl()}/api/v1/admin/session/bootstrap?locale=${encodeURIComponent(locale)}`;
+}
+
+/**
+ * HTML document that auto-POSTs the one-time ticket (WebView-safe; no token in URL).
+ */
+export function adminBootstrapExchangeHtml(
+  exchangeUrl: string,
+  ticket: string,
+  locale = "en",
+): string {
+  const safeUrl = exchangeUrl.replace(/"/g, "&quot;");
+  const safeTicket = ticket
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+  const safeLocale = locale.replace(/"/g, "&quot;");
+  return `<!DOCTYPE html>
+<html lang="${safeLocale}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarCare Admin</title>
+</head>
+<body>
+  <p>Opening admin panel…</p>
+  <form id="ex" method="POST" action="${safeUrl}">
+    <input type="hidden" name="ticket" value="${safeTicket}" />
+    <input type="hidden" name="locale" value="${safeLocale}" />
+  </form>
+  <script>document.getElementById("ex").submit();</script>
+</body>
+</html>`;
 }

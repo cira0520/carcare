@@ -84,6 +84,32 @@ export const platformAdminSessions = pgTable(
   ],
 );
 
+/** Short-lived single-use tickets for WebView → cookie session exchange. */
+export const platformAdminBootstrapTickets = pgTable(
+  "platform_admin_bootstrap_tickets",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => randomUUID()),
+    adminId: uuid("admin_id")
+      .notNull()
+      .references(() => platformAdmins.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull(),
+    locale: varchar("locale", { length: 5 }).notNull().default("en"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    uniqueIndex("platform_admin_bootstrap_tickets_hash_uidx").on(
+      table.tokenHash,
+    ),
+    index("platform_admin_bootstrap_tickets_admin_idx").on(table.adminId),
+  ],
+);
+
 export const platformAdminLoginAttempts = pgTable(
   "platform_admin_login_attempts",
   {

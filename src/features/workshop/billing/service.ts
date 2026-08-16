@@ -143,11 +143,17 @@ export async function syncSubscriptionToWorkshop(input: {
     return true;
   }
 
-  let plan: WorkshopPlan =
-    (await workshopPlanFromLemonVariantId(sub.variantId)) ?? "starter";
-  if (sub.plan && isB2bPaidPlan(sub.plan)) {
-    plan = sub.plan;
+  const mapped = await workshopPlanFromLemonVariantId(sub.variantId);
+  // Fail closed: do not trust custom_data.plan or default to starter/business.
+  if (!mapped) {
+    console.error("syncSubscriptionToWorkshop: unknown lemon variant", {
+      workshopId,
+      variantId: sub.variantId,
+      subId: sub.id,
+    });
+    return false;
   }
+  const plan: WorkshopPlan = mapped;
 
   await db
     .update(workshops)

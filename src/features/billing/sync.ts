@@ -72,12 +72,16 @@ export async function syncSubscriptionToUser(input: {
     return;
   }
 
-  let plan: UserPlan = await planFromLemonVariantId(sub.variantId);
-  if (plan === "free" && sub.plan === "pro") plan = "pro";
-  if (plan === "free" && (sub.plan === "premium" || sub.plan === "plus")) {
-    plan = "premium";
+  const plan: UserPlan = await planFromLemonVariantId(sub.variantId);
+  // Fail closed: unknown Lemon variant must not grant Premium.
+  if (plan === "free") {
+    console.error("syncSubscriptionToUser: unknown lemon variant", {
+      userId,
+      variantId: sub.variantId,
+      subId: sub.id,
+    });
+    return;
   }
-  if (plan === "free") plan = "premium";
 
   await db
     .update(users)

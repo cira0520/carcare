@@ -1,6 +1,10 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import type { BillingInterval, PaidPlan } from "@/features/billing/plans";
 import { getAppBaseUrl } from "./config";
+import {
+  fastSpringProductPathFor,
+  mapFastSpringProductToPlan,
+} from "./plan-mapping";
 import { mapFastSpringStatus } from "./status";
 import {
   beginBillingEvent,
@@ -68,10 +72,7 @@ function productPathFor(
   plan: PaidPlan,
   interval: BillingInterval,
 ): string | null {
-  if (plan === "premium") {
-    return interval === "yearly" ? cfg.premiumYearly : cfg.premiumMonthly;
-  }
-  return interval === "yearly" ? cfg.proYearly : cfg.proMonthly;
+  return fastSpringProductPathFor(plan, interval, cfg);
 }
 
 async function fastspringFetch<T>(
@@ -137,19 +138,6 @@ export function verifyFastSpringSignature(
   } catch {
     return false;
   }
-}
-
-function planFromProductPath(path: string | null | undefined): PaidPlan {
-  const cfg = resolveFastSpringConfig();
-  const p = (path || "").toLowerCase();
-  if (
-    (cfg.proMonthly && p === cfg.proMonthly.toLowerCase()) ||
-    (cfg.proYearly && p === cfg.proYearly.toLowerCase()) ||
-    p.includes("pro")
-  ) {
-    return "pro";
-  }
-  return "premium";
 }
 
 type FsEvent = {
@@ -294,13 +282,12 @@ export const fastspringAdapter: PaymentProviderAdapter = {
       if (begun === "duplicate") continue;
 
       try {
+        // Only trust provider product path — never tags.plan / client plan names.
         const productPath =
           (data.product as string) ||
           ((data.items as Array<{ product?: string }>)?.[0]?.product) ||
           null;
-        const planId = planFromProductPath(
-          productPath || tags.plan || null,
-        ) as PaidPlan;
+        const mapped = mapFastSpringProductToPlan(productPath);
 
         const rawStatus = String(
           data.state || data.subscriptionState || "active",
@@ -334,6 +321,20 @@ export const fastspringAdapter: PaymentProviderAdapter = {
               ? String(account.id || account.account || "") || null
               : null;
 
+        const grantsPaid =
+          status === "active" ||
+          status === "past_due";
+
+        if (grantsPaid && !mapped.ok) {
+          await finishBillingEvent({
+            provider: "fastspring",
+            eventId,
+            ok: false,
+            errorMessage: mapped.error,
+          });
+          continue;
+        }
+
         if (resolvedUserId || subId) {
           await upsertSubscriptionFromProvider({
             userId: resolvedUserId,
@@ -342,7 +343,8 @@ export const fastspringAdapter: PaymentProviderAdapter = {
             providerSubscriptionId: subId ? String(subId) : null,
             providerOrderId: data.order ? String(data.order) : null,
             providerProductId: productPath,
-            planId: (tags.plan as PaidPlan) || planId,
+            // Fail-closed: only allowlisted product paths set a paid plan.
+            planId: mapped.ok ? mapped.plan : "free",
             status,
             cancelAtPeriodEnd:
               eventType === "subscription.canceled" ? true : false,

@@ -6,7 +6,7 @@ import {
   type SubscriptionStatus,
 } from "@/lib/db/schema/subscriptions";
 import { users, type UserPlan } from "@/lib/db/schema/users";
-import { isPaidPlan, normalizeUserPlan } from "@/features/billing/plans";
+import { isPaidPlan } from "@/features/billing/plans";
 import { effectiveUserPlan } from "@/features/billing/plan-membership";
 import { statusGrantsEntitlements } from "./status";
 import type { NormalizedSubscriptionUpdate } from "./types";
@@ -72,11 +72,14 @@ export async function upsertSubscriptionFromProvider(
 
   const db = await getDb();
   const now = new Date();
-  const planId = isPaidPlan(update.planId)
-    ? update.planId
-    : normalizeUserPlan(update.planId) === "pro"
-      ? "pro"
-      : "premium";
+  // Fail closed: never invent a paid plan from unknown / client plan strings.
+  if (!isPaidPlan(update.planId) && statusGrantsEntitlements(update.status, {
+    cancelAtPeriodEnd: update.cancelAtPeriodEnd,
+    periodEnd: update.currentPeriodEnd,
+  })) {
+    throw new Error("UNKNOWN_PROVIDER_PLAN");
+  }
+  const planId = isPaidPlan(update.planId) ? update.planId : "free";
 
   let existingId: string | null = null;
   if (update.providerSubscriptionId) {
@@ -186,11 +189,10 @@ async function applySubscriptionEntitlements(
 
   let plan: UserPlan = "free";
   if (grants) {
-    plan = isPaidPlan(update.planId)
-      ? update.planId
-      : normalizeUserPlan(update.planId) === "pro"
-        ? "pro"
-        : "premium";
+    if (!isPaidPlan(update.planId)) {
+      throw new Error("UNKNOWN_PROVIDER_PLAN");
+    }
+    plan = update.planId;
   }
 
   await db

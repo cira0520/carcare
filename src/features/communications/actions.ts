@@ -16,6 +16,7 @@ import {
   seedSystemTemplates,
 } from "./service/templates";
 import { updateCommSettings, getOrCreateCommSettings } from "./service/settings";
+import { getMessage } from "./service/messages";
 import {
   generateCommMessage,
   translateCommMessage,
@@ -241,7 +242,14 @@ export async function retryMessageAction(formData: FormData): Promise<void> {
   const workshopId = String(formData.get("workshopId") || "");
   const messageId = String(formData.get("messageId") || "");
   await requireWorkshopPermission(user.id, workshopId, "communications.write");
-  await dispatchMessage(messageId);
+
+  // Bind the message to the authorized workshop before dispatch (IDOR guard).
+  const message = await getMessage(workshopId, messageId);
+  if (!message || message.workshopId !== workshopId) {
+    throw new Error("MESSAGE_NOT_FOUND");
+  }
+
+  await dispatchMessage(message.id);
   redirect(`/${locale}/workshop/communications/history`);
 }
 
@@ -284,7 +292,21 @@ export async function generateMessageAiAction(
   return { ok: true, text: result.text };
 }
 
+/**
+ * Seed workshop communications settings/templates.
+ * Requires an authenticated session with communications.read on the workshop.
+ * The workshopId must match the caller's authorized workshop — never trust
+ * an unauthenticated client-supplied id.
+ */
 export async function ensureCommBootstrap(workshopId: string): Promise<void> {
+  const user = await getSessionUser();
+  if (!user) throw new Error("unauthorized");
+  if (!workshopId.trim()) throw new Error("WORKSHOP_FORBIDDEN");
+  await requireWorkshopPermission(
+    user.id,
+    workshopId,
+    "communications.read",
+  );
   await getOrCreateCommSettings(workshopId);
   await seedSystemTemplates(workshopId);
 }

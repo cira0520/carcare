@@ -5,6 +5,7 @@ import {
   refreshVehicleTruthCache,
   buildAiTruthContext,
 } from "@/features/truth-engine";
+import { getVehicleForUser } from "@/features/vehicles/service";
 
 type RouteParams = {
   params: Promise<{ id: string }>;
@@ -19,6 +20,10 @@ export async function GET(request: Request, { params }: RouteParams) {
   const locale = url.searchParams.get("locale") || "en";
   const refresh = url.searchParams.get("refresh") === "1";
   const ai = url.searchParams.get("ai") === "1";
+
+  // Authorize ownership before any cache refresh / DB writes.
+  const owned = await getVehicleForUser(auth.user.id, id);
+  if (!owned) return jsonError("not_found", 404, "Vehicle not found");
 
   if (refresh) {
     await refreshVehicleTruthCache(id, locale);

@@ -10,22 +10,19 @@ import {
 } from "react-native";
 import { WebView } from "react-native-webview";
 import { useAuth } from "../../src/auth/AuthContext";
-import { adminBootstrapUrl } from "../../src/api/admin";
+import {
+  adminBootstrapExchangeHtml,
+  createAdminBootstrapTicket,
+} from "../../src/api/admin";
 import { getAdminToken, getApiBaseUrl } from "../../src/api/client";
 import { colors, spacing } from "../../src/theme";
 
 export default function AdminPanelScreen() {
   const router = useRouter();
   const { admin, signOut } = useAuth();
-  const [token, setToken] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    void (async () => {
-      setToken(await getAdminToken());
-      setReady(true);
-    })();
-  }, []);
+  const [exchangeHtml, setExchangeHtml] = useState<string | null>(null);
+  const [bootstrapError, setBootstrapError] = useState<string | null>(null);
 
   const locale = useMemo(() => {
     const raw = (admin as { locale?: string } | null)?.locale;
@@ -33,7 +30,35 @@ export default function AdminPanelScreen() {
     return "en";
   }, [admin]);
 
-  const bootstrapUrl = adminBootstrapUrl(locale, token ?? undefined);
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const token = await getAdminToken();
+      if (!token) {
+        if (!cancelled) {
+          setReady(true);
+          setBootstrapError("missing_token");
+        }
+        return;
+      }
+      try {
+        const { ticket, exchangeUrl } = await createAdminBootstrapTicket(locale);
+        if (cancelled) return;
+        setExchangeHtml(
+          adminBootstrapExchangeHtml(exchangeUrl, ticket, locale),
+        );
+        setReady(true);
+      } catch {
+        if (!cancelled) {
+          setBootstrapError("bootstrap_failed");
+          setReady(true);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
 
   const onSignOut = useCallback(async () => {
     Alert.alert("Sign out", "Leave the admin panel?", [
@@ -57,7 +82,7 @@ export default function AdminPanelScreen() {
     );
   }
 
-  if (!token) {
+  if (bootstrapError || !exchangeHtml) {
     return (
       <View style={styles.center}>
         <Text style={styles.errorTitle}>Admin session missing</Text>
@@ -88,7 +113,10 @@ export default function AdminPanelScreen() {
         </Pressable>
       </View>
       <WebView
-        source={{ uri: bootstrapUrl }}
+        source={{
+          html: exchangeHtml,
+          baseUrl: getApiBaseUrl(),
+        }}
         sharedCookiesEnabled
         thirdPartyCookiesEnabled
         domStorageEnabled

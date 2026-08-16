@@ -6,6 +6,7 @@ import {
   type PaidPlan,
 } from "@/features/billing/plans";
 import { activateManualMembership } from "@/features/billing/plan-membership";
+import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
 import {
   beginBillingEvent,
   finishBillingEvent,
@@ -16,6 +17,9 @@ export const NOWPAYMENTS_PROVIDER = "nowpayments" as const;
 
 /** Paid statuses that should unlock the plan. */
 const PAID_STATUSES = new Set(["finished", "confirmed"]);
+
+/** Allow tiny float / rounding drift vs catalog EUR prices. */
+const AMOUNT_TOLERANCE_EUR = 0.05;
 
 export type NowPaymentsOrder = {
   userId: string;
@@ -46,6 +50,53 @@ export function parseNowPaymentsOrderId(
 
 export function monthsForInterval(interval: BillingInterval): number {
   return interval === "yearly" ? 12 : 1;
+}
+
+export function amountsMatchEur(
+  paid: number,
+  expected: number,
+  tolerance = AMOUNT_TOLERANCE_EUR,
+): boolean {
+  if (!Number.isFinite(paid) || !Number.isFinite(expected)) return false;
+  if (expected <= 0 || paid <= 0) return false;
+  return Math.abs(paid - expected) <= tolerance;
+}
+
+/**
+ * Verify paid fiat amount/currency against the server-side public price catalog.
+ * Never trust client-supplied plan prices from the webhook beyond order_id keys.
+ */
+export async function verifyNowPaymentsPaidAmount(input: {
+  plan: PaidPlan;
+  interval: BillingInterval;
+  priceAmount: number | string | null | undefined;
+  priceCurrency: string | null | undefined;
+}): Promise<{ ok: true; expectedEur: number } | { ok: false; error: string }> {
+  const currency = String(input.priceCurrency || "")
+    .trim()
+    .toLowerCase();
+  if (currency !== "eur") {
+    return { ok: false, error: "currency_mismatch" };
+  }
+
+  const paid = Number(input.priceAmount);
+  if (!Number.isFinite(paid) || paid <= 0) {
+    return { ok: false, error: "amount_missing" };
+  }
+
+  const catalog = await resolvePublicPriceCatalog();
+  const row = catalog.b2c[input.plan];
+  const expected =
+    input.interval === "yearly" ? row.yearlyEur : row.monthlyEur;
+  if (expected == null || expected <= 0) {
+    return { ok: false, error: "catalog_price_missing" };
+  }
+
+  if (!amountsMatchEur(paid, expected)) {
+    return { ok: false, error: "amount_mismatch" };
+  }
+
+  return { ok: true, expectedEur: expected };
 }
 
 /**
@@ -118,7 +169,7 @@ export async function handleNowPaymentsIpn(
   }
 
   const status = String(payload.payment_status || "").toLowerCase();
-  const paymentId = String(payload.payment_id ?? payload.invoice_id ?? "");
+  const paymentId = String(payload.payment_id ?? "").trim();
   if (!paymentId) {
     return { ok: false, error: "missing_payment_id" };
   }
@@ -127,7 +178,14 @@ export async function handleNowPaymentsIpn(
     typeof payload.order_id === "string" ? payload.order_id : null,
   );
 
-  const eventId = `${paymentId}:${status}`;
+  // Non-paid statuses must not claim the payment_id entitlement lock.
+  if (!PAID_STATUSES.has(status)) {
+    return { ok: true, ignored: true };
+  }
+
+  // Idempotency key = provider payment_id only so finished+confirmed cannot
+  // grant two extensions.
+  const eventId = paymentId;
   const begun = await beginBillingEvent({
     provider: NOWPAYMENTS_PROVIDER,
     eventId,
@@ -141,15 +199,6 @@ export async function handleNowPaymentsIpn(
   }
 
   try {
-    if (!PAID_STATUSES.has(status)) {
-      await finishBillingEvent({
-        provider: NOWPAYMENTS_PROVIDER,
-        eventId,
-        ok: true,
-      });
-      return { ok: true, ignored: true };
-    }
-
     if (!order) {
       await finishBillingEvent({
         provider: NOWPAYMENTS_PROVIDER,
@@ -158,6 +207,22 @@ export async function handleNowPaymentsIpn(
         errorMessage: "unparseable_order_id",
       });
       return { ok: false, error: "unparseable_order_id" };
+    }
+
+    const amountCheck = await verifyNowPaymentsPaidAmount({
+      plan: order.plan,
+      interval: order.interval,
+      priceAmount: payload.price_amount,
+      priceCurrency: payload.price_currency,
+    });
+    if (!amountCheck.ok) {
+      await finishBillingEvent({
+        provider: NOWPAYMENTS_PROVIDER,
+        eventId,
+        ok: false,
+        errorMessage: amountCheck.error,
+      });
+      return { ok: false, error: amountCheck.error };
     }
 
     await activateManualMembership({
