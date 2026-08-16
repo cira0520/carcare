@@ -18,18 +18,56 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitaler Fahrzeugpass",
-    "headlineBefore": "Verkaufen Sie Ihr Auto",
-    "headlineHighlight": "mit Nachweis.",
-    "subhead": "Bewahren Sie eine vollständige digitale Historie Ihres Autos — Wartung, Reparaturen und Kilometerstand — und teilen Sie sie sofort, wenn es Zeit zum Verkauf ist.",
-    "primaryCta": "Digitalen Pass holen",
-    "secondaryCta": "Beispielbericht ansehen",
+    "headlineBefore": "Verkaufen Sie Ihr Auto mit einer Historie,",
+    "headlineHighlight": "der Käufer vertrauen.",
+    "tagline": "Jeden Service belegen.",
+    "subhead": "Erstellen Sie einen digitalen Fahrzeugpass mit Serviceeinträgen, Kilometerstand, Dokumenten und Wartungshistorie. Teilen Sie ihn sofort per Link oder QR-Code mit Käufern.",
+    "primaryCta": "Kostenlosen Pass erstellen",
+    "secondaryCta": "Beispielpass ansehen",
+    "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
+    "benefitsLine": "Verifizierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting",
+    "benefits": [
+      "Verifizierte Historie",
+      "Sicheres Teilen",
+      "DSGVO-konform",
+      "EU-Hosting"
+    ],
     "trust": {
       "passport": "Nachweis der Pflege",
       "records": "Kaufbereite Historie",
-      "ai": "AI-Tipps mit Plus",
+      "ai": "AI Vehicle Insights mit Plus",
       "encryption": "Verschlüsselte Dokumente in Transit & Ruhe",
       "euHosting": "Hosting in der EU",
       "gdpr": "DSGVO-konforme Privatsphäre"
+    },
+    "passport": {
+      "sampleBadge": "Beispiel",
+      "title": "Digitaler Fahrzeugpass",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · Diesel · Belgrad",
+      "mileage": "Kilometerstand",
+      "mileageValue": "124.500 km",
+      "status": "Historie bereit zum Teilen",
+      "qrLabel": "QR scannen",
+      "servicesTitle": "Serviceeinträge",
+      "privacy": "Käufer sehen verifizierte Historie — Ihr privates Konto und Dateien bleiben privat.",
+      "services": [
+        {
+          "date": "12. Mär",
+          "work": "Öl + Filter",
+          "km": "122.700 km"
+        },
+        {
+          "date": "02. Nov",
+          "work": "Bremsbeläge vorn",
+          "km": "118.200 km"
+        },
+        {
+          "date": "18. Jun",
+          "work": "Inspektion",
+          "km": "112.450 km"
+        }
+      ]
     },
     "dash": {
       "overview": "Dashboard",
@@ -51,7 +89,7 @@
       "status": "Gut",
       "lastService": "Letzter Service",
       "lastServiceValue": "Öl + Filter · 12. Mär",
-      "aiTitle": "AI Assistant",
+      "aiTitle": "AI Vehicle Insights",
       "aiHint": "Nächster Service in ca. 1.800 km fällig — kleinen Service vor den Sommerfahrten buchen.",
       "costsTrend": "Kostentrend",
       "sampleBadge": "Beispiel"
@@ -65,58 +103,49 @@
       "lastServiceValue": "Öl + Filter · 12. Mär",
       "costs": "Gesamtkosten",
       "costsValue": "€1.240",
-      "ai": "AI Assistant",
+      "ai": "AI Vehicle Insights",
       "aiHint": "Nächster Service in ca. 1.800 km fällig — kleinen Service buchen.",
       "passport": "QR-Pass",
       "passportHint": "Verifizierte Historie mit einem Scan teilen"
     },
     "analogy": "Sofortigen Wartungsnachweis teilen — private Dokumente bleiben privat.",
-    "demoCta": "Interaktive Demo öffnen",
-    "tagline": "Jeden Service belegen.",
-    "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
-    "benefitsLine": "Verifizierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting",
-    "benefits": [
-      "Verifizierte Historie",
-      "Sicheres Teilen",
-      "DSGVO-konform",
-      "EU-Hosting"
-    ]
+    "demoCta": "Interaktive Demo öffnen"
   },
   "smartInsights": {
-    "eyebrow": "AI Vehicle Assistant",
-    "title": "Plus-Empfehlungen aus Ihrer echten Historie",
-    "subtitle": "Basierend auf Kilometerstand und Serviceeinträgen sehen Sie, was als Nächstes Aufmerksamkeit braucht — keine generischen Internettipps.",
-    "cta": "Mit Plus freischalten",
-    "phone": {
-      "eyebrow": "Fahrzeug-Scan",
-      "title": "Systeme geprüft",
-      "status": "Analyse abgeschlossen",
-      "systems": [
-        "Motor",
-        "Getriebe",
-        "Bremsen",
-        "Servicehistorie"
-      ]
+    "eyebrow": "AI Vehicle Insights",
+    "title": "Ihr AI-Fahrzeugassistent. Angetrieben von der Historie Ihres Autos.",
+    "subtitle": "Wartungshinweise basierend auf Fahrzeug, Kilometerstand und erfasster Servicehistorie — keine generischen Chatbot-Antworten.",
+    "cta": "Kostenlosen Pass erstellen",
+    "premiumBadge": "Plus-Funktion",
+    "example": {
+      "eyebrow": "Beispiel-Insight",
+      "vehicle": "Ford Focus 1.5 TDCi",
+      "meta": "257.000 km · Diesel",
+      "sampleBadge": "Beispiel",
+      "insightsLabel": "AI Vehicle Insights"
     },
-    "checks": {
-      "accident": {
-        "title": "Klare Historie",
-        "description": "Unfall- und Reparaturnotizen bleiben an der Timeline, die Käufer prüfen können."
+    "insights": [
+      {
+        "title": "Empfohlene Wartung",
+        "description": "Vorschläge auf Basis der erfassten Services und Intervalle dieses Fahrzeugs."
       },
-      "odometer": {
-        "title": "Kilometer-Spur",
-        "description": "Serviceeinträge sichern den Kilometerkontext, damit die Geschichte stimmig bleibt."
+      {
+        "title": "Anstehende Servicepunkte",
+        "description": "Was als Nächstes fällig sein kann — nach Kilometern und jüngsten Werkstattarbeiten."
       },
-      "theft": {
-        "title": "Besitzdaten",
-        "description": "Dokumente und Besitznotizen bleiben beim Pass — unter Ihrer Kontrolle."
+      {
+        "title": "Kilometerbasierte Checks",
+        "description": "Erinnerungen am Tacho ausgerichtet — nicht nur am Kalender."
       },
-      "market": {
-        "title": "Verkaufsbereitschaft",
-        "description": "Eine saubere Historie erleichtert Preisgespräche beim Verkauf."
+      {
+        "title": "DTC-/Code-Erklärungen",
+        "description": "Verständliche Hilfe, wenn Sie Diagnosecodes aus einem Scan eingeben."
+      },
+      {
+        "title": "Analyse der Wartungshistorie",
+        "description": "Muster aus der Timeline, die Sie bereits in CarCare Digital führen."
       }
-    },
-    "premiumBadge": "Plus-Funktion"
+    ]
   },
   "howItWorks": {
     "eyebrow": "So funktioniert es",
@@ -186,7 +215,7 @@
       "dashboard": "Dashboard",
       "timeline": "Zeitachse",
       "passport": "Pass",
-      "ai": "KI-Tipps"
+      "ai": "AI Insights"
     },
     "passport": {
       "heading": "Teilbarer Fahrzeugpass",
@@ -194,7 +223,7 @@
       "share": "In der App QR tippen zum Kopieren oder Teilen"
     },
     "ai": {
-      "heading": "CarCare AI",
+      "heading": "AI Vehicle Insights",
       "tip": "Anhand Ihres Kilometerstands kann ein Ölwechsel-Fenster nahen.",
       "detail": "Tipps nutzen Ihre Fahrzeugdaten, wenn vorhanden — keine generischen Internettipps."
     }
@@ -305,7 +334,7 @@
     "billingMonthly": "Monatlich",
     "billingYearly": "Jährlich",
     "saveBadge": "20 % sparen",
-    "trialNote": "Free zeigt den Produktwert: 1 Fahrzeug, Basis-Historie, Erinnerungen, Dokumente und 10 AI-Fragen pro Monat.",
+    "trialNote": "Der Free-Plan zeigt den Produktwert: 1 Fahrzeug, Basis-Historie, Erinnerungen, Dokumente und 10 AI Insights pro Monat.",
     "annualNote": "Jährlich zahlen und {percent}% auf jeden bezahlten Plan sparen.",
     "intervalMonthly": "Monatlich",
     "intervalAnnual": "Jährlich",
@@ -505,16 +534,39 @@
   },
   "download": {
     "eyebrow": "Mobil",
-    "title": "Nehmen Sie CarCare mit",
-    "subtitle": "Laden Sie die Android- oder iOS-App herunter — oder holen Sie die APK für die Direktinstallation.",
-    "subtitleSoon": "Native Apps befinden sich in der finalen Testphase. Store-Einträge kommen bald — nutzen Sie heute die Web-App oder schauen Sie später für Android-APK / Play Store vorbei.",
+    "title": "Die Historie Ihres Autos. In der Tasche.",
+    "subtitle": "Nehmen Sie den digitalen Pass mit — Dashboard, Historie, AI Insights und QR-Sharing unterwegs.",
+    "subtitleSoon": "Native Apps sind in der Endprüfung. Nutzen Sie heute die Web-App — Stores folgen bald.",
     "comingSoon": "Demnächst",
     "getItOn": "Erhältlich bei",
     "downloadOn": "Laden im",
     "direct": "Direkter Download",
     "playStore": "Google Play",
     "appStore": "App Store",
-    "apk": "APK-Datei"
+    "apk": "APK-Datei",
+    "journeyNote": "Produktfluss in CarCare Digital (Beispiel). Download, sobald Store-/APK-Builds bereit sind.",
+    "journey": [
+      {
+        "title": "Fahrzeug-Dashboard",
+        "body": "Garage, Kilometerstand und fällige Punkte auf einen Blick."
+      },
+      {
+        "title": "Fahrzeughistorie",
+        "body": "Klare Timeline zu Besitz und Pflege je Auto."
+      },
+      {
+        "title": "Serviceeinträge",
+        "body": "Werkstätten, Rechnungen und Notizen am Fahrzeug."
+      },
+      {
+        "title": "AI-Fahrzeugassistent",
+        "body": "Insights auf Basis von Kilometern und Historie dieses Autos."
+      },
+      {
+        "title": "QR-Fahrzeugpass",
+        "body": "Käuferlink oder QR teilen — ohne Login freizugeben."
+      }
+    ]
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -2942,8 +2994,8 @@
     "subtitle": "CarCare Digital ist der digitale Pass Ihres Fahrzeugs — verkaufen Sie mit Nachweis, belegen Sie Wartung und verpassen Sie keinen Service.",
     "items": {
       "resale": {
-        "title": "Höherer Preis beim Verkauf",
-        "description": "Eine saubere, teilbare Historie macht Käufer sicherer — und diese Sicherheit zeigt sich im Angebot."
+        "title": "Kaufbereite Historie beim Verkauf",
+        "description": "Eine klare, teilbare Timeline hilft Käufern, Pflege zu prüfen — ohne garantierten Mehrpreis."
       },
       "proof": {
         "title": "Nachweis der Wartung",
@@ -3322,15 +3374,78 @@
       }
     ]
   },
-  "resaleEstimator": {
-    "eyebrow": "Illustratives Szenario",
-    "title": "Was dokumentierte Historie beim Verkauf bedeuten kann",
-    "subtitle": "Einfaches Szenario-Tool — kein Preisangebot. Ergebnisse hängen von Markt, Zustand und Beweislage ab.",
-    "inputLabel": "Angenommener Fahrzeugwert…",
-    "withoutLabel": "Dünne / fehlende Historie (Szenario)",
-    "withLabel": "Dokumentierte Historie (Szenario)",
-    "diffLabel": "Illustrative Differenz",
-    "disclaimer": "Nur illustrativ — keine Bewertung und keine CarCare-Garantie. Keine erfundenen Marktpreise; der Regler zeigt eine hypothetische Dokumentationslücke.",
-    "cta": "Digitalen Pass holen"
+  "trustComparison": {
+    "eyebrow": "Käufervertrauen",
+    "title": "Geben Sie Käufern etwas, das sie prüfen können.",
+    "subtitle": "Transparenz schafft Vertrauen beim Verkauf — ohne Preisversprechen.",
+    "withoutTitle": "Ohne dokumentierte Historie",
+    "withTitle": "Mit CarCare Digital",
+    "withoutItems": [
+      "Fehlende Serviceeinträge",
+      "Unbekannte Wartungshistorie",
+      "Schwer für Käufer zu prüfen",
+      "Mehr Fragen und Unsicherheit"
+    ],
+    "withItems": [
+      "Verifizierte Serviceeinträge",
+      "Kilometerhistorie",
+      "Wartungsdokumente",
+      "Vollständige Fahrzeug-Timeline",
+      "Teilbarer QR-Fahrzeugpass"
+    ],
+    "cta": "Kostenlosen Pass erstellen"
+  },
+  "qrPassportFeature": {
+    "eyebrow": "QR-Fahrzeugpass",
+    "title": "Die Historie Ihres Autos. Einen Scan entfernt.",
+    "subtitle": "Erstellen Sie einen öffentlichen Fahrzeugpass, den Käufer per QR-Scan sofort öffnen. Sie steuern genau, was geteilt wird.",
+    "highlights": [
+      "Fahrzeugprofil und Kilometerstand",
+      "Servicehistorie und Wartungseinträge",
+      "Dokumente, die Sie freigeben",
+      "Klare Timeline für Käufer",
+      "Kein Zugriff auf Ihr privates CarCare-Konto"
+    ],
+    "primaryCta": "Kostenlosen Pass erstellen",
+    "secondaryCta": "Beispielpass ansehen",
+    "preview": {
+      "badge": "Öffentlicher Pass",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · Diesel",
+      "qrLabel": "Scan",
+      "mileage": "Kilometer",
+      "mileageValue": "124.500 km",
+      "servicesLabel": "Services",
+      "servicesCount": "12 Einträge",
+      "documents": "Dokumente",
+      "documentsCount": "8 geteilt",
+      "timeline": "Wartungs-Timeline",
+      "privacyNote": "Beispielvorschau — private Dateien und Login erscheinen nie auf dem öffentlichen Pass.",
+      "serviceRows": [
+        {
+          "date": "12. Mär",
+          "work": "Öl + Filter",
+          "km": "122.700 km"
+        },
+        {
+          "date": "02. Nov",
+          "work": "Beläge",
+          "km": "118.200 km"
+        },
+        {
+          "date": "18. Jun",
+          "work": "Inspektion",
+          "km": "112.450 km"
+        }
+      ]
+    }
+  },
+  "closingCta": {
+    "eyebrow": "Loslegen",
+    "title": "Erstellen Sie heute den digitalen Pass Ihres Autos.",
+    "subtitle": "Halten Sie die Fahrzeughistorie organisiert, nützlich und bereit zum Teilen, wenn es zählt.",
+    "freeNote": "Kostenlos mit einem Fahrzeug starten — upgraden, wenn Sie mehr brauchen.",
+    "primaryCta": "Kostenlosen Pass erstellen",
+    "secondaryCta": "CarCare Digital entdecken"
   }
 }

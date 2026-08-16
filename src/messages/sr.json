@@ -18,18 +18,56 @@
   "hero": {
     "brand": "CarCare Digital",
     "badge": "Digitalni pasoš vozila",
-    "headlineBefore": "Prodaj auto",
-    "headlineHighlight": "sa dokazom.",
-    "subhead": "Čuvaj kompletnu digitalnu istoriju vozila — održavanje, popravke i kilometražu — i podeli je odmah kad dođe vreme za prodaju.",
-    "primaryCta": "Uzmi digitalni pasoš",
-    "secondaryCta": "Pogledaj primer izveštaja",
+    "headlineBefore": "Prodaj auto sa istorijom",
+    "headlineHighlight": "kojoj kupac veruje.",
+    "tagline": "Dokazi svaki servis.",
+    "subhead": "Napravi digitalni pasoš vozila sa servisnim zapisima, kilometražom, dokumentima i istorijom održavanja. Podeli ga odmah sa kupcima putem linka ili QR koda.",
+    "primaryCta": "Napravi besplatni pasoš",
+    "secondaryCta": "Pogledaj primer pasoša",
+    "socialProof": "Napravljeno za vozače, radionice i flote",
+    "benefitsLine": "Proverena istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
+    "benefits": [
+      "Proverena istorija",
+      "Bezbedno deljenje",
+      "GDPR-ready",
+      "Hostovano u EU"
+    ],
     "trust": {
       "passport": "Dokaz održavanja",
       "records": "Istorija za kupca",
-      "ai": "AI na Plus",
+      "ai": "AI uvidi za vozilo na Plus",
       "encryption": "Šifrovani dokumenti u prenosu i mirovanju",
       "euHosting": "Hostovano u EU",
       "gdpr": "GDPR kontrole privatnosti"
+    },
+    "passport": {
+      "sampleBadge": "Primer",
+      "title": "Digitalni pasoš vozila",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · Dizel · Beograd",
+      "mileage": "Kilometraža",
+      "mileageValue": "124.500 km",
+      "status": "Istorija spremna za deljenje",
+      "qrLabel": "Skeniraj QR",
+      "servicesTitle": "Servisni unosi",
+      "privacy": "Kupci vide proverenu istoriju — privatni nalog i fajlovi ostaju privatni.",
+      "services": [
+        {
+          "date": "12. mar",
+          "work": "Ulje + filteri",
+          "km": "122.700 km"
+        },
+        {
+          "date": "02. nov",
+          "work": "Prednje pločice",
+          "km": "118.200 km"
+        },
+        {
+          "date": "18. jun",
+          "work": "Pregled",
+          "km": "112.450 km"
+        }
+      ]
     },
     "dash": {
       "overview": "Dashboard",
@@ -51,7 +89,7 @@
       "status": "U redu",
       "lastService": "Poslednji servis",
       "lastServiceValue": "Ulje + filteri · 12. mar",
-      "aiTitle": "AI asistent",
+      "aiTitle": "AI uvidi za vozilo",
       "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis pre letnjih putovanja.",
       "costsTrend": "Trend troškova",
       "sampleBadge": "Primer"
@@ -65,58 +103,49 @@
       "lastServiceValue": "Ulje + filteri · 12. mar",
       "costs": "Ukupni troškovi",
       "costsValue": "€1.240",
-      "ai": "AI asistent",
+      "ai": "AI uvidi za vozilo",
       "aiHint": "Sledeći servis za ~1.800 km — zakažite mali servis.",
       "passport": "QR pasoš",
       "passportHint": "Podelite proverenu istoriju jednim skeniranjem"
     },
     "analogy": "Podeli trenutni dokaz održavanja — privatni dokumenti ostaju privatni.",
-    "demoCta": "Isprobaj interaktivni demo",
-    "tagline": "Dokazi svaki servis.",
-    "socialProof": "Napravljeno za vozače, radionice i flote",
-    "benefitsLine": "Proverena istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
-    "benefits": [
-      "Proverena istorija",
-      "Bezbedno deljenje",
-      "GDPR-ready",
-      "Hostovano u EU"
-    ]
+    "demoCta": "Isprobaj interaktivni demo"
   },
   "smartInsights": {
-    "eyebrow": "AI asistent za vozilo",
-    "title": "Plus saveti iz prave istorije",
-    "subtitle": "Na osnovu kilometraže i servisa — šta sledi, bez generičkih saveta sa interneta.",
-    "cta": "Otključaj sa Plus",
-    "phone": {
-      "eyebrow": "Sken vozila",
-      "title": "Provereni sistemi",
-      "status": "Analiza završena",
-      "systems": [
-        "Motor",
-        "Menjač",
-        "Kočnice",
-        "Servisna istorija"
-      ]
+    "eyebrow": "AI uvidi za vozilo",
+    "title": "Tvoj AI asistent za vozilo. Pokreće ga istorija auta.",
+    "subtitle": "Dobij savete o održavanju na osnovu vozila, kilometraže i zabeleženih servisa — ne generičke chatbot odgovore.",
+    "cta": "Napravi besplatni pasoš",
+    "premiumBadge": "Plus funkcija",
+    "example": {
+      "eyebrow": "Primer uvida",
+      "vehicle": "Ford Focus 1.5 TDCi",
+      "meta": "257.000 km · dizel",
+      "sampleBadge": "Primer",
+      "insightsLabel": "AI uvidi za vozilo"
     },
-    "checks": {
-      "accident": {
-        "title": "Jasna istorija",
-        "description": "Beleške o šardama i popravkama ostaju na hronologiji koju kupac može da proveri."
+    "insights": [
+      {
+        "title": "Preporučeno održavanje",
+        "description": "Predlozi zasnovani na zabeleženim servisima i intervalima ovog vozila."
       },
-      "odometer": {
-        "title": "Trag kilometraže",
-        "description": "Servisni unosi drže kontekst kilometraže da priča ostane dosledna."
+      {
+        "title": "Predstojeći servisi",
+        "description": "Šta sledi na osnovu kilometraže i nedavnih radova u radionici."
       },
-      "theft": {
-        "title": "Zapisi o vlasništvu",
-        "description": "Dokumenta i napomene o vlasništvu idu uz pasoš — pod tvojom kontrolom."
+      {
+        "title": "Provere po kilometraži",
+        "description": "Podsetnici usklađeni sa odometrom — ne samo sa kalendarom."
       },
-      "market": {
-        "title": "Spremnost za prodaju",
-        "description": "Čistija istorija pomaže u razgovoru o ceni kad prodaješ auto."
+      {
+        "title": "Objašnjenja DTC / kodova",
+        "description": "Jasan jezik kada uneseš dijagnostičke kodove sa skena."
+      },
+      {
+        "title": "Analiza istorije održavanja",
+        "description": "Obrasci iz timeline-a koji već vodiš u CarCare Digital-u."
       }
-    },
-    "premiumBadge": "Plus funkcija"
+    ]
   },
   "howItWorks": {
     "eyebrow": "Kako funkcioniše",
@@ -186,7 +215,7 @@
       "dashboard": "Kontrolna tabla",
       "timeline": "Vremenska linija",
       "passport": "Pasoš",
-      "ai": "AI saveti"
+      "ai": "AI uvidi"
     },
     "passport": {
       "heading": "Pasoš vozila za deljenje",
@@ -194,7 +223,7 @@
       "share": "U pravoj aplikaciji dodirni QR da kopiraš ili podeliš"
     },
     "ai": {
-      "heading": "CarCare AI",
+      "heading": "AI uvidi za vozilo",
       "tip": "Na osnovu kilometraže, prozor za zamenu ulja može biti blizu.",
       "detail": "Saveti koriste zapise o tvom vozilu kad postoje — ne generičke internet savete."
     }
@@ -305,7 +334,7 @@
     "billingMonthly": "Mesečno",
     "billingYearly": "Godišnje",
     "saveBadge": "Uštedi 20%",
-    "trialNote": "Free pokazuje vrednost proizvoda: 1 vozilo, osnovna istorija, podsetnici, dokumenti i 10 AI pitanja mesečno.",
+    "trialNote": "Free plan pokazuje vrednost proizvoda: 1 vozilo, osnovna istorija, podsetnici, dokumenti i 10 AI uvida mesečno.",
     "annualNote": "Platite godišnje i uštedite {percent}% na svakom plaćenom planu.",
     "intervalMonthly": "Mesečno",
     "intervalAnnual": "Godišnje",
@@ -505,16 +534,39 @@
   },
   "download": {
     "eyebrow": "Mobilna",
-    "title": "Ponesite CarCare sa sobom",
-    "subtitle": "Preuzmite Android ili iOS aplikaciju — ili APK za direktnu instalaciju.",
-    "subtitleSoon": "Nativne aplikacije su u finalnom testiranju. Unos u prodavnice stiže uskoro — koristite veb aplikaciju danas ili proverite kasnije za Android APK / Play Store.",
+    "title": "Istorija tvog auta. U džepu.",
+    "subtitle": "Ponesi digitalni pasoš sa sobom — dashboard, istoriju, AI uvide i QR deljenje u pokretu.",
+    "subtitleSoon": "Nativne aplikacije su u finalnom testiranju. Koristi web aplikaciju danas — store uskoro.",
     "comingSoon": "Uskoro",
     "getItOn": "Get it on",
     "downloadOn": "Download on the",
     "direct": "Direktno",
     "playStore": "Google Play",
     "appStore": "App Store",
-    "apk": "APK fajl"
+    "apk": "APK fajl",
+    "journeyNote": "Tok proizvoda u CarCare Digital-u (primer). Preuzmi kad budu spremni store / APK buildovi.",
+    "journey": [
+      {
+        "title": "Dashboard vozila",
+        "body": "Garaža, kilometraža i stavke koje stižu — na prvi pogled."
+      },
+      {
+        "title": "Istorija vozila",
+        "body": "Jasan timeline vlasništva i nege za svaki auto."
+      },
+      {
+        "title": "Servisni zapisi",
+        "body": "Radionice, računi i beleške vezani za vozilo."
+      },
+      {
+        "title": "AI asistent za vozilo",
+        "body": "Uvidi zasnovani na kilometraži i istoriji ovog auta."
+      },
+      {
+        "title": "QR pasoš vozila",
+        "body": "Podeli link ili QR za kupca — bez deljenja prijave."
+      }
+    ]
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -2961,8 +3013,8 @@
     "subtitle": "CarCare Digital je digitalni pasoš vašeg vozila — prodajte uz dokaz, potvrdite održavanje i nikad ne propustite sledeći servis.",
     "items": {
       "resale": {
-        "title": "Veća cena pri prodaji",
-        "description": "Čista, deljiva istorija daje kupcu sigurnost — a to se vidi u ponudi."
+        "title": "Istorija spremna za kupca kad prodaješ",
+        "description": "Čist, deljiv timeline pomaže kupcu da proveri negu — bez obećanja više cene."
       },
       "proof": {
         "title": "Dokaz održavanja",
@@ -3488,15 +3540,78 @@
       }
     ]
   },
-  "resaleEstimator": {
-    "eyebrow": "Ilustrativni scenario",
-    "title": "Šta dokumentovana istorija može značiti pri prodaji",
-    "subtitle": "Jednostavan scenario alat — nije ponuda cene. Ishod zavisi od tržišta, stanja i kvaliteta dokaza.",
-    "inputLabel": "Pretpostavi vrednost auta oko…",
-    "withoutLabel": "Tanka / nedostajuća istorija (scenario)",
-    "withLabel": "Dokumentovana istorija (scenario)",
-    "diffLabel": "Ilustrativna razlika",
-    "disclaimer": "Samo ilustrativno — nije procena, ni garancija CarCare-a. Ne izmišljamo tržišne cene; klizač pokazuje hipotetički jaz u dokumentaciji.",
-    "cta": "Uzmi digitalni pasoš"
+  "trustComparison": {
+    "eyebrow": "Poverenje kupca",
+    "title": "Daj kupcu nešto što može da proveri.",
+    "subtitle": "Transparentnost gradi poverenje pri prodaji — bez obećanja više cene.",
+    "withoutTitle": "Bez dokumentovane istorije",
+    "withTitle": "Sa CarCare Digital",
+    "withoutItems": [
+      "Nedostaju servisni zapisi",
+      "Nepoznata istorija održavanja",
+      "Teško za kupca da proveri",
+      "Više pitanja i nesigurnosti"
+    ],
+    "withItems": [
+      "Provereni servisni zapisi",
+      "Istorija kilometraže",
+      "Dokumenti o održavanju",
+      "Kompletan timeline vozila",
+      "QR pasoš vozila za deljenje"
+    ],
+    "cta": "Napravi besplatni pasoš"
+  },
+  "qrPassportFeature": {
+    "eyebrow": "QR pasoš vozila",
+    "title": "Istorija tvog auta. Jedan sken dalje.",
+    "subtitle": "Napravi javni pasoš vozila koji kupci otvaraju odmah skeniranjem QR koda. Ti kontrolišeš šta se deli.",
+    "highlights": [
+      "Profil vozila i kilometraža",
+      "Servisna istorija i zapisi održavanja",
+      "Dokumenti koje odabereš da objaviš",
+      "Jasan timeline koji kupac može da pregleda",
+      "Bez pristupa tvom privatnom CarCare nalogu"
+    ],
+    "primaryCta": "Napravi besplatni pasoš",
+    "secondaryCta": "Pogledaj primer pasoša",
+    "preview": {
+      "badge": "Javni pasoš",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · Dizel",
+      "qrLabel": "Sken",
+      "mileage": "Kilometraža",
+      "mileageValue": "124.500 km",
+      "servicesLabel": "Servisi",
+      "servicesCount": "12 unosa",
+      "documents": "Dokumenti",
+      "documentsCount": "8 podeljeno",
+      "timeline": "Timeline održavanja",
+      "privacyNote": "Primer — privatni fajlovi i prijava na nalog nikad nisu na javnom pasošu.",
+      "serviceRows": [
+        {
+          "date": "12. mar",
+          "work": "Ulje + filteri",
+          "km": "122.700 km"
+        },
+        {
+          "date": "02. nov",
+          "work": "Pločice",
+          "km": "118.200 km"
+        },
+        {
+          "date": "18. jun",
+          "work": "Pregled",
+          "km": "112.450 km"
+        }
+      ]
+    }
+  },
+  "closingCta": {
+    "eyebrow": "Započni",
+    "title": "Napravi digitalni pasoš svog auta danas.",
+    "subtitle": "Drži istoriju vozila urednom, korisnom i spremnom za deljenje kad zatreba.",
+    "freeNote": "Počni besplatno sa jednim vozilom — nadogradi kad ti zatreba više.",
+    "primaryCta": "Napravi besplatni pasoš",
+    "secondaryCta": "Istraži CarCare Digital"
   }
 }

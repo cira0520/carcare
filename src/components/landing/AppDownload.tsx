@@ -1,5 +1,13 @@
 import { getTranslations } from "next-intl/server";
 import { getAppDownloadLinks } from "@/lib/app-downloads";
+import { Reveal } from "@/components/ui/Reveal";
+import {
+  LayoutDashboard,
+  History,
+  Wrench,
+  Sparkles,
+  QrCode,
+} from "lucide-react";
 
 /** Official black Google Play badge (Get it on Google Play). */
 function GooglePlayBadge({ className = "" }: { className?: string }) {
@@ -164,18 +172,27 @@ export async function AppDownloadBadges({
   );
 }
 
+const JOURNEY_ICONS = [
+  LayoutDashboard,
+  History,
+  Wrench,
+  Sparkles,
+  QrCode,
+] as const;
+
 export async function AppDownloadSection() {
   const t = await getTranslations("download");
   const links = getAppDownloadLinks();
   const anyReady = links.playReady || links.appStoreReady || links.apkReady;
+  const journey = t.raw("journey") as { title: string; body: string }[];
 
   return (
     <section
       id="get-app"
       className="scroll-mt-20 border-t border-border/80 landing-section"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-8 md:py-20">
-        <div className="max-w-xl">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+        <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
@@ -185,8 +202,39 @@ export async function AppDownloadSection() {
           <p className="mt-4 text-base leading-relaxed text-muted md:text-lg">
             {anyReady ? t("subtitle") : t("subtitleSoon")}
           </p>
+        </Reveal>
+
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {journey.map((step, index) => {
+            const Icon = JOURNEY_ICONS[index] ?? LayoutDashboard;
+            return (
+              <Reveal
+                key={step.title}
+                as="li"
+                delay={index * 60}
+                className="hover-glow landing-card flex flex-col rounded-2xl p-4"
+              >
+                <span className="feature-icon inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border/70 bg-surface-elevated text-accent">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+                </span>
+                <p className="mt-3 text-[11px] font-semibold tracking-[0.14em] text-accent uppercase">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-1 font-[family-name:var(--font-display)] text-base font-semibold">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {step.body}
+                </p>
+              </Reveal>
+            );
+          })}
+        </ul>
+
+        <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-md text-sm text-muted">{t("journeyNote")}</p>
+          <AppDownloadBadges />
         </div>
-        <AppDownloadBadges />
       </div>
     </section>
   );

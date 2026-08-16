@@ -2,23 +2,26 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/ui/Reveal";
 import {
-  ShieldAlert,
+  Wrench,
+  CalendarClock,
   Gauge,
-  Siren,
+  Code2,
   LineChart,
+  Sparkles,
   Check,
 } from "lucide-react";
 
-const CHECKS = [
-  { key: "accident", Icon: ShieldAlert },
-  { key: "odometer", Icon: Gauge },
-  { key: "theft", Icon: Siren },
-  { key: "market", Icon: LineChart },
+const INSIGHT_ICONS = [
+  Wrench,
+  CalendarClock,
+  Gauge,
+  Code2,
+  LineChart,
 ] as const;
 
 export async function SmartInsights() {
   const t = await getTranslations("smartInsights");
-  const systems = t.raw("phone.systems") as string[];
+  const insights = t.raw("insights") as { title: string; description: string }[];
 
   return (
     <section
@@ -30,7 +33,7 @@ export async function SmartInsights() {
         aria-hidden
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1fr_auto_1fr] md:gap-8 md:px-8 md:py-28">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:px-8 md:py-28">
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
@@ -44,65 +47,65 @@ export async function SmartInsights() {
           <p className="mt-5 inline-flex rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-accent uppercase dark:text-sky-200">
             {t("premiumBadge")}
           </p>
-          <Link href="/register" className="btn-primary mt-6">
+          <Link href="/register?intent=driver" className="btn-primary mt-6">
             {t("cta")}
+            <span className="btn-arrow" aria-hidden>
+              →
+            </span>
           </Link>
         </Reveal>
 
-        <Reveal delay={80} className="flex justify-center">
-          <div className="relative w-[220px] rounded-[2rem] border border-white/15 bg-[#0b1220] p-2 shadow-[0_40px_80px_-20px_rgba(37,99,235,0.45)]">
-            <div className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#101826]">
-              <div className="px-4 pb-5 pt-6">
-                <p className="text-center text-[11px] font-semibold tracking-[0.16em] text-accent uppercase">
-                  {t("phone.eyebrow")}
+        <Reveal delay={80}>
+          <div className="dash-card overflow-hidden rounded-2xl p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-sky-200 uppercase">
+                  <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  {t("example.eyebrow")}
                 </p>
-                <p className="mt-2 text-center font-[family-name:var(--font-display)] text-lg font-semibold">
-                  {t("phone.title")}
+                <p className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-white">
+                  {t("example.vehicle")}
                 </p>
-                <div className="mx-auto mt-5 flex h-24 w-24 items-center justify-center rounded-full border-2 border-accent/50 bg-accent/10">
-                  <div className="h-16 w-16 rounded-full border border-dashed border-accent/60" />
-                </div>
-                <p className="mt-4 text-center text-xs text-muted dark:text-white/55">
-                  {t("phone.status")}
-                </p>
-                <ul className="mt-5 space-y-2">
-                  {systems.map((s) => (
-                    <li
-                      key={s}
-                      className="flex items-center justify-between rounded-lg border border-white/8 bg-white/[0.03] px-2.5 py-2 text-xs"
-                    >
-                      <span className="text-white/70">{s}</span>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-1 text-sm text-white/50">{t("example.meta")}</p>
               </div>
+              <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[10px] font-semibold tracking-wide text-white/60 uppercase">
+                {t("example.sampleBadge")}
+              </span>
             </div>
+
+            <p className="mt-5 text-xs font-semibold tracking-wide text-white/55 uppercase">
+              {t("example.insightsLabel")}
+            </p>
+            <ul className="mt-3 space-y-2.5">
+              {insights.map((item, i) => {
+                const Icon = INSIGHT_ICONS[i] ?? Wrench;
+                return (
+                  <li
+                    key={item.title}
+                    className="flex gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-3"
+                  >
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/10 text-accent">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2 text-sm font-semibold text-white">
+                        {item.title}
+                        <Check
+                          className="h-3.5 w-3.5 shrink-0 text-emerald-400"
+                          strokeWidth={2.25}
+                          aria-hidden
+                        />
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-white/50">
+                        {item.description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </Reveal>
-
-        <ul className="space-y-3">
-          {CHECKS.map(({ key, Icon }, i) => (
-            <Reveal
-              key={key}
-              as="li"
-              delay={100 + i * 70}
-              className="landing-card flex gap-3 rounded-2xl p-4"
-            >
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
-                <Icon className="h-4 w-4" strokeWidth={1.75} />
-              </span>
-              <div>
-                <h3 className="font-[family-name:var(--font-display)] text-base font-semibold">
-                  {t(`checks.${key}.title`)}
-                </h3>
-                <p className="mt-1 text-sm text-muted dark:text-white/55">
-                  {t(`checks.${key}.description`)}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
       </div>
     </section>
   );

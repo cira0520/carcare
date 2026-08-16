@@ -2,13 +2,18 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { BrandLogo } from "./BrandLogo";
-import { HeroDashboard } from "./HeroDashboard";
+import { HeroPassportPreview } from "./HeroPassportPreview";
 import { HeroParallax } from "./HeroParallax";
 import { ShieldCheck, Database, Sparkles, Lock, Server, Scale } from "lucide-react";
 
 export async function Hero() {
   const t = await getTranslations("hero");
   const benefits = t.raw("benefits") as string[];
+  const passportServices = t.raw("passport.services") as {
+    date: string;
+    work: string;
+    km: string;
+  }[];
 
   return (
     <section className="landing-section relative isolate overflow-hidden bg-background text-foreground">
@@ -21,7 +26,6 @@ export async function Hero() {
         <div className="absolute inset-0 landing-noise opacity-[0.035]" />
       </div>
 
-      {/* Mobile: natural height + breathing room. Desktop: full-viewport composition. */}
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-14 pt-24 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[0.9fr_1.1fr] lg:content-center lg:items-center lg:gap-8 lg:px-8 lg:pb-14 lg:pt-32">
         <div className="relative z-10 max-w-xl">
           <div className="animate-rise mb-4 sm:mb-5">
@@ -33,21 +37,15 @@ export async function Hero() {
             {t("badge")}
           </p>
 
-          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-[2rem] leading-[1.18] font-semibold tracking-[-0.02em] text-foreground dark:text-white sm:text-5xl sm:leading-[1.08] sm:tracking-[-0.03em] md:text-[3.2rem] md:leading-[1.05]">
+          <h1 className="animate-rise-delay-1 mt-5 font-[family-name:var(--font-display)] text-[1.85rem] leading-[1.2] font-semibold tracking-[-0.02em] text-foreground dark:text-white sm:text-5xl sm:leading-[1.08] sm:tracking-[-0.03em] md:text-[3.05rem] md:leading-[1.08]">
             {t("headlineBefore")}{" "}
             <span className="text-gradient">{t("headlineHighlight")}</span>
           </h1>
 
-          {/* Tagline: sm+ only — phones keep H1 + one supporting paragraph */}
-          <p className="animate-rise-delay-2 mt-5 hidden max-w-md text-xl font-semibold text-foreground dark:text-white/90 sm:block">
-            {t("tagline")}
-          </p>
-
-          <p className="animate-rise-delay-2 mt-4 max-w-md text-[0.95rem] leading-[1.65] text-muted dark:text-white/65 sm:mt-3 sm:text-lg sm:leading-relaxed">
+          <p className="animate-rise-delay-2 mt-4 max-w-lg text-[0.95rem] leading-[1.65] text-muted dark:text-white/65 sm:mt-5 sm:text-lg sm:leading-relaxed">
             {t("subhead")}
           </p>
 
-          {/* Chips wrap cleanly; long “•” line felt cramped on narrow screens */}
           <ul className="animate-rise-delay-2 mt-5 flex max-w-md flex-wrap gap-2">
             {benefits.map((item) => (
               <li
@@ -114,8 +112,8 @@ export async function Hero() {
           </ul>
         </div>
 
-        <div className="relative animate-rise-delay-2 min-h-[20rem] sm:min-h-[26rem] lg:min-h-[32rem]">
-          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-6%] z-0 w-[100%] opacity-40 sm:right-[-8%] sm:w-[88%] sm:opacity-100 lg:w-[85%]">
+        <div className="relative animate-rise-delay-2 min-h-[22rem] sm:min-h-[28rem] lg:min-h-[34rem]">
+          <HeroParallax className="pointer-events-none absolute inset-y-0 right-[-6%] z-0 w-[100%] opacity-35 sm:right-[-8%] sm:w-[88%] sm:opacity-90 lg:w-[85%]">
             <div className="hero-car animate-hero-media absolute inset-0">
               <Image
                 src="/images/hero-car-navy.png"
@@ -129,32 +127,19 @@ export async function Hero() {
             </div>
           </HeroParallax>
           <div className="relative z-10 mx-auto w-full max-w-xl lg:ml-0 lg:mr-auto lg:max-w-none lg:translate-y-2">
-            <HeroDashboard
+            <HeroPassportPreview
               labels={{
-                brand: t("brand"),
-                overview: t("dash.overview"),
-                vehicles: t("dash.vehicles"),
-                expenses: t("dash.expenses"),
-                reminders: t("dash.reminders"),
-                assistant: t("dash.assistant"),
-                billing: t("dash.billing"),
-                profile: t("dash.profile"),
-                greeting: t("dash.greeting"),
-                subtitle: t("dash.subtitle"),
-                metricVehicles: t("dash.metricVehicles"),
-                metricKm: t("dash.metricKm"),
-                metricCosts: t("dash.metricCosts"),
-                metricDue: t("dash.metricDue"),
-                fleet: t("dash.fleet"),
-                carName: t("dash.carName"),
-                carMeta: t("dash.carMeta"),
-                status: t("dash.status"),
-                lastService: t("dash.lastService"),
-                lastServiceValue: t("dash.lastServiceValue"),
-                aiTitle: t("dash.aiTitle"),
-                aiHint: t("dash.aiHint"),
-                costsTrend: t("dash.costsTrend"),
-                sampleBadge: t("dash.sampleBadge"),
+                sampleBadge: t("passport.sampleBadge"),
+                title: t("passport.title"),
+                vehicle: t("passport.vehicle"),
+                meta: t("passport.meta"),
+                mileage: t("passport.mileage"),
+                mileageValue: t("passport.mileageValue"),
+                status: t("passport.status"),
+                qrLabel: t("passport.qrLabel"),
+                servicesTitle: t("passport.servicesTitle"),
+                privacy: t("passport.privacy"),
+                services: passportServices,
               }}
             />
           </div>
