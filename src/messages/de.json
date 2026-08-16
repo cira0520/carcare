@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CarCare Digital — Der digitale Pass Ihres Fahrzeugs",
-    "description": "Der digitale Fahrzeugpass: verifizierte Servicehistorie, Kilometerstand und Besitzdaten an einem Ort. Teilen Sie den Nachweis guter Pflege beim Verkauf, bei der Versicherung oder in der Werkstatt.",
+    "description": "Der digitale Fahrzeugpass: dokumentierte Servicehistorie, Kilometerstand und Besitzdaten an einem Ort. Teilen Sie den Nachweis guter Pflege beim Verkauf, bei der Versicherung oder in der Werkstatt.",
     "ogImageAlt": "CarCare Digital — digitaler Fahrzeugpass"
   },
   "nav": {
@@ -25,9 +25,9 @@
     "primaryCta": "Kostenlosen Pass erstellen",
     "secondaryCta": "Beispielpass ansehen",
     "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
-    "benefitsLine": "Verifizierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting",
+    "benefitsLine": "Dokumentierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting",
     "benefits": [
-      "Verifizierte Historie",
+      "Dokumentierte Historie",
       "Sicheres Teilen",
       "DSGVO-konform",
       "EU-Hosting"
@@ -50,7 +50,7 @@
       "status": "Historie bereit zum Teilen",
       "qrLabel": "QR scannen",
       "servicesTitle": "Serviceeinträge",
-      "privacy": "Käufer sehen verifizierte Historie — Ihr privates Konto und Dateien bleiben privat.",
+      "privacy": "Käufer sehen die dokumentierte Historie, die Sie teilen — Ihr privates Konto und Dateien bleiben privat.",
       "services": [
         {
           "date": "12. Mär",
@@ -96,23 +96,23 @@
     },
     "preview": {
       "eyebrow": "Garage",
-      "vehicle": "Volkswagen Golf",
-      "meta": "2018 · 98.400 km",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · 124.500 km",
       "statusGood": "Gut",
       "lastService": "Letzter Service",
       "lastServiceValue": "Öl + Filter · 12. Mär",
       "costs": "Gesamtkosten",
-      "costsValue": "€1.240",
+      "costsValue": "€2.140",
       "ai": "AI Vehicle Insights",
       "aiHint": "Nächster Service in ca. 1.800 km fällig — kleinen Service buchen.",
       "passport": "QR-Pass",
-      "passportHint": "Verifizierte Historie mit einem Scan teilen"
+      "passportHint": "Dokumentierte Historie mit einem Scan teilen"
     },
     "analogy": "Sofortigen Wartungsnachweis teilen — private Dokumente bleiben privat.",
     "demoCta": "Interaktive Demo öffnen"
   },
   "smartInsights": {
-    "eyebrow": "AI Vehicle Insights",
+    "eyebrow": "KI-Fahrzeugeinblicke",
     "title": "Ihr AI-Fahrzeugassistent. Angetrieben von der Historie Ihres Autos.",
     "subtitle": "Wartungshinweise basierend auf Fahrzeug, Kilometerstand und erfasster Servicehistorie — keine generischen Chatbot-Antworten.",
     "cta": "Kostenlosen Pass erstellen",
@@ -122,7 +122,7 @@
       "vehicle": "Ford Focus 1.5 TDCi",
       "meta": "257.000 km · Diesel",
       "sampleBadge": "Beispiel",
-      "insightsLabel": "AI Vehicle Insights"
+      "insightsLabel": "KI-Fahrzeugeinblicke"
     },
     "insights": [
       {
@@ -162,7 +162,7 @@
       },
       "share": {
         "title": "Digitalen Pass teilen",
-        "description": "QR-Code oder Link erzeugen, damit Werkstatt oder Käufer die volle Historie sofort sehen."
+        "description": "Erzeugen Sie einen QR-Code oder Link, damit Werkstatt oder Käufer die dokumentierte Historie sofort sehen."
       }
     }
   },
@@ -175,12 +175,12 @@
       "window": "Dashboard",
       "greeting": "Übersicht",
       "fleet": "Ihre Garage auf einen Blick",
-      "metricVehicles": "Fahrzeuge|2",
-      "metricCosts": "Kosten YTD|€1.240",
-      "metricDue": "Bald fällig|1",
-      "car": "Volkswagen Golf",
+      "metricVehicles": "Fahrzeuge|1",
+      "metricCosts": "Kosten YTD|€2.140",
+      "metricDue": "Bald fällig|3",
+      "car": "BMW 520d",
       "status": "Gut",
-      "carMeta": "2018 · 98.400 km"
+      "carMeta": "2019 · 124.500 km"
     },
     "serviceBook": {
       "caption": "Digitales Serviceheft",
@@ -215,15 +215,15 @@
       "dashboard": "Dashboard",
       "timeline": "Zeitachse",
       "passport": "Pass",
-      "ai": "AI Insights"
+      "ai": "KI-Einblicke"
     },
     "passport": {
       "heading": "Teilbarer Fahrzeugpass",
-      "body": "Käuferbereiter Link und QR für geprüfte Historie — private Dateien bleiben privat.",
+      "body": "Kaufbereiter Link und QR für dokumentierte Historie — private Dateien bleiben privat.",
       "share": "In der App QR tippen zum Kopieren oder Teilen"
     },
     "ai": {
-      "heading": "AI Vehicle Insights",
+      "heading": "KI-Fahrzeugeinblicke",
       "tip": "Anhand Ihres Kilometerstands kann ein Ölwechsel-Fenster nahen.",
       "detail": "Tipps nutzen Ihre Fahrzeugdaten, wenn vorhanden — keine generischen Internettipps."
     }
@@ -262,7 +262,7 @@
   "features": {
     "eyebrow": "Plattform",
     "title": "Alles zu Ihrem Fahrzeug. An einem Ort.",
-    "subtitle": "Nicht nur Speicher — eine vertrauenswürdige Timeline, die Ihnen hilft, teurer zu verkaufen und keinen Service zu verpassen.",
+    "subtitle": "Nicht nur Speicher — eine vertrauenswürdige Timeline, die Ihnen hilft, mit mehr Sicherheit und weniger Fragen zu verkaufen, und keinen Service zu verpassen.",
     "items": {
       "serviceBook": {
         "title": "Digitales Serviceheft",
@@ -282,7 +282,7 @@
       },
       "qr": {
         "title": "QR-Fahrzeughistorie",
-        "description": "Einen verifizierten Historien-Link oder QR-Code beim Verkauf, bei der Versicherung oder in der Werkstatt teilen."
+        "description": "Teilen Sie einen Link oder QR mit dokumentierter Historie beim Verkauf, bei der Versicherung oder in der Werkstatt."
       }
     }
   },
@@ -320,7 +320,7 @@
     "costsValue": "€2.140 YTD",
     "costsHint": "Kraftstoff, Service und Versicherung in einer Trendlinie.",
     "passportTitle": "QR-Fahrzeugpass",
-    "passportBody": "Verifizierte Historie mit Käufer oder Werkstatt teilen — ohne Login oder private Dateien preiszugeben.",
+    "passportBody": "Dokumentierte Historie mit Käufer oder Werkstatt teilen — ohne Login oder private Dateien preiszugeben.",
     "passportShare": "Historie mit einem Scan",
     "passportSafe": "Sie steuern, was öffentlich ist",
     "ctaDemo": "Interaktive Demo öffnen",
@@ -334,7 +334,7 @@
     "billingMonthly": "Monatlich",
     "billingYearly": "Jährlich",
     "saveBadge": "20 % sparen",
-    "trialNote": "Der Free-Plan zeigt den Produktwert: 1 Fahrzeug, Basis-Historie, Erinnerungen, Dokumente und 10 AI Insights pro Monat.",
+    "trialNote": "Der Free-Plan zeigt den Produktwert: 1 Fahrzeug, Basis-Historie, Erinnerungen, Dokumente und 10 KI-Einblicke pro Monat.",
     "annualNote": "Jährlich zahlen und {percent}% auf jeden bezahlten Plan sparen.",
     "intervalMonthly": "Monatlich",
     "intervalAnnual": "Jährlich",
@@ -380,7 +380,7 @@
           "Basis-Servicehistorie",
           "Wartungserinnerungen",
           "Dokumente bis 100 MB",
-          "10 AI-Fragen / Monat"
+          "10 KI-Einblicke / Monat"
         ]
       },
       "premium": {
@@ -394,7 +394,7 @@
           "PDF-Export",
           "Unbegrenzte Erinnerungen",
           "Dokumente bis 5 GB",
-          "300 AI-Fragen / Monat"
+          "300 KI-Einblicke / Monat"
         ]
       },
       "pro": {
@@ -404,7 +404,7 @@
         "description": "Für mehrere Fahrzeuge und erweiterte Analyse.",
         "features": [
           "Unbegrenzte Fahrzeuge",
-          "1000 AI-Tipps / Monat",
+          "1000 KI-Einblicke / Monat",
           "Dokumente (20 GB)",
           "Erweiterter AI-Kontext",
           "Kostenanalyse und PDF",
@@ -478,7 +478,7 @@
           "pro": "20 GB"
         },
         {
-          "label": "AI-Tipps / Monat",
+          "label": "KI-Einblicke / Monat",
           "free": "10",
           "plus": "300",
           "pro": "1000"
@@ -575,7 +575,7 @@
     "items": [
       {
         "q": "Was passiert, wenn ich das Auto verkaufe?",
-        "a": "Sie können mit dem Käufer einen QR-/Pass-Link teilen, damit er die verifizierte Servicehistorie sieht. Das Konto bleibt bei Ihnen, sofern Sie den Zugang nicht übertragen; Sie können das Fahrzeug archivieren oder persönliche Dokumente vor dem Verkauf entfernen."
+        "a": "Sie können mit dem Käufer einen QR-/Pass-Link teilen, damit er die dokumentierte Servicehistorie sieht. Das Konto bleibt bei Ihnen, sofern Sie den Zugang nicht übertragen; Sie können das Fahrzeug archivieren oder persönliche Dokumente vor dem Verkauf entfernen."
       },
       {
         "q": "Kann ich meine Daten löschen?",
@@ -583,7 +583,7 @@
       },
       {
         "q": "Wie funktionieren AI-Limits?",
-        "a": "Free umfasst 10 AI-Tipps pro Kalendermonat. Plus umfasst 300 und Pro 1000. Ungenutzte Tipps werden nicht in den nächsten Monat übertragen. Limits werden zu Monatsbeginn zurückgesetzt."
+        "a": "Free umfasst 10 KI-Einblicke pro Kalendermonat. Plus umfasst 300 und Pro 1000. Ungenutzte Tipps werden nicht in den nächsten Monat übertragen. Limits werden zu Monatsbeginn zurückgesetzt."
       },
       {
         "q": "Ist die QR-Historie sicher zu teilen?",
@@ -610,13 +610,13 @@
       "locales": "Sprachen live (EN · SR · DE)",
       "freeVehicles": "Fahrzeug bei Free",
       "plusVehicles": "Fahrzeuge bei Plus",
-      "plusAi": "AI-Tipps / Monat bei Plus"
+      "plusAi": "KI-Einblicke / Monat bei Plus"
     },
     "useCasesLabel": "Für wen CarCare Digital gebaut ist",
     "useCases": [
       {
         "title": "Fahrer",
-        "body": "Wartung, Reparaturen und Kilometerstand in einem digitalen Pass — und verifizierte Historie teilen beim Verkauf, bei der Versicherung oder in der Werkstatt."
+        "body": "Wartung, Reparaturen und Kilometerstand in einem digitalen Pass — und dokumentierte Historie teilen beim Verkauf, bei der Versicherung oder in der Werkstatt."
       },
       {
         "title": "Werkstätten",
@@ -2994,8 +2994,8 @@
     "subtitle": "CarCare Digital ist der digitale Pass Ihres Fahrzeugs — verkaufen Sie mit Nachweis, belegen Sie Wartung und verpassen Sie keinen Service.",
     "items": {
       "resale": {
-        "title": "Kaufbereite Historie beim Verkauf",
-        "description": "Eine klare, teilbare Timeline hilft Käufern, Pflege zu prüfen — ohne garantierten Mehrpreis."
+        "title": "Mit mehr Sicherheit und weniger Fragen verkaufen",
+        "description": "Eine klare, teilbare Timeline hilft Käufern, die Pflegehistorie zu verstehen — ohne garantierten Mehrpreis."
       },
       "proof": {
         "title": "Nachweis der Wartung",
@@ -3387,7 +3387,7 @@
       "Mehr Fragen und Unsicherheit"
     ],
     "withItems": [
-      "Verifizierte Serviceeinträge",
+      "Erfasste Servicehistorie",
       "Kilometerhistorie",
       "Wartungsdokumente",
       "Vollständige Fahrzeug-Timeline",

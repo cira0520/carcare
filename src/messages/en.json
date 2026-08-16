@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CarCare Digital — Your vehicle's digital passport",
-    "description": "The digital passport for your car: verified service history, mileage and ownership records in one place. Share proof of care when you sell, insure, or visit a workshop.",
+    "description": "The digital passport for your car: documented service history, mileage and ownership records in one place. Share proof of care when you sell, insure, or visit a workshop.",
     "ogImageAlt": "CarCare Digital — digital vehicle passport"
   },
   "nav": {
@@ -26,9 +26,9 @@
     "primaryCta": "Create Free Passport",
     "secondaryCta": "See Sample Passport",
     "socialProof": "Built for drivers, workshops & fleets",
-    "benefitsLine": "Verified history • Secure sharing • GDPR-ready • EU hosted",
+    "benefitsLine": "Documented history • Secure sharing • GDPR-ready • EU hosted",
     "benefits": [
-      "Verified history",
+      "Documented history",
       "Secure sharing",
       "GDPR-ready",
       "EU hosted"
@@ -51,7 +51,7 @@
       "status": "History ready to share",
       "qrLabel": "Scan QR",
       "servicesTitle": "Service entries",
-      "privacy": "Buyers see verified history — your private account and files stay private.",
+      "privacy": "Buyers see documented history you share — your private account and files stay private.",
       "services": [
         {
           "date": "12 Mar",
@@ -97,17 +97,17 @@
     },
     "preview": {
       "eyebrow": "Garage",
-      "vehicle": "Volkswagen Golf",
-      "meta": "2018 · 98,400 km",
+      "vehicle": "BMW 520d",
+      "meta": "2019 · 124,500 km",
       "statusGood": "Good",
       "lastService": "Last service",
       "lastServiceValue": "Oil + filters · 12 Mar",
       "costs": "Total costs",
-      "costsValue": "€1,240",
+      "costsValue": "€2,140",
       "ai": "AI Vehicle Insights",
       "aiHint": "Next service due in ~1,800 km — book a small service.",
       "passport": "QR Passport",
-      "passportHint": "Share verified history with one scan"
+      "passportHint": "Share documented history with one scan"
     },
     "analogy": "Share instant proof of care — private documents stay private.",
     "demoCta": "Try interactive demo"
@@ -163,7 +163,7 @@
       },
       "share": {
         "title": "Share your digital passport",
-        "description": "Generate a QR code or link so a workshop or buyer sees the full history instantly."
+        "description": "Generate a QR code or link so a workshop or buyer sees the documented history instantly."
       }
     }
   },
@@ -176,12 +176,12 @@
       "window": "Dashboard",
       "greeting": "Overview",
       "fleet": "Your garage at a glance",
-      "metricVehicles": "Vehicles|2",
-      "metricCosts": "YTD costs|€1,240",
-      "metricDue": "Due soon|1",
-      "car": "Volkswagen Golf",
+      "metricVehicles": "Vehicles|1",
+      "metricCosts": "YTD costs|€2,140",
+      "metricDue": "Upcoming|3",
+      "car": "BMW 520d",
       "status": "Good",
-      "carMeta": "2018 · 98,400 km"
+      "carMeta": "2019 · 124,500 km"
     },
     "serviceBook": {
       "caption": "Digital service book",
@@ -220,7 +220,7 @@
     },
     "passport": {
       "heading": "Shareable Vehicle Passport",
-      "body": "A buyer-ready link and QR for verified history — private files stay private.",
+      "body": "A buyer-ready link and QR for documented history — private files stay private.",
       "share": "Tap QR in the real app to copy or share"
     },
     "ai": {
@@ -263,7 +263,7 @@
   "features": {
     "eyebrow": "Platform",
     "title": "Everything about your vehicle. In one place.",
-    "subtitle": "Not just storage — a trusted timeline that helps you sell for more and never miss a service.",
+    "subtitle": "Not just storage — a trusted timeline that helps you sell with more confidence and fewer questions, and never miss a service.",
     "items": {
       "serviceBook": {
         "title": "Digital Service Book",
@@ -283,7 +283,7 @@
       },
       "qr": {
         "title": "QR Vehicle History",
-        "description": "Share a verified history link or QR code when selling, insuring, or visiting a shop."
+        "description": "Share a documented history link or QR code when selling, insuring, or visiting a shop."
       }
     }
   },
@@ -321,7 +321,7 @@
     "costsValue": "€2,140 YTD",
     "costsHint": "Fuel, service, and insurance in one trend line.",
     "passportTitle": "QR vehicle passport",
-    "passportBody": "Share verified history with a buyer or workshop — without exposing your login or private files.",
+    "passportBody": "Share documented history with a buyer or workshop — without exposing your login or private files.",
     "passportShare": "One-scan history",
     "passportSafe": "You control what is public",
     "ctaDemo": "Open interactive demo",
@@ -335,7 +335,7 @@
     "billingMonthly": "Monthly",
     "billingYearly": "Yearly",
     "saveBadge": "Save 20%",
-    "trialNote": "The Free plan shows the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI Vehicle Insights per month.",
+    "trialNote": "The Free plan shows the product's value: 1 vehicle, basic history, reminders, documents, and 10 AI insights per month.",
     "annualNote": "Pay yearly and save {percent}% on every paid plan.",
     "intervalMonthly": "Monthly",
     "intervalAnnual": "Annual",
@@ -381,7 +381,7 @@
           "Basic service history",
           "Maintenance reminders",
           "Documents up to 100 MB",
-          "10 AI questions / month"
+          "10 AI insights / month"
         ]
       },
       "premium": {
@@ -395,7 +395,7 @@
           "PDF export",
           "Unlimited reminders",
           "Documents up to 5 GB",
-          "300 AI questions / month"
+          "300 AI insights / month"
         ]
       },
       "pro": {
@@ -405,7 +405,7 @@
         "description": "For multiple vehicles and advanced analysis.",
         "features": [
           "Unlimited vehicles",
-          "1000 AI tips / month",
+          "1000 AI insights / month",
           "Documents (20 GB)",
           "Advanced AI context",
           "Cost analysis and PDF",
@@ -479,7 +479,7 @@
           "pro": "20 GB"
         },
         {
-          "label": "AI tips / month",
+          "label": "AI insights / month",
           "free": "10",
           "plus": "300",
           "pro": "1000"
@@ -576,7 +576,7 @@
     "items": [
       {
         "q": "What happens when I sell the car?",
-        "a": "You can share a QR / passport link with the buyer so they see verified service history. Ownership of the account stays with you unless you transfer access; you can archive the vehicle or remove personal documents before the sale."
+        "a": "You can share a QR / passport link with the buyer so they see documented service history. Ownership of the account stays with you unless you transfer access; you can archive the vehicle or remove personal documents before the sale."
       },
       {
         "q": "Can I delete my data?",
@@ -584,7 +584,7 @@
       },
       {
         "q": "How do AI limits work?",
-        "a": "Free includes 10 AI tips per calendar month. Plus includes 300 and Pro 1000. Unused tips do not roll over. Limits reset at the start of each month."
+        "a": "Free includes 10 AI insights per calendar month. Plus includes 300 and Pro 1000. Unused tips do not roll over. Limits reset at the start of each month."
       },
       {
         "q": "Is the QR history safe to share?",
@@ -611,13 +611,13 @@
       "locales": "Languages live (EN · SR · DE)",
       "freeVehicles": "Vehicle on Free",
       "plusVehicles": "Vehicles on Plus",
-      "plusAi": "AI tips / month on Plus"
+      "plusAi": "AI insights / month on Plus"
     },
     "useCasesLabel": "Who CarCare Digital is built for",
     "useCases": [
       {
         "title": "Drivers",
-        "body": "Keep maintenance, repairs, and mileage in one digital passport — then share verified history when you sell, insure, or visit a workshop."
+        "body": "Keep maintenance, repairs, and mileage in one digital passport — then share documented history when you sell, insure, or visit a workshop."
       },
       {
         "title": "Workshops",
@@ -3014,8 +3014,8 @@
     "subtitle": "CarCare Digital is your vehicle's digital passport — sell with proof, prove maintenance, and never miss the next service.",
     "items": {
       "resale": {
-        "title": "Buyer-ready history when you sell",
-        "description": "A clean, shareable timeline helps buyers verify care — without claiming a guaranteed higher price."
+        "title": "Sell with more confidence and fewer questions",
+        "description": "A clean, shareable timeline helps buyers understand the car’s care history — without claiming a higher price."
       },
       "proof": {
         "title": "Proof of maintenance",
@@ -3554,7 +3554,7 @@
       "More questions and uncertainty"
     ],
     "withItems": [
-      "Verified service records",
+      "Recorded service history",
       "Mileage history",
       "Maintenance documents",
       "Complete vehicle timeline",
