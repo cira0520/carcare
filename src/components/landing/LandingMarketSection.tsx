@@ -20,14 +20,17 @@ export async function LandingMarketSection({ locale }: Props) {
   return (
     <section
       id="market"
-      className="scroll-mt-20 border-t border-border/80 bg-[linear-gradient(180deg,transparent,rgba(59,130,246,0.04))] landing-section"
+      className="landing-section-primary scroll-mt-20 border-t border-accent/20 bg-[linear-gradient(180deg,rgba(59,130,246,0.06),rgba(59,130,246,0.02))]"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <Reveal className="max-w-2xl">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-28">
+        <Reveal className="max-w-3xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
+          <p className="mt-2 text-sm font-semibold text-foreground/90 md:text-base">
+            {t("productLine")}
+          </p>
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-[2.35rem]">
             {t("title")}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">
@@ -35,26 +38,51 @@ export async function LandingMarketSection({ locale }: Props) {
           </p>
         </Reveal>
 
-        {results.length === 0 ? (
-          <Reveal delay={80} className="mt-10 rounded-2xl border border-border/80 bg-surface/50 p-8 text-center">
-            <p className="font-[family-name:var(--font-display)] text-xl font-semibold">
-              {t("emptyTitle")}
+        <Reveal delay={50} className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="landing-compare-card landing-compare-muted">
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("traditionalTitle")}
             </p>
-            <p className="mt-2 text-muted">{t("emptyBody")}</p>
-            <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <Link href="/marketplace" className="btn-primary">
-                {t("cta")}
-              </Link>
-              <Link
-                href={
-                  sessionUser
-                    ? "/app/marketplace/new"
-                    : "/login?next=/app/marketplace/new"
-                }
-                className="btn-ghost"
-              >
-                {t("sellCta")}
-              </Link>
+            <p className="mt-2 text-lg font-medium">{t("traditionalBody")}</p>
+          </div>
+          <div className="landing-compare-card landing-compare-accent">
+            <p className="text-xs font-semibold tracking-wide text-accent uppercase">
+              {t("carcareTitle")}
+            </p>
+            <p className="mt-2 text-lg font-semibold">{t("carcareBody")}</p>
+          </div>
+        </Reveal>
+
+        {results.length === 0 ? (
+          <Reveal delay={80} className="mt-10 overflow-hidden rounded-2xl border border-border/80 bg-surface/60">
+            <div className="border-b border-border/70 bg-accent/5 px-6 py-8 text-center md:px-10">
+              <p className="font-[family-name:var(--font-display)] text-xl font-semibold md:text-2xl">
+                {t("emptyTitle")}
+              </p>
+              <p className="mx-auto mt-2 max-w-lg text-muted">{t("emptyBody")}</p>
+            </div>
+            <div className="grid gap-6 px-6 py-8 md:grid-cols-[1fr_auto] md:items-center md:px-10">
+              <div>
+                <p className="font-semibold">{t("emptyWhyTitle")}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  {t("emptyWhyBody")}
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
+                <Link
+                  href={
+                    sessionUser
+                      ? "/app/marketplace/new"
+                      : "/login?next=/app/marketplace/new"
+                  }
+                  className="btn-primary justify-center"
+                >
+                  {t("sellCta")}
+                </Link>
+                <Link href="/marketplace" className="btn-ghost justify-center">
+                  {t("cta")}
+                </Link>
+              </div>
             </div>
           </Reveal>
         ) : (
@@ -80,6 +108,7 @@ export async function LandingMarketSection({ locale }: Props) {
                           src={cover.url}
                           alt=""
                           className="h-full w-full object-cover"
+                          loading="lazy"
                         />
                       ) : (
                         <div className="flex h-full items-center justify-center text-sm text-muted">
@@ -120,17 +149,17 @@ export async function LandingMarketSection({ locale }: Props) {
                           <>
                             <li className="landing-market-chip">
                               <QrCode className="h-3.5 w-3.5" aria-hidden />
-                              Passport
+                              {t("chips.passport")}
                             </li>
                             <li className="landing-market-chip">
                               <FileText className="h-3.5 w-3.5" aria-hidden />
-                              History
+                              {t("chips.history")}
                             </li>
                           </>
                         ) : null}
                         <li className="landing-market-chip">
                           <Gauge className="h-3.5 w-3.5" aria-hidden />
-                          Mileage
+                          {t("chips.mileage")}
                         </li>
                       </ul>
                     </div>
@@ -141,17 +170,19 @@ export async function LandingMarketSection({ locale }: Props) {
           </ul>
         )}
 
-        <Reveal delay={120} className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-sm leading-relaxed text-muted">
-            {t("differentiator")}
-          </p>
-          <Link href="/marketplace" className="btn-primary shrink-0">
-            {t("cta")}
-            <span className="btn-arrow" aria-hidden>
-              →
-            </span>
-          </Link>
-        </Reveal>
+        {results.length > 0 ? (
+          <Reveal delay={120} className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-sm leading-relaxed text-muted">
+              {t("differentiator")}
+            </p>
+            <Link href="/marketplace" className="btn-primary shrink-0">
+              {t("cta")}
+              <span className="btn-arrow" aria-hidden>
+                →
+              </span>
+            </Link>
+          </Reveal>
+        ) : null}
       </div>
     </section>
   );

@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "CarCare Digital — Der digitale Pass Ihres Fahrzeugs",
-    "description": "Der digitale Fahrzeugpass: dokumentierte Servicehistorie, Kilometerstand und Besitzdaten an einem Ort. Teilen Sie den Nachweis guter Pflege beim Verkauf, bei der Versicherung oder in der Werkstatt.",
-    "ogImageAlt": "CarCare Digital — digitaler Fahrzeugpass"
+    "title": "CarCare Digital — Fahrzeughistorie, Marktplatz & KI",
+    "description": "Die digitale Historie-, Marktplatz- und Intelligenzschicht für Ihr Fahrzeug. Serviceheft, Fahrzeugpass, Trust Score und CarCare Market.",
+    "ogImageAlt": "CarCare Digital — digitaler Fahrzeugpass und Markt"
   },
   "nav": {
     "garage": "Garage",
@@ -26,6 +26,7 @@
     "headlineHighlight": "Nachweis, den Käufer prüfen können.",
     "tagline": "Dokumentieren. Teilen. Mit Vertrauen verkaufen.",
     "subhead": "Serviceeinträge, Kilometerstand, Dokumente und Besitzhistorie an einem Ort. Erstellen Sie einen digitalen Fahrzeugpass und bereiten Sie den transparenten Verkauf vor.",
+    "platformAnswer": "CarCareDigital verwandelt Servicehistorie in einen teilbaren Digital Pass und Trust Score — und hilft beim Kauf und Verkauf auf CarCare Market mit dokumentierter Historie.",
     "primaryCta": "Kostenlosen Pass erstellen",
     "secondaryCta": "Markt entdecken",
     "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
@@ -130,32 +131,71 @@
   },
   "landingMarket": {
     "eyebrow": "CarCare Markt",
+    "productLine": "Ein echter Automobilmarktplatz, angetrieben durch Fahrzeughistorie.",
     "title": "Fahrzeuge mit überprüfbarer Historie finden.",
     "subtitle": "Anders als normale Kleinanzeigen können CarCare-Inserate verifizierte Fahrzeughistorie enthalten.",
+    "compareTitle": "Warum CarCare Market anders ist",
+    "traditionalTitle": "Traditioneller Marktplatz",
+    "traditionalBody": "Hier ist ein Auto zu verkaufen.",
+    "carcareTitle": "CarCare Market",
+    "carcareBody": "Hier ist ein Auto zu verkaufen — und die dokumentierte Historie dahinter.",
     "cta": "Alle Fahrzeuge ansehen",
     "emptyTitle": "Noch keine veröffentlichten Inserate",
     "emptyBody": "Seien Sie der erste Verkäufer mit vertrauenswürdiger Historie auf CarCare Market.",
-    "sellCta": "Mit Historie verkaufen",
-    "differentiator": "CarCare-Inserate zeigen Trust Score, Servicehistorie und Pass-Verfügbarkeit — nicht nur Fotos und Preis."
+    "emptyWhyTitle": "Warum hier inserieren?",
+    "emptyWhyBody": "Ihr Inserat kann Serviceeinträge, Dokumente, Trust Score und Digital-Pass-Link enthalten — Dinge, die Käufer auf normalen Portalen nicht prüfen können.",
+    "sellCta": "Auf CarCare Market verkaufen",
+    "differentiator": "CarCare-Inserate zeigen Trust Score, Servicehistorie und Pass-Verfügbarkeit — nicht nur Fotos und Preis.",
+    "chips": {
+      "passport": "Digitaler Pass",
+      "history": "Servicehistorie",
+      "mileage": "Dokumentierte km"
+    }
   },
   "landingPassport": {
     "eyebrow": "Digitaler Pass",
     "title": "Ihr teilbarer Wartungsnachweis",
     "subtitle": "Ein Link oder QR für dokumentierte Servicehistorie — private Dateien und Login bleiben privat.",
+    "benefits": [
+      "Gesamte Servicehistorie in einer Timeline",
+      "Rechnungen und Zulassungsdokumente speichern",
+      "Kilometerstand über Jahre hinweg verfolgen",
+      "Historie per QR-Link mit Käufern teilen",
+      "Glaubwürdigkeit vor dem Verkauf aufbauen",
+      "Historie bei Eigentümerwechsel bewahren"
+    ],
     "highlights": [
       "Schreibgeschützte öffentliche Ansicht unter Ihrer Kontrolle",
       "Jederzeit widerrufbar",
       "Keine Auth-Tokens in QR-Codes"
     ],
     "cta": "Fahrzeugpass erstellen",
-    "secondaryCta": "Beispielpass ansehen"
+    "secondaryCta": "Beispielpass ansehen",
+    "preview": {
+      "sampleLabel": "Beispiel",
+      "title": "Digitaler Fahrzeugpass",
+      "mileage": "Kilometerstand",
+      "mileageValue": "124.500 km",
+      "services": "Services",
+      "servicesValue": "12 erfasst",
+      "footer": "Der öffentliche Link zeigt nur, was Sie veröffentlichen — nie Login oder private Dateien."
+    }
   },
   "landingTrustScore": {
     "eyebrow": "CarCare Trust Score",
     "title": "Wie gut ist die Historie dokumentiert?",
     "subtitle": "Der Trust Score beschreibt Dokumentation und Prüfbarkeit — nicht den technischen Zustand.",
+    "helpText": "Dokumentation + Konsistenz + Prüfbarkeit der in CarCare geführten Historie.",
     "exampleScore": "92",
     "exampleLabel": "Sehr gut dokumentierte Historie",
+    "exampleNote": "Beispiel · nur zur Illustration",
+    "notTitle": "Trust Score ist NICHT",
+    "notItems": [
+      "Mechanischer Zustand",
+      "Unfallfrei-Garantie",
+      "Gesamtqualität des Fahrzeugs",
+      "Sicherheits- oder Zuverlässigkeitsbewertung"
+    ],
     "factorsTitle": "Einflussfaktoren",
     "factors": [
       "Anzahl der Serviceeinträge",
@@ -190,7 +230,14 @@
     "subtitle": "Liegt das Auto bereits in CarCare, füllen wir Marke, Modell, Jahr, Motor, Kilometerstand, Historie, Dokumente, Pass und Trust Score vor.",
     "youAdd": "Sie ergänzen nur",
     "fields": ["Preis", "Fotos", "Beschreibung", "Standort"],
-    "cta": "Markt-Inserat erstellen",
+    "autoFillNote": "Marke, Modell, Jahr, Kilometerstand, Servicehistorie, Dokumente, Pass und Trust Score kommen automatisch aus Ihrer Garage.",
+    "journey": [
+      { "step": "Auto im Besitz?", "action": "Pass erstellen" },
+      { "step": "Wartung pflegen?", "action": "Services erfassen" },
+      { "step": "Verkaufsbereit?", "action": "Auf CarCare Market verkaufen" },
+      { "step": "Käufer sieht", "action": "Pass + Historie + Trust Score" }
+    ],
+    "cta": "Auf CarCare Market verkaufen",
     "loginCta": "Anmelden zum Inserieren"
   },
   "smartInsights": {
@@ -3175,6 +3222,8 @@
     "backHome": "Zurück zur Startseite"
   },
   "marketplace": {
+    "metaTitle": "CarCare Market — Gebrauchtwagen mit dokumentierter Historie",
+    "metaDescription": "Fahrzeuge mit CarCare Trust Score, Servicehistorie und Digital Pass. Kaufen und verkaufen mit dokumentierter Historie.",
     "eyebrow": "Vertrauensbasierter Marktplatz",
     "title": "Autos mit Nachweisen kaufen, nicht mit Versprechen.",
     "subtitle": "Drei Vertrauensstufen — vom einfachen Inserat bis CarCare Certified.",
@@ -3237,7 +3286,12 @@
     },
     "row": {
       "viewAd": "Inserat ansehen",
-      "basicListing": "Basic-Inserat — kein Score"
+      "basicListing": "Basic-Inserat — kein Score",
+      "trustScore": "Trust Score {score}/100",
+      "passport": "Digitaler Pass",
+      "documentedMileage": "Dokumentierte km",
+      "serviceHistory": "Servicehistorie",
+      "documents": "Dokumente verfügbar"
     },
     "specs": {
       "title": "Fahrzeugdaten",
@@ -3251,7 +3305,12 @@
       "location": "Standort"
     },
     "detail": {
-      "vehicleScore": "Fahrzeug-Score",
+      "vehicleScore": "CarCare Trust Score",
+      "trustScoreHint": "Misst, wie gut die Historie dokumentiert ist — nicht den technischen Zustand.",
+      "dataLayer": "CarCare-Historie in diesem Inserat",
+      "viewPassport": "Digitalen Pass ansehen",
+      "passportHint": "Öffentliche Servicehistorie, die der Verkäufer freigegeben hat.",
+      "noPassport": "Digitaler Pass für dieses Inserat noch nicht veröffentlicht.",
       "description": "Beschreibung",
       "serviceTimeline": "Service-Zeitachse",
       "noServices": "Noch keine Serviceeinträge geteilt.",

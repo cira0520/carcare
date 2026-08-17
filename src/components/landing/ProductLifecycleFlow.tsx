@@ -33,14 +33,14 @@ export async function ProductLifecycleFlow() {
   return (
     <section
       id="platform"
-      className="scroll-mt-20 border-t border-border/80 landing-section"
+      className="landing-section-secondary scroll-mt-20 border-t border-border/80"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight md:text-3xl">
             {t("title")}
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted md:text-lg">

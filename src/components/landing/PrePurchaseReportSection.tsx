@@ -9,9 +9,9 @@ export async function PrePurchaseReportSection() {
   return (
     <section
       id="pre-purchase"
-      className="scroll-mt-20 border-t border-border/80 landing-section"
+      className="landing-section-support scroll-mt-20 border-t border-border/80"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
         <Reveal className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-semibold tracking-wide text-amber-200 uppercase">
             <Clock className="h-3.5 w-3.5" aria-hidden />

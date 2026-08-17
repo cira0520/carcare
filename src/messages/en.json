@@ -26,6 +26,7 @@
     "headlineHighlight": "Proof buyers can verify.",
     "tagline": "Document. Share. Sell with trust.",
     "subhead": "Keep service records, mileage, documents and ownership history in one place. Create a digital vehicle passport and prepare your car for a more transparent sale.",
+    "platformAnswer": "CarCareDigital turns service history into a shareable Digital Passport and Trust Score — then helps you buy and sell on CarCare Market with documented history.",
     "primaryCta": "Create a Free Passport",
     "secondaryCta": "Explore Market",
     "socialProof": "Built for drivers, workshops & fleets",
@@ -36,9 +37,9 @@
       "Verified listings"
     ],
     "trust": {
-      "passport": "Proof of care",
-      "records": "Buyer-ready history",
-      "ai": "AI Vehicle Insights on Plus",
+      "passport": "Digital Passport",
+      "records": "Service & documents",
+      "ai": "AI on your history",
       "encryption": "Encrypted documents in transit & at rest",
       "euHosting": "Hosted in the EU",
       "gdpr": "GDPR-ready privacy controls"
@@ -130,32 +131,71 @@
   },
   "landingMarket": {
     "eyebrow": "CarCare Market",
+    "productLine": "A real automotive marketplace powered by vehicle history.",
     "title": "Find vehicles with history you can trust.",
     "subtitle": "Unlike generic classifieds, CarCare listings can include verified and documented vehicle history.",
+    "compareTitle": "Why CarCare Market is different",
+    "traditionalTitle": "Traditional marketplace",
+    "traditionalBody": "Here is a car for sale.",
+    "carcareTitle": "CarCare Market",
+    "carcareBody": "Here is a car for sale — and the documented history behind it.",
     "cta": "Explore All Vehicles",
     "emptyTitle": "No published listings yet",
     "emptyBody": "Be the first seller with a trust-backed vehicle on CarCare Market.",
-    "sellCta": "Sell with history",
-    "differentiator": "CarCare listings show Trust Score, service history and passport availability — not just photos and price."
+    "emptyWhyTitle": "Why list on CarCare Market?",
+    "emptyWhyBody": "Your listing can include service records, documents, Trust Score and a Digital Passport link — things buyers cannot verify on ordinary classifieds.",
+    "sellCta": "Sell on CarCare Market",
+    "differentiator": "CarCare listings show Trust Score, service history and passport availability — not just photos and price.",
+    "chips": {
+      "passport": "Digital Passport",
+      "history": "Service history",
+      "mileage": "Documented mileage"
+    }
   },
   "landingPassport": {
     "eyebrow": "Digital Passport",
     "title": "Your vehicle's shareable proof of care",
     "subtitle": "One link or QR for documented service history — private files and your login stay private.",
+    "benefits": [
+      "Keep all service history in one timeline",
+      "Store invoices and registration documents",
+      "Track mileage over years of ownership",
+      "Share history with buyers via QR link",
+      "Build credibility before you sell",
+      "Preserve history when ownership changes"
+    ],
     "highlights": [
       "Read-only public view you control",
       "Revocable anytime — unpublish stops the link",
       "No auth tokens in QR codes"
     ],
     "cta": "Create Vehicle Passport",
-    "secondaryCta": "See sample passport"
+    "secondaryCta": "See sample passport",
+    "preview": {
+      "sampleLabel": "Sample",
+      "title": "Digital Vehicle Passport",
+      "mileage": "Mileage",
+      "mileageValue": "124,500 km",
+      "services": "Services",
+      "servicesValue": "12 recorded",
+      "footer": "Public link shows only what you publish — never your login or private files."
+    }
   },
   "landingTrustScore": {
     "eyebrow": "CarCare Trust Score",
     "title": "How well is this vehicle's history documented?",
     "subtitle": "The Trust Score reflects documentation and verifiability — not mechanical condition or safety.",
+    "helpText": "Documentation + consistency + verifiability of the history kept in CarCare.",
     "exampleScore": "92",
     "exampleLabel": "Highly documented history",
+    "exampleNote": "Example · illustrative only",
+    "notTitle": "Trust Score is not",
+    "notItems": [
+      "Mechanical condition",
+      "Accident-free guarantee",
+      "Overall vehicle quality",
+      "Safety or reliability rating"
+    ],
     "factorsTitle": "What influences the score",
     "factors": [
       "Number of service records",
@@ -190,7 +230,14 @@
     "subtitle": "If the car is already in CarCare, we pre-fill make, model, year, engine, mileage, service history, documents, passport and Trust Score.",
     "youAdd": "You only add",
     "fields": ["Price", "Photos", "Description", "Location"],
-    "cta": "Create Market Listing",
+    "autoFillNote": "Make, model, year, mileage, service history, documents, passport and Trust Score come from your garage automatically.",
+    "journey": [
+      { "step": "Own a car?", "action": "Create your Passport" },
+      { "step": "Maintain it?", "action": "Add service records" },
+      { "step": "Ready to sell?", "action": "Sell on CarCare Market" },
+      { "step": "Buyer sees", "action": "Passport + History + Trust Score" }
+    ],
+    "cta": "Sell on CarCare Market",
     "loginCta": "Sign in to list"
   },
   "smartInsights": {
@@ -3276,7 +3323,12 @@
       "location": "Location"
     },
     "detail": {
-      "vehicleScore": "Vehicle score",
+      "vehicleScore": "CarCare Trust Score",
+      "trustScoreHint": "Measures how well the vehicle history is documented — not mechanical condition.",
+      "dataLayer": "CarCare history on this listing",
+      "viewPassport": "View Digital Passport",
+      "passportHint": "See the public service history the seller chose to share.",
+      "noPassport": "Digital Passport not published for this listing yet.",
       "description": "Description",
       "serviceTimeline": "Service timeline",
       "noServices": "No service records shared yet.",

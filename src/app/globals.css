@@ -762,6 +762,36 @@ textarea::placeholder {
   border-color: color-mix(in oklab, var(--border) 90%, transparent);
 }
 
+.landing-section-primary {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.landing-section-secondary {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.landing-section-support {
+  background: color-mix(in oklab, var(--background) 96%, var(--muted) 4%);
+  color: var(--foreground);
+}
+
+.landing-compare-card {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.35rem;
+}
+
+.landing-compare-muted {
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+}
+
+.landing-compare-accent {
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--border));
+  background: color-mix(in oklab, var(--accent) 8%, var(--surface));
+}
+
 .landing-card {
   background: var(--landing-card);
   border: 1px solid var(--landing-card-border);
@@ -1976,6 +2006,51 @@ html:not(.dark) .header-sign-in:active {
 
 .marketplace-reason-minus {
   color: #d97706;
+}
+
+.marketplace-detail-datalayer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.marketplace-detail-datalayer-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #334155;
+}
+
+.marketplace-detail-datalayer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.marketplace-detail-datalayer-chips li {
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.marketplace-detail-datalayer-chips li.muted {
+  color: #94a3b8;
+  border-style: dashed;
+}
+
+.marketplace-detail-passport-cta {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 0.75rem;
 }
 
 .marketplace-detail-basic,

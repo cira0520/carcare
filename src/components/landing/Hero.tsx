@@ -26,7 +26,7 @@ export async function Hero() {
         <div className="absolute inset-0 landing-noise opacity-[0.035]" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-14 pt-24 sm:gap-12 sm:px-6 sm:pb-16 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[0.9fr_1.1fr] lg:content-center lg:items-center lg:gap-8 lg:px-8 lg:pb-14 lg:pt-32">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-12 pt-24 sm:gap-10 sm:px-6 sm:pb-14 sm:pt-28 lg:min-h-[100svh] lg:grid-cols-[0.9fr_1.1fr] lg:content-center lg:items-center lg:gap-8 lg:px-8 lg:pb-14 lg:pt-32">
         <div className="relative z-10 max-w-xl">
           <div className="animate-rise mb-4 sm:mb-5">
             <BrandLogo variant="hero" />
@@ -44,6 +44,10 @@ export async function Hero() {
 
           <p className="animate-rise-delay-2 mt-4 max-w-lg text-[0.95rem] leading-[1.65] text-muted dark:text-white/65 sm:mt-5 sm:text-lg sm:leading-relaxed">
             {t("subhead")}
+          </p>
+
+          <p className="animate-rise-delay-2 mt-3 max-w-lg text-sm font-medium leading-relaxed text-foreground/80 dark:text-white/75">
+            {t("platformAnswer")}
           </p>
 
           <ul className="animate-rise-delay-2 mt-5 flex max-w-md flex-wrap gap-2">
@@ -75,7 +79,7 @@ export async function Hero() {
             </Link>
             <Link
               href="/demo"
-              className="py-1 text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:text-left"
+              className="hidden py-1 text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:inline sm:text-left"
             >
               {t("demoCta")}
             </Link>

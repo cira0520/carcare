@@ -27,7 +27,7 @@ export async function SmartInsights() {
   return (
     <section
       id="smart-insights"
-      className="relative scroll-mt-20 overflow-hidden border-t border-border/80 landing-section"
+      className="landing-section-secondary relative scroll-mt-20 overflow-hidden border-t border-border/80"
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_50%_at_50%_50%,rgba(59,130,246,0.16),transparent_65%)]"
@@ -39,7 +39,7 @@ export async function SmartInsights() {
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight md:text-3xl">
             {t("title")}
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">

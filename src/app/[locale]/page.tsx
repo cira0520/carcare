@@ -138,19 +138,19 @@ export default async function LandingPage({ params }: PageProps) {
       <SiteHeader />
       <main>
         <Hero />
-        <PartnersMarquee />
         <ProductLifecycleFlow />
         <LandingMarketSection locale={locale} />
         <PassportPlatformSection />
+        <SellFromGarageSection />
         <TrustScoreSection />
         <Features />
         <SmartInsights />
-        <SellFromGarageSection />
-        <PrePurchaseReportSection />
         <ForWorkshops />
         <Pricing />
+        <PrePurchaseReportSection />
         <FaqSection />
         <AppDownloadSection />
+        <PartnersMarquee />
         <ClosingCta />
       </main>
       <SiteFooter />

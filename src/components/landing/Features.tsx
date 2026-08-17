@@ -27,14 +27,14 @@ export async function Features() {
   return (
     <section
       id="features"
-      className="relative scroll-mt-20 border-t border-border/80 landing-section"
+      className="landing-section-support relative scroll-mt-20 border-t border-border/80"
     >
-      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-20">
+      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8 md:py-16">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+          <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight md:text-3xl">
             {t("title")}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted dark:text-white/60 md:text-lg">

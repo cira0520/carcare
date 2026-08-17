@@ -6,25 +6,26 @@ import { QrCode, ShieldCheck } from "lucide-react";
 export async function PassportPlatformSection() {
   const t = await getTranslations("landingPassport");
   const highlights = t.raw("highlights") as string[];
+  const benefits = t.raw("benefits") as string[];
 
   return (
     <section
       id="passport"
-      className="scroll-mt-20 border-t border-border/80 landing-section"
+      className="landing-section-primary scroll-mt-20 border-t border-border/80"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-12 md:px-8 md:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-12 md:px-8 md:py-28">
         <Reveal>
           <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
             {t("eyebrow")}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-[2.35rem]">
             {t("title")}
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-muted md:text-lg">
             {t("subtitle")}
           </p>
-          <ul className="mt-6 space-y-2.5">
-            {highlights.map((item) => (
+          <ul className="mt-6 space-y-2">
+            {benefits.map((item) => (
               <li
                 key={item}
                 className="flex items-start gap-2.5 text-sm text-foreground/85"
@@ -35,6 +36,13 @@ export async function PassportPlatformSection() {
                   aria-hidden
                 />
                 <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-5 space-y-2 border-t border-border/60 pt-5">
+            {highlights.map((item) => (
+              <li key={item} className="text-xs leading-relaxed text-muted">
+                {item}
               </li>
             ))}
           </ul>
@@ -56,25 +64,29 @@ export async function PassportPlatformSection() {
               </span>
               <div>
                 <p className="text-xs font-semibold tracking-wide text-white/50 uppercase">
-                  BMW 520d · Sample
+                  BMW 520d · {t("preview.sampleLabel")}
                 </p>
                 <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">
-                  Digital Vehicle Passport
+                  {t("preview.title")}
                 </p>
               </div>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                <p className="text-white/50">Mileage</p>
-                <p className="mt-1 font-semibold text-white">124,500 km</p>
+                <p className="text-white/50">{t("preview.mileage")}</p>
+                <p className="mt-1 font-semibold text-white">
+                  {t("preview.mileageValue")}
+                </p>
               </div>
               <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
-                <p className="text-white/50">Services</p>
-                <p className="mt-1 font-semibold text-white">12 recorded</p>
+                <p className="text-white/50">{t("preview.services")}</p>
+                <p className="mt-1 font-semibold text-white">
+                  {t("preview.servicesValue")}
+                </p>
               </div>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-white/45">
-              Public link shows only what you publish — never your login or private files.
+              {t("preview.footer")}
             </p>
           </div>
         </Reveal>

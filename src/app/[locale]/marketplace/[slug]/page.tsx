@@ -59,7 +59,7 @@ export default async function MarketplaceListingPage({ params }: Props) {
     notFound();
   }
 
-  const { listing, photos, score, profile } = detail;
+  const { listing, photos, score, profile, vehicle } = detail;
   const [services, faults] = await Promise.all([
     listServicesForVehicle(listing.sellerUserId, listing.vehicleId),
     listFaultsForVehicle(listing.sellerUserId, listing.vehicleId),
@@ -73,6 +73,10 @@ export default async function MarketplaceListingPage({ params }: Props) {
   const tier = normalizeListingTrustTier(listing.trustTier);
   const tierMeta = TIER_META[tier];
   const price = Number(listing.priceAmount).toLocaleString(locale);
+  const passportHref =
+    vehicle?.passportEnabled && vehicle.passportToken
+      ? `/p/${vehicle.passportToken}`
+      : null;
 
   return (
     <div className="marketplace-classifieds">
@@ -182,6 +186,7 @@ export default async function MarketplaceListingPage({ params }: Props) {
                   {listing.vehicleScore ?? "—"}
                   <span>/100</span>
                 </p>
+                <p className="marketplace-detail-hint">{t("detail.trustScoreHint")}</p>
                 <ul className="marketplace-detail-reasons">
                   {reasons.map(
                     (r: { type: "plus" | "minus"; text: string }, i: number) => (
@@ -202,6 +207,39 @@ export default async function MarketplaceListingPage({ params }: Props) {
             ) : (
               <p className="marketplace-detail-basic">{t("detail.basicNotice")}</p>
             )}
+
+            <div className="marketplace-detail-datalayer">
+              <p className="marketplace-detail-datalayer-title">
+                {t("detail.dataLayer")}
+              </p>
+              <ul className="marketplace-detail-datalayer-chips">
+                <li>{t("row.documentedMileage")}</li>
+                <li>
+                  {services.length > 0
+                    ? t("row.serviceHistory")
+                    : t("detail.noServices")}
+                </li>
+                {passportHref ? (
+                  <li>{t("row.passport")}</li>
+                ) : (
+                  <li className="muted">{t("detail.noPassport")}</li>
+                )}
+              </ul>
+            </div>
+
+            {passportHref ? (
+              <Link
+                href={passportHref}
+                className="marketplace-btn marketplace-btn-primary marketplace-detail-passport-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("detail.viewPassport")}
+              </Link>
+            ) : null}
+            {passportHref ? (
+              <p className="marketplace-detail-hint">{t("detail.passportHint")}</p>
+            ) : null}
 
             {listing.status === "published" || listing.status === "reserved" ? (
               <ContactSellerPanel

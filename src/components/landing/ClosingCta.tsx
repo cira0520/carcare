@@ -37,7 +37,7 @@ export async function ClosingCta() {
               </span>
             </Link>
             <Link
-              href="#features"
+              href="/marketplace"
               className="btn-ghost w-full border-border px-8 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white"
             >
               {t("secondaryCta")}
