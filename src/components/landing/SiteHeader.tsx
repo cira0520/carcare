@@ -3,13 +3,20 @@ import { BrandLogo } from "./BrandLogo";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MobileSiteMenu } from "./MobileSiteMenu";
 import { Link } from "@/i18n/navigation";
+import { getSessionUser } from "@/lib/auth/session";
+import { logoHomeForSession } from "@/lib/auth/logo-home";
 
 type SiteHeaderProps = {
   variant?: "overlay" | "solid";
 };
 
 export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
-  const [t, locale] = await Promise.all([getTranslations("nav"), getLocale()]);
+  const [t, locale, user] = await Promise.all([
+    getTranslations("nav"),
+    getLocale(),
+    getSessionUser(),
+  ]);
+  const logoHref = logoHomeForSession(Boolean(user));
 
   const solid = variant === "solid";
   const home = (hash: string) => `/${locale}${hash}`;
@@ -41,6 +48,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
           <BrandLogo
             variant="header"
             tone="onDark"
+            href={logoHref}
             className="max-w-[10rem] sm:max-w-[11.5rem] lg:max-w-none"
           />
         </div>

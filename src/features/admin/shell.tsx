@@ -9,6 +9,7 @@ import { getAdminSessionUser } from "@/features/admin/auth/session";
 import { AdminNav } from "@/features/admin/AdminNav";
 import { ADMIN_NAV_GROUPS } from "@/features/admin/nav";
 import { can, type AdminPermission } from "@/features/admin/rbac";
+import { logoHomeHref } from "@/lib/auth/logo-home";
 
 export async function AdminPanelShell({
   children,
@@ -53,6 +54,7 @@ export async function AdminPanelShell({
             variant="header"
             tone="onDark"
             className="max-w-full origin-left scale-90"
+            href={logoHomeHref("admin")}
           />
           <p className="mt-1 text-[10px] font-semibold tracking-[0.14em] text-accent uppercase">
             {t("badge")}

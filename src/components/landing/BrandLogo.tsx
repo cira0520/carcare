@@ -5,6 +5,8 @@ type BrandLogoProps = {
   /** onDark = hero/header over photo; onLight = auth / light pages */
   tone?: "onDark" | "onLight";
   className?: string;
+  /** Logo destination — default `/` (marketing). App shells pass `/app`, etc. */
+  href?: string;
 };
 
 function LogoMark({ className = "" }: { className?: string }) {
@@ -55,6 +57,7 @@ export function BrandLogo({
   variant = "header",
   tone = "onDark",
   className = "",
+  href = "/",
 }: BrandLogoProps) {
   const ink = tone === "onDark" ? "text-hero-ink" : "text-foreground";
 
@@ -80,7 +83,7 @@ export function BrandLogo({
 
   return (
     <Link
-      href="/"
+      href={href}
       className={`inline-flex items-center gap-2.5 ${className}`}
       aria-label="CarCare Digital"
     >

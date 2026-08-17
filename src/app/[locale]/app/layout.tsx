@@ -13,6 +13,7 @@ import { LogOut } from "lucide-react";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { EnablePushPrompt } from "@/components/notifications/EnablePushPrompt";
 import { AppProviders } from "@/components/ui/AppProviders";
+import { logoHomeHref } from "@/lib/auth/logo-home";
 
 type AppLayoutProps = {
   children: React.ReactNode;
@@ -65,7 +66,11 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
       <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto max-w-[var(--content-max)] px-5 md:px-8">
           <div className="flex items-center justify-between gap-4 py-3.5">
-            <BrandLogo variant="header" tone="onDark" />
+            <BrandLogo
+              variant="header"
+              tone="onDark"
+              href={logoHomeHref("app")}
+            />
             <div className="flex items-center gap-2">
               <NotificationBell />
               <form action={logoutAction}>

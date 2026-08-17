@@ -1,5 +1,7 @@
 import { BrandLogo } from "@/components/landing/BrandLogo";
 import { Link } from "@/i18n/navigation";
+import { getSessionUser } from "@/lib/auth/session";
+import { logoHomeForSession } from "@/lib/auth/logo-home";
 
 type AuthShellProps = {
   title?: string;
@@ -28,6 +30,8 @@ export async function AuthShell({
   brandPoints,
   footer,
 }: AuthShellProps) {
+  const user = await getSessionUser();
+  const logoHref = logoHomeForSession(Boolean(user));
   const showHeader = Boolean(eyebrow || title || subtitle);
 
   if (!split) {
@@ -43,7 +47,7 @@ export async function AuthShell({
           }`}
         >
           <div className="auth-enter mb-7 flex justify-center">
-            <BrandLogo variant="header" tone="onDark" />
+            <BrandLogo variant="header" tone="onDark" href={logoHref} />
           </div>
           <div className="auth-enter-delay-1 glass rounded-2xl p-6 shadow-[var(--shadow-soft)] md:p-8">
             {showHeader ? (
@@ -86,7 +90,7 @@ export async function AuthShell({
       <aside className="auth-split-panel relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
         <div className="absolute inset-0 landing-noise opacity-[0.07]" aria-hidden />
         <div className="relative">
-          <BrandLogo variant="header" tone="onDark" />
+          <BrandLogo variant="header" tone="onDark" href={logoHref} />
           <h2 className="mt-16 max-w-md whitespace-pre-line font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight text-hero-ink xl:text-5xl">
             {brandHeadline}
           </h2>
@@ -119,7 +123,7 @@ export async function AuthShell({
 
       <div className="flex min-h-screen flex-col justify-center px-5 py-10 md:px-10 lg:px-14 xl:px-20">
         <div className="auth-enter mb-8 flex justify-center lg:hidden">
-          <BrandLogo variant="header" tone="onDark" />
+          <BrandLogo variant="header" tone="onDark" href={logoHref} />
         </div>
         <div
           className={`auth-enter-delay-1 mx-auto w-full ${

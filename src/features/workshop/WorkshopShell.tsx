@@ -6,6 +6,7 @@ import { logoutAction } from "@/lib/auth/actions";
 import type { Workshop } from "@/lib/db/schema/workshop";
 import { roleHasPermission } from "@/features/workshop/rbac";
 import type { WorkshopRole } from "@/lib/db/schema/workshop";
+import { logoHomeHref } from "@/lib/auth/logo-home";
 import { LayoutDashboard, LogOut } from "lucide-react";
 
 type NavItem = {
@@ -60,7 +61,11 @@ export async function WorkshopShell({
       <header className="sticky top-0 z-40 glass-nav">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
           <div className="flex items-center gap-4">
-            <BrandLogo variant="header" tone="onDark" />
+            <BrandLogo
+              variant="header"
+              tone="onDark"
+              href={logoHomeHref("workshop")}
+            />
             <div className="hidden sm:block">
               <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
                 {t("badge")}
