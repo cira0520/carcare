@@ -7,6 +7,8 @@ import { listFaultsForVehicle } from "@/features/faults/service";
 import { BuyerAskPanel } from "@/features/marketplace/BuyerAskPanel";
 import { ContactSellerPanel } from "@/features/marketplace/ContactSellerPanel";
 import { TrustTierBadge } from "@/features/marketplace/TrustTierBadge";
+import { MarketplaceHeader } from "@/features/marketplace/MarketplaceHeader";
+import { MarketplaceSpecTable } from "@/features/marketplace/MarketplaceSpecTable";
 import {
   TIER_META,
   normalizeListingTrustTier,
@@ -45,57 +47,66 @@ export default async function MarketplaceListingPage({ params }: Props) {
   }>;
   const tier = normalizeListingTrustTier(listing.trustTier);
   const tierMeta = TIER_META[tier];
+  const price = Number(listing.priceAmount).toLocaleString(locale);
 
   return (
-    <div className="marketplace-shell">
-      <header className="border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-          <Link href="/marketplace" className="text-sky-400 hover:text-sky-300">
-            ← {t("back")}
-          </Link>
+    <div className="marketplace-classifieds">
+      <MarketplaceHeader sessionUser={sessionUser} />
+
+      <div className="marketplace-detail-breadcrumb">
+        <div className="marketplace-detail-breadcrumb-inner">
+          <Link href="/marketplace">← {t("back")}</Link>
           <TrustTierBadge tier={tier} locale={locale} showShort />
         </div>
-      </header>
+      </div>
 
-      <main className="mx-auto grid max-w-6xl gap-10 px-5 py-10 md:grid-cols-[1.4fr_1fr] md:px-8">
-        <div>
-          <div className="aspect-[16/10] overflow-hidden bg-zinc-900">
+      <main className="marketplace-detail">
+        <div className="marketplace-detail-main">
+          <div className="marketplace-detail-gallery">
             {cover ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={cover.url} alt="" className="h-full w-full object-cover" />
-            ) : null}
+              <img src={cover.url} alt="" className="marketplace-detail-cover" />
+            ) : (
+              <div className="marketplace-detail-cover-placeholder">{listing.make}</div>
+            )}
           </div>
           {photos.length > 1 ? (
-            <div className="mt-3 grid grid-cols-4 gap-2">
+            <div className="marketplace-detail-thumbs">
               {photos.slice(0, 8).map((p: { id: string; url: string }) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={p.id}
-                  src={p.url}
-                  alt=""
-                  className="aspect-video object-cover opacity-80"
-                />
+                <img key={p.id} src={p.url} alt="" />
               ))}
             </div>
           ) : null}
 
-          <section className="mt-10">
-            <h2 className="text-lg font-semibold text-white">
+          <MarketplaceSpecTable listing={listing} locale={locale} />
+
+          <section className="marketplace-detail-section">
+            <h2 className="marketplace-section-title">{t("detail.description")}</h2>
+            <p className="marketplace-detail-description">
+              {listing.aiDescription || listing.description || "—"}
+            </p>
+          </section>
+
+          <section className="marketplace-detail-section">
+            <h2 className="marketplace-section-title">
               {t("detail.serviceTimeline")}
             </h2>
-            <ul className="mt-4 space-y-3 border-l border-white/15 pl-4 text-sm text-zinc-300">
+            <ul className="marketplace-timeline">
               {services.length === 0 ? (
                 <li>{t("detail.noServices")}</li>
               ) : (
                 services.slice(0, 20).map((s) => (
                   <li key={s.id}>
-                    <span className="text-zinc-500">
+                    <span className="marketplace-timeline-date">
                       {String(s.servedAt).slice(0, 10)}
-                    </span>{" "}
-                    — {s.title}
-                    {s.odometerKm != null
-                      ? ` · ${s.odometerKm.toLocaleString(locale)} km`
-                      : ""}
+                    </span>
+                    <span>{s.title}</span>
+                    {s.odometerKm != null ? (
+                      <span className="marketplace-timeline-km">
+                        {s.odometerKm.toLocaleString(locale)} km
+                      </span>
+                    ) : null}
                   </li>
                 ))
               )}
@@ -103,119 +114,90 @@ export default async function MarketplaceListingPage({ params }: Props) {
           </section>
 
           {tier !== "basic" ? (
-            <section className="mt-10">
-              <h2 className="text-lg font-semibold text-white">
-                {t("detail.askAi")}
-              </h2>
-              <p className="mt-2 text-sm text-zinc-400">{t("detail.askAiHint")}</p>
-              <div className="mt-4">
-                <BuyerAskPanel
-                  slug={listing.slug}
-                  locale={locale}
-                  placeholders={[
-                    t("ask.worthBuying"),
-                    t("ask.mileageRealistic"),
-                    t("ask.checkBefore"),
-                    t("ask.maintenanceCost"),
-                  ]}
-                  askLabel={t("ask.submit")}
-                  thinkingLabel={t("ask.thinking")}
-                  errorLabel={t("errors.askFailed")}
-                />
-              </div>
+            <section className="marketplace-detail-section">
+              <h2 className="marketplace-section-title">{t("detail.askAi")}</h2>
+              <p className="marketplace-detail-hint">{t("detail.askAiHint")}</p>
+              <BuyerAskPanel
+                slug={listing.slug}
+                locale={locale}
+                placeholders={[
+                  t("ask.worthBuying"),
+                  t("ask.mileageRealistic"),
+                  t("ask.checkBefore"),
+                  t("ask.maintenanceCost"),
+                ]}
+                askLabel={t("ask.submit")}
+                thinkingLabel={t("ask.thinking")}
+                errorLabel={t("errors.askFailed")}
+              />
             </section>
           ) : null}
         </div>
 
-        <aside className="space-y-8">
-          <div>
-            <p className={`text-sm ${tierMeta.colorClass}`}>
+        <aside className="marketplace-detail-sidebar">
+          <div className="marketplace-detail-pricecard">
+            <p className={`marketplace-detail-tier ${tierMeta.colorClass}`}>
               {tierMeta.emoji}{" "}
               {locale === "sr" ? tierMeta.labelSr : tierMeta.labelEn}
             </p>
-            <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl text-white">
-              {listing.title}
-            </h1>
-            <p className="mt-2 text-2xl font-semibold text-sky-300">
-              {Number(listing.priceAmount).toLocaleString(locale)}{" "}
-              {listing.currency}
+            <h1 className="marketplace-detail-title">{listing.title}</h1>
+            <p className="marketplace-detail-price">
+              {price} {listing.currency}
             </p>
-            <p className="mt-2 text-sm text-zinc-400">
-              {listing.mileageKm.toLocaleString(locale)} km · {listing.fuel} ·{" "}
-              {listing.transmission}
-              {listing.engine ? ` · ${listing.engine}` : ""}
+            <p className="marketplace-detail-quickmeta">
+              {listing.year}. · {listing.mileageKm.toLocaleString(locale)} km
             </p>
-            {(listing.locationCity || listing.locationCountry) && (
-              <p className="mt-1 text-sm text-zinc-500">
-                {[listing.locationCity, listing.locationCountry]
-                  .filter(Boolean)
-                  .join(", ")}
-              </p>
+
+            {tier !== "basic" ? (
+              <div className="marketplace-detail-scorebox">
+                <p className="marketplace-detail-scorelabel">
+                  {t("detail.vehicleScore")}
+                </p>
+                <p className="marketplace-detail-scorevalue">
+                  {listing.vehicleScore ?? "—"}
+                  <span>/100</span>
+                </p>
+                <ul className="marketplace-detail-reasons">
+                  {reasons.map(
+                    (r: { type: "plus" | "minus"; text: string }, i: number) => (
+                      <li
+                        key={`${r.type}-${i}`}
+                        className={
+                          r.type === "plus"
+                            ? "marketplace-reason-plus"
+                            : "marketplace-reason-minus"
+                        }
+                      >
+                        {r.type === "plus" ? "+" : "−"} {r.text}
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </div>
+            ) : (
+              <p className="marketplace-detail-basic">{t("detail.basicNotice")}</p>
             )}
+
+            {listing.status === "published" || listing.status === "reserved" ? (
+              <ContactSellerPanel
+                slug={listing.slug}
+                sellerUserId={listing.sellerUserId}
+                currentUserId={sessionUser?.id ?? null}
+              />
+            ) : null}
           </div>
-
-          {tier !== "basic" ? (
-            <div className="border border-white/10 bg-white/[0.03] p-5">
-              <p className="text-xs tracking-wide text-zinc-500 uppercase">
-                {t("detail.vehicleScore")}
-              </p>
-              <p className="mt-2 text-4xl font-semibold text-white">
-                {listing.vehicleScore ?? "—"}
-                <span className="text-lg text-zinc-500">/100</span>
-              </p>
-              <ul className="mt-4 space-y-2 text-sm">
-                {reasons.map(
-                  (r: { type: "plus" | "minus"; text: string }, i: number) => (
-                    <li
-                      key={`${r.type}-${i}`}
-                      className={
-                        r.type === "plus" ? "text-emerald-400" : "text-amber-300"
-                      }
-                    >
-                      {r.type === "plus" ? "+" : "−"} {r.text}
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-          ) : (
-            <p className="text-sm text-zinc-500">{t("detail.basicNotice")}</p>
-          )}
-
-          <div>
-            <h2 className="text-sm font-semibold tracking-wide text-zinc-400 uppercase">
-              {t("detail.description")}
-            </h2>
-            <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-zinc-300">
-              {listing.aiDescription || listing.description || "—"}
-            </p>
-          </div>
-
-          {listing.status === "published" || listing.status === "reserved" ? (
-            <ContactSellerPanel
-              slug={listing.slug}
-              sellerUserId={listing.sellerUserId}
-              currentUserId={sessionUser?.id ?? null}
-            />
-          ) : null}
 
           {profile?.knownIssuesSummary ? (
-            <div>
-              <h2 className="text-sm font-semibold tracking-wide text-zinc-400 uppercase">
-                {t("detail.knownIssues")}
-              </h2>
-              <p className="mt-3 text-sm text-zinc-300">
-                {profile.knownIssuesSummary}
-              </p>
+            <div className="marketplace-detail-card">
+              <h2 className="marketplace-section-title">{t("detail.knownIssues")}</h2>
+              <p>{profile.knownIssuesSummary}</p>
             </div>
           ) : null}
 
           {faults.filter((f) => f.status === "active").length > 0 ? (
-            <div>
-              <h2 className="text-sm font-semibold tracking-wide text-zinc-400 uppercase">
-                {t("detail.activeIssues")}
-              </h2>
-              <ul className="mt-3 space-y-1 text-sm text-zinc-300">
+            <div className="marketplace-detail-card">
+              <h2 className="marketplace-section-title">{t("detail.activeIssues")}</h2>
+              <ul className="marketplace-detail-issues">
                 {faults
                   .filter((f) => f.status === "active")
                   .map((f) => (

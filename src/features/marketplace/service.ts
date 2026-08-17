@@ -43,6 +43,7 @@ import {
   type ListingTrustTier,
   type TierRequirementResult,
 } from "./tiers";
+import type { ListingSort } from "./search-params";
 import { assertDealerAccess } from "./dealer";
 import { syncMarketplaceSubscription } from "./subscriptions";
 import type { ListingStatus } from "@/lib/db/schema/marketplace";
@@ -664,14 +665,14 @@ export type ListingSearchFilters = {
   q?: string;
   limit?: number;
   offset?: number;
+  sort?: ListingSort;
 };
 
-export async function searchListings(filters: ListingSearchFilters) {
-  const db = await getDb();
+function buildListingSearchConditions(filters: ListingSearchFilters): SQL[] {
   const conditions: SQL[] = [eq(marketplaceListings.status, "published")];
 
   if (filters.make) {
-    conditions.push(ilike(marketplaceListings.make, filters.make));
+    conditions.push(ilike(marketplaceListings.make, `%${filters.make}%`));
   }
   if (filters.model) {
     conditions.push(ilike(marketplaceListings.model, `%${filters.model}%`));
@@ -683,10 +684,12 @@ export async function searchListings(filters: ListingSearchFilters) {
     conditions.push(lte(marketplaceListings.year, filters.yearMax));
   }
   if (filters.fuel) {
-    conditions.push(eq(marketplaceListings.fuel, filters.fuel));
+    conditions.push(ilike(marketplaceListings.fuel, `%${filters.fuel}%`));
   }
   if (filters.transmission) {
-    conditions.push(eq(marketplaceListings.transmission, filters.transmission));
+    conditions.push(
+      ilike(marketplaceListings.transmission, `%${filters.transmission}%`),
+    );
   }
   if (filters.mileageMax != null) {
     conditions.push(lte(marketplaceListings.mileageKm, filters.mileageMax));
@@ -718,9 +721,61 @@ export async function searchListings(filters: ListingSearchFilters) {
       sql`(
         ${marketplaceListings.title} ILIKE ${"%" + filters.q + "%"}
         OR ${marketplaceListings.description} ILIKE ${"%" + filters.q + "%"}
+        OR ${marketplaceListings.make} ILIKE ${"%" + filters.q + "%"}
+        OR ${marketplaceListings.model} ILIKE ${"%" + filters.q + "%"}
       )`,
     );
   }
+
+  return conditions;
+}
+
+function listingSortOrder(sort?: ListingSearchFilters["sort"]) {
+  switch (sort) {
+    case "price_asc":
+      return [
+        asc(marketplaceListings.priceAmount),
+        desc(marketplaceListings.publishedAt),
+      ];
+    case "price_desc":
+      return [
+        desc(marketplaceListings.priceAmount),
+        desc(marketplaceListings.publishedAt),
+      ];
+    case "mileage_asc":
+      return [
+        asc(marketplaceListings.mileageKm),
+        desc(marketplaceListings.publishedAt),
+      ];
+    case "year_desc":
+      return [
+        desc(marketplaceListings.year),
+        desc(marketplaceListings.publishedAt),
+      ];
+    case "newest":
+    default:
+      return [
+        desc(marketplaceListings.publishedAt),
+        desc(marketplaceListings.createdAt),
+      ];
+  }
+}
+
+export async function countPublishedListings(
+  filters: Omit<ListingSearchFilters, "limit" | "offset" | "sort">,
+) {
+  const db = await getDb();
+  const conditions = buildListingSearchConditions(filters);
+  const [row] = await db
+    .select({ count: sql<number>`count(*)::int` })
+    .from(marketplaceListings)
+    .where(and(...conditions));
+  return row?.count ?? 0;
+}
+
+export async function searchListings(filters: ListingSearchFilters) {
+  const db = await getDb();
+  const conditions = buildListingSearchConditions(filters);
 
   const limit = Math.min(filters.limit ?? 24, 60);
   const offset = filters.offset ?? 0;
@@ -729,7 +784,7 @@ export async function searchListings(filters: ListingSearchFilters) {
     .select()
     .from(marketplaceListings)
     .where(and(...conditions))
-    .orderBy(desc(marketplaceListings.publishedAt), desc(marketplaceListings.createdAt))
+    .orderBy(...listingSortOrder(filters.sort))
     .limit(limit)
     .offset(offset);
 

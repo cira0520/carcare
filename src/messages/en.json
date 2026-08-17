@@ -3112,6 +3112,8 @@
     "signIn": "Log in",
     "backToApp": "My garage",
     "back": "All listings",
+    "headerTagline": "Used cars with documented service history — CarCare trust tiers",
+    "resultsTitle": "Cars — {count} listings",
     "empty": "No published listings yet. Be the first with a trust-backed vehicle.",
     "tiers": {
       "basicLabel": "🟢 Basic listing",
@@ -3129,16 +3131,54 @@
       "score": "Score {score}/100"
     },
     "filters": {
-      "search": "Search",
+      "title": "Search filters",
+      "search": "Keyword",
+      "searchPlaceholder": "Make, model, keyword…",
       "make": "Make",
+      "makePlaceholder": "e.g. Volkswagen",
       "model": "Model",
+      "modelPlaceholder": "e.g. Golf",
+      "priceMin": "Price from",
+      "priceMax": "Price to",
+      "yearMin": "Year from",
+      "yearMax": "Year to",
+      "mileageMax": "Max mileage (km)",
+      "fuel": "Fuel",
+      "fuelPlaceholder": "Diesel, Petrol…",
+      "transmission": "Transmission",
+      "transmissionPlaceholder": "Manual, Automatic…",
+      "tier": "Trust tier",
       "scoreMin": "Min score",
       "verifiedOnly": "Verified+ only",
       "anyTier": "Any trust tier",
       "tierBasic": "Basic",
       "tierVerified": "Verified",
       "tierCertified": "Certified",
-      "apply": "Apply filters"
+      "apply": "Search",
+      "reset": "Clear filters"
+    },
+    "sort": {
+      "label": "Sort",
+      "newest": "Newest first",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "mileageAsc": "Mileage: low to high",
+      "yearDesc": "Year: newest first"
+    },
+    "row": {
+      "viewAd": "View ad",
+      "basicListing": "Basic listing — no score"
+    },
+    "specs": {
+      "title": "Vehicle data",
+      "make": "Make",
+      "model": "Model",
+      "year": "Year",
+      "mileage": "Mileage",
+      "fuel": "Fuel",
+      "transmission": "Transmission",
+      "engine": "Engine",
+      "location": "Location"
     },
     "detail": {
       "vehicleScore": "Vehicle score",

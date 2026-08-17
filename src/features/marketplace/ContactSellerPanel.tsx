@@ -21,11 +21,11 @@ export function ContactSellerPanel({
 
   if (!currentUserId) {
     return (
-      <div className="space-y-2">
-        <p className="text-sm text-zinc-400">{t("messages.signInToContact")}</p>
+      <div className="space-y-2 pt-2">
+        <p className="text-sm text-slate-600">{t("messages.signInToContact")}</p>
         <Link
           href={`/login?next=/marketplace/${slug}`}
-          className="inline-flex rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950"
+          className="marketplace-btn marketplace-btn-primary w-full"
         >
           {t("signIn")}
         </Link>
@@ -66,8 +66,8 @@ export function ContactSellerPanel({
   }
 
   return (
-    <div className="space-y-3">
-      <h2 className="text-sm font-semibold tracking-wide text-zinc-400 uppercase">
+    <div className="space-y-3 pt-2 border-t border-slate-200">
+      <h2 className="text-sm font-semibold text-slate-700">
         {t("messages.contactSeller")}
       </h2>
       <textarea
@@ -76,18 +76,18 @@ export function ContactSellerPanel({
         rows={3}
         maxLength={2000}
         placeholder={t("messages.placeholder")}
-        className="w-full rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-sm text-white"
+        className="marketplace-input"
       />
       <button
         type="button"
         disabled={pending || !body.trim()}
         onClick={() => void submit()}
-        className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 disabled:opacity-60"
+        className="marketplace-btn marketplace-btn-primary w-full disabled:opacity-60"
       >
         {pending ? t("messages.sending") : t("messages.send")}
       </button>
-      {error ? <p className="text-sm text-rose-400">{error}</p> : null}
-      {sent ? <p className="text-sm text-emerald-400">{t("messages.sent")}</p> : null}
+      {error ? <p className="text-sm text-rose-600">{error}</p> : null}
+      {sent ? <p className="text-sm text-emerald-600">{t("messages.sent")}</p> : null}
     </div>
   );
 }

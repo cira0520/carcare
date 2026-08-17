@@ -3086,6 +3086,114 @@
     "ctaDemo": "Interaktive Demo öffnen",
     "backHome": "Zurück zur Startseite"
   },
+  "marketplace": {
+    "eyebrow": "Vertrauensbasierter Marktplatz",
+    "title": "Autos mit Nachweisen kaufen, nicht mit Versprechen.",
+    "subtitle": "Drei Vertrauensstufen — vom einfachen Inserat bis CarCare Certified.",
+    "sellCta": "Mit Historie verkaufen",
+    "signIn": "Anmelden",
+    "backToApp": "Meine Garage",
+    "back": "Alle Inserate",
+    "headerTagline": "Gebrauchtwagen mit dokumentierter Servicehistorie — CarCare-Vertrauensstufen",
+    "resultsTitle": "Autos — {count} Inserate",
+    "empty": "Noch keine veröffentlichten Inserate.",
+    "tiers": {
+      "basicLabel": "🟢 Basic-Inserat",
+      "basicDesc": "Einfaches „Auto zu verkaufen“ — ohne CarCare-Siegel.",
+      "verifiedLabel": "🔵 CarCare Verified",
+      "verifiedDesc": "VIN-Check, Servicehistorie, Score und AI-Analyse.",
+      "certifiedLabel": "🟣 CarCare Certified",
+      "certifiedDesc": "Service-Inspektion, Diagnose und vollständiger Bericht."
+    },
+    "badge": {
+      "verified": "CarCare Verified",
+      "certified": "CarCare Certified",
+      "basic": "Basic-Inserat",
+      "verifiedDealer": "Verifizierter Händler",
+      "score": "Score {score}/100"
+    },
+    "filters": {
+      "title": "Suchfilter",
+      "search": "Stichwort",
+      "searchPlaceholder": "Marke, Modell, Stichwort…",
+      "make": "Marke",
+      "makePlaceholder": "z. B. Volkswagen",
+      "model": "Modell",
+      "modelPlaceholder": "z. B. Golf",
+      "priceMin": "Preis ab",
+      "priceMax": "Preis bis",
+      "yearMin": "Baujahr ab",
+      "yearMax": "Baujahr bis",
+      "mileageMax": "Max. Kilometerstand",
+      "fuel": "Kraftstoff",
+      "fuelPlaceholder": "Diesel, Benzin…",
+      "transmission": "Getriebe",
+      "transmissionPlaceholder": "Manuell, Automatik…",
+      "tier": "Vertrauensstufe",
+      "scoreMin": "Min. Score",
+      "verifiedOnly": "Nur Verified+",
+      "anyTier": "Alle Stufen",
+      "tierBasic": "Basic",
+      "tierVerified": "Verified",
+      "tierCertified": "Certified",
+      "apply": "Suchen",
+      "reset": "Filter löschen"
+    },
+    "sort": {
+      "label": "Sortierung",
+      "newest": "Neueste zuerst",
+      "priceAsc": "Preis: aufsteigend",
+      "priceDesc": "Preis: absteigend",
+      "mileageAsc": "Kilometerstand: aufsteigend",
+      "yearDesc": "Baujahr: neueste"
+    },
+    "row": {
+      "viewAd": "Inserat ansehen",
+      "basicListing": "Basic-Inserat — kein Score"
+    },
+    "specs": {
+      "title": "Fahrzeugdaten",
+      "make": "Marke",
+      "model": "Modell",
+      "year": "Baujahr",
+      "mileage": "Kilometerstand",
+      "fuel": "Kraftstoff",
+      "transmission": "Getriebe",
+      "engine": "Motor",
+      "location": "Standort"
+    },
+    "detail": {
+      "vehicleScore": "Fahrzeug-Score",
+      "description": "Beschreibung",
+      "serviceTimeline": "Service-Zeitachse",
+      "noServices": "Noch keine Serviceeinträge geteilt.",
+      "knownIssues": "Bekannte Modellhinweise",
+      "activeIssues": "Aktive Probleme / DTC",
+      "askAi": "AI zu diesem Fahrzeug fragen",
+      "askAiHint": "Premium-Käufer können fundierte Fragen stellen.",
+      "basicNotice": "Basic-Inserat — noch kein CarCare Verified Score."
+    },
+    "ask": {
+      "worthBuying": "Lohnt sich der Kauf?",
+      "mileageRealistic": "Ist der Kilometerstand plausibel?",
+      "checkBefore": "Was soll ich vor dem Kauf prüfen?",
+      "maintenanceCost": "Wie hoch sind die Wartungskosten?",
+      "submit": "Fragen",
+      "thinking": "Denke nach…"
+    },
+    "messages": {
+      "contactSeller": "Verkäufer kontaktieren",
+      "signInToContact": "Melden Sie sich an, um den Verkäufer zu kontaktieren.",
+      "placeholder": "Ihre Nachricht an den Verkäufer…",
+      "send": "Senden",
+      "sending": "Wird gesendet…",
+      "sent": "Nachricht gesendet.",
+      "sendFailed": "Senden fehlgeschlagen."
+    },
+    "errors": {
+      "askFailed": "AI-Anfrage fehlgeschlagen."
+    }
+  },
   "errorPages": {
     "genericTitle": "Etwas ist schiefgelaufen",
     "genericBody": "Diese Seite konnte nicht geladen werden. Der Fehler wurde protokolliert — versuchen Sie es erneut und wenden Sie sich an den Support, wenn das Problem bestehen bleibt.",

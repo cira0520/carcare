@@ -3112,6 +3112,8 @@
     "signIn": "Prijava",
     "backToApp": "Moja garaža",
     "back": "Svi oglasi",
+    "headerTagline": "Polovni automobili sa dokumentovanom servisnom istorijom — CarCare nivoi poverenja",
+    "resultsTitle": "Automobili — {count} oglasa",
     "empty": "Još nema objavljenih oglasa. Budite prvi sa oglasom zasnovanim na poverenju.",
     "tiers": {
       "basicLabel": "🟢 Basic oglas",
@@ -3129,16 +3131,54 @@
       "score": "Ocena {score}/100"
     },
     "filters": {
-      "search": "Pretraga",
+      "title": "Filteri pretrage",
+      "search": "Ključna reč",
+      "searchPlaceholder": "Marka, model, reč…",
       "make": "Marka",
+      "makePlaceholder": "npr. Volkswagen",
       "model": "Model",
+      "modelPlaceholder": "npr. Golf",
+      "priceMin": "Cena od",
+      "priceMax": "Cena do",
+      "yearMin": "Godište od",
+      "yearMax": "Godište do",
+      "mileageMax": "Max. kilometraža (km)",
+      "fuel": "Gorivo",
+      "fuelPlaceholder": "Dizel, Benzin…",
+      "transmission": "Menjač",
+      "transmissionPlaceholder": "Manuelni, Automatik…",
+      "tier": "Nivo poverenja",
       "scoreMin": "Min. ocena",
       "verifiedOnly": "Samo Verified+",
       "anyTier": "Svi nivoi",
       "tierBasic": "Basic",
       "tierVerified": "Verified",
       "tierCertified": "Certified",
-      "apply": "Primeni filtere"
+      "apply": "Pretraži",
+      "reset": "Obriši filtere"
+    },
+    "sort": {
+      "label": "Sortiranje",
+      "newest": "Najnovije",
+      "priceAsc": "Cena: niža prema višoj",
+      "priceDesc": "Cena: viša prema nižoj",
+      "mileageAsc": "Kilometraža: manja prema većoj",
+      "yearDesc": "Godište: novije"
+    },
+    "row": {
+      "viewAd": "Pogledaj oglas",
+      "basicListing": "Basic oglas — bez ocene"
+    },
+    "specs": {
+      "title": "Podaci o vozilu",
+      "make": "Marka",
+      "model": "Model",
+      "year": "Godište",
+      "mileage": "Kilometraža",
+      "fuel": "Gorivo",
+      "transmission": "Menjač",
+      "engine": "Motor",
+      "location": "Lokacija"
     },
     "detail": {
       "vehicleScore": "Ocena vozila",

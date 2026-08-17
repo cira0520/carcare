@@ -1,21 +1,20 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { searchListings } from "@/features/marketplace/service";
-import { TrustTierBadge } from "@/features/marketplace/TrustTierBadge";
-import {
-  isListingTrustTier,
-  type ListingTrustTier,
-} from "@/features/marketplace/tiers";
 import { getSessionUser } from "@/lib/auth/session";
+import {
+  countPublishedListings,
+  searchListings,
+} from "@/features/marketplace/service";
+import { MarketplaceHeader } from "@/features/marketplace/MarketplaceHeader";
+import { MarketplaceFiltersSidebar } from "@/features/marketplace/MarketplaceFiltersSidebar";
+import { MarketplaceListingRow } from "@/features/marketplace/MarketplaceListingRow";
+import { MarketplaceSortSelect } from "@/features/marketplace/MarketplaceSortSelect";
+import { parseMarketplaceSearch } from "@/features/marketplace/search-params";
 
 type Props = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
-
-function one(v: string | string[] | undefined) {
-  return Array.isArray(v) ? v[0] : v;
-}
 
 export default async function MarketplaceBrowsePage({
   params,
@@ -28,200 +27,77 @@ export default async function MarketplaceBrowsePage({
     getSessionUser(),
   ]);
 
-  const tierParam = one(sp.tier);
-  const trustTier: ListingTrustTier | undefined = isListingTrustTier(tierParam)
-    ? tierParam
-    : undefined;
-  const minVerified =
-    one(sp.verified) === "1" || one(sp.minTier) === "verified";
+  const { filters, sort, trustTier, minVerified } = parseMarketplaceSearch(sp);
 
-  const results = await searchListings({
-    make: one(sp.make),
-    model: one(sp.model),
-    yearMin: one(sp.yearMin) ? Number(one(sp.yearMin)) : undefined,
-    yearMax: one(sp.yearMax) ? Number(one(sp.yearMax)) : undefined,
-    fuel: one(sp.fuel),
-    transmission: one(sp.transmission),
-    mileageMax: one(sp.mileageMax) ? Number(one(sp.mileageMax)) : undefined,
-    priceMin: one(sp.priceMin) ? Number(one(sp.priceMin)) : undefined,
-    priceMax: one(sp.priceMax) ? Number(one(sp.priceMax)) : undefined,
-    trustTier,
-    minTrustTier: !trustTier && minVerified ? "verified" : undefined,
-    verifiedOnly: minVerified && !trustTier,
-    scoreMin: one(sp.scoreMin) ? Number(one(sp.scoreMin)) : undefined,
-    q: one(sp.q),
-  });
+  const [results, total] = await Promise.all([
+    searchListings({ ...filters, sort, limit: 30 }),
+    countPublishedListings(filters),
+  ]);
 
   return (
-    <div className="marketplace-shell">
-      <header className="relative z-10 border-b border-white/10">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 md:px-8">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-display)] text-xl tracking-tight text-white"
-          >
-            CarCare <span className="text-sky-400">Market</span>
-          </Link>
-          <div className="flex gap-3 text-sm">
-            <Link
-              href={sessionUser ? "/app/marketplace" : "/login?next=/app/marketplace"}
-              className="text-zinc-300 hover:text-white"
-            >
-              {t("sellCta")}
-            </Link>
-            {sessionUser ? (
-              <Link href="/app" className="text-sky-400 hover:text-sky-300">
-                {t("backToApp")}
-              </Link>
-            ) : (
-              <Link
-                href="/login?next=/marketplace"
-                className="text-sky-400 hover:text-sky-300"
-              >
-                {t("signIn")}
-              </Link>
-            )}
-          </div>
+    <div className="marketplace-classifieds">
+      <MarketplaceHeader sessionUser={sessionUser} />
+
+      <div className="marketplace-trust-strip">
+        <div className="marketplace-trust-strip-inner">
+          <span>{t("tiers.verifiedLabel")}</span>
+          <span>{t("tiers.certifiedLabel")}</span>
+          <span className="marketplace-trust-note">{t("headerTagline")}</span>
         </div>
-      </header>
+      </div>
 
-      <main className="relative z-10 mx-auto max-w-6xl px-5 py-12 md:px-8">
-        <section className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.2em] text-sky-400/90 uppercase">
-            {t("eyebrow")}
-          </p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-tight text-white md:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-4 text-lg text-zinc-400">{t("subtitle")}</p>
-        </section>
+      <div className="marketplace-layout">
+        <MarketplaceFiltersSidebar
+          searchParams={sp}
+          trustTier={trustTier}
+          minVerified={minVerified}
+          mobileOnly
+        />
+        <MarketplaceFiltersSidebar
+          searchParams={sp}
+          trustTier={trustTier}
+          minVerified={minVerified}
+        />
 
-        <section className="mt-10 grid gap-6 border-y border-white/10 py-8 md:grid-cols-3">
-          <div>
-            <p className="text-sm text-emerald-400">{t("tiers.basicLabel")}</p>
-            <p className="mt-2 text-sm text-zinc-400">{t("tiers.basicDesc")}</p>
+        <section className="marketplace-results">
+          <div className="marketplace-results-head">
+            <div>
+              <h1 className="marketplace-results-title">
+                {t("resultsTitle", { count: total.toLocaleString(locale) })}
+              </h1>
+              <p className="marketplace-results-sub">{t("subtitle")}</p>
+            </div>
+            <MarketplaceSortSelect sort={sort} searchParams={sp} />
           </div>
-          <div>
-            <p className="text-sm text-sky-400">{t("tiers.verifiedLabel")}</p>
-            <p className="mt-2 text-sm text-zinc-400">{t("tiers.verifiedDesc")}</p>
-          </div>
-          <div>
-            <p className="text-sm text-violet-300">{t("tiers.certifiedLabel")}</p>
-            <p className="mt-2 text-sm text-zinc-400">{t("tiers.certifiedDesc")}</p>
-          </div>
-        </section>
 
-        <form className="mt-10 grid gap-3 border-b border-white/10 pb-6 md:grid-cols-6">
-          <input
-            name="q"
-            defaultValue={one(sp.q) || ""}
-            placeholder={t("filters.search")}
-            className="marketplace-field md:col-span-2"
-          />
-          <input
-            name="make"
-            defaultValue={one(sp.make) || ""}
-            placeholder={t("filters.make")}
-            className="marketplace-field"
-          />
-          <input
-            name="model"
-            defaultValue={one(sp.model) || ""}
-            placeholder={t("filters.model")}
-            className="marketplace-field"
-          />
-          <input
-            name="scoreMin"
-            type="number"
-            defaultValue={one(sp.scoreMin) || ""}
-            placeholder={t("filters.scoreMin")}
-            className="marketplace-field"
-          />
-          <select
-            name="tier"
-            defaultValue={trustTier || ""}
-            className="marketplace-field"
-          >
-            <option value="">{t("filters.anyTier")}</option>
-            <option value="basic">{t("filters.tierBasic")}</option>
-            <option value="verified">{t("filters.tierVerified")}</option>
-            <option value="certified">{t("filters.tierCertified")}</option>
-          </select>
-          <label className="flex items-center gap-2 text-sm text-zinc-300 md:col-span-2">
-            <input
-              type="checkbox"
-              name="verified"
-              value="1"
-              defaultChecked={minVerified}
-            />
-            {t("filters.verifiedOnly")}
-          </label>
-          <button
-            type="submit"
-            className="btn-primary md:col-span-6 md:w-fit"
-          >
-            {t("filters.apply")}
-          </button>
-        </form>
-
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {results.length === 0 ? (
-            <p className="text-zinc-400 sm:col-span-2 lg:col-span-3">
-              {t("empty")}
-            </p>
+            <div className="marketplace-empty">
+              <p>{t("empty")}</p>
+              <Link
+                href={
+                  sessionUser
+                    ? "/app/marketplace/new"
+                    : "/login?next=/app/marketplace/new"
+                }
+                className="marketplace-btn marketplace-btn-primary"
+              >
+                {t("sellCta")}
+              </Link>
+            </div>
           ) : (
-            results.map(({ listing, photos }) => {
-              const cover =
-                photos.find((p: { isCover: boolean }) => p.isCover) || photos[0];
-              return (
-                <Link
+            <ul className="marketplace-list">
+              {results.map(({ listing, photos }) => (
+                <MarketplaceListingRow
                   key={listing.id}
-                  href={`/marketplace/${listing.slug}`}
-                  className="group block"
-                >
-                  <div className="aspect-[16/10] overflow-hidden rounded-xl bg-zinc-900/80 ring-1 ring-white/10">
-                    {cover ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={cover.url}
-                        alt=""
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-zinc-600">
-                        {listing.make}
-                      </div>
-                    )}
-                  </div>
-                  <div className="mt-4 flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-medium text-white">{listing.title}</p>
-                      <p className="mt-1 text-sm text-zinc-400">
-                        {listing.mileageKm.toLocaleString(locale)} km
-                        {listing.locationCity
-                          ? ` · ${listing.locationCity}`
-                          : ""}
-                      </p>
-                    </div>
-                    <p className="shrink-0 text-right font-semibold text-sky-300">
-                      {Number(listing.priceAmount).toLocaleString(locale)}{" "}
-                      {listing.currency}
-                    </p>
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-3 text-xs">
-                    <TrustTierBadge tier={listing.trustTier} locale={locale} />
-                    {listing.vehicleScore != null ? (
-                      <span className="text-zinc-300">
-                        {t("badge.score", { score: listing.vehicleScore })}
-                      </span>
-                    ) : null}
-                  </div>
-                </Link>
-              );
-            })
+                  listing={listing}
+                  photos={photos}
+                  locale={locale}
+                />
+              ))}
+            </ul>
           )}
-        </div>
-      </main>
+        </section>
+      </div>
     </div>
   );
 }
