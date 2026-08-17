@@ -10,7 +10,7 @@ import * as authApi from "../api/auth";
 import type { MobileUser } from "../api/auth";
 import * as adminApi from "../api/admin";
 import type { MobileAdmin } from "../api/admin";
-import { getAdminToken, getToken, setToken } from "../api/client";
+import { getAdminToken, getToken, setToken, clearAllTokens } from "../api/client";
 import {
   getDemoProfileIdFromToken,
   isDemoToken,
@@ -184,6 +184,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         } else {
           await authApi.logout();
         }
+        await clearAllTokens();
         clearSession();
       },
       refresh,

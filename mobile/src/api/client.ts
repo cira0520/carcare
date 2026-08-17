@@ -1,9 +1,6 @@
-import * as SecureStore from "expo-secure-store";
 import Constants from "expo-constants";
 import { Platform } from "react-native";
-
-const TOKEN_KEY = "cc_mobile_token";
-const ADMIN_TOKEN_KEY = "cc_admin_mobile_token";
+import { SecureStorage } from "../storage/secureStorage";
 
 function defaultApiUrl() {
   const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
@@ -20,31 +17,31 @@ export function getApiBaseUrl() {
 }
 
 export async function getToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(TOKEN_KEY);
+  return SecureStorage.get("userToken");
 }
 
 export async function setToken(token: string | null): Promise<void> {
   if (!token) {
-    await SecureStore.deleteItemAsync(TOKEN_KEY);
+    await SecureStorage.remove("userToken");
     return;
   }
-  await SecureStore.setItemAsync(TOKEN_KEY, token);
+  await SecureStorage.save("userToken", token);
 }
 
 export async function getAdminToken(): Promise<string | null> {
-  return SecureStore.getItemAsync(ADMIN_TOKEN_KEY);
+  return SecureStorage.get("adminToken");
 }
 
 export async function setAdminToken(token: string | null): Promise<void> {
   if (!token) {
-    await SecureStore.deleteItemAsync(ADMIN_TOKEN_KEY);
+    await SecureStorage.remove("adminToken");
     return;
   }
-  await SecureStore.setItemAsync(ADMIN_TOKEN_KEY, token);
+  await SecureStorage.save("adminToken", token);
 }
 
 export async function clearAllTokens(): Promise<void> {
-  await Promise.all([setToken(null), setAdminToken(null)]);
+  await SecureStorage.clear();
 }
 
 export class ApiError extends Error {
@@ -101,6 +98,10 @@ async function apiFetchWithToken<T>(
   };
 
   if (!res.ok) {
+    if (res.status === 401) {
+      await clearAllTokens();
+    }
+
     throw new ApiError(
       json.message || json.title || `HTTP ${res.status}`,
       res.status,

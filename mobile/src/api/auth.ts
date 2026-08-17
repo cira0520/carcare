@@ -1,4 +1,5 @@
 import { apiFetch, getToken, setToken } from "./client";
+import { SecureStorage } from "../storage/secureStorage";
 import {
   demoTokenForProfile,
   getDemoProfileIdFromToken,
@@ -16,6 +17,18 @@ export type MobileUser = {
   plan: string;
 };
 
+async function persistUserSession(user: MobileUser, token: string) {
+  await setToken(token);
+  await SecureStorage.save("userId", user.id);
+  await SecureStorage.save("userEmail", user.email);
+}
+
+async function clearUserSession() {
+  await setToken(null);
+  await SecureStorage.remove("userId");
+  await SecureStorage.remove("userEmail");
+}
+
 export async function login(email: string, password: string) {
   const data = await apiFetch<{ token: string; user: MobileUser }>(
     "/api/v1/auth/login",
@@ -24,7 +37,7 @@ export async function login(email: string, password: string) {
       body: JSON.stringify({ email, password }),
     },
   );
-  await setToken(data.token);
+  await persistUserSession(data.user, data.token);
   return data.user;
 }
 
@@ -46,13 +59,14 @@ export async function register(input: {
       }),
     },
   );
-  await setToken(data.token);
+  await persistUserSession(data.user, data.token);
   return data.user;
 }
 
 export async function enterDemo(profileId: DemoProfileId = "pro") {
-  await setToken(demoTokenForProfile(profileId));
-  return getDemoUser(profileId);
+  const user = getDemoUser(profileId);
+  await persistUserSession(user, demoTokenForProfile(profileId));
+  return user;
 }
 
 export async function me() {
@@ -70,6 +84,6 @@ export async function logout() {
       await apiFetch("/api/v1/auth/logout", { method: "POST" });
     }
   } finally {
-    await setToken(null);
+    await clearUserSession();
   }
 }

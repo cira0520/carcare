@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { AuthProvider, useAuth } from "../src/auth/AuthContext";
+import { ErrorBoundary } from "../src/components/ErrorBoundary";
 import { colors } from "../src/theme";
 
 function AuthGate({ children }: { children: React.ReactNode }) {
@@ -58,9 +59,10 @@ function AuthGate({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <StatusBar style="light" />
-      <AuthGate>
+    <ErrorBoundary>
+      <AuthProvider>
+        <StatusBar style="light" />
+        <AuthGate>
         <Stack
           screenOptions={{
             headerStyle: { backgroundColor: colors.surface },
@@ -99,5 +101,6 @@ export default function RootLayout() {
         </Stack>
       </AuthGate>
     </AuthProvider>
+    </ErrorBoundary>
   );
 }

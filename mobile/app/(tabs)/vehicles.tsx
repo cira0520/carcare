@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
@@ -13,6 +13,33 @@ import { listVehicles, type Vehicle } from "../../src/api/vehicles";
 import { useAuth } from "../../src/auth/AuthContext";
 import { Badge, Button, Card, Screen } from "../../src/ui";
 import { colors, spacing, typography } from "../../src/theme";
+
+type VehicleListItemProps = {
+  item: Vehicle;
+  onPress: (id: string) => void;
+};
+
+const VehicleListItem = React.memo(function VehicleListItem({
+  item,
+  onPress,
+}: VehicleListItemProps) {
+  return (
+    <Card onPress={() => onPress(item.id)}>
+      <View style={styles.cardTop}>
+        <View style={styles.iconWrap}>
+          <Ionicons name="car-sport" size={20} color={colors.accent} />
+        </View>
+        <Badge label="Active" tone="success" />
+      </View>
+      <Text style={styles.title}>
+        {item.make} {item.model}
+      </Text>
+      <Text style={styles.meta}>
+        {item.year} · {item.currentKm.toLocaleString()} km · {item.fuel}
+      </Text>
+    </Card>
+  );
+});
 
 export default function VehiclesScreen() {
   const router = useRouter();
@@ -32,6 +59,22 @@ export default function VehiclesScreen() {
       setLoading(false);
     }
   }, []);
+
+  const handleSelectVehicle = useCallback(
+    (id: string) => {
+      router.push(`/vehicle/${id}`);
+    },
+    [router],
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: Vehicle }) => (
+      <VehicleListItem item={item} onPress={handleSelectVehicle} />
+    ),
+    [handleSelectVehicle],
+  );
+
+  const keyExtractor = useCallback((item: Vehicle) => item.id, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -54,7 +97,13 @@ export default function VehiclesScreen() {
     <Screen padded={false}>
       <FlatList
         data={vehicles}
-        keyExtractor={(item) => item.id}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
+        initialNumToRender={10}
+        maxToRenderPerBatch={10}
+        updateCellsBatchingPeriod={50}
+        removeClippedSubviews
+        windowSize={10}
         contentContainerStyle={styles.list}
         refreshControl={
           <RefreshControl
@@ -89,26 +138,6 @@ export default function VehiclesScreen() {
             </Text>
           </Card>
         }
-        renderItem={({ item }) => (
-          <Card onPress={() => router.push(`/vehicle/${item.id}`)}>
-            <View style={styles.cardTop}>
-              <View style={styles.iconWrap}>
-                <Ionicons
-                  name="car-sport"
-                  size={20}
-                  color={colors.accent}
-                />
-              </View>
-              <Badge label="Active" tone="success" />
-            </View>
-            <Text style={styles.title}>
-              {item.make} {item.model}
-            </Text>
-            <Text style={styles.meta}>
-              {item.year} · {item.currentKm.toLocaleString()} km · {item.fuel}
-            </Text>
-          </Card>
-        )}
       />
     </Screen>
   );
