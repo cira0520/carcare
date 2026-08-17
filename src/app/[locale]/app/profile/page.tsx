@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { ProfileForm } from "@/components/auth/ProfileForm";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { ProfileMarketplaceLinks } from "@/features/marketplace/ProfileMarketplaceLinks";
 import { getSessionUser } from "@/lib/auth/session";
 import { getChannelProvider } from "@/features/communications/channels/registry";
 import { getDb } from "@/lib/db/client";
@@ -104,6 +105,7 @@ export default async function ProfilePage({ params }: PageProps) {
           viber: Boolean(getChannelProvider("viber")?.isConfigured()),
         }}
       />
+      <ProfileMarketplaceLinks />
       <p className="max-w-xl text-sm text-muted">
         <a
           href={`/${locale}/app/notifications`}

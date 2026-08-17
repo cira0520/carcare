@@ -26,6 +26,7 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
     ["#pricing", "pricing"],
     ["#for-workshops", "forWorkshops"],
     ["#get-app", "getApp"],
+    ["/marketplace", "market"],
     ["/about", "about"],
   ] as const;
 

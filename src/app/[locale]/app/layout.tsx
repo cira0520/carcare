@@ -38,7 +38,8 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
     { href: "/app/expenses", label: t("expenses"), iconKey: "expenses" },
     { href: "/app/fuel", label: t("fuel"), iconKey: "fuel" },
     { href: "/app/reminders", label: t("reminders"), iconKey: "reminders" },
-    { href: "/app/marketplace", label: t("marketplace"), iconKey: "marketplace" },
+    { href: "/marketplace", label: t("marketplace"), iconKey: "marketplace" },
+    { href: "/app/marketplace", label: t("myListings"), iconKey: "marketplace" },
     { href: "/app/reports", label: t("reports"), iconKey: "reports" },
     { href: "/app/billing", label: t("billing"), iconKey: "billing" },
     { href: "/workshop", label: t("workshop"), iconKey: "workshop" },
@@ -49,8 +50,8 @@ export default async function AppLayout({ children, params }: AppLayoutProps) {
   const mobileItems = [
     { href: "/app", label: t("navHome"), icon: "home" as const },
     { href: "/app/vehicles", label: t("navGarage"), icon: "garage" as const },
+    { href: "/marketplace", label: t("marketplace"), icon: "market" as const },
     { href: "/app/assistant", label: t("navAi"), icon: "ai" as const },
-    { href: "/app/reports", label: t("navReports"), icon: "reports" as const },
     { href: "/app/profile", label: t("navMore"), icon: "more" as const },
   ];
 
