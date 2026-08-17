@@ -13,6 +13,10 @@
     },
     "android": {
       "package": "digital.carcare.app",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#070A10",
         "foregroundImage": "./assets/android-icon-foreground.png",
