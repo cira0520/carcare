@@ -4,6 +4,7 @@ import {
   FlatList,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
   StyleSheet,
   Text,
   TextInput,
@@ -15,9 +16,18 @@ import {
   getAdvisor,
   type AdvisorPanel,
 } from "../../../src/api/vehicles";
+import { formatApiError } from "../../../src/api/errors";
 import { useAuth } from "../../../src/auth/AuthContext";
 import { Button } from "../../../src/ui";
 import { colors, radii, spacing, typography } from "../../../src/theme";
+
+const SUGGESTIONS = [
+  "What should I service next?",
+  "Is this repair urgent?",
+  "Explain my latest diagnostic codes",
+  "How healthy is my vehicle?",
+  "What maintenance is coming up?",
+];
 
 export default function VehicleAssistantScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -33,7 +43,7 @@ export default function VehicleAssistantScreen() {
     try {
       setPanel(await getAdvisor(id));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed");
+      setError(formatApiError(e));
     } finally {
       setLoading(false);
     }
@@ -46,20 +56,17 @@ export default function VehicleAssistantScreen() {
     }, [load]),
   );
 
-  async function onAsk() {
-    if (!id || !question.trim()) return;
+  async function onAsk(preset?: string) {
+    const q = (preset ?? question).trim();
+    if (!id || !q) return;
     setBusy(true);
     setError(null);
     try {
-      const result = await askAdvisor(
-        id,
-        question.trim(),
-        user?.locale || "en",
-      );
+      const result = await askAdvisor(id, q, user?.locale || "en");
       setPanel({ messages: result.messages, quota: result.quota });
       setQuestion("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Ask failed");
+      setError(formatApiError(e));
     } finally {
       setBusy(false);
     }
@@ -87,13 +94,27 @@ export default function VehicleAssistantScreen() {
       ) : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
+      <View style={styles.suggestions}>
+        {SUGGESTIONS.map((s) => (
+          <Pressable
+            key={s}
+            style={styles.chip}
+            onPress={() => void onAsk(s)}
+            disabled={busy}
+          >
+            <Text style={styles.chipText}>{s}</Text>
+          </Pressable>
+        ))}
+      </View>
+
       <FlatList
         data={panel?.messages || []}
         keyExtractor={(m) => m.id}
         contentContainerStyle={{ padding: spacing.md, paddingBottom: 12 }}
         ListEmptyComponent={
           <Text style={styles.empty}>
-            Ask about maintenance, noises, or DTC codes for this vehicle.
+            Pick a suggestion above or ask about maintenance, noises, or DTC codes
+            for this vehicle.
           </Text>
         }
         renderItem={({ item }) => (
@@ -113,13 +134,13 @@ export default function VehicleAssistantScreen() {
           style={styles.input}
           value={question}
           onChangeText={setQuestion}
-          placeholder="Ask the assistant…"
+          placeholder="Ask about this vehicle…"
           placeholderTextColor={colors.muted}
           multiline
         />
         <Button
           label={busy ? "…" : "Ask"}
-          onPress={onAsk}
+          onPress={() => void onAsk()}
           disabled={busy}
           style={styles.askBtn}
         />
@@ -142,6 +163,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingTop: 8,
   },
+  suggestions: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    paddingHorizontal: spacing.md,
+    paddingTop: 8,
+  },
+  chip: {
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radii.md,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    backgroundColor: colors.surface,
+  },
+  chipText: { color: colors.text, fontSize: 12, fontWeight: "600" },
   bubble: {
     borderRadius: radii.md,
     padding: 12,
@@ -159,7 +196,7 @@ const styles = StyleSheet.create({
     borderColor: "rgba(255,255,255,0.1)",
   },
   bubbleText: { color: colors.text, lineHeight: 20 },
-  empty: { color: colors.muted },
+  empty: { color: colors.muted, paddingHorizontal: spacing.md },
   composer: {
     flexDirection: "row",
     gap: 8,
