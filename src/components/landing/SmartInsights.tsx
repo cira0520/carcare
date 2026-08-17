@@ -22,6 +22,7 @@ const INSIGHT_ICONS = [
 export async function SmartInsights() {
   const t = await getTranslations("smartInsights");
   const insights = t.raw("insights") as { title: string; description: string }[];
+  const exampleQuestions = t.raw("exampleQuestions") as string[];
 
   return (
     <section
@@ -53,6 +54,22 @@ export async function SmartInsights() {
               →
             </span>
           </Link>
+
+          <div className="mt-8">
+            <p className="text-xs font-semibold tracking-wide text-muted uppercase">
+              {t("exampleQuestionsTitle")}
+            </p>
+            <ul className="mt-3 space-y-2">
+              {exampleQuestions.map((q) => (
+                <li
+                  key={q}
+                  className="rounded-lg border border-border/70 bg-surface/50 px-3 py-2.5 text-sm text-foreground/85"
+                >
+                  “{q}”
+                </li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
 
         <Reveal delay={80}>

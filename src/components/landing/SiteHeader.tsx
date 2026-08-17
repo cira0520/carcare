@@ -22,12 +22,12 @@ export async function SiteHeader({ variant = "overlay" }: SiteHeaderProps) {
   const home = (hash: string) => `/${locale}${hash}`;
 
   const navItems = [
-    ["#features", "features"],
-    ["#pricing", "pricing"],
-    ["#for-workshops", "forWorkshops"],
-    ["#get-app", "getApp"],
+    ["#features", "garage"],
+    ["#passport", "passport"],
     ["/marketplace", "market"],
-    ["/about", "about"],
+    ["#smart-insights", "ai"],
+    ["#for-workshops", "forWorkshops"],
+    ["#pricing", "pricing"],
   ] as const;
 
   const mobileNavItems = navItems.map(([href, key]) => ({

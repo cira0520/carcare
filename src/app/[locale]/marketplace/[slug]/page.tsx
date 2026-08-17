@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { getListingBySlug } from "@/features/marketplace/service";
 import { listServicesForVehicle } from "@/features/service-book/service";
@@ -18,6 +19,30 @@ import { getSessionUser } from "@/lib/auth/session";
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const t = await getTranslations({ locale, namespace: "marketplace" });
+  const { getListingBySlug } = await import("@/features/marketplace/service");
+  const detail = await getListingBySlug(slug);
+  if (
+    !detail ||
+    detail.listing.status === "draft" ||
+    detail.listing.status === "archived"
+  ) {
+    return { title: t("metaTitle") };
+  }
+  const { listing } = detail;
+  const title = `${listing.make} ${listing.model} ${listing.year} — CarCare Market`;
+  const description = `${listing.year} ${listing.make} ${listing.model} · ${listing.mileageKm.toLocaleString(locale)} km · ${Number(listing.priceAmount).toLocaleString(locale)} ${listing.currency}. ${t("metaDescription")}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/${locale}/marketplace/${slug}` },
+    openGraph: { title, description, url: `/${locale}/marketplace/${slug}` },
+  };
+}
 
 export default async function MarketplaceListingPage({ params }: Props) {
   const { locale, slug } = await params;

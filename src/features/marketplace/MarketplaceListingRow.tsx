@@ -62,15 +62,24 @@ export async function MarketplaceListingRow({
             </p>
           )}
           <div className="marketplace-row-footer">
-            {listing.vehicleScore != null ? (
-              <span className="marketplace-row-score">
-                {t("badge.score", { score: listing.vehicleScore })}
-              </span>
-            ) : (
-              <span className="marketplace-row-score marketplace-row-score-muted">
-                {t("row.basicListing")}
-              </span>
-            )}
+            <div className="marketplace-row-chips">
+              {listing.vehicleScore != null ? (
+                <span className="marketplace-row-chip marketplace-row-chip-accent">
+                  {t("row.trustScore", { score: listing.vehicleScore })}
+                </span>
+              ) : (
+                <span className="marketplace-row-chip marketplace-row-chip-muted">
+                  {t("row.basicListing")}
+                </span>
+              )}
+              {listing.trustTier !== "basic" ? (
+                <>
+                  <span className="marketplace-row-chip">{t("row.passport")}</span>
+                  <span className="marketplace-row-chip">{t("row.serviceHistory")}</span>
+                </>
+              ) : null}
+              <span className="marketplace-row-chip">{t("row.documentedMileage")}</span>
+            </div>
             <span className="marketplace-row-cta">{t("row.viewAd")} →</span>
           </div>
         </div>

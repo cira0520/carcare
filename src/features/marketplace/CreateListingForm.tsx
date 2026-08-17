@@ -44,6 +44,13 @@ export function CreateListingForm({
       <input type="hidden" name="locale" value={locale} />
       {dealerId ? <input type="hidden" name="dealerId" value={dealerId} /> : null}
 
+      {vehicles.length > 0 ? (
+        <div className="rounded-lg border border-accent/30 bg-accent/5 px-4 py-3 text-sm leading-relaxed text-foreground/90">
+          <p className="font-semibold">{t("form.fromGarageTitle")}</p>
+          <p className="mt-1 text-muted">{t("form.fromGarageHint")}</p>
+        </div>
+      ) : null}
+
       <fieldset className="space-y-3">
         <legend className="text-sm font-medium text-foreground">
           {t("form.trustTier")}

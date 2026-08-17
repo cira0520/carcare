@@ -5,33 +5,35 @@
     "ogImageAlt": "CarCare Digital — digitalni pasoš vozila"
   },
   "nav": {
-    "features": "Funkcije",
+    "garage": "Garaža",
+    "passport": "Digitalni pasoš",
+    "market": "Market",
+    "ai": "AI",
+    "forWorkshops": "Za biznis",
     "pricing": "Cene",
-    "forWorkshops": "Za servise",
+    "features": "Funkcije",
     "getApp": "Aplikacija",
     "about": "O nama",
     "signIn": "Prijava",
     "getStarted": "Započni",
     "demo": "Demo",
-    "sample": "Primer izveštaja",
-    "market": "Market"
+    "sample": "Primer izveštaja"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "Digitalni pasoš vozila",
-    "headlineBefore": "Prodaj auto sa istorijom",
-    "headlineHighlight": "kojoj kupac veruje.",
-    "tagline": "Dokaži svaki servis.",
-    "subhead": "Napravi digitalni pasoš vozila sa servisnim zapisima, kilometražom, dokumentima i istorijom održavanja. Podeli ga odmah sa kupcima putem linka ili QR koda.",
+    "badge": "Digitalni pasoš · Market · AI",
+    "headlineBefore": "Istorija tvog auta.",
+    "headlineHighlight": "Dokaz koji kupac može da proveri.",
+    "tagline": "Dokumentuj. Podeli. Prodaj sa poverenjem.",
+    "subhead": "Servisi, kilometraža, dokumenti i istorija vlasništva na jednom mestu. Napravi digitalni pasoš vozila i pripremi auto za transparentniju prodaju.",
     "primaryCta": "Napravi besplatni pasoš",
-    "secondaryCta": "Pogledaj primer pasoša",
+    "secondaryCta": "Istraži Market",
     "socialProof": "Napravljeno za vozače, radionice i flote",
-    "benefitsLine": "Dokumentovana istorija • Bezbedno deljenje • GDPR-ready • Hostovano u EU",
+    "benefitsLine": "Dokumentovana istorija · Trust Score · Verifikovani oglasi",
     "benefits": [
       "Dokumentovana istorija",
-      "Bezbedno deljenje",
-      "GDPR-ready",
-      "Hostovano u EU"
+      "Trust Score",
+      "Verifikovani oglasi"
     ],
     "trust": {
       "passport": "Dokaz održavanja",
@@ -112,12 +114,98 @@
     "analogy": "Podeli trenutni dokaz održavanja — privatni dokumenti ostaju privatni.",
     "demoCta": "Isprobaj interaktivni demo"
   },
+  "landingLifecycle": {
+    "eyebrow": "Platforma",
+    "title": "Istorija koja prati auto",
+    "subtitle": "Istorija vozila može da prati auto tokom celog životnog veka — od servisa do kupca.",
+    "message": "Servis → Istorija vozila → Digitalni pasoš → Trust Score → Market → Kupac",
+    "steps": {
+      "service": { "label": "Servis", "desc": "Radionice i vlasnici beleže održavanje" },
+      "history": { "label": "Istorija vozila", "desc": "Timeline, kilometraža, dokumenti" },
+      "passport": { "label": "Digitalni pasoš", "desc": "Deljiv dokaz sa QR linkom" },
+      "trust": { "label": "Trust Score", "desc": "Nivo dokumentacije i proverljivosti" },
+      "market": { "label": "Market", "desc": "Oglas sa proverljivom istorijom" },
+      "buyer": { "label": "Kupac", "desc": "Kupovina sa više transparentnosti" }
+    }
+  },
+  "landingMarket": {
+    "eyebrow": "CarCare Market",
+    "title": "Pronađi vozila sa proverljivom istorijom.",
+    "subtitle": "Za razliku od običnih oglasa, CarCare oglasi mogu uključiti verifikovanu istoriju vozila.",
+    "cta": "Pogledaj sva vozila",
+    "emptyTitle": "Još nema objavljenih oglasa",
+    "emptyBody": "Budi prvi prodavac sa pouzdanom istorijom na CarCare Marketu.",
+    "sellCta": "Prodaj sa istorijom",
+    "differentiator": "CarCare oglasi prikazuju Trust Score, servisnu istoriju i pasoš — ne samo fotografije i cenu."
+  },
+  "landingPassport": {
+    "eyebrow": "Digitalni pasoš",
+    "title": "Deljiv dokaz o održavanju",
+    "subtitle": "Jedan link ili QR za dokumentovanu servisnu istoriju — privatni fajlovi i nalog ostaju privatni.",
+    "highlights": [
+      "Javni read-only prikaz pod tvojom kontrolom",
+      "Možeš uvek da povučeš pristup",
+      "QR ne sadrži auth tokene"
+    ],
+    "cta": "Napravi pasoš vozila",
+    "secondaryCta": "Pogledaj primer pasoša"
+  },
+  "landingTrustScore": {
+    "eyebrow": "CarCare Trust Score",
+    "title": "Koliko je istorija vozila dokumentovana?",
+    "subtitle": "Trust Score opisuje dokumentaciju i proverljivost — ne mehaničko stanje ili bezbednost.",
+    "exampleScore": "92",
+    "exampleLabel": "Visoko dokumentovana istorija",
+    "factorsTitle": "Faktori uticaja",
+    "factors": [
+      "Broj servisnih zapisa",
+      "Otpremljeni dokumenti",
+      "Zapisi kilometraže",
+      "VIN provera",
+      "Podaci o vlasništvu kada postoje",
+      "Detektovane neusaglašenosti",
+      "Ostali dostupni podaci"
+    ],
+    "disclaimer": "Skor se računa iz stvarnih CarCare zapisa — ne izmišljamo verifikaciju."
+  },
+  "landingPrePurchase": {
+    "eyebrow": "Uskoro",
+    "title": "Proveri vozilo pre kupovine",
+    "subtitle": "Izveštaj za kupca: kilometraža, servis, dokumenti, VIN, neusaglašenosti i preporučene provere.",
+    "items": [
+      "Istorija kilometraže",
+      "Servisni timeline",
+      "Dokumenti",
+      "Zabeleženi događaji",
+      "VIN podaci kada postoje",
+      "Moguće neusaglašenosti",
+      "Preporučene provere pre kupovine"
+    ],
+    "badge": "Uskoro",
+    "note": "Premium pre-kupovni izveštaji biće dostupni kao plaćeni proizvod."
+  },
+  "landingSellFromGarage": {
+    "eyebrow": "Prodaj iz garaže",
+    "title": "Prodaj ovo vozilo za nekoliko minuta",
+    "subtitle": "Ako je auto već u CarCare, automatski popunjavamo marku, model, godinu, motor, kilometražu, istoriju, dokumente, pasoš i Trust Score.",
+    "youAdd": "Ti dodaješ samo",
+    "fields": ["Cenu", "Fotografije", "Opis", "Lokaciju"],
+    "cta": "Napravi Market oglas",
+    "loginCta": "Prijavi se za oglas"
+  },
   "smartInsights": {
-    "eyebrow": "AI uvidi za vozilo",
-    "title": "Tvoj AI asistent za vozilo. Pokreće ga istorija auta.",
-    "subtitle": "Dobij savete o održavanju na osnovu vozila, kilometraže i zabeleženih servisa — ne generičke chatbot odgovore.",
-    "cta": "Napravi besplatni pasoš",
+    "eyebrow": "Inteligencija vozila",
+    "title": "AI koji razume istoriju tvog vozila.",
+    "subtitle": "Nije generički chatbot — analiza zasnovana na servisima, kilometraži, dokumentima, troškovima i timeline-u.",
+    "cta": "Isprobaj AI analizu",
     "premiumBadge": "Plus funkcija",
+    "exampleQuestionsTitle": "Primer pitanja",
+    "exampleQuestions": [
+      "Koje je bilo najskuplje održavanje na mom autu?",
+      "Šta treba uskoro da servisiram?",
+      "Koliko sam potrošio na održavanje ovog vozila?",
+      "Da li postoje neusaglašenosti u istoriji?"
+    ],
     "example": {
       "eyebrow": "Primer uvida",
       "vehicle": "Ford Focus 1.5 TDCi",

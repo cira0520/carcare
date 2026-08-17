@@ -68,7 +68,7 @@ export async function Hero() {
               </span>
             </Link>
             <Link
-              href="/sample"
+              href="/marketplace"
               className="btn-ghost w-full border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
             >
               {t("secondaryCta")}

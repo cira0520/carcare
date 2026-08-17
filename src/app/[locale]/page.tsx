@@ -2,24 +2,21 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
-import { HowItWorks } from "@/components/landing/HowItWorks";
-import { LandingDeepDive } from "@/components/landing/LandingDeepDive";
-import { PartnersMarquee } from "@/components/landing/PartnersMarquee";
-import { PartnersVinSlot } from "@/components/landing/PartnersVinSlot";
-import { ProductDemo } from "@/components/landing/ProductDemo";
 import { SmartInsights } from "@/components/landing/SmartInsights";
-import { WhyItMatters } from "@/components/landing/WhyItMatters";
 import { ForWorkshops } from "@/components/landing/ForWorkshops";
 import { Pricing } from "@/components/landing/Pricing";
 import { FaqSection } from "@/components/landing/FaqSection";
-import { SocialProof } from "@/components/landing/SocialProof";
 import { AppDownloadSection } from "@/components/landing/AppDownload";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
-import { AudienceFit } from "@/components/landing/AudienceFit";
-import { TrustComparison } from "@/components/landing/TrustComparison";
-import { QrPassportFeature } from "@/components/landing/QrPassportFeature";
 import { ClosingCta } from "@/components/landing/ClosingCta";
+import { ProductLifecycleFlow } from "@/components/landing/ProductLifecycleFlow";
+import { LandingMarketSection } from "@/components/landing/LandingMarketSection";
+import { PassportPlatformSection } from "@/components/landing/PassportPlatformSection";
+import { TrustScoreSection } from "@/components/landing/TrustScoreSection";
+import { PrePurchaseReportSection } from "@/components/landing/PrePurchaseReportSection";
+import { SellFromGarageSection } from "@/components/landing/SellFromGarageSection";
+import { PartnersMarquee } from "@/components/landing/PartnersMarquee";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -69,14 +66,11 @@ export async function generateMetadata({
     keywords: [
       "digital service book",
       "vehicle passport",
-      "car maintenance",
+      "car marketplace",
+      "vehicle trust score",
       "AI car assistant",
       "vehicle history",
       "CarCare Digital",
-      "digitalna servisna knjižica",
-      "pasoš vozila",
-      "digitale Serviceakte",
-      "Fahrzeugpass",
     ],
   };
 }
@@ -92,10 +86,10 @@ async function JsonLd({ locale }: { locale: AppLocale }) {
     inLanguage: locale,
     description:
       locale === "sr"
-        ? "Digitalni pasoš vozila — pratite servise, račune i troškove, i podelite proverenu istoriju kada prodajete."
+        ? "Digitalna istorija vozila, marketplace i AI — pasoš, servisna knjižica i CarCare Market."
         : locale === "de"
-          ? "Der digitale Fahrzeugpass — Services, Rechnungen und Kosten im Blick, mit teilbarer Historie beim Verkauf."
-          : "Your vehicle's digital passport — track services, store invoices, monitor costs, and share verified history when you sell.",
+          ? "Digitale Fahrzeughistorie, Marktplatz und KI — Fahrzeugpass und CarCare Market."
+          : "Digital vehicle history, marketplace and AI — passport, service book and CarCare Market.",
     offers: [
       {
         "@type": "Offer",
@@ -145,18 +139,15 @@ export default async function LandingPage({ params }: PageProps) {
       <main>
         <Hero />
         <PartnersMarquee />
-        <QrPassportFeature />
-        <AudienceFit />
-        <TrustComparison />
-        <LandingDeepDive />
-        <PartnersVinSlot />
-        <WhyItMatters />
+        <ProductLifecycleFlow />
+        <LandingMarketSection locale={locale} />
+        <PassportPlatformSection />
+        <TrustScoreSection />
         <Features />
         <SmartInsights />
-        <HowItWorks />
-        <ProductDemo />
+        <SellFromGarageSection />
+        <PrePurchaseReportSection />
         <ForWorkshops />
-        <SocialProof />
         <Pricing />
         <FaqSection />
         <AppDownloadSection />

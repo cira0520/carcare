@@ -50,6 +50,16 @@ export default function middleware(request: NextRequest) {
     pathWithoutLocale === "/register" ||
     pathWithoutLocale.startsWith("/register/");
 
+  // SEO-friendly /market/* aliases → /marketplace with filters
+  if (pathWithoutLocale === "/market" || pathWithoutLocale.startsWith("/market/")) {
+    const segments = pathWithoutLocale.split("/").filter(Boolean);
+    const target = new URL(`/${locale}/marketplace`, request.url);
+    if (segments[1]) target.searchParams.set("make", decodeURIComponent(segments[1]));
+    if (segments[2]) target.searchParams.set("model", decodeURIComponent(segments[2]));
+    if (segments[3]) target.searchParams.set("engine", decodeURIComponent(segments[3]));
+    return NextResponse.redirect(target);
+  }
+
   if (isAdminPanelRoute && !hasAdminSession) {
     return NextResponse.redirect(new URL(`/${locale}/admin/login`, request.url));
   }

@@ -1,37 +1,39 @@
 {
   "meta": {
-    "title": "CarCare Digital — Your vehicle's digital passport",
-    "description": "The digital passport for your car: documented service history, mileage and ownership records in one place. Share proof of care when you sell, insure, or visit a workshop.",
-    "ogImageAlt": "CarCare Digital — digital vehicle passport"
+    "title": "CarCare Digital — Vehicle history, marketplace & AI",
+    "description": "The digital history, marketplace and intelligence layer for your vehicle. Document service records, share a vehicle passport, and list with CarCare Trust Score on the market.",
+    "ogImageAlt": "CarCare Digital — digital vehicle passport and market"
   },
   "nav": {
-    "features": "Features",
+    "garage": "Garage",
+    "passport": "Digital Passport",
+    "market": "Market",
+    "ai": "AI",
+    "forWorkshops": "For Business",
     "pricing": "Pricing",
-    "forWorkshops": "Business",
+    "features": "Features",
     "getApp": "App",
     "about": "About",
     "signIn": "Log in",
     "getStarted": "Get started",
     "demo": "Demo",
-    "sample": "Sample",
-    "market": "Market"
+    "sample": "Sample"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "Digital vehicle passport",
-    "headlineBefore": "Sell your car with a history",
-    "headlineHighlight": "buyers can trust.",
-    "tagline": "Prove every service.",
-    "subhead": "Create a digital vehicle passport with service records, mileage, documents and maintenance history. Share it instantly with buyers using a link or QR code.",
-    "primaryCta": "Create Free Passport",
-    "secondaryCta": "See Sample Passport",
+    "badge": "Digital Passport · Market · AI",
+    "headlineBefore": "Your car's history.",
+    "headlineHighlight": "Proof buyers can verify.",
+    "tagline": "Document. Share. Sell with trust.",
+    "subhead": "Keep service records, mileage, documents and ownership history in one place. Create a digital vehicle passport and prepare your car for a more transparent sale.",
+    "primaryCta": "Create a Free Passport",
+    "secondaryCta": "Explore Market",
     "socialProof": "Built for drivers, workshops & fleets",
-    "benefitsLine": "Documented history • Secure sharing • GDPR-ready • EU hosted",
+    "benefitsLine": "Documented history · Trust Score · Verified listings",
     "benefits": [
       "Documented history",
-      "Secure sharing",
-      "GDPR-ready",
-      "EU hosted"
+      "Trust Score",
+      "Verified listings"
     ],
     "trust": {
       "passport": "Proof of care",
@@ -112,12 +114,98 @@
     "analogy": "Share instant proof of care — private documents stay private.",
     "demoCta": "Try interactive demo"
   },
+  "landingLifecycle": {
+    "eyebrow": "Platform",
+    "title": "History that follows the car",
+    "subtitle": "A vehicle's history can follow the car throughout its lifetime — from service bay to buyer.",
+    "message": "Service → Vehicle History → Digital Passport → Trust Score → Market → Buyer",
+    "steps": {
+      "service": { "label": "Service", "desc": "Workshops and owners log maintenance" },
+      "history": { "label": "Vehicle history", "desc": "Timeline, mileage and documents" },
+      "passport": { "label": "Digital Passport", "desc": "Shareable proof with QR link" },
+      "trust": { "label": "Trust Score", "desc": "Documentation & verifiability level" },
+      "market": { "label": "Market", "desc": "List with history buyers can review" },
+      "buyer": { "label": "Buyer", "desc": "Purchase with more transparency" }
+    }
+  },
+  "landingMarket": {
+    "eyebrow": "CarCare Market",
+    "title": "Find vehicles with history you can trust.",
+    "subtitle": "Unlike generic classifieds, CarCare listings can include verified and documented vehicle history.",
+    "cta": "Explore All Vehicles",
+    "emptyTitle": "No published listings yet",
+    "emptyBody": "Be the first seller with a trust-backed vehicle on CarCare Market.",
+    "sellCta": "Sell with history",
+    "differentiator": "CarCare listings show Trust Score, service history and passport availability — not just photos and price."
+  },
+  "landingPassport": {
+    "eyebrow": "Digital Passport",
+    "title": "Your vehicle's shareable proof of care",
+    "subtitle": "One link or QR for documented service history — private files and your login stay private.",
+    "highlights": [
+      "Read-only public view you control",
+      "Revocable anytime — unpublish stops the link",
+      "No auth tokens in QR codes"
+    ],
+    "cta": "Create Vehicle Passport",
+    "secondaryCta": "See sample passport"
+  },
+  "landingTrustScore": {
+    "eyebrow": "CarCare Trust Score",
+    "title": "How well is this vehicle's history documented?",
+    "subtitle": "The Trust Score reflects documentation and verifiability — not mechanical condition or safety.",
+    "exampleScore": "92",
+    "exampleLabel": "Highly documented history",
+    "factorsTitle": "What influences the score",
+    "factors": [
+      "Number of service records",
+      "Uploaded documents",
+      "Mileage records",
+      "VIN verification",
+      "Ownership information when available",
+      "Detected inconsistencies",
+      "Other available historical data"
+    ],
+    "disclaimer": "Scores are computed from real records in CarCare — we do not invent verification."
+  },
+  "landingPrePurchase": {
+    "eyebrow": "Coming soon",
+    "title": "Check a vehicle before you buy",
+    "subtitle": "A buyer-focused report reviewing mileage, service history, documents, VIN data, inconsistencies and recommended checks.",
+    "items": [
+      "Mileage history",
+      "Service timeline",
+      "Documents on file",
+      "Recorded events",
+      "VIN data when available",
+      "Potential inconsistencies",
+      "Suggested pre-purchase checks"
+    ],
+    "badge": "Coming Soon",
+    "note": "Premium pre-purchase reports will be available as a paid product."
+  },
+  "landingSellFromGarage": {
+    "eyebrow": "Sell from your garage",
+    "title": "Sell this vehicle in minutes",
+    "subtitle": "If the car is already in CarCare, we pre-fill make, model, year, engine, mileage, service history, documents, passport and Trust Score.",
+    "youAdd": "You only add",
+    "fields": ["Price", "Photos", "Description", "Location"],
+    "cta": "Create Market Listing",
+    "loginCta": "Sign in to list"
+  },
   "smartInsights": {
-    "eyebrow": "AI Vehicle Insights",
-    "title": "Your AI vehicle assistant. Powered by your car's history.",
-    "subtitle": "Get maintenance insights based on your vehicle, mileage and recorded service history — not generic chatbot answers.",
-    "cta": "Create Free Passport",
+    "eyebrow": "Vehicle intelligence",
+    "title": "AI that understands your vehicle's history.",
+    "subtitle": "Not a generic chatbot — analysis grounded in your service records, mileage, documents, costs and maintenance timeline.",
+    "cta": "Try AI Analysis",
     "premiumBadge": "Plus feature",
+    "exampleQuestionsTitle": "Example questions",
+    "exampleQuestions": [
+      "What has been the most expensive maintenance on my car?",
+      "What should I service soon?",
+      "How much have I spent maintaining this vehicle?",
+      "Are there inconsistencies in the vehicle history?"
+    ],
     "example": {
       "eyebrow": "Example insight",
       "vehicle": "Ford Focus 1.5 TDCi",
@@ -234,7 +322,7 @@
     "title": "A digital desk for your bay — not another paper folder",
     "subtitle": "Work orders, customer vehicles, and reminders in one workshop portal. Give owners a clean digital trail after every visit.",
     "b2bNote": "Business starts at €{price}/month for workshops, dealers, rental companies, and fleets — team seats, vehicles, customers, and work orders.",
-    "primaryCta": "Start workshop account",
+    "primaryCta": "Become a CarCare Partner",
     "secondaryCta": "Talk to us about B2B",
     "desk": {
       "window": "Workshop desk",
@@ -506,16 +594,16 @@
     }
   },
   "footer": {
-    "tagline": "Your vehicle's digital passport.",
+    "tagline": "The digital history, marketplace and intelligence layer for your vehicle.",
     "product": "Product",
     "company": "Company",
     "legal": "Legal",
     "howItWorks": "How it works",
-    "features": "Features",
-    "forWorkshops": "For workshops",
+    "features": "Garage",
+    "forWorkshops": "For Business",
     "pricing": "Pricing",
     "getApp": "Get the app",
-    "marketplace": "Marketplace",
+    "marketplace": "Market",
     "faq": "FAQ",
     "about": "About",
     "contact": "Contact",
@@ -3105,6 +3193,8 @@
     "backHome": "Back to home"
   },
   "marketplace": {
+    "metaTitle": "CarCare Market — Used cars with documented history",
+    "metaDescription": "Browse vehicles with CarCare Trust Score, service history and digital passport availability. Buy and sell with documented vehicle history.",
     "eyebrow": "Trust-first marketplace",
     "title": "Buy cars with proof, not promises.",
     "subtitle": "Three trust levels — from a simple listing to CarCare Certified. Value is knowing what you buy, not how many ads exist.",
@@ -3166,8 +3256,13 @@
       "yearDesc": "Year: newest first"
     },
     "row": {
-      "viewAd": "View ad",
-      "basicListing": "Basic listing — no score"
+      "viewAd": "View listing",
+      "basicListing": "Basic listing — no score",
+      "trustScore": "Trust Score {score}/100",
+      "passport": "Digital Passport",
+      "documentedMileage": "Documented mileage",
+      "serviceHistory": "Service history",
+      "documents": "Documents available"
     },
     "specs": {
       "title": "Vehicle data",
@@ -3249,6 +3344,8 @@
     "form": {
       "title": "Create listing",
       "subtitle": "Pick a trust tier. Higher tiers need real history — that is the moat.",
+      "fromGarageTitle": "Sell this vehicle from your garage",
+      "fromGarageHint": "We pre-fill make, model, year, mileage, service history, documents, passport and Trust Score from your CarCare records. You add price, photos, description and location.",
       "trustTier": "Trust tier",
       "trustTierHint": "Buyers prefer CarCare because they know what they are buying.",
       "tierLocked": "locked on your plan",
@@ -3667,10 +3764,10 @@
   },
   "closingCta": {
     "eyebrow": "Get started",
-    "title": "Build your car's digital passport today.",
-    "subtitle": "Keep your vehicle's history organized, useful and ready to share when it matters.",
+    "title": "The digital history layer for your vehicle.",
+    "subtitle": "Document service, share a passport, list on the market — all in one platform.",
     "freeNote": "Start free with one vehicle — upgrade when you need more.",
-    "primaryCta": "Create Free Passport",
-    "secondaryCta": "Explore CarCare Digital"
+    "primaryCta": "Create a Free Passport",
+    "secondaryCta": "Explore Market"
   }
 }

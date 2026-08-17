@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { Metadata } from "next";
 import { getSessionUser } from "@/lib/auth/session";
 import {
   countPublishedListings,
@@ -10,11 +11,36 @@ import { MarketplaceFiltersSidebar } from "@/features/marketplace/MarketplaceFil
 import { MarketplaceListingRow } from "@/features/marketplace/MarketplaceListingRow";
 import { MarketplaceSortSelect } from "@/features/marketplace/MarketplaceSortSelect";
 import { parseMarketplaceSearch } from "@/features/marketplace/search-params";
+import { routing } from "@/i18n/routing";
 
 type Props = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
+
+export async function generateMetadata({
+  params,
+}: Pick<Props, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "marketplace" });
+  const languages = Object.fromEntries(
+    routing.locales.map((code) => [code, `/${code}/marketplace`]),
+  );
+
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: {
+      canonical: `/${locale}/marketplace`,
+      languages: { ...languages, "x-default": "/en/marketplace" },
+    },
+    openGraph: {
+      title: t("metaTitle"),
+      description: t("metaDescription"),
+      url: `/${locale}/marketplace`,
+    },
+  };
+}
 
 export default async function MarketplaceBrowsePage({
   params,

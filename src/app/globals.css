@@ -1665,19 +1665,53 @@ html:not(.dark) .header-sign-in:active {
 .marketplace-row-footer {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
+  gap: 0.75rem;
   margin-top: auto;
   padding-top: 0.25rem;
 }
 
-.marketplace-row-score {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #059669;
+.marketplace-row-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
 }
 
-.marketplace-row-score-muted {
+.marketplace-row-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.marketplace-row-chip-accent {
+  border-color: #bbf7d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.marketplace-row-chip-muted {
   color: #94a3b8;
+}
+
+.landing-market-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .marketplace-row-cta {

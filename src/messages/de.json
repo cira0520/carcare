@@ -5,33 +5,35 @@
     "ogImageAlt": "CarCare Digital — digitaler Fahrzeugpass"
   },
   "nav": {
-    "features": "Funktionen",
-    "pricing": "Preise",
+    "garage": "Garage",
+    "passport": "Digitaler Pass",
+    "market": "Markt",
+    "ai": "KI",
     "forWorkshops": "Business",
+    "pricing": "Preise",
+    "features": "Funktionen",
     "getApp": "App",
     "about": "Über uns",
     "signIn": "Anmelden",
     "getStarted": "Starten",
     "demo": "Demo",
-    "sample": "Beispiel",
-    "market": "Marktplatz"
+    "sample": "Beispiel"
   },
   "hero": {
     "brand": "CarCare Digital",
-    "badge": "Digitaler Fahrzeugpass",
-    "headlineBefore": "Verkaufen Sie Ihr Auto mit einer Historie,",
-    "headlineHighlight": "der Käufer vertrauen.",
-    "tagline": "Jeden Service belegen.",
-    "subhead": "Erstellen Sie einen digitalen Fahrzeugpass mit Serviceeinträgen, Kilometerstand, Dokumenten und Wartungshistorie. Teilen Sie ihn sofort per Link oder QR-Code mit Käufern.",
+    "badge": "Digitaler Pass · Markt · KI",
+    "headlineBefore": "Die Historie Ihres Autos.",
+    "headlineHighlight": "Nachweis, den Käufer prüfen können.",
+    "tagline": "Dokumentieren. Teilen. Mit Vertrauen verkaufen.",
+    "subhead": "Serviceeinträge, Kilometerstand, Dokumente und Besitzhistorie an einem Ort. Erstellen Sie einen digitalen Fahrzeugpass und bereiten Sie den transparenten Verkauf vor.",
     "primaryCta": "Kostenlosen Pass erstellen",
-    "secondaryCta": "Beispielpass ansehen",
+    "secondaryCta": "Markt entdecken",
     "socialProof": "Gebaut für Fahrer, Werkstätten & Flotten",
-    "benefitsLine": "Dokumentierte Historie • Sicheres Teilen • DSGVO-konform • EU-Hosting",
+    "benefitsLine": "Dokumentierte Historie · Trust Score · Verifizierte Inserate",
     "benefits": [
       "Dokumentierte Historie",
-      "Sicheres Teilen",
-      "DSGVO-konform",
-      "EU-Hosting"
+      "Trust Score",
+      "Verifizierte Inserate"
     ],
     "trust": {
       "passport": "Nachweis der Pflege",
@@ -112,12 +114,98 @@
     "analogy": "Sofortigen Wartungsnachweis teilen — private Dokumente bleiben privat.",
     "demoCta": "Interaktive Demo öffnen"
   },
+  "landingLifecycle": {
+    "eyebrow": "Plattform",
+    "title": "Historie, die dem Auto folgt",
+    "subtitle": "Die Historie eines Fahrzeugs kann ein Leben lang mit dem Auto bleiben — von der Werkstatt bis zum Käufer.",
+    "message": "Service → Fahrzeughistorie → Digitaler Pass → Trust Score → Markt → Käufer",
+    "steps": {
+      "service": { "label": "Service", "desc": "Werkstätten und Halter erfassen Wartung" },
+      "history": { "label": "Fahrzeughistorie", "desc": "Timeline, Kilometerstand, Dokumente" },
+      "passport": { "label": "Digitaler Pass", "desc": "Teilbarer Nachweis mit QR-Link" },
+      "trust": { "label": "Trust Score", "desc": "Dokumentations- und Prüfbarkeitsniveau" },
+      "market": { "label": "Markt", "desc": "Inserat mit überprüfbarer Historie" },
+      "buyer": { "label": "Käufer", "desc": "Kauf mit mehr Transparenz" }
+    }
+  },
+  "landingMarket": {
+    "eyebrow": "CarCare Markt",
+    "title": "Fahrzeuge mit überprüfbarer Historie finden.",
+    "subtitle": "Anders als normale Kleinanzeigen können CarCare-Inserate verifizierte Fahrzeughistorie enthalten.",
+    "cta": "Alle Fahrzeuge ansehen",
+    "emptyTitle": "Noch keine veröffentlichten Inserate",
+    "emptyBody": "Seien Sie der erste Verkäufer mit vertrauenswürdiger Historie auf CarCare Market.",
+    "sellCta": "Mit Historie verkaufen",
+    "differentiator": "CarCare-Inserate zeigen Trust Score, Servicehistorie und Pass-Verfügbarkeit — nicht nur Fotos und Preis."
+  },
+  "landingPassport": {
+    "eyebrow": "Digitaler Pass",
+    "title": "Ihr teilbarer Wartungsnachweis",
+    "subtitle": "Ein Link oder QR für dokumentierte Servicehistorie — private Dateien und Login bleiben privat.",
+    "highlights": [
+      "Schreibgeschützte öffentliche Ansicht unter Ihrer Kontrolle",
+      "Jederzeit widerrufbar",
+      "Keine Auth-Tokens in QR-Codes"
+    ],
+    "cta": "Fahrzeugpass erstellen",
+    "secondaryCta": "Beispielpass ansehen"
+  },
+  "landingTrustScore": {
+    "eyebrow": "CarCare Trust Score",
+    "title": "Wie gut ist die Historie dokumentiert?",
+    "subtitle": "Der Trust Score beschreibt Dokumentation und Prüfbarkeit — nicht den technischen Zustand.",
+    "exampleScore": "92",
+    "exampleLabel": "Sehr gut dokumentierte Historie",
+    "factorsTitle": "Einflussfaktoren",
+    "factors": [
+      "Anzahl der Serviceeinträge",
+      "Hochgeladene Dokumente",
+      "Kilometerstandsdaten",
+      "FIN-Prüfung",
+      "Besitzinformationen wenn verfügbar",
+      "Erkannte Unstimmigkeiten",
+      "Weitere historische Daten"
+    ],
+    "disclaimer": "Scores basieren auf echten CarCare-Daten — keine erfundene Verifizierung."
+  },
+  "landingPrePurchase": {
+    "eyebrow": "Demnächst",
+    "title": "Fahrzeug vor dem Kauf prüfen",
+    "subtitle": "Käuferbericht zu Kilometerstand, Service, Dokumenten, FIN-Daten, Unstimmigkeiten und empfohlenen Checks.",
+    "items": [
+      "Kilometerhistorie",
+      "Service-Timeline",
+      "Dokumente",
+      "Ereignisse",
+      "FIN-Daten wenn verfügbar",
+      "Mögliche Unstimmigkeiten",
+      "Empfohlene Checks vor dem Kauf"
+    ],
+    "badge": "Demnächst",
+    "note": "Premium-Käuferberichte werden als kostenpflichtiges Produkt angeboten."
+  },
+  "landingSellFromGarage": {
+    "eyebrow": "Aus der Garage verkaufen",
+    "title": "Dieses Fahrzeug in Minuten inserieren",
+    "subtitle": "Liegt das Auto bereits in CarCare, füllen wir Marke, Modell, Jahr, Motor, Kilometerstand, Historie, Dokumente, Pass und Trust Score vor.",
+    "youAdd": "Sie ergänzen nur",
+    "fields": ["Preis", "Fotos", "Beschreibung", "Standort"],
+    "cta": "Markt-Inserat erstellen",
+    "loginCta": "Anmelden zum Inserieren"
+  },
   "smartInsights": {
-    "eyebrow": "KI-Fahrzeugeinblicke",
-    "title": "Ihr AI-Fahrzeugassistent. Angetrieben von der Historie Ihres Autos.",
-    "subtitle": "Wartungshinweise basierend auf Fahrzeug, Kilometerstand und erfasster Servicehistorie — keine generischen Chatbot-Antworten.",
-    "cta": "Kostenlosen Pass erstellen",
+    "eyebrow": "Fahrzeugintelligenz",
+    "title": "KI, die Ihre Fahrzeughistorie versteht.",
+    "subtitle": "Kein generischer Chatbot — Analyse basierend auf Service, Kilometerstand, Dokumenten, Kosten und Timeline.",
+    "cta": "KI-Analyse testen",
     "premiumBadge": "Plus-Funktion",
+    "exampleQuestionsTitle": "Beispielfragen",
+    "exampleQuestions": [
+      "Was war die teuerste Wartung an meinem Auto?",
+      "Was sollte ich bald servicen?",
+      "Wie viel habe ich für Wartung ausgegeben?",
+      "Gibt es Unstimmigkeiten in der Historie?"
+    ],
     "example": {
       "eyebrow": "Beispiel-Insight",
       "vehicle": "Ford Focus 1.5 TDCi",
