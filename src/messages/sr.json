@@ -13,7 +13,8 @@
     "signIn": "Prijava",
     "getStarted": "Započni",
     "demo": "Demo",
-    "sample": "Primer izveštaja"
+    "sample": "Primer izveštaja",
+    "market": "Market"
   },
   "hero": {
     "brand": "CarCare Digital",
@@ -514,6 +515,7 @@
     "forWorkshops": "Za servise",
     "pricing": "Cene",
     "getApp": "Preuzmi aplikaciju",
+    "marketplace": "Marketplace",
     "faq": "FAQ",
     "about": "O nama",
     "contact": "Kontakt",
@@ -1356,6 +1358,7 @@
     "reminders": "Podsetnici",
     "assistant": "AI asistent",
     "marketplace": "Market",
+    "myListings": "Moji oglasi",
     "billing": "Pretplata",
     "workshop": "Radionica",
     "profile": "Profil",
@@ -1411,6 +1414,14 @@
       "apkCta": "Preuzmi APK"
     },
     "viewVehicle": "Pogledaj vozilo",
+    "marketplace": {
+      "eyebrow": "CarCare Market",
+      "title": "Pregledaj verifikovane oglase",
+      "subtitle": "Javni marketplace — login nije potreban za pregled automobila sa dokumentovanom istorijom.",
+      "browseCta": "Svi oglasi",
+      "sellCta": "Prodaj moj auto",
+      "empty": "Još nema objavljenih oglasa. Budite prvi prodavac sa oglasom zasnovanim na poverenju."
+    },
     "greeting": {
       "morning": "Dobro jutro, {name}.",
       "afternoon": "Dobar dan, {name}.",
@@ -1486,6 +1497,13 @@
       "push": "Push"
     },
     "settingsEyebrow": "Podešavanja",
+    "marketplace": {
+      "eyebrow": "Marketplace",
+      "title": "Kupuj ili prodaj sa dokazima",
+      "subtitle": "Pregledaj oglase bez prijave. Upravljaj oglasima iz prodavačkog centra.",
+      "browseCta": "Pregledaj oglase",
+      "sellCta": "Moji oglasi"
+    },
     "sections": {
       "account": "Nalog",
       "accountHint": "Ime i email za prijavu.",
@@ -3092,6 +3110,7 @@
     "subtitle": "Tri nivoa poverenja — od običnog oglasa do CarCare Certified. Vrednost je što kupac zna šta kupuje, ne broj oglasa.",
     "sellCta": "Prodaj uz istoriju",
     "signIn": "Prijava",
+    "backToApp": "Moja garaža",
     "back": "Svi oglasi",
     "empty": "Još nema objavljenih oglasa. Budite prvi sa oglasom zasnovanim na poverenju.",
     "tiers": {

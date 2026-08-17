@@ -13,7 +13,8 @@
     "signIn": "Anmelden",
     "getStarted": "Starten",
     "demo": "Demo",
-    "sample": "Beispiel"
+    "sample": "Beispiel",
+    "market": "Marktplatz"
   },
   "hero": {
     "brand": "CarCare Digital",
@@ -514,6 +515,7 @@
     "forWorkshops": "Für Werkstätten",
     "pricing": "Preise",
     "getApp": "App holen",
+    "marketplace": "Marktplatz",
     "faq": "FAQ",
     "about": "Über uns",
     "contact": "Kontakt",
@@ -1355,6 +1357,8 @@
     "fuel": "Tanken",
     "reminders": "Erinnerungen",
     "assistant": "AI Assistant",
+    "marketplace": "Markt",
+    "myListings": "Meine Inserate",
     "billing": "Abrechnung",
     "workshop": "Werkstatt",
     "profile": "Profil",
@@ -1410,6 +1414,14 @@
       "apkCta": "APK herunterladen"
     },
     "viewVehicle": "Fahrzeug öffnen",
+    "marketplace": {
+      "eyebrow": "CarCare Markt",
+      "title": "Verifizierte Inserate durchsuchen",
+      "subtitle": "Öffentlicher Marktplatz — zum Ansehen ist keine Anmeldung nötig.",
+      "browseCta": "Alle Inserate",
+      "sellCta": "Mein Auto verkaufen",
+      "empty": "Noch keine veröffentlichten Inserate. Seien Sie der erste Verkäufer mit nachweisbarer Historie."
+    },
     "greeting": {
       "morning": "Guten Morgen, {name}.",
       "afternoon": "Guten Tag, {name}.",
@@ -1485,6 +1497,13 @@
       "push": "Push"
     },
     "settingsEyebrow": "Einstellungen",
+    "marketplace": {
+      "eyebrow": "Marktplatz",
+      "title": "Kaufen oder verkaufen mit Nachweis",
+      "subtitle": "Inserate ohne Anmeldung ansehen. Anzeigen im Verkäufer-Bereich verwalten.",
+      "browseCta": "Inserate ansehen",
+      "sellCta": "Meine Inserate"
+    },
     "sections": {
       "account": "Konto",
       "accountHint": "Name und Anmelde-E-Mail.",

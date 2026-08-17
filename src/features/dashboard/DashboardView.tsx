@@ -18,6 +18,8 @@ import { VehicleCard } from "@/components/ui/VehicleCard";
 import { AttentionCenter } from "@/components/ui/AttentionCenter";
 import { NextBestAction } from "@/components/ui/NextBestAction";
 import { GarageOnboarding } from "@/features/dashboard/GarageOnboarding";
+import { MarketplaceSpotlight } from "@/features/dashboard/MarketplaceSpotlight";
+import type { MarketplaceListing } from "@/lib/db/schema";
 import {
   healthScoreFromStatus,
   integrityFromTrust,
@@ -31,6 +33,10 @@ type DashboardViewProps = {
   locale: string;
   /** Optional trust scores per vehicle id (from service verification). */
   trustByVehicle?: Record<string, { score: number; total: number }>;
+  marketplaceListings?: Array<{
+    listing: MarketplaceListing;
+    photos: Array<{ url: string; isCover: boolean }>;
+  }>;
 };
 
 function statusTone(status: VehicleHealthStatus): BadgeTone {
@@ -65,6 +71,7 @@ export async function DashboardView({
   userName,
   locale,
   trustByVehicle = {},
+  marketplaceListings = [],
 }: DashboardViewProps) {
   const t = await getTranslations("dashboard");
   const tv = await getTranslations("vehicles");
@@ -87,10 +94,16 @@ export async function DashboardView({
           timeNote={t("onboarding.timeNote")}
           steps={steps}
         />
+        <MarketplaceSpotlight
+          listings={marketplaceListings.slice(0, 6)}
+          locale={locale}
+        />
         <DashboardMobileDownload />
       </div>
     );
   }
+
+  const marketplacePreview = marketplaceListings.slice(0, 6);
 
   const attentionItems = summary.vehicles
     .filter((v) => v.status === "due_soon" || v.status === "overdue")
@@ -241,6 +254,8 @@ export async function DashboardView({
           items={attentionItems}
         />
       </div>
+
+      <MarketplaceSpotlight listings={marketplacePreview} locale={locale} />
 
       <DashboardMobileDownload />
     </div>

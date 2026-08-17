@@ -515,6 +515,7 @@
     "forWorkshops": "For workshops",
     "pricing": "Pricing",
     "getApp": "Get the app",
+    "marketplace": "Marketplace",
     "faq": "FAQ",
     "about": "About",
     "contact": "Contact",
@@ -1357,6 +1358,7 @@
     "reminders": "Reminders",
     "assistant": "AI Assistant",
     "marketplace": "Market",
+    "myListings": "My listings",
     "billing": "Billing",
     "workshop": "Workshop",
     "profile": "Profile",
@@ -1412,6 +1414,14 @@
       "apkCta": "Download APK"
     },
     "viewVehicle": "View vehicle",
+    "marketplace": {
+      "eyebrow": "CarCare Market",
+      "title": "Browse verified listings",
+      "subtitle": "Public marketplace — no login required to view cars with documented history.",
+      "browseCta": "Browse all listings",
+      "sellCta": "Sell my car",
+      "empty": "No published listings yet. Be the first seller with a trust-backed vehicle."
+    },
     "greeting": {
       "morning": "Good morning, {name}.",
       "afternoon": "Good afternoon, {name}.",
@@ -1495,7 +1505,14 @@
       "security": "Security",
       "securityHint": "Password reset from email is not available yet — contact support if you need help."
     },
-    "settingsEyebrow": "Settings"
+    "settingsEyebrow": "Settings",
+    "marketplace": {
+      "eyebrow": "Marketplace",
+      "title": "Buy or sell with proof",
+      "subtitle": "Browse listings without logging in. Manage your ads from the seller hub.",
+      "browseCta": "Browse listings",
+      "sellCta": "My listings"
+    }
   },
   "vehicles": {
     "title": "My Garage",
@@ -3093,6 +3110,7 @@
     "subtitle": "Three trust levels — from a simple listing to CarCare Certified. Value is knowing what you buy, not how many ads exist.",
     "sellCta": "Sell with history",
     "signIn": "Log in",
+    "backToApp": "My garage",
     "back": "All listings",
     "empty": "No published listings yet. Be the first with a trust-backed vehicle.",
     "tiers": {

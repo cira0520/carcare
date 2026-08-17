@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 export function ContactSellerPanel({
   slug,
@@ -20,7 +21,15 @@ export function ContactSellerPanel({
 
   if (!currentUserId) {
     return (
-      <p className="text-sm text-zinc-400">{t("messages.signInToContact")}</p>
+      <div className="space-y-2">
+        <p className="text-sm text-zinc-400">{t("messages.signInToContact")}</p>
+        <Link
+          href={`/login?next=/marketplace/${slug}`}
+          className="inline-flex rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950"
+        >
+          {t("signIn")}
+        </Link>
+      </div>
     );
   }
   if (currentUserId === sellerUserId) {

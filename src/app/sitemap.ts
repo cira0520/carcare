@@ -7,6 +7,7 @@ const PATHS = [
   "",
   "/about",
   "/contact",
+  "/marketplace",
   "/privacy",
   "/terms",
   "/refund",

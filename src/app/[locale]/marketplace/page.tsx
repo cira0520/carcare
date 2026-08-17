@@ -6,6 +6,7 @@ import {
   isListingTrustTier,
   type ListingTrustTier,
 } from "@/features/marketplace/tiers";
+import { getSessionUser } from "@/lib/auth/session";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -22,7 +23,10 @@ export default async function MarketplaceBrowsePage({
 }: Props) {
   const { locale } = await params;
   const sp = await searchParams;
-  const t = await getTranslations("marketplace");
+  const [t, sessionUser] = await Promise.all([
+    getTranslations("marketplace"),
+    getSessionUser(),
+  ]);
 
   const tierParam = one(sp.tier);
   const trustTier: ListingTrustTier | undefined = isListingTrustTier(tierParam)
@@ -60,14 +64,23 @@ export default async function MarketplaceBrowsePage({
           </Link>
           <div className="flex gap-3 text-sm">
             <Link
-              href="/app/marketplace"
+              href={sessionUser ? "/app/marketplace" : "/login?next=/app/marketplace"}
               className="text-zinc-300 hover:text-white"
             >
               {t("sellCta")}
             </Link>
-            <Link href="/login" className="text-sky-400 hover:text-sky-300">
-              {t("signIn")}
-            </Link>
+            {sessionUser ? (
+              <Link href="/app" className="text-sky-400 hover:text-sky-300">
+                {t("backToApp")}
+              </Link>
+            ) : (
+              <Link
+                href="/login?next=/marketplace"
+                className="text-sky-400 hover:text-sky-300"
+              >
+                {t("signIn")}
+              </Link>
+            )}
           </div>
         </div>
       </header>

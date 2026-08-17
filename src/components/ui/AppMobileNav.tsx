@@ -6,6 +6,7 @@ import {
   Sparkles,
   FileText,
   MoreHorizontal,
+  BadgeCheck,
   type LucideIcon,
 } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -13,7 +14,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 export type MobileNavItem = {
   href: string;
   label: string;
-  icon: "home" | "garage" | "ai" | "reports" | "more";
+  icon: "home" | "garage" | "ai" | "reports" | "market" | "more";
 };
 
 const ICONS: Record<MobileNavItem["icon"], LucideIcon> = {
@@ -21,6 +22,7 @@ const ICONS: Record<MobileNavItem["icon"], LucideIcon> = {
   garage: Car,
   ai: Sparkles,
   reports: FileText,
+  market: BadgeCheck,
   more: MoreHorizontal,
 };
 
@@ -32,9 +34,13 @@ function isActive(pathname: string, href: string) {
       pathname.startsWith("/app/billing") ||
       pathname.startsWith("/app/marketplace") ||
       pathname.startsWith("/app/reminders") ||
+      pathname.startsWith("/marketplace") ||
       pathname === "/workshop" ||
       pathname.startsWith("/workshop/")
     );
+  }
+  if (href === "/marketplace") {
+    return pathname === "/marketplace" || pathname.startsWith("/marketplace/");
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }

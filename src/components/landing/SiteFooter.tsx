@@ -62,6 +62,11 @@ export async function SiteFooter() {
               </a>
             </li>
             <li>
+              <Link href="/marketplace" className={linkClass}>
+                {t("marketplace")}
+              </Link>
+            </li>
+            <li>
               <a href={home("#faq")} className={linkClass}>
                 {t("faq")}
               </a>
