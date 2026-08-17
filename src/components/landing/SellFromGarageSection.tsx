@@ -32,7 +32,7 @@ export async function SellFromGarageSection() {
           </p>
         </Reveal>
 
-        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {journey.map((item, index) => (
             <Reveal key={item.step} delay={index * 40} as="li">
               <div className="h-full rounded-xl border border-border/80 bg-surface/60 p-4">

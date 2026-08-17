@@ -25,7 +25,7 @@
     "headlineBefore": "Istorija tvog auta.",
     "headlineHighlight": "Dokaz koji kupac može da proveri.",
     "tagline": "Dokumentuj. Podeli. Prodaj sa poverenjem.",
-    "subhead": "Servisi, kilometraža, dokumenti i istorija vlasništva na jednom mestu. Napravi digitalni pasoš vozila i pripremi auto za transparentniju prodaju.",
+    "subhead": "Čuvaj servisnu istoriju, dokumente i kilometražu na jednom mestu, razumi vozilo pomoću AI-ja i prodaj ga na CarCare Marketu sa dokumentovanom istorijom.",
     "platformAnswer": "CarCareDigital pretvara servisnu istoriju u deljiv digitalni pasoš i Trust Score — zatim pomaže pri kupovini i prodaji na CarCare Marketu sa dokumentovanom istorijom.",
     "primaryCta": "Napravi besplatni pasoš",
     "secondaryCta": "Istraži Market",
@@ -39,7 +39,7 @@
     "trust": {
       "passport": "Dokaz održavanja",
       "records": "Istorija za kupca",
-      "ai": "AI uvidi za vozilo na Plus",
+      "ai": "AI na tvojoj istoriji",
       "encryption": "Šifrovani dokumenti u prenosu i mirovanju",
       "euHosting": "Hostovano u EU",
       "gdpr": "GDPR kontrole privatnosti"
@@ -117,34 +117,35 @@
   },
   "landingLifecycle": {
     "eyebrow": "Platforma",
-    "title": "Istorija koja prati auto",
-    "subtitle": "Istorija vozila može da prati auto tokom celog životnog veka — od servisa do kupca.",
-    "message": "Servis → Istorija vozila → Digitalni pasoš → Trust Score → Market → Kupac",
+    "title": "Trajna istorija za svako vozilo",
+    "subtitle": "Od tvoje garaže do sledećeg vlasnika — jedan kontinuirani digitalni zapis.",
+    "message": "Vlasništvo → Održavanje → Izgradnja → Razumevanje → Prodaja → Provera → Nastavak",
     "steps": {
-      "service": { "label": "Servis", "desc": "Radionice i vlasnici beleže održavanje" },
-      "history": { "label": "Istorija vozila", "desc": "Timeline, kilometraža, dokumenti" },
-      "passport": { "label": "Digitalni pasoš", "desc": "Deljiv dokaz sa QR linkom" },
-      "trust": { "label": "Trust Score", "desc": "Nivo dokumentacije i proverljivosti" },
-      "market": { "label": "Market", "desc": "Oglas sa proverljivom istorijom" },
-      "buyer": { "label": "Kupac", "desc": "Kupovina sa više transparentnosti" }
+      "own": { "label": "Vlasništvo", "desc": "Napravi profil vozila." },
+      "maintain": { "label": "Održavanje", "desc": "Beleži servise, kilometražu i dokumente." },
+      "build": { "label": "Izgradnja", "desc": "Digitalni pasoš raste sa vozilom." },
+      "understand": { "label": "Razumevanje", "desc": "AI analizira istoriju koju si sakupio." },
+      "sell": { "label": "Prodaja", "desc": "Objavi na CarCare Marketu sa dostupnim podacima." },
+      "verify": { "label": "Provera", "desc": "Kupac pregleda dokumentovanu istoriju i pasoš." },
+      "continue": { "label": "Nastavak", "desc": "Sledeći vlasnik može da nastavi istu istoriju vozila." }
     }
   },
   "landingMarket": {
     "eyebrow": "CarCare Market",
-    "productLine": "Pravi automobilski marketplace pokretan istorijom vozila.",
-    "title": "Pronađi vozila sa proverljivom istorijom.",
-    "subtitle": "Za razliku od običnih oglasa, CarCare oglasi mogu uključiti verifikovanu istoriju vozila.",
+    "productLine": "Kupuj i prodaj sa dokumentovanom istorijom vozila.",
+    "title": "Kupuj i prodaj vozila sa istorijom koju možeš da proveriš.",
+    "subtitle": "Otkrij vozila sa digitalnim pasošem, dokumentovanom servisnom istorijom, zapisima kilometraže i dostupnom dokumentacijom.",
     "compareTitle": "Zašto je CarCare Market drugačiji",
     "traditionalTitle": "Običan marketplace",
     "traditionalBody": "Evo auta na prodaju.",
     "carcareTitle": "CarCare Market",
     "carcareBody": "Evo auta na prodaju — i dokumentovane istorije iza njega.",
-    "cta": "Pogledaj sva vozila",
-    "emptyTitle": "Još nema objavljenih oglasa",
-    "emptyBody": "Budi prvi prodavac sa pouzdanom istorijom na CarCare Marketu.",
+    "cta": "Istraži Market",
+    "emptyTitle": "CarCare Market se priprema.",
+    "emptyBody": "Budi među prvima sa vozilom koje ima digitalni pasoš i dokumentovanu istoriju.",
     "emptyWhyTitle": "Zašto oglasiti ovde?",
     "emptyWhyBody": "Tvoj oglas može uključiti servise, dokumente, Trust Score i link digitalnog pasoša — ono što kupci ne mogu proveriti na običnim oglasima.",
-    "sellCta": "Prodaj na CarCare Marketu",
+    "sellCta": "Oglasi moje vozilo",
     "differentiator": "CarCare oglasi prikazuju Trust Score, servisnu istoriju i pasoš — ne samo fotografije i cenu.",
     "chips": {
       "passport": "Digitalni pasoš",
@@ -171,6 +172,7 @@
     ],
     "cta": "Napravi pasoš vozila",
     "secondaryCta": "Pogledaj primer pasoša",
+    "demoCta": "Isprobaj interaktivni demo",
     "preview": {
       "sampleLabel": "Primer",
       "title": "Digitalni pasoš vozila",
@@ -226,18 +228,19 @@
   },
   "landingSellFromGarage": {
     "eyebrow": "Prodaj iz garaže",
-    "title": "Prodaj ovo vozilo za nekoliko minuta",
-    "subtitle": "Ako je auto već u CarCare, automatski popunjavamo marku, model, godinu, motor, kilometražu, istoriju, dokumente, pasoš i Trust Score.",
+    "title": "Kad budeš spreman da prodaš, istorija je već tu.",
+    "subtitle": "Podaci o vozilu mogu da se iskoriste za CarCare Market oglas bez početka od nule.",
     "youAdd": "Ti dodaješ samo",
     "fields": ["Cenu", "Fotografije", "Opis", "Lokaciju"],
-    "autoFillNote": "Marka, model, godina, kilometraža, servisi, dokumenti, pasoš i Trust Score dolaze automatski iz tvoje garaže.",
+    "autoFillNote": "Dostupni podaci — marka, model, godina, kilometraža, servisi, dokumenti, pasoš i Trust Score kada postoje — dolaze iz tvoje garaže. Ti dodaješ cenu, fotografije, opis i lokaciju.",
     "journey": [
-      { "step": "Imaš auto?", "action": "Napravi pasoš" },
-      { "step": "Održavaš ga?", "action": "Dodaj servise" },
-      { "step": "Spreman za prodaju?", "action": "Prodaj na CarCare Marketu" },
-      { "step": "Kupac vidi", "action": "Pasoš + istorija + Trust Score" }
+      { "step": "Garaža", "action": "Profil tvog vozila" },
+      { "step": "Prodaj vozilo", "action": "Kreni sa dashboard-a" },
+      { "step": "Auto-popunjen oglas", "action": "Dostupni podaci unapred popunjeni" },
+      { "step": "Pasoš + istorija", "action": "Digitalni pasoš i zapisi u oglasu" },
+      { "step": "Objavi", "action": "Oglasi na CarCare Marketu" }
     ],
-    "cta": "Prodaj na CarCare Marketu",
+    "cta": "Oglasi moje vozilo",
     "loginCta": "Prijavi se za oglas"
   },
   "smartInsights": {
@@ -245,7 +248,7 @@
     "title": "AI koji razume istoriju tvog vozila.",
     "subtitle": "Nije generički chatbot — analiza zasnovana na servisima, kilometraži, dokumentima, troškovima i timeline-u.",
     "cta": "Isprobaj AI analizu",
-    "premiumBadge": "Plus funkcija",
+    "freeTierBadge": "Besplatno: 10 uvida / mesec",
     "exampleQuestionsTitle": "Primer pitanja",
     "exampleQuestions": [
       "Koje je bilo najskuplje održavanje na mom autu?",
@@ -410,7 +413,7 @@
       },
       "ai": {
         "title": "AI asistent za vozilo",
-        "description": "Plus: „Na osnovu kilometraže i servisa, vašem autu može trebati pažnja na ovim stavkama…“ — na osnovu vaših podataka."
+        "description": "Pitanja zasnovana na servisima i kilometraži — 10 uvida/mesec na Free, više na plaćenim planovima."
       },
       "costs": {
         "title": "Praćenje troškova",
@@ -1763,7 +1766,8 @@
       "analyzeDtc": "Analiziraj {code} uz AI",
       "analyzeDtcReason": "Za ovo vozilo postoji aktivan dijagnostički kod.",
       "openAi": "Otvori AI",
-      "share": "Podeli"
+      "share": "Podeli",
+      "sellVehicle": "Prodaj ovo vozilo"
     },
     "intelligence": "Inteligencija vozila",
     "emptyTime": "Traje ~30 sekundi"
@@ -3325,6 +3329,9 @@
     "detail": {
       "vehicleScore": "CarCare Trust Score",
       "trustScoreHint": "Meri koliko je istorija dokumentovana — ne mehaničko stanje.",
+      "carcareHistory": "CarCare istorija",
+      "carcareHistoryHint": "Koja dokumentovana istorija je dostupna na ovom oglasu — nije mehanički pregled.",
+      "serviceCount": "{count} podeljenih servisnih zapisa",
       "dataLayer": "CarCare podaci na ovom oglasu",
       "viewPassport": "Pogledaj digitalni pasoš",
       "passportHint": "Javna servisna istorija koju je prodavac odabrao da podeli.",
@@ -3396,6 +3403,8 @@
     "form": {
       "title": "Kreiraj oglas",
       "subtitle": "Izaberite nivo poverenja. Viši nivoi traže stvarnu istoriju — to je prednost.",
+      "fromGarageTitle": "Prodaj ovo vozilo iz garaže",
+      "fromGarageHint": "Dostupni podaci — marka, model, godina, kilometraža, servisi, dokumenti, pasoš i Trust Score kada postoje — dolaze iz CarCare zapisa. Ti dodaješ cenu, fotografije, opis i lokaciju.",
       "trustTier": "Nivo poverenja",
       "trustTierHint": "Kupci biraju CarCare jer znaju šta kupuju.",
       "tierLocked": "zaključano na vašem planu",

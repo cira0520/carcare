@@ -8,10 +8,13 @@ import { allowedTrustTiers } from "@/features/marketplace/tiers";
 
 export default async function NewListingPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ vehicleId?: string }>;
 }) {
   const { locale } = await params;
+  const { vehicleId: defaultVehicleId } = await searchParams;
   const t = await getTranslations("marketplace");
   const user = await getSessionUser();
   if (!user) return null;
@@ -31,6 +34,7 @@ export default async function NewListingPage({
       <CreateListingForm
         locale={locale}
         dealerId={dealer?.id}
+        defaultVehicleId={defaultVehicleId}
         allowedTiers={allowedTrustTiers(
           planRow.entitlements.marketplaceMaxTrustTier,
         )}

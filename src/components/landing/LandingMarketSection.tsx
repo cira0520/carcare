@@ -14,7 +14,7 @@ export async function LandingMarketSection({ locale }: Props) {
   const [t, sessionUser, results] = await Promise.all([
     getTranslations("landingMarket"),
     getSessionUser(),
-    searchListings({ sort: "newest", limit: 3 }),
+    searchListings({ sort: "newest", limit: 6 }),
   ]);
 
   return (
@@ -86,7 +86,7 @@ export async function LandingMarketSection({ locale }: Props) {
             </div>
           </Reveal>
         ) : (
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {results.map(({ listing, photos }, index) => {
               const cover = photos.find((p: { isCover: boolean }) => p.isCover) || photos[0];
               const price = Number(listing.priceAmount).toLocaleString(locale);
@@ -94,6 +94,10 @@ export async function LandingMarketSection({ locale }: Props) {
                 .filter(Boolean)
                 .join(", ");
               const hasHistory = listing.trustTier !== "basic";
+              const hasScore = listing.vehicleScore != null;
+              const showPassport = hasHistory;
+              const showHistory = hasHistory;
+              const showMileage = listing.mileageKm > 0;
 
               return (
                 <Reveal key={listing.id} delay={index * 60} as="li">
@@ -138,30 +142,34 @@ export async function LandingMarketSection({ locale }: Props) {
                         {listing.year} · {listing.mileageKm.toLocaleString(locale)} km
                         {location ? ` · ${location}` : ""}
                       </p>
-                      <ul className="mt-3 flex flex-wrap gap-2">
-                        {listing.vehicleScore != null ? (
-                          <li className="landing-market-chip">
-                            <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                            {listing.vehicleScore}/100
-                          </li>
-                        ) : null}
-                        {hasHistory ? (
-                          <>
+                      {(hasScore || showPassport || showHistory || showMileage) ? (
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {hasScore ? (
+                            <li className="landing-market-chip">
+                              <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+                              {listing.vehicleScore}/100
+                            </li>
+                          ) : null}
+                          {showPassport ? (
                             <li className="landing-market-chip">
                               <QrCode className="h-3.5 w-3.5" aria-hidden />
                               {t("chips.passport")}
                             </li>
+                          ) : null}
+                          {showHistory ? (
                             <li className="landing-market-chip">
                               <FileText className="h-3.5 w-3.5" aria-hidden />
                               {t("chips.history")}
                             </li>
-                          </>
-                        ) : null}
-                        <li className="landing-market-chip">
-                          <Gauge className="h-3.5 w-3.5" aria-hidden />
-                          {t("chips.mileage")}
-                        </li>
-                      </ul>
+                          ) : null}
+                          {showMileage ? (
+                            <li className="landing-market-chip">
+                              <Gauge className="h-3.5 w-3.5" aria-hidden />
+                              {t("chips.mileage")}
+                            </li>
+                          ) : null}
+                        </ul>
+                      ) : null}
                     </div>
                   </Link>
                 </Reveal>

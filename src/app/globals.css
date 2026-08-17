@@ -2046,6 +2046,28 @@ html:not(.dark) .header-sign-in:active {
   border-style: dashed;
 }
 
+.marketplace-detail-history {
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  background: #f8fafc;
+}
+
+.marketplace-detail-history-chips {
+  margin-top: 0.75rem;
+}
+
+.marketplace-detail-chip-accent {
+  border-color: rgba(59, 130, 246, 0.35) !important;
+  background: rgba(59, 130, 246, 0.08) !important;
+  color: #1d4ed8 !important;
+}
+
+.marketplace-detail-passport-main {
+  margin-top: 1rem;
+  max-width: 20rem;
+}
+
 .marketplace-detail-passport-cta {
   display: flex;
   width: 100%;

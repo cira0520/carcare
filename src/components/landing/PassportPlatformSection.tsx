@@ -46,12 +46,18 @@ export async function PassportPlatformSection() {
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/register?intent=driver" className="btn-primary">
               {t("cta")}
             </Link>
             <Link href="/sample" className="btn-ghost">
               {t("secondaryCta")}
+            </Link>
+            <Link
+              href="/demo"
+              className="inline-flex items-center py-2.5 text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline"
+            >
+              {t("demoCta")}
             </Link>
           </div>
         </Reveal>

@@ -6,6 +6,7 @@ import {
   Bell,
   FileWarning,
   Sparkles,
+  Store,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth/session";
 import { getVehicleForUser } from "@/features/vehicles/service";
@@ -255,6 +256,13 @@ export default async function VehicleDetailPage({ params }: PageProps) {
               className="btn-outline !py-2.5"
             >
               {t("overview.share")}
+            </Link>
+            <Link
+              href={`/app/marketplace/new?vehicleId=${vehicle.id}`}
+              className="btn-outline inline-flex !py-2.5"
+            >
+              <Store className="mr-1.5 h-4 w-4" strokeWidth={1.75} aria-hidden />
+              {t("overview.sellVehicle")}
             </Link>
             <Link
               href={`/app/vehicles/${vehicle.id}/truth`}

@@ -22,11 +22,13 @@ export function CreateListingForm({
   vehicles,
   dealerId,
   allowedTiers,
+  defaultVehicleId,
 }: {
   locale: string;
   vehicles: VehicleOption[];
   dealerId?: string | null;
   allowedTiers: ListingTrustTier[];
+  defaultVehicleId?: string;
 }) {
   const t = useTranslations("marketplace");
   const [state, action, pending] = useActionState(createListingAction, initial);
@@ -35,7 +37,11 @@ export function CreateListingForm({
   const defaultTier = tiers.includes("verified")
     ? "verified"
     : tiers[tiers.length - 1]!;
-  const [vehicleId, setVehicleId] = useState("");
+  const initialVehicle =
+    defaultVehicleId && vehicles.some((v) => v.id === defaultVehicleId)
+      ? defaultVehicleId
+      : "";
+  const [vehicleId, setVehicleId] = useState(initialVehicle);
   const [trustTier, setTrustTier] = useState<ListingTrustTier>(defaultTier);
   const [diagnosticsCaptured, setDiagnosticsCaptured] = useState(false);
 

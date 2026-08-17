@@ -46,7 +46,7 @@ export async function SmartInsights() {
             {t("subtitle")}
           </p>
           <p className="mt-5 inline-flex rounded-md border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-accent uppercase dark:text-sky-200">
-            {t("premiumBadge")}
+            {t("freeTierBadge")}
           </p>
           <Link href="/register?intent=driver" className="btn-primary mt-6">
             {t("cta")}

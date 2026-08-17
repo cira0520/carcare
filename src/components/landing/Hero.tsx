@@ -46,10 +46,6 @@ export async function Hero() {
             {t("subhead")}
           </p>
 
-          <p className="animate-rise-delay-2 mt-3 max-w-lg text-sm font-medium leading-relaxed text-foreground/80 dark:text-white/75">
-            {t("platformAnswer")}
-          </p>
-
           <ul className="animate-rise-delay-2 mt-5 flex max-w-md flex-wrap gap-2">
             {benefits.map((item) => (
               <li
@@ -76,12 +72,6 @@ export async function Hero() {
               className="btn-ghost w-full border-border px-6 py-3.5 text-foreground hover:border-accent/40 hover:bg-accent/5 sm:w-auto dark:border-white/20 dark:text-white dark:hover:border-white/50 dark:hover:bg-white/5"
             >
               {t("secondaryCta")}
-            </Link>
-            <Link
-              href="/demo"
-              className="hidden py-1 text-center text-sm font-semibold text-muted underline-offset-4 transition hover:text-foreground hover:underline sm:inline sm:text-left"
-            >
-              {t("demoCta")}
             </Link>
           </div>
 

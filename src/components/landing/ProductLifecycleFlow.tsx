@@ -1,30 +1,33 @@
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/ui/Reveal";
 import {
+  CarFront,
   Wrench,
-  History,
   QrCode,
-  ShieldCheck,
+  Sparkles,
   Store,
-  UserCheck,
+  ShieldCheck,
+  RefreshCw,
 } from "lucide-react";
 
 const STEP_KEYS = [
-  "service",
-  "history",
-  "passport",
-  "trust",
-  "market",
-  "buyer",
+  "own",
+  "maintain",
+  "build",
+  "understand",
+  "sell",
+  "verify",
+  "continue",
 ] as const;
 
 const STEP_ICONS = {
-  service: Wrench,
-  history: History,
-  passport: QrCode,
-  trust: ShieldCheck,
-  market: Store,
-  buyer: UserCheck,
+  own: CarFront,
+  maintain: Wrench,
+  build: QrCode,
+  understand: Sparkles,
+  sell: Store,
+  verify: ShieldCheck,
+  continue: RefreshCw,
 } as const;
 
 export async function ProductLifecycleFlow() {
@@ -54,7 +57,7 @@ export async function ProductLifecycleFlow() {
           </p>
         </Reveal>
 
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 lg:gap-5">
           {STEP_KEYS.map((key, index) => {
             const Icon = STEP_ICONS[key];
             return (

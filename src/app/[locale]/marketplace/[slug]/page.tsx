@@ -110,6 +110,39 @@ export default async function MarketplaceListingPage({ params }: Props) {
 
           <MarketplaceSpecTable listing={listing} locale={locale} />
 
+          <section className="marketplace-detail-section marketplace-detail-history">
+            <h2 className="marketplace-section-title">{t("detail.carcareHistory")}</h2>
+            <p className="marketplace-detail-hint">{t("detail.carcareHistoryHint")}</p>
+            <ul className="marketplace-detail-datalayer-chips marketplace-detail-history-chips">
+              {passportHref ? (
+                <li className="marketplace-detail-chip-accent">{t("row.passport")}</li>
+              ) : (
+                <li className="muted">{t("detail.noPassport")}</li>
+              )}
+              <li>
+                {services.length > 0
+                  ? t("detail.serviceCount", { count: services.length })
+                  : t("detail.noServices")}
+              </li>
+              <li>{t("row.documentedMileage")}</li>
+              {tier !== "basic" && listing.vehicleScore != null ? (
+                <li className="marketplace-detail-chip-accent">
+                  {t("row.trustScore", { score: listing.vehicleScore })}
+                </li>
+              ) : null}
+            </ul>
+            {passportHref ? (
+              <Link
+                href={passportHref}
+                className="marketplace-btn marketplace-btn-primary marketplace-detail-passport-cta marketplace-detail-passport-main"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t("detail.viewPassport")}
+              </Link>
+            ) : null}
+          </section>
+
           <section className="marketplace-detail-section">
             <h2 className="marketplace-section-title">{t("detail.description")}</h2>
             <p className="marketplace-detail-description">

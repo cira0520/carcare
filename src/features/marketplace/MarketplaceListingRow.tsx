@@ -78,7 +78,9 @@ export async function MarketplaceListingRow({
                   <span className="marketplace-row-chip">{t("row.serviceHistory")}</span>
                 </>
               ) : null}
-              <span className="marketplace-row-chip">{t("row.documentedMileage")}</span>
+              {listing.mileageKm > 0 ? (
+                <span className="marketplace-row-chip">{t("row.documentedMileage")}</span>
+              ) : null}
             </div>
             <span className="marketplace-row-cta">{t("row.viewAd")} →</span>
           </div>
