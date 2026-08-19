@@ -10,6 +10,7 @@ import {
 import { useFocusEffect, useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { listVehicles, type Vehicle } from "../../src/api/vehicles";
+import { formatApiError } from "../../src/api/errors";
 import { useAuth } from "../../src/auth/AuthContext";
 import { Badge, Button, Card, Screen } from "../../src/ui";
 import { colors, spacing, typography } from "../../src/theme";
@@ -54,7 +55,7 @@ export default function VehiclesScreen() {
       const data = await listVehicles();
       setVehicles(Array.isArray(data) ? data : []);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load");
+      setError(formatApiError(e));
     } finally {
       setLoading(false);
     }
@@ -131,12 +132,19 @@ export default function VehiclesScreen() {
           </View>
         }
         ListEmptyComponent={
+          !loading ? (
           <Card>
             <Text style={styles.emptyTitle}>No vehicles yet</Text>
             <Text style={styles.empty}>
-              Add your first car here, or try the demo garage from login.
+              Add your first vehicle to create its digital passport and track service history.
             </Text>
+            <Button
+              label="Add vehicle"
+              onPress={() => router.push("/vehicle-new")}
+              style={{ marginTop: 12 }}
+            />
           </Card>
+          ) : null
         }
       />
     </Screen>

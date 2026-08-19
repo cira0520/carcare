@@ -5,10 +5,20 @@
  */
 import { NextResponse } from "next/server";
 import { jsonError, requireApiUser } from "@/lib/api/auth";
+import {
+  clientIpFromHeaders,
+  rateLimit,
+} from "@/lib/security/rate-limit";
 
 export async function POST(request: Request) {
-  const { error } = await requireApiUser(request);
+  const { user, error } = await requireApiUser(request);
   if (error) return error;
+
+  const ip = clientIpFromHeaders(request.headers);
+  const rl = rateLimit(`receipt:scan:${user.id}:${ip}`, 10, 60_000);
+  if (!rl.ok) {
+    return jsonError("Too many scan requests", 429, "rate_limited");
+  }
 
   try {
     const contentType = request.headers.get("content-type") ?? "";

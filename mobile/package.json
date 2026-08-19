@@ -10,6 +10,7 @@
     "web": "expo start --web",
     "test": "vitest run",
     "test:watch": "vitest",
+    "verify:prod-config": "node scripts/verify-prod-config.mjs",
     "build:apk": "eas build -p android --profile preview",
     "build:aab": "eas build -p android --profile production",
     "submit:aab": "eas submit --platform android --profile production",

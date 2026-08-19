@@ -10,6 +10,7 @@ import {
 import { useFocusEffect, useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import { Ionicons } from "@expo/vector-icons";
+import { formatApiError } from "../../src/api/errors";
 import {
   listVehicles,
   scanReceipt,
@@ -34,7 +35,7 @@ export default function ScanScreen() {
           setVehicles(list);
           if (list[0]) setVehicleId(list[0].id);
         } catch (e) {
-          Alert.alert("Error", e instanceof Error ? e.message : "Load failed");
+          Alert.alert("Error", formatApiError(e));
         }
       })();
     }, []),
@@ -59,6 +60,10 @@ export default function ScanScreen() {
             servedAt: draft.draft.servedAt,
             notes: draft.draft.notes,
             odometerKm: String(draft.draft.odometerKm || 0),
+            workshop: draft.draft.workshop || "",
+            costTotal:
+              draft.draft.costTotal != null ? String(draft.draft.costTotal) : "",
+            fromScan: "1",
           },
         });
       } finally {
@@ -98,10 +103,14 @@ export default function ScanScreen() {
           servedAt: draft.draft.servedAt,
           notes: draft.draft.notes,
           odometerKm: String(draft.draft.odometerKm || 0),
+          workshop: draft.draft.workshop || "",
+          costTotal:
+            draft.draft.costTotal != null ? String(draft.draft.costTotal) : "",
+          fromScan: "1",
         },
       });
     } catch (e) {
-      Alert.alert("Scan failed", e instanceof Error ? e.message : "Error");
+      Alert.alert("Scan failed", formatApiError(e));
     } finally {
       setBusy(false);
     }

@@ -93,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setIsDemo(demo);
       setDemoProfileId(demo ? getDemoProfileIdFromToken(token) : null);
     } catch {
-      await setToken(null);
+      await clearAllTokens();
       clearSession();
     }
   }, [clearSession]);

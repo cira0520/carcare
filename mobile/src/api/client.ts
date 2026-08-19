@@ -1,19 +1,9 @@
-import Constants from "expo-constants";
-import { Platform } from "react-native";
+import { resolveApiBaseUrl } from "../config/api";
 import { SecureStorage } from "../storage/secureStorage";
-
-function defaultApiUrl() {
-  const extra = Constants.expoConfig?.extra as { apiUrl?: string } | undefined;
-  if (extra?.apiUrl) return extra.apiUrl.replace(/\/$/, "");
-  // Android emulator cannot reach host localhost — use 10.0.2.2
-  if (Platform.OS === "android") return "http://10.0.2.2:3000";
-  return "http://localhost:3000";
-}
+import { formatApiError } from "./errors";
 
 export function getApiBaseUrl() {
-  return (
-    process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "") || defaultApiUrl()
-  );
+  return resolveApiBaseUrl();
 }
 
 export async function getToken(): Promise<string | null> {
@@ -84,10 +74,18 @@ async function apiFetchWithToken<T>(
   }
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const res = await fetch(`${getApiBaseUrl()}${path}`, {
-    ...options,
-    headers,
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${getApiBaseUrl()}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new ApiError(
+      `Cannot reach API at ${getApiBaseUrl()}. Check network.`,
+      0,
+    );
+  }
 
   const json = (await res.json().catch(() => ({}))) as {
     data?: T;
@@ -102,11 +100,12 @@ async function apiFetchWithToken<T>(
       await clearAllTokens();
     }
 
-    throw new ApiError(
+    const err = new ApiError(
       json.message || json.title || `HTTP ${res.status}`,
       res.status,
       json.detail,
     );
+    throw new ApiError(formatApiError(err), res.status, json.detail);
   }
 
   return (json.data ?? json) as T;

@@ -8,7 +8,8 @@ import {
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { createService } from "../../../src/api/vehicles";
-import { Button, Field, Screen } from "../../../src/ui";
+import { formatApiError } from "../../../src/api/errors";
+import { Badge, Button, Card, Field, Screen } from "../../../src/ui";
 import { colors, radii, spacing, typography } from "../../../src/theme";
 
 const TYPES = [
@@ -29,8 +30,12 @@ export default function NewServiceScreen() {
     servedAt?: string;
     notes?: string;
     odometerKm?: string;
+    workshop?: string;
+    costTotal?: string;
+    fromScan?: string;
   }>();
 
+  const fromScan = params.fromScan === "1";
   const [type, setType] = useState(
     (params.type as (typeof TYPES)[number]) || "oil",
   );
@@ -38,8 +43,8 @@ export default function NewServiceScreen() {
     params.servedAt || new Date().toISOString().slice(0, 10),
   );
   const [odometerKm, setOdometerKm] = useState(params.odometerKm || "0");
-  const [workshop, setWorkshop] = useState("");
-  const [costTotal, setCostTotal] = useState("");
+  const [workshop, setWorkshop] = useState(params.workshop || "");
+  const [costTotal, setCostTotal] = useState(params.costTotal || "");
   const [notes, setNotes] = useState(params.notes || "");
   const [busy, setBusy] = useState(false);
 
@@ -57,7 +62,7 @@ export default function NewServiceScreen() {
       });
       router.replace(`/vehicle/${params.id}`);
     } catch (e) {
-      Alert.alert("Error", e instanceof Error ? e.message : "Save failed");
+      Alert.alert("Error", formatApiError(e));
     } finally {
       setBusy(false);
     }
@@ -65,6 +70,16 @@ export default function NewServiceScreen() {
 
   return (
     <Screen scroll>
+      {fromScan ? (
+        <Card style={{ marginBottom: spacing.md }}>
+          <Badge label="Review before saving" tone="accent" />
+          <Text style={styles.reviewText}>
+            AI extracted these fields from your receipt. Edit anything incorrect
+            before saving — nothing is stored until you confirm.
+          </Text>
+        </Card>
+      ) : null}
+
       <Text style={styles.label}>Type</Text>
       <View style={styles.row}>
         {TYPES.map((t) => {
@@ -108,7 +123,7 @@ export default function NewServiceScreen() {
       />
 
       <Button
-        label={busy ? "Saving…" : "Save service"}
+        label={busy ? "Saving…" : fromScan ? "Confirm and save" : "Save service"}
         onPress={onSave}
         disabled={busy}
       />
@@ -118,6 +133,7 @@ export default function NewServiceScreen() {
 
 const styles = StyleSheet.create({
   label: { ...typography.meta, marginBottom: 8 },
+  reviewText: { ...typography.meta, marginTop: 8, lineHeight: 20 },
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: spacing.md },
   chip: {
     borderWidth: 1,

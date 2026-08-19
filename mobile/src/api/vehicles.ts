@@ -1,5 +1,4 @@
 import { apiFetch, getToken } from "./client";
-import { me } from "./auth";
 import {
   getDemoAdvisor,
   getDemoPassport,
@@ -33,6 +32,7 @@ export type ServiceRecord = {
   notes: string | null;
   costTotal: string | null;
   currency: string;
+  verificationStatus?: string;
 };
 
 export type PassportState = {
@@ -158,16 +158,14 @@ export async function createService(
 
 export async function getPassport(vehicleId: string) {
   if (await isDemo()) {
-    const user = await me().catch(() => null);
-    return getDemoPassport(vehicleId, user?.locale || "en");
+    return getDemoPassport(vehicleId);
   }
   return apiFetch<PassportState>(`/api/v1/vehicles/${vehicleId}/passport`);
 }
 
 export async function enablePassport(vehicleId: string) {
   if (await isDemo()) {
-    const user = await me().catch(() => null);
-    return getDemoPassport(vehicleId, user?.locale || "en");
+    return getDemoPassport(vehicleId);
   }
   return apiFetch<PassportState>(`/api/v1/vehicles/${vehicleId}/passport`, {
     method: "POST",
