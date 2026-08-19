@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { isUserPlan } from "@/features/billing/plans";
 import { saveLemonConfig } from "@/features/billing/lemon-config";
 import { savePlanCatalogOverrides } from "@/features/billing/plan-catalog";
@@ -13,6 +13,7 @@ import {
 import {
   getPartnersConfig,
   newPartnerId,
+  PARTNERS_CACHE_TAG,
   PARTNERS_SETTINGS_KEY,
   placementsFromFormData,
   savePartnersConfig,
@@ -32,8 +33,12 @@ import type { WorkshopPlan } from "@/lib/db/schema/workshop";
 import { WORKSHOP_PLANS } from "@/lib/db/schema/workshop";
 
 function revalidateLandingPartners() {
+  revalidateTag(PARTNERS_CACHE_TAG);
+  // next-intl locales live under /en|/sr|/de; layout type covers nested /app too.
+  revalidatePath("/", "layout");
   for (const locale of routing.locales) {
     revalidatePath(`/${locale}`);
+    revalidatePath(`/${locale}/app`);
     revalidatePath(`/${locale}/about`);
     revalidatePath(`/${locale}/contact`);
     revalidatePath(`/${locale}/privacy`);

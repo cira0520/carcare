@@ -24,6 +24,7 @@ type Labels = {
   enabled: string;
   placementsTitle: string;
   placementStrip: string;
+  placementDashboard: string;
   placementVin: string;
   placementFooter: string;
   add: string;
@@ -56,6 +57,7 @@ function PlacementChecks({
   defaults?: PartnerItem["placements"];
 }) {
   const strip = defaults?.strip ?? true;
+  const dashboard = defaults?.dashboard ?? true;
   const vin = defaults?.vin ?? true;
   const footer = defaults?.footer ?? true;
   return (
@@ -72,6 +74,17 @@ function PlacementChecks({
             className="rounded border-border"
           />
           {labels.placementStrip}
+        </label>
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="placement_dashboard"
+            value="1"
+            defaultChecked={dashboard}
+            disabled={!canEdit}
+            className="rounded border-border"
+          />
+          {labels.placementDashboard}
         </label>
         <label className="inline-flex items-center gap-2">
           <input

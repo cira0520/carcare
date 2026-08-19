@@ -1560,6 +1560,11 @@
       "sellCta": "Prodaj moj auto",
       "empty": "Još nema objavljenih oglasa. Budite prvi prodavac sa oglasom zasnovanim na poverenju."
     },
+    "partners": {
+      "eyebrow": "Prijatelji i partneri",
+      "title": "Pouzdani saradnici",
+      "subtitle": "Partneri koji pomažu oko istorije vozila, servisa i vlasništva."
+    },
     "greeting": {
       "morning": "Dobro jutro, {name}.",
       "afternoon": "Dobar dan, {name}.",
@@ -3085,10 +3090,10 @@
       "emptyMetrics": "Još nema podataka za ovaj period."
     },
     "partnersTitle": "Partneri i logoi",
-    "partnersSubtitle": "Upravljajte logotipima saradnika koji se prikazuju u traci koja klizi na početnoj strani.",
+    "partnersSubtitle": "Upravljajte logotipima saradnika na početnoj strani, dashboardu garaže, VIN spotlightu i footeru.",
     "partnersForm": {
       "addTitle": "Dodaj partnera",
-      "addHint": "Otpremite logo i izaberite gde se prikazuje: traka na početnoj, VIN spotlight i/ili footer.",
+      "addHint": "Otpremite logo i izaberite gde se prikazuje: traka na početnoj, dashboard garaže, VIN spotlight i/ili footer.",
       "name": "Naziv",
       "href": "Link ka sajtu",
       "hrefHint": "Opciono. Otvara se u novom tabu kada posetilac klikne na logo.",
@@ -3109,6 +3114,7 @@
       "blurbHint": "Opciona kratka rečenica na VIN kartici (max 160 karaktera).",
       "placementsTitle": "Prikaži na",
       "placementStrip": "Traka na početnoj (ispod hero)",
+      "placementDashboard": "Dashboard garaže",
       "placementVin": "VIN / istorija spotlight",
       "placementFooter": "Footer sajta"
     },

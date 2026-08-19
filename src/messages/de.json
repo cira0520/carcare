@@ -1560,6 +1560,11 @@
       "sellCta": "Mein Auto verkaufen",
       "empty": "Noch keine veröffentlichten Inserate. Seien Sie der erste Verkäufer mit nachweisbarer Historie."
     },
+    "partners": {
+      "eyebrow": "Freunde & Partner",
+      "title": "Vertrauenswürdige Partner",
+      "subtitle": "Partner für Fahrzeughistorie, Service und Besitz."
+    },
     "greeting": {
       "morning": "Guten Morgen, {name}.",
       "afternoon": "Guten Tag, {name}.",
@@ -3067,10 +3072,10 @@
       "emptyMetrics": "Noch keine Daten für diesen Zeitraum."
     },
     "partnersTitle": "Partner & Logos",
-    "partnersSubtitle": "Verwalten Sie Logos von Partnern, die im Laufband auf der Startseite erscheinen.",
+    "partnersSubtitle": "Verwalten Sie Logos von Partnern auf der Startseite, im Garage-Dashboard, im VIN-Spotlight und im Footer.",
     "partnersForm": {
       "addTitle": "Partner hinzufügen",
-      "addHint": "Logo hochladen und festlegen, wo es erscheint: Startseiten-Leiste, VIN-Spotlight und/oder Footer.",
+      "addHint": "Logo hochladen und festlegen, wo es erscheint: Startseiten-Leiste, Garage-Dashboard, VIN-Spotlight und/oder Footer.",
       "name": "Anzeigename",
       "href": "Webseite",
       "hrefHint": "Optional. Öffnet in einem neuen Tab beim Klick auf das Logo.",
@@ -3091,6 +3096,7 @@
       "blurbHint": "Optionaler kurzer Text auf der VIN-Karte (max. 160 Zeichen).",
       "placementsTitle": "Anzeigen auf",
       "placementStrip": "Startseiten-Leiste (unter Hero)",
+      "placementDashboard": "Garage-Dashboard",
       "placementVin": "VIN- / Historie-Spotlight",
       "placementFooter": "Website-Footer"
     },

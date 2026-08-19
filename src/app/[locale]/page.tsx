@@ -17,6 +17,7 @@ import { TrustScoreSection } from "@/components/landing/TrustScoreSection";
 import { PrePurchaseReportSection } from "@/components/landing/PrePurchaseReportSection";
 import { SellFromGarageSection } from "@/components/landing/SellFromGarageSection";
 import { PartnersMarquee } from "@/components/landing/PartnersMarquee";
+import { PartnersVinSlot } from "@/components/landing/PartnersVinSlot";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { alternateOgLocales, toOgLocale } from "@/lib/i18n/locale";
 import { resolvePublicPriceCatalog } from "@/features/billing/public-prices";
@@ -138,11 +139,13 @@ export default async function LandingPage({ params }: PageProps) {
       <SiteHeader />
       <main>
         <Hero />
+        <PartnersMarquee />
         <ProductLifecycleFlow />
         <LandingMarketSection locale={locale} />
         <PassportPlatformSection />
         <SellFromGarageSection />
         <TrustScoreSection />
+        <PartnersVinSlot />
         <Features />
         <SmartInsights />
         <ForWorkshops />
@@ -150,7 +153,6 @@ export default async function LandingPage({ params }: PageProps) {
         <PrePurchaseReportSection />
         <FaqSection />
         <AppDownloadSection />
-        <PartnersMarquee />
         <ClosingCta />
       </main>
       <SiteFooter />

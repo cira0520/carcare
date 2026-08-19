@@ -50,6 +50,7 @@ export default async function AdminPartnersPage({
           enabled: t("partnersForm.enabled"),
           placementsTitle: t("partnersForm.placementsTitle"),
           placementStrip: t("partnersForm.placementStrip"),
+          placementDashboard: t("partnersForm.placementDashboard"),
           placementVin: t("partnersForm.placementVin"),
           placementFooter: t("partnersForm.placementFooter"),
           add: t("partnersForm.add"),

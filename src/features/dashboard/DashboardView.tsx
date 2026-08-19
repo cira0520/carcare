@@ -19,6 +19,7 @@ import { AttentionCenter } from "@/components/ui/AttentionCenter";
 import { NextBestAction } from "@/components/ui/NextBestAction";
 import { GarageOnboarding } from "@/features/dashboard/GarageOnboarding";
 import { MarketplaceSpotlight } from "@/features/dashboard/MarketplaceSpotlight";
+import { DashboardPartners } from "@/features/dashboard/DashboardPartners";
 import type { MarketplaceListing } from "@/lib/db/schema";
 import {
   healthScoreFromStatus,
@@ -98,6 +99,7 @@ export async function DashboardView({
           listings={marketplaceListings.slice(0, 6)}
           locale={locale}
         />
+        <DashboardPartners />
         <DashboardMobileDownload />
       </div>
     );
@@ -256,6 +258,8 @@ export async function DashboardView({
       </div>
 
       <MarketplaceSpotlight listings={marketplacePreview} locale={locale} />
+
+      <DashboardPartners />
 
       <DashboardMobileDownload />
     </div>

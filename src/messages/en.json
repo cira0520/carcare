@@ -1560,6 +1560,11 @@
       "sellCta": "Sell my car",
       "empty": "No published listings yet. Be the first seller with a trust-backed vehicle."
     },
+    "partners": {
+      "eyebrow": "Friends & partners",
+      "title": "Trusted collaborators",
+      "subtitle": "Partners who help with vehicle history, service, and ownership."
+    },
     "greeting": {
       "morning": "Good morning, {name}.",
       "afternoon": "Good afternoon, {name}.",
@@ -3085,10 +3090,10 @@
       "emptyMetrics": "No data yet for this period."
     },
     "partnersTitle": "Partners & logos",
-    "partnersSubtitle": "Manage collaborator logos shown in the scrolling strip on the homepage.",
+    "partnersSubtitle": "Manage collaborator logos on the homepage strip, garage dashboard, VIN spotlight, and site footer.",
     "partnersForm": {
       "addTitle": "Add partner",
-      "addHint": "Upload a logo and choose where it appears: homepage strip, VIN spotlight, and/or footer.",
+      "addHint": "Upload a logo and choose where it appears: homepage strip, garage dashboard, VIN spotlight, and/or footer.",
       "name": "Display name",
       "href": "Website URL",
       "hrefHint": "Optional. Opens in a new tab when visitors click the logo.",
@@ -3109,6 +3114,7 @@
       "blurbHint": "Optional short line under the VIN partner card (max 160 chars).",
       "placementsTitle": "Show on",
       "placementStrip": "Homepage strip (under hero)",
+      "placementDashboard": "Garage dashboard",
       "placementVin": "VIN / history spotlight",
       "placementFooter": "Site footer"
     },
